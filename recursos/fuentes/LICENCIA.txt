@@ -1,0 +1,8 @@
+Fuentes incluidas, todas con licencia SIL Open Font License 1.1 (https://openfontlicense.org):
+- Lexend (The Lexend Project)
+- Atkinson Hyperlegible (Braille Institute of America)
+- Bricolage Grotesque (Mathieu Triay)
+- IBM Plex Mono (IBM)
+Descargadas de Google Fonts (subconjunto latino).
+- IBM Plex Sans (IBM)
+- Literata (TypeTogether, para Google)
