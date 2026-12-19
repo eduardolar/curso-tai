@@ -536,6 +536,12 @@ html.con-visor { overflow: hidden; }
 @media (max-width: 599px) { .bq > p.bq-meta { margin: 12px 16px 0; } }
 .of .hecho { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--superficie); font-size: .875rem; line-height: 1; padding: 0; margin-left: auto; align-self: center; }
 .of .hecho[hidden] { display: none; }
+/* Botón claro para volver a la portada desde un tema o desde el repaso */
+.volver { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linea-control); color: var(--tinta); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.volver span[aria-hidden] { font-size: 1.125rem; line-height: 1; color: var(--bc); }
+.volver:hover { border-color: var(--bc); color: var(--bc); }
+.volver .corto { display: none; }
+@media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -815,7 +821,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="arriba">
 <div class="barra-in">
-<a class="logo" href="index.html">Curso <span>TAI</span></a>
+<a class="volver" href="index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
 <a class="enlace-falladas" href="repaso.html" aria-current="page"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 

@@ -536,6 +536,12 @@ html.con-visor { overflow: hidden; }
 @media (max-width: 599px) { .bq > p.bq-meta { margin: 12px 16px 0; } }
 .of .hecho { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--superficie); font-size: .875rem; line-height: 1; padding: 0; margin-left: auto; align-self: center; }
 .of .hecho[hidden] { display: none; }
+/* Botón claro para volver a la portada desde un tema o desde el repaso */
+.volver { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linea-control); color: var(--tinta); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.volver span[aria-hidden] { font-size: 1.125rem; line-height: 1; color: var(--bc); }
+.volver:hover { border-color: var(--bc); color: var(--bc); }
+.volver .corto { display: none; }
+@media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -815,7 +821,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="arriba">
 <div class="barra-in">
-<a class="logo" href="../index.html">Curso <span>TAI</span></a>
+<a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
 <details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#por-qué-existe-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué existe y a quién se aplica</span></a></li><li><a href="#un-solo-puesto-un-solo-sueldo-público"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Un solo puesto, un solo sueldo público</span></a></li><li><a href="#segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Segundo puesto público: excepciones y techos (arts. 3 a 9)</span></a></li><li><a href="#concejales-y-diputados-autonómicos-art-5"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Concejales y diputados autonómicos (art. 5)</span></a></li><li><a href="#actividades-privadas-los-cuatro-filtros-arts-11-a-16"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Actividades privadas: los cuatro filtros (arts. 11 a 16)</span></a></li><li><a href="#el-procedimiento-y-la-opción-del-art-10"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y la opción del art. 10</span></a></li><li><a href="#lo-que-queda-fuera-el-art-19"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que queda fuera: el art. 19</span></a></li><li><a href="#si-se-incumple"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Si se incumple</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>

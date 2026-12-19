@@ -536,6 +536,12 @@ html.con-visor { overflow: hidden; }
 @media (max-width: 599px) { .bq > p.bq-meta { margin: 12px 16px 0; } }
 .of .hecho { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--superficie); font-size: .875rem; line-height: 1; padding: 0; margin-left: auto; align-self: center; }
 .of .hecho[hidden] { display: none; }
+/* Botón claro para volver a la portada desde un tema o desde el repaso */
+.volver { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linea-control); color: var(--tinta); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.volver span[aria-hidden] { font-size: 1.125rem; line-height: 1; color: var(--bc); }
+.volver:hover { border-color: var(--bc); color: var(--bc); }
+.volver .corto { display: none; }
+@media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -815,7 +821,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="arriba">
 <div class="barra-in">
-<a class="logo" href="../index.html">Curso <span>TAI</span></a>
+<a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
 <details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-la-informática-del-dato-al-conocimiento"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la informática: del dato al conocimiento</span></a></li><li><a href="#el-sistema-informático-y-el-sistema-de-información"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El sistema informático y el sistema de información</span></a></li><li><a href="#un-poco-de-historia-antecedentes-y-generaciones"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Un poco de historia: antecedentes y generaciones</span></a></li><li><a href="#el-hardware-visión-general"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El hardware: visión general</span></a></li><li><a href="#el-software-tipos-sistema-operativo-y-lenguajes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El software: tipos, sistema operativo y lenguajes</span></a></li><li><a href="#tipos-de-software-según-su-licencia"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tipos de software según su licencia</span></a></li><li><a href="#unidades-de-medida-de-la-información"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Unidades de medida de la información</span></a></li><li><a href="#tipos-de-ordenadores"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Tipos de ordenadores</span></a></li><li><a href="#conceptos-complementarios-nube-virtualización-iot-ia-y-big-data"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Conceptos complementarios: nube, virtualización, IoT, IA y Big Data</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>

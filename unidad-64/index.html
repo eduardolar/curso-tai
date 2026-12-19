@@ -536,6 +536,12 @@ html.con-visor { overflow: hidden; }
 @media (max-width: 599px) { .bq > p.bq-meta { margin: 12px 16px 0; } }
 .of .hecho { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--superficie); font-size: .875rem; line-height: 1; padding: 0; margin-left: auto; align-self: center; }
 .of .hecho[hidden] { display: none; }
+/* Botón claro para volver a la portada desde un tema o desde el repaso */
+.volver { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linea-control); color: var(--tinta); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.volver span[aria-hidden] { font-size: 1.125rem; line-height: 1; color: var(--bc); }
+.volver:hover { border-color: var(--bc); color: var(--bc); }
+.volver .corto { display: none; }
+@media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -815,7 +821,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="arriba">
 <div class="barra-in">
-<a class="logo" href="../index.html">Curso <span>TAI</span></a>
+<a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
 <details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#por-qué-hay-capas-servicio-protocolo-e-interfaz"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué hay capas: servicio, protocolo e interfaz</span></a></li><li><a href="#las-siete-capas-de-osi"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las siete capas de OSI</span></a></li><li><a href="#tcpip-cuatro-capas-y-una-correspondencia-aproximada"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">TCP/IP: cuatro capas y una correspondencia aproximada</span></a></li><li><a href="#encapsulación-y-pdu"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Encapsulación y PDU</span></a></li><li><a href="#un-viaje-a-otra-red-qué-cambia-y-qué-no"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Un viaje a otra red: qué cambia y qué no</span></a></li><li><a href="#ip-ttl-mtu-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IP, TTL, MTU y fragmentación</span></a></li><li><a href="#icmp-arp-y-neighbor-discovery"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">ICMP, ARP y Neighbor Discovery</span></a></li><li><a href="#puertos-tcp-y-udp"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Puertos, TCP y UDP</span></a></li><li><a href="#puertos-bien-conocidos-y-protocolos-de-aplicación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Puertos bien conocidos y protocolos de aplicación</span></a></li><li><a href="#lo-que-se-confunde-trampas-del-tema"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Lo que se confunde: trampas del tema</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>

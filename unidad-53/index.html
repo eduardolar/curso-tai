@@ -536,6 +536,12 @@ html.con-visor { overflow: hidden; }
 @media (max-width: 599px) { .bq > p.bq-meta { margin: 12px 16px 0; } }
 .of .hecho { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ok); color: var(--superficie); font-size: .875rem; line-height: 1; padding: 0; margin-left: auto; align-self: center; }
 .of .hecho[hidden] { display: none; }
+/* Botón claro para volver a la portada desde un tema o desde el repaso */
+.volver { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: var(--superficie); border: 1.5px solid var(--linea-control); color: var(--tinta); font-weight: 600; font-size: .9375rem; text-decoration: none; white-space: nowrap; }
+.volver span[aria-hidden] { font-size: 1.125rem; line-height: 1; color: var(--bc); }
+.volver:hover { border-color: var(--bc); color: var(--bc); }
+.volver .corto { display: none; }
+@media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -815,7 +821,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="arriba">
 <div class="barra-in">
-<a class="logo" href="../index.html">Curso <span>TAI</span></a>
+<a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
 <details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
