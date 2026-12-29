@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-edificio-un-preámbulo-once-títulos-y-169-artículos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El edificio: un Preámbulo, once títulos y 169 artículos</span></a></li><li><a href="#dentro-de-las-plantas-capítulos-y-secciones"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de las plantas: capítulos y secciones</span></a></li><li><a href="#dos-mitades-parte-dogmática-y-parte-orgánica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dos mitades: parte dogmática y parte orgánica</span></a></li><li><a href="#cómo-nació-de-1975-a-1978"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo nació: de 1975 a 1978</span></a></li><li><a href="#las-constituciones-anteriores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las constituciones anteriores</span></a></li><li><a href="#cómo-es-características-y-preámbulo"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo es: características y Preámbulo</span></a></li><li><a href="#las-cuatro-reformas-y-cómo-se-reforma"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las cuatro reformas y cómo se reforma</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La Constitución Española de 1978"><span>Bloque I</span><span>Tema oficial I.1</span><span>Tema 1</span></p>
 <h1>Introducción a la Constitución: historia, estructura y reformas</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-edificio-un-preámbulo-once-títulos-y-169-artículos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El edificio: un Preámbulo, once títulos y 169 artículos</span></a></li><li><a href="#dentro-de-las-plantas-capítulos-y-secciones"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de las plantas: capítulos y secciones</span></a></li><li><a href="#dos-mitades-parte-dogmática-y-parte-orgánica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dos mitades: parte dogmática y parte orgánica</span></a></li><li><a href="#cómo-nació-de-1975-a-1978"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo nació: de 1975 a 1978</span></a></li><li><a href="#las-constituciones-anteriores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las constituciones anteriores</span></a></li><li><a href="#cómo-es-características-y-preámbulo"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo es: características y Preámbulo</span></a></li><li><a href="#las-cuatro-reformas-y-cómo-se-reforma"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las cuatro reformas y cómo se reforma</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-edificio-un-preámbulo-once-títulos-y-169-artículos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El edificio: un Preámbulo, once títulos y 169 artículos</span></a></li><li><a href="#dentro-de-las-plantas-capítulos-y-secciones"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de las plantas: capítulos y secciones</span></a></li><li><a href="#dos-mitades-parte-dogmática-y-parte-orgánica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dos mitades: parte dogmática y parte orgánica</span></a></li><li><a href="#cómo-nació-de-1975-a-1978"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo nació: de 1975 a 1978</span></a></li><li><a href="#las-constituciones-anteriores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las constituciones anteriores</span></a></li><li><a href="#cómo-es-características-y-preámbulo"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo es: características y Preámbulo</span></a></li><li><a href="#las-cuatro-reformas-y-cómo-se-reforma"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las cuatro reformas y cómo se reforma</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sitúas cualquier artículo en su título, capítulo y sección, y sabes las fechas de 1978 y las cuatro reformas.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras de la estructura y dónde están los capítulos y las secciones.</li>
 <li>Las fechas de 1978, que se confunden entre sí.</li>
 <li>Las cuatro reformas y la diferencia entre el art. 167 y el 168.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-edificio-un-preámbulo-once-títulos-y-169-artículos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El edificio: un Preámbulo, once títulos y 169 artículos</span></a></li><li><a href="#dentro-de-las-plantas-capítulos-y-secciones"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de las plantas: capítulos y secciones</span></a></li><li><a href="#dos-mitades-parte-dogmática-y-parte-orgánica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dos mitades: parte dogmática y parte orgánica</span></a></li><li><a href="#cómo-nació-de-1975-a-1978"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo nació: de 1975 a 1978</span></a></li><li><a href="#las-constituciones-anteriores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las constituciones anteriores</span></a></li><li><a href="#cómo-es-características-y-preámbulo"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo es: características y Preámbulo</span></a></li><li><a href="#las-cuatro-reformas-y-cómo-se-reforma"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las cuatro reformas y cómo se reforma</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-edificio-un-preámbulo-once-títulos-y-169-artículos"><h2 id="el-edificio-un-preámbulo-once-títulos-y-169-artículos" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El edificio: un Preámbulo, once títulos y 169 artículos</h2><p>Mira la Constitución como un edificio. Recórrelo de abajo arriba: la puerta, los cimientos, las diez plantas y el ático.</p>
+<section class="seccion apartado" aria-labelledby="el-edificio-un-preámbulo-once-títulos-y-169-artículos"><h3 id="el-edificio-un-preámbulo-once-títulos-y-169-artículos" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El edificio: un Preámbulo, once títulos y 169 artículos</h3><p>Mira la Constitución como un edificio. Recórrelo de abajo arriba: la puerta, los cimientos, las diez plantas y el ático.</p>
 <figure class="figura"><a class="ampliar" href="img/01-edificio-ce.png"><img class="ampliable" width="1500" height="2159" src="img/01-edificio-ce.png" alt="La Constitución dibujada como un edificio: abajo la puerta del Preámbulo, sin número; encima los cimientos del Título Preliminar, artículos 1 a 9; diez plantas, una por cada título del I al X, con su nombre y sus artículos y una altura según los artículos que ocupa; y arriba un ático con las disposiciones, sin números"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué planta está?
 ? Buscas la moción de censura contra el Gobierno. ¿En qué título está?
@@ -895,7 +931,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="dentro-de-las-plantas-capítulos-y-secciones"><h2 id="dentro-de-las-plantas-capítulos-y-secciones" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dentro de las plantas: capítulos y secciones</h2><p>Solo tres títulos se dividen en capítulos. Contesta antes de leer la explicación.</p>
+<section class="seccion apartado" aria-labelledby="dentro-de-las-plantas-capítulos-y-secciones"><h3 id="dentro-de-las-plantas-capítulos-y-secciones" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dentro de las plantas: capítulos y secciones</h3><p>Solo tres títulos se dividen en capítulos. Contesta antes de leer la explicación.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: ¿qué títulos tienen capítulos?
 ? ¿Qué títulos se dividen en capítulos?
 + I, III y VIII
@@ -953,7 +989,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el art. 14 (igualdad) está en el Capítulo II, pero <strong>antes</strong> de las secciones. No es de la Sección 1.ª, aunque tiene su misma protección (art. 53.2).</p>
 <p><strong>No todo el Título I protege igual:</strong> la salud (art. 43) está en el Título I, pero en el Capítulo III: solo se puede alegar ante los jueces según las leyes que la desarrollen (art. 53.3).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="dos-mitades-parte-dogmática-y-parte-orgánica"><h2 id="dos-mitades-parte-dogmática-y-parte-orgánica" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Dos mitades: parte dogmática y parte orgánica</h2><p>La Constitución se lee en dos mitades: la que dice qué valores y derechos hay, y la que organiza el poder. Adivina dónde cae cada pieza.</p>
+<section class="seccion apartado" aria-labelledby="dos-mitades-parte-dogmática-y-parte-orgánica"><h3 id="dos-mitades-parte-dogmática-y-parte-orgánica" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Dos mitades: parte dogmática y parte orgánica</h3><p>La Constitución se lee en dos mitades: la que dice qué valores y derechos hay, y la que organiza el poder. Adivina dónde cae cada pieza.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿dogmática u orgánica?
 ? La Corona (Título II), ¿en qué parte está?
 + En la orgánica, aunque su reforma va por el art. 168
@@ -982,7 +1018,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>La parte <strong>dogmática</strong> es el Título Preliminar y el Título I: valores, principios y derechos. La parte <strong>orgánica</strong> son los Títulos II a X: Corona, Cortes, Gobierno, relaciones entre el Gobierno y las Cortes, Poder Judicial, economía, territorio, Tribunal Constitucional y reforma.</p>
 <figure class="figura"><a class="ampliar" href="img/06-dos-mitades.png"><img loading="lazy" class="ampliable" width="1500" height="1110" src="img/06-dos-mitades.png" alt="Las dos mitades de la Constitución en dos columnas: la parte dogmática, con el Título Preliminar (artículos 1 a 9) y el Título I (artículos 10 a 55), y la parte orgánica, con los Títulos II a X: Corona, Cortes Generales, Gobierno y Administración, relaciones entre Gobierno y Cortes, Poder Judicial, Economía y Hacienda, organización territorial, Tribunal Constitucional y reforma. Un aviso recuerda que la Corona es orgánica aunque su reforma esté protegida por el art. 168"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-nació-de-1975-a-1978"><h2 id="cómo-nació-de-1975-a-1978" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo nació: de 1975 a 1978</h2><p>Mira el camino entero. Fíjate en el orden de los cuatro pasos finales de 1978.</p>
+<section class="seccion apartado" aria-labelledby="cómo-nació-de-1975-a-1978"><h3 id="cómo-nació-de-1975-a-1978" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo nació: de 1975 a 1978</h3><p>Mira el camino entero. Fíjate en el orden de los cuatro pasos finales de 1978.</p>
 <figure class="figura"><a class="ampliar" href="img/02-camino-1975-1978.png"><img loading="lazy" class="ampliable" width="1500" height="1053" src="img/02-camino-1975-1978.png" alt="Línea del tiempo de 1975 a 1978 con siete hitos numerados, desde la muerte de Franco el 20-11-1975 hasta los Pactos de la Moncloa el 25-10-1977; un tramo de agosto de 1977 a octubre de 1978 con la Ponencia de 7 miembros, la Comisión, los Plenos y la Comisión Mixta; y cuatro escalones en verde: 31-10-1978 aprobación del texto en Congreso y Senado, 6-12-1978 referéndum, 27-12-1978 sanción del Rey y 29-12-1978 BOE y entrada en vigor, con un aviso de que esas fechas no son intercambiables"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el proceso constituyente
 ? En el referéndum del 6 de diciembre de 1978, ¿qué es el 87,87 %?
@@ -1051,7 +1087,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Estas cifras salen del temario, no del texto de la Constitución.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="las-constituciones-anteriores"><h2 id="las-constituciones-anteriores" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las constituciones anteriores</h2><p>Antes de 1978, España cambió de constitución cada vez que cambiaba el bando en el poder. Compara las tres grandes.</p>
+<section class="seccion apartado" aria-labelledby="las-constituciones-anteriores"><h3 id="las-constituciones-anteriores" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las constituciones anteriores</h3><p>Antes de 1978, España cambió de constitución cada vez que cambiaba el bando en el poder. Compara las tres grandes.</p>
 <figure class="figura"><a class="ampliar" href="img/03-tres-constituciones.png"><img loading="lazy" class="ampliable" width="1500" height="965" src="img/03-tres-constituciones.png" alt="Regla del tiempo con los textos constitucionales españoles de 1812 a 1978, con 1812, 1931 y 1978 en grande, 1834 marcado como Estatuto Real, carta otorgada, y 1856 como nonnata, que no llegó a estar en vigor; debajo, una tabla que compara 1812, 1931 y 1978 en soberanía, forma política, Cortes, número de artículos, territorio y control de constitucionalidad, con la fila de las Cortes resaltada porque 1812 y 1931 son las dos únicas unicamerales"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: la historia constitucional
 ? ¿Cuál fue la constitución de mayor vigencia antes de la de 1978?
@@ -1091,7 +1127,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-es-características-y-preámbulo"><h2 id="cómo-es-características-y-preámbulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Cómo es: características y Preámbulo</h2><p>La doctrina describe la Constitución con ocho notas: escrita, extensa, consensuada, rígida, normativa, popular, monárquica y derivada. Prueba si sabes qué quiere decir cada una.</p>
+<section class="seccion apartado" aria-labelledby="cómo-es-características-y-preámbulo"><h3 id="cómo-es-características-y-preámbulo" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Cómo es: características y Preámbulo</h3><p>La doctrina describe la Constitución con ocho notas: escrita, extensa, consensuada, rígida, normativa, popular, monárquica y derivada. Prueba si sabes qué quiere decir cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: características y Preámbulo
 ? Que la Constitución sea «rígida» significa que…
 + su reforma exige mayorías y trámites especiales
@@ -1162,7 +1198,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> los valores superiores del art. 1.1 son <strong>cuatro</strong>: libertad, justicia, igualdad y pluralismo político. Si una opción cambia uno, es falsa. Para recordarlos, <strong>LI-J-I-PLU</strong>.</p>
 <figure class="figura"><a class="ampliar" href="img/07-ocho-notas.png"><img loading="lazy" class="ampliable" width="1500" height="820" src="img/07-ocho-notas.png" alt="Ocho fichas con la letra inicial de cada característica de la Constitución: escrita, extensa, consensuada, rígida, normativa, popular, monárquica y derivada, cada una con su explicación breve. Debajo, los cuatro valores superiores del art. 1.1 (libertad, justicia, igualdad y pluralismo político) y una ficha del Preámbulo: sin número, ayuda a interpretar y no crea derechos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="las-cuatro-reformas-y-cómo-se-reforma"><h2 id="las-cuatro-reformas-y-cómo-se-reforma" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las cuatro reformas y cómo se reforma</h2><p>Mira primero qué se ha cambiado. Después, el paso a paso de los dos procedimientos.</p>
+<section class="seccion apartado" aria-labelledby="las-cuatro-reformas-y-cómo-se-reforma"><h3 id="las-cuatro-reformas-y-cómo-se-reforma" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las cuatro reformas y cómo se reforma</h3><p>Mira primero qué se ha cambiado. Después, el paso a paso de los dos procedimientos.</p>
 <figure class="figura"><a class="ampliar" href="img/04-cuatro-reformas.png"><img loading="lazy" class="ampliable" width="1500" height="777" src="img/04-cuatro-reformas.png" alt="Cuatro tarjetas con las reformas de la Constitución: 1992, artículo 13.2, voto de los extranjeros en las elecciones municipales; 2011, artículo 135, estabilidad presupuestaria; 2024, artículo 49, de disminuidos a personas con discapacidad; 2026, artículo 69.3, un senador para Ibiza y otro para Formentera; debajo, una banda común: las cuatro, por el artículo 167 y ninguna con referéndum"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Reforma por el art. 167 frente al 168
 tabla reforma:
@@ -1260,8 +1296,475 @@ marcar: C7
 <p>La de 2026 la aprobó el Congreso el 26-3-2026 y el Senado el 22-4-2026.</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-historia-constitucional">1. Historia constitucional</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes en qué título está un artículo</th>
+<td>Vuelve al edificio de la Sesión 1 y recórrelo de abajo arriba, diciendo en voz alta los números donde empieza cada título</td>
+</tr>
+<tr><th scope="row">Mezclas las cuatro fechas de 1978</th>
+<td>Repite el orden «Cortes, pueblo, Rey, BOE» con la regla 31-6-27-29</td>
+</tr>
+<tr><th scope="row">No sabes si una reforma va por el 167 o el 168</th>
+<td>Pregúntate si el artículo está en el Preliminar, en los arts. 15–29 o en el Título II. Si no, es el 167</td>
+</tr>
+<tr><th scope="row">Dudas entre dos cifras (67,11 o 87,87)</th>
+<td>La participación es la más baja; los síes, la más alta</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: el Preámbulo, los artículos que salen en las explicaciones y las preguntas, el Título X entero y las quince disposiciones. Es el texto consolidado, con la reforma del art. 69.3 de 2026, y bajo cada artículo reformado va la nota del BOE que lo explica. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162, los 350 diputados).</p>
+<details class="ley-todo"><summary>Ver los 30 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Preámbulo</h4>
+<div class="articulo" id="preambulo" tabindex="-1"><h5 class="art-titulo">Preámbulo</h5>
+<p>La Nación española, deseando establecer la justicia, la libertad y la seguridad y promover el bien de cuantos la integran, en uso de su soberanía, proclama su voluntad de:</p>
+<p>Garantizar la convivencia democrática dentro de la Constitución y de las leyes conforme a un orden económico y social justo.</p>
+<p>Consolidar un Estado de Derecho que asegure el imperio de la ley como expresión de la voluntad popular.</p>
+<p>Proteger a todos los españoles y pueblos de España en el ejercicio de los derechos humanos, sus culturas y tradiciones, lenguas e instituciones.</p>
+<p>Promover el progreso de la cultura y de la economía para asegurar a todos una digna calidad de vida.</p>
+<p>Establecer una sociedad democrática avanzada, y</p>
+<p>Colaborar en el fortalecimiento de unas relaciones pacíficas y de eficaz cooperación entre todos los pueblos de la Tierra.</p>
+<p>En consecuencia, las Cortes aprueban y el pueblo español ratifica la siguiente</p>
+<p><strong>CONSTITUCIÓN</strong></p>
+</div><h4 class="ley-grupo">Título Preliminar (arts. 1, 2 y 9)</h4>
+<div class="articulo" id="art-1" tabindex="-1"><h5 class="art-titulo">Artículo 1</h5>
+<ol>
+<li>
+<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
+</li>
+<li>
+<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
+</li>
+<li>
+<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2" tabindex="-1"><h5 class="art-titulo">Artículo 2</h5>
+<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
+</div><div class="articulo" id="art-9" tabindex="-1"><h5 class="art-titulo">Artículo 9</h5>
+<ol>
+<li>
+<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+</li>
+<li>
+<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
+</li>
+<li>
+<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título I. De los derechos y deberes fundamentales (arts. 10, 13, 14, 15, 28, 29, 30, 35, 43, 49, 53, 54 y 55)</h4>
+<div class="articulo" id="art-10" tabindex="-1"><h5 class="art-titulo">Artículo 10</h5>
+<ol>
+<li>
+<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
+</li>
+<li>
+<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-13" tabindex="-1"><h5 class="art-titulo">Artículo 13</h5>
+<ol>
+<li>
+<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
+</li>
+<li>
+<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
+</li>
+<li>
+<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
+</li>
+<li>
+<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
+</blockquote>
+</div><div class="articulo" id="art-14" tabindex="-1"><h5 class="art-titulo">Artículo 14</h5>
+<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+</div><div class="articulo" id="art-15" tabindex="-1"><h5 class="art-titulo">Artículo 15</h5>
+<p>Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.</p>
+</div><div class="articulo" id="art-28" tabindex="-1"><h5 class="art-titulo">Artículo 28</h5>
+<ol>
+<li>
+<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
+</li>
+<li>
+<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-29" tabindex="-1"><h5 class="art-titulo">Artículo 29</h5>
+<ol>
+<li>
+<p>Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.</p>
+</li>
+<li>
+<p>Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-30" tabindex="-1"><h5 class="art-titulo">Artículo 30</h5>
+<ol>
+<li>
+<p>Los españoles tienen el derecho y el deber de defender a España.</p>
+</li>
+<li>
+<p>La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio militar obligatorio, pudiendo imponer, en su caso, una prestación social sustitutoria.</p>
+</li>
+<li>
+<p>Podrá establecerse un servicio civil para el cumplimiento de fines de interés general.</p>
+</li>
+<li>
+<p>Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-35" tabindex="-1"><h5 class="art-titulo">Artículo 35</h5>
+<ol>
+<li>
+<p>Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo.</p>
+</li>
+<li>
+<p>La ley regulará un estatuto de los trabajadores.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-43" tabindex="-1"><h5 class="art-titulo">Artículo 43</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho a la protección de la salud.</p>
+</li>
+<li>
+<p>Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos y deberes de todos al respecto.</p>
+</li>
+<li>
+<p>Los poderes públicos fomentarán la educación sanitaria, la educación física y el deporte. Asimismo facilitarán la adecuada utilización del ocio.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-49" tabindex="-1"><h5 class="art-titulo">Artículo 49</h5>
+<ol>
+<li>
+<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
+</li>
+<li>
+<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
+</blockquote>
+</div><div class="articulo" id="art-53" tabindex="-1"><h5 class="art-titulo">Artículo 53</h5>
+<ol>
+<li>
+<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
+</li>
+<li>
+<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
+</li>
+<li>
+<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-54" tabindex="-1"><h5 class="art-titulo">Artículo 54</h5>
+<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
+</div><div class="articulo" id="art-55" tabindex="-1"><h5 class="art-titulo">Artículo 55</h5>
+<ol>
+<li>
+<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
+</li>
+<li>
+<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
+</li>
+</ol>
+<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
+</div><h4 class="ley-grupo">Título II. De la Corona (art. 57)</h4>
+<div class="articulo" id="art-57" tabindex="-1"><h5 class="art-titulo">Artículo 57</h5>
+<ol>
+<li>
+<p>La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.</p>
+</li>
+<li>
+<p>El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España.</p>
+</li>
+<li>
+<p>Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.</p>
+</li>
+<li>
+<p>Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.</p>
+</li>
+<li>
+<p>Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título III. De las Cortes Generales (arts. 68, 69, 81 y 87)</h4>
+<div class="articulo" id="art-68" tabindex="-1"><h5 class="art-titulo">Artículo 68</h5>
+<ol>
+<li>
+<p>El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la ley.</p>
+</li>
+<li>
+<p>La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de Diputados, asignando una representación mínima inicial a cada circunscripción y distribuyendo los demás en proporción a la población.</p>
+</li>
+<li>
+<p>La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional.</p>
+</li>
+<li>
+<p>El Congreso es elegido por cuatro años. El mandato de los Diputados termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
+</li>
+<li>
+<p>Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.</p>
+</li>
+</ol>
+<p>La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.</p>
+<ol start="6">
+<li>Las elecciones tendrán lugar entre los treinta días y sesenta días desde la terminación del mandato. El Congreso electo deberá ser convocado dentro de los veinticinco días siguientes a la celebración de las elecciones.</li>
+</ol>
+</div><div class="articulo" id="art-69" tabindex="-1"><h5 class="art-titulo">Artículo 69</h5>
+<ol>
+<li>
+<p>El Senado es la Cámara de representación territorial.</p>
+</li>
+<li>
+<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
+</li>
+<li>
+<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
+</li>
+<li>
+<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
+</li>
+<li>
+<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
+</li>
+<li>
+<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
+</blockquote>
+</div><div class="articulo" id="art-81" tabindex="-1"><h5 class="art-titulo">Artículo 81</h5>
+<ol>
+<li>
+<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
+</li>
+<li>
+<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-87" tabindex="-1"><h5 class="art-titulo">Artículo 87</h5>
+<ol>
+<li>
+<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
+</li>
+<li>
+<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título V. De las relaciones entre el Gobierno y las Cortes Generales (arts. 113 y 116)</h4>
+<div class="articulo" id="art-113" tabindex="-1"><h5 class="art-titulo">Artículo 113</h5>
+<ol>
+<li>
+<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
+</li>
+<li>
+<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
+</li>
+<li>
+<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-116" tabindex="-1"><h5 class="art-titulo">Artículo 116</h5>
+<ol>
+<li>
+<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
+</li>
+<li>
+<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
+</li>
+<li>
+<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
+</li>
+<li>
+<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
+</li>
+<li>
+<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
+</li>
+</ol>
+<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
+<ol start="6">
+<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+</ol>
+</div><h4 class="ley-grupo">Título VII. Economía y Hacienda (art. 135)</h4>
+<div class="articulo" id="art-135" tabindex="-1"><h5 class="art-titulo">Artículo 135</h5>
+<ol>
+<li>
+<p>Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria.</p>
+</li>
+<li>
+<p>El Estado y las Comunidades Autónomas no podrán incurrir en un déficit estructural que supere los márgenes establecidos, en su caso, por la Unión Europea para sus Estados Miembros.</p>
+</li>
+</ol>
+<p>Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.</p>
+<ol start="3">
+<li>El Estado y las Comunidades Autónomas habrán de estar autorizados por ley para emitir deuda pública o contraer crédito.</li>
+</ol>
+<p>Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y su pago gozará de prioridad absoluta. Estos créditos no podrán ser objeto de enmienda o modificación, mientras se ajusten a las condiciones de la ley de emisión.</p>
+<p>El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia establecido en el Tratado de Funcionamiento de la Unión Europea.</p>
+<ol start="4">
+<li>
+<p>Los límites de déficit estructural y de volumen de deuda pública sólo podrán superarse en caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera o la sostenibilidad económica o social del Estado, apreciadas por la mayoría absoluta de los miembros del Congreso de los Diputados.</p>
+</li>
+<li>
+<p>Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institucional entre las Administraciones Públicas en materia de política fiscal y financiera. En todo caso, regulará:</p>
+</li>
+</ol>
+<p>a) La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de corrección de las desviaciones que sobre uno y otro pudieran producirse.</p>
+<p>b) La metodología y el procedimiento para el cálculo del déficit estructural.</p>
+<p>c) La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria.</p>
+<ol start="6">
+<li>Las Comunidades Autónomas, de acuerdo con sus respectivos Estatutos y dentro de los límites a que se refiere este artículo, adoptarán las disposiciones que procedan para la aplicación efectiva del principio de estabilidad en sus normas y decisiones presupuestarias.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único de la Reforma de 27 de septiembre de 2011. Ref. BOE-A-2011-15210.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Los límites de déficit estructural establecidos en el apartado 2 entran en vigor a partir de 2020, según establece la disposición adicional única.3.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Título VIII. De la Organización Territorial del Estado (art. 140)</h4>
+<div class="articulo" id="art-140" tabindex="-1"><h5 class="art-titulo">Artículo 140</h5>
+<p>La Constitución garantiza la autonomía de los municipios. Estos gozarán de personalidad jurídica plena. Su gobierno y administración corresponde a sus respectivos Ayuntamientos, integrados por los Alcaldes y los Concejales. Los Concejales serán elegidos por los vecinos del municipio mediante sufragio universal, igual, libre, directo y secreto, en la forma establecida por la ley. Los Alcaldes serán elegidos por los Concejales o por los vecinos. La ley regulará las condiciones en las que proceda el régimen del concejo abierto.</p>
+</div><h4 class="ley-grupo">Título X. De la reforma constitucional (arts. 166 a 169)</h4>
+<div class="articulo" id="art-166" tabindex="-1"><h5 class="art-titulo">Artículo 166</h5>
+<p>La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados 1 y 2 del artículo 87.</p>
+</div><div class="articulo" id="art-167" tabindex="-1"><h5 class="art-titulo">Artículo 167</h5>
+<ol>
+<li>
+<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
+</li>
+<li>
+<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-168" tabindex="-1"><h5 class="art-titulo">Artículo 168</h5>
+<ol>
+<li>
+<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
+</li>
+<li>
+<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-169" tabindex="-1"><h5 class="art-titulo">Artículo 169</h5>
+<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
+</div><h4 class="ley-grupo">Disposiciones adicionales (cuatro)</h4>
+<div class="articulo" id="disposicion-adicional-primera" tabindex="-1"><h5 class="art-titulo">Disposición adicional primera</h5>
+<p>La Constitución ampara y respeta los derechos históricos de los territorios forales.</p>
+<p>La actualización general de dicho régimen foral se llevará a cabo, en su caso, en el marco de la Constitución y de los Estatutos de Autonomía.</p>
+</div><div class="articulo" id="disposicion-adicional-segunda" tabindex="-1"><h5 class="art-titulo">Disposición adicional segunda</h5>
+<p>La declaración de mayoría de edad contenida en el artículo 12 de esta Constitución no perjudica las situaciones amparadas por los derechos forales en el ámbito del Derecho privado.</p>
+</div><div class="articulo" id="disposicion-adicional-tercera" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera</h5>
+<p>La modificación del régimen económico y fiscal del archipiélago canario requerirá informe previo de la Comunidad Autónoma o, en su caso, del órgano provisional autonómico.</p>
+</div><div class="articulo" id="disposicion-adicional-cuarta" tabindex="-1"><h5 class="art-titulo">Disposición adicional cuarta</h5>
+<p>En las Comunidades Autónomas donde tengan su sede más de una Audiencia Territorial, los Estatutos de Autonomía respectivos podrán mantener las existentes, distribuyendo las competencias entre ellas, siempre de conformidad con lo previsto en la ley orgánica del poder judicial y dentro de la unidad e independencia de éste.</p>
+</div><h4 class="ley-grupo">Disposiciones transitorias (nueve)</h4>
+<div class="articulo" id="disposicion-transitoria-primera" tabindex="-1"><h5 class="art-titulo">Disposición transitoria primera</h5>
+<p>En los territorios dotados de un régimen provisional de autonomía, sus órganos colegiados superiores, mediante acuerdo adoptado por la mayoría absoluta de sus miembros, podrán sustituir la iniciativa que en el apartado 2 del artículo 143 atribuye a las Diputaciones Provinciales o a los órganos interinsulares correspondientes.</p>
+</div><div class="articulo" id="disposicion-transitoria-segunda" tabindex="-1"><h5 class="art-titulo">Disposición transitoria segunda</h5>
+<p>Los territorios que en el pasado hubiesen plebiscitado afirmativamente proyectos de Estatuto de autonomía y cuenten, al tiempo de promulgarse esta Constitución, con regímenes provisionales de autonomía podrán proceder inmediatamente en la forma que se prevé en el apartado 2 del artículo 148, cuando así lo acordaren, por mayoría absoluta, sus órganos preautonómicos colegiados superiores, comunicándolo al Gobierno. El proyecto de Estatuto será elaborado de acuerdo con lo establecido en el artículo 151, número 2, a convocatoria del órgano colegiado preautonómico.</p>
+</div><div class="articulo" id="disposicion-transitoria-tercera" tabindex="-1"><h5 class="art-titulo">Disposición transitoria tercera</h5>
+<p>La iniciativa del proceso autonómico por parte de las Corporaciones locales o de sus miembros, prevista en el apartado 2 del artículo 143, se entiende diferida, con todos sus efectos, hasta la celebración de las primeras elecciones locales una vez vigente la Constitución.</p>
+</div><div class="articulo" id="disposicion-transitoria-cuarta" tabindex="-1"><h5 class="art-titulo">Disposición transitoria cuarta</h5>
+<ol>
+<li>
+<p>En el caso de Navarra, y a efectos de su incorporación al Consejo General Vasco o al régimen autonómico vasco que le sustituya, en lugar de lo que establece el artículo 143 de la Constitución, la iniciativa corresponde al Órgano Foral competente, el cual adoptará su decisión por mayoría de los miembros que lo componen. Para la validez de dicha iniciativa será preciso, además, que la decisión del Órgano Foral competente sea ratificada por referéndum expresamente convocado al efecto, y aprobado por mayoría de los votos válidos emitidos.</p>
+</li>
+<li>
+<p>Si la iniciativa no prosperase, solamente se podrá reproducir la misma en distinto período del mandato del Órgano Foral competente, y en todo caso, cuando haya transcurrido el plazo mínimo que establece el artículo 143.</p>
+</li>
+</ol>
+</div><div class="articulo" id="disposicion-transitoria-quinta" tabindex="-1"><h5 class="art-titulo">Disposición transitoria quinta</h5>
+<p>Las ciudades de Ceuta y Melilla podrán constituirse en Comunidades Autónomas si así lo deciden sus respectivos Ayuntamientos, mediante acuerdo adoptado por la mayoría absoluta de sus miembros y así lo autorizan las Cortes Generales, mediante una ley orgánica, en los términos previstos en el artículo 144.</p>
+</div><div class="articulo" id="disposicion-transitoria-sexta" tabindex="-1"><h5 class="art-titulo">Disposición transitoria sexta</h5>
+<p>Cuando se remitieran a la Comisión Constitucional del Congreso varios proyectos de Estatuto, se dictaminarán por el orden de entrada en aquélla, y el plazo de dos meses a que se refiere el artículo 151 empezará a contar desde que la Comisión termine el estudio del proyecto o proyectos de que sucesivamente haya conocido.</p>
+</div><div class="articulo" id="disposicion-transitoria-septima" tabindex="-1"><h5 class="art-titulo">Disposición transitoria séptima</h5>
+<p>Los organismos provisionales autonómicos se considerarán disueltos en los siguientes casos:</p>
+<p>a) Una vez constituidos los órganos que establezcan los Estatutos de Autonomía aprobados conforme a esta Constitución.</p>
+<p>b) En el supuesto de que la iniciativa del proceso autonómico no llegara a prosperar por no cumplir los requisitos previstos en el artículo 143.</p>
+<p>c) Si el organismo no hubiera ejercido el derecho que le reconoce la disposición transitoria primera en el plazo de tres años.</p>
+</div><div class="articulo" id="disposicion-transitoria-octava" tabindex="-1"><h5 class="art-titulo">Disposición transitoria octava</h5>
+<ol>
+<li>
+<p>Las Cámaras que han aprobado la presente Constitución asumirán, tras la entrada en vigor de la misma, las funciones y competencias que en ella se señalan, respectivamente, para el Congreso y el Senado, sin que en ningún caso su mandato se extienda más allá del 15 de junio de 1981.</p>
+</li>
+<li>
+<p>A los efectos de lo establecido en el artículo 99, la promulgación de la Constitución se considerará como supuesto constitucional en el que procede su aplicación. A tal efecto, a partir de la citada promulgación se abrirá un período de treinta días para la aplicación de lo dispuesto en dicho artículo.</p>
+</li>
+</ol>
+<p>Durante este período, el actual Presidente del Gobierno, que asumirá las funciones y competencias que para dicho cargo establece la Constitución, podrá optar por utilizar la facultad que le reconoce el artículo 115 o dar paso, mediante la dimisión, a la aplicación de lo establecido en el artículo 99, quedando en este último caso en la situación prevista en el apartado 2 del artículo 101.</p>
+<ol start="3">
+<li>En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación en las elecciones las normas vigentes con anterioridad, con las solas excepciones de que en lo referente a inelegibilidades e incompatibilidades se aplicará directamente lo previsto en el inciso segundo de la letra b) del apartado 1 del artículo 70 de la Constitución, así como lo dispuesto en la misma respecto a la edad para el voto y lo establecido en el artículo 69,3.</li>
+</ol>
+</div><div class="articulo" id="disposicion-transitoria-novena" tabindex="-1"><h5 class="art-titulo">Disposición transitoria novena</h5>
+<p>A los tres años de la elección por vez primera de los miembros del Tribunal Constitucional se procederá por sorteo para la designación de un grupo de cuatro miembros de la misma procedencia electiva que haya de cesar y renovarse. A estos solos efectos se entenderán agrupados como miembros de la misma procedencia a los dos designados a propuesta del Gobierno y a los dos que proceden de la formulada por el Consejo General del Poder Judicial. Del mismo modo se procederá transcurridos otros tres años entre los dos grupos no afectados por el sorteo anterior. A partir de entonces se estará a lo establecido en el número 3 del artículo 159.</p>
+</div><h4 class="ley-grupo">Disposición derogatoria y disposición final</h4>
+<div class="articulo" id="disposicion-derogatoria" tabindex="-1"><h5 class="art-titulo">Disposición derogatoria</h5>
+<ol>
+<li>
+<p>Queda derogada la Ley 1/1977, de 4 de enero, para la Reforma Política, así como, en tanto en cuanto no estuvieran ya derogadas por la anteriormente mencionada Ley, la de Principios del Movimiento Nacional, de 17 de mayo de 1958; el Fuero de los Españoles, de 17 de julio de 1945; el del Trabajo, de 9 de marzo de 1938; la Ley Constitutiva de las Cortes, de 17 de julio de 1942; la Ley de Sucesión en la Jefatura del Estado, de 26 de julio de 1947, todas ellas modificadas por la Ley Orgánica del Estado, de 10 de enero de 1967, y en los mismos términos esta última y la de Referéndum Nacional de 22 de octubre de 1945.</p>
+</li>
+<li>
+<p>En tanto en cuanto pudiera conservar alguna vigencia, se considera definitivamente derogada la Ley de 25 de octubre de 1839 en lo que pudiera afectar a las provincias de Álava, Guipúzcoa y Vizcaya.</p>
+</li>
+</ol>
+<p>En los mismos términos se considera definitivamente derogada la Ley de 21 de julio de 1876.</p>
+<ol start="3">
+<li>Asimismo quedan derogadas cuantas disposiciones se opongan a lo establecido en esta Constitución.</li>
+</ol>
+</div><div class="articulo" id="disposicion-final" tabindex="-1"><h5 class="art-titulo">Disposición final</h5>
+<p>Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado. Se publicará también en las demás lenguas de España.</p>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-162-loreg" tabindex="-1"><h5 class="art-titulo">Artículo 162 LOREG</h5>
+<ol>
+<li>
+<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
+</li>
+<li>
+<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
+</li>
+<li>
+<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
+</li>
+</ol>
+<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
+<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
+<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
+<ol start="4">
+<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-historia-constitucional">1. Historia constitucional</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: la historia
 ? Un examen pregunta por qué la Constitución de 1978 se hizo por consenso. ¿Qué responde mejor?
 + Las anteriores eran de un solo bando
@@ -1311,7 +1814,7 @@ marcar: C7
 &gt; Es imperfecto o asimétrico: el Congreso tiene más peso (por ejemplo, puede levantar el veto del Senado). Tener dos Cámaras no significa que sean iguales.
 ~ ¿Qué Cámara inviste al Presidente del Gobierno?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-influencias-y-proceso-constituyente">2. Influencias y proceso constituyente</h3>
+<h4 class="n3" id="2-influencias-y-proceso-constituyente">2. Influencias y proceso constituyente</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: influencias y Transición
 ? «Monarquía parlamentaria» (art. 1.3). ¿Dónde reside la soberanía?
 + En el pueblo español
@@ -1377,7 +1880,7 @@ marcar: C7
 &gt; Los siete eran 3 UCD, 1 PSOE, 1 PCE, 1 AP y 1 Minoría Catalana. Sin ponente propio, el PNV se abstuvo en el referéndum.
 ~ Regla 3-1-1-1-1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-estructura">3. Estructura</h3>
+<h4 class="n3" id="3-estructura">3. Estructura</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: la estructura
 ? ¿Cuál de estos títulos NO tiene capítulos?
 + Título VII
@@ -1427,7 +1930,7 @@ marcar: C7
 &gt; 4 adicionales + 9 transitorias + 1 derogatoria + 1 final = 15. El 14 y el 13 salen de olvidar la derogatoria o la final; el 11 son los capítulos.
 ~ Suma los cuatro tipos de disposición.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-características-reformas-preámbulo-y-valores">4. Características, reformas, Preámbulo y valores</h3>
+<h4 class="n3" id="4-características-reformas-preámbulo-y-valores">4. Características, reformas, Preámbulo y valores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: características, reformas, Preámbulo y valores
 ? «La Constitución es rígida, por eso hay partes que no se pueden reformar». ¿Qué falla en la frase?
 + Rígida no es irreformable: todo se puede reformar
@@ -1486,7 +1989,7 @@ marcar: C7
 ~ Disposición final.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Recorre el edificio: ¿qué títulos hay, con su nombre, y dónde empieza y acaba cada uno?</li>
@@ -1511,7 +2014,7 @@ marcar: C7
 <li>Que no se puede iniciar una reforma en tiempo de guerra ni durante los estados de alarma, excepción o sitio (art. 116).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra o la fecha. Las fechas valen como «29 de diciembre de 1978» o como «29/12/1978».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y fechas del tema
 ? ¿Cuántos artículos tiene la Constitución de 1978?
@@ -1640,7 +2143,7 @@ marcar: C7
 &gt; Art. 135: estabilidad presupuestaria y prioridad del pago de la deuda.
 ~ Está en el Título VII.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Indique cuál es el Título de la Constitución Española relativo a la Organización Territorial del Estado: (TAI 2019, libre)
@@ -1660,30 +2163,7 @@ marcar: C7
 ~ Cuenta las notas de reforma de los arts. 13, 49, 69 y 135.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes en qué título está un artículo</th>
-<td>Vuelve al edificio de la Sesión 1 y recórrelo de abajo arriba, diciendo en voz alta los números donde empieza cada título</td>
-</tr>
-<tr><th scope="row">Mezclas las cuatro fechas de 1978</th>
-<td>Repite el orden «Cortes, pueblo, Rey, BOE» con la regla 31-6-27-29</td>
-</tr>
-<tr><th scope="row">No sabes si una reforma va por el 167 o el 168</th>
-<td>Pregúntate si el artículo está en el Preliminar, en los arts. 15–29 o en el Título II. Si no, es el 167</td>
-</tr>
-<tr><th scope="row">Dudas entre dos cifras (67,11 o 87,87)</th>
-<td>La participación es la más baja; los síes, la más alta</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 1
 examen: si
@@ -1847,7 +2327,7 @@ examen: si
 &gt; Deroga la Ley para la Reforma Política, las Leyes Fundamentales del franquismo y todo lo que se oponga a la Constitución. No menciona los Estatutos republicanos; los Pactos de la Moncloa fueron acuerdos políticos, no normas; y la derogación es directa, sin esperar al Tribunal Constitucional.
 ~ Disposición derogatoria.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1855,449 +2335,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: el Preámbulo, los artículos que salen en las explicaciones y las preguntas, el Título X entero y las quince disposiciones. Es el texto consolidado, con la reforma del art. 69.3 de 2026, y bajo cada artículo reformado va la nota del BOE que lo explica. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162, los 350 diputados).</p>
-<details class="ley-todo"><summary>Ver los 30 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Preámbulo</h3>
-<div class="articulo" id="preambulo" tabindex="-1"><h4>Preámbulo</h4>
-<p>La Nación española, deseando establecer la justicia, la libertad y la seguridad y promover el bien de cuantos la integran, en uso de su soberanía, proclama su voluntad de:</p>
-<p>Garantizar la convivencia democrática dentro de la Constitución y de las leyes conforme a un orden económico y social justo.</p>
-<p>Consolidar un Estado de Derecho que asegure el imperio de la ley como expresión de la voluntad popular.</p>
-<p>Proteger a todos los españoles y pueblos de España en el ejercicio de los derechos humanos, sus culturas y tradiciones, lenguas e instituciones.</p>
-<p>Promover el progreso de la cultura y de la economía para asegurar a todos una digna calidad de vida.</p>
-<p>Establecer una sociedad democrática avanzada, y</p>
-<p>Colaborar en el fortalecimiento de unas relaciones pacíficas y de eficaz cooperación entre todos los pueblos de la Tierra.</p>
-<p>En consecuencia, las Cortes aprueban y el pueblo español ratifica la siguiente</p>
-<p><strong>CONSTITUCIÓN</strong></p>
-</div><h3 class="ley-grupo">Título Preliminar (arts. 1, 2 y 9)</h3>
-<div class="articulo" id="art-1" tabindex="-1"><h4>Artículo 1</h4>
-<ol>
-<li>
-<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
-</li>
-<li>
-<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
-</li>
-<li>
-<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2" tabindex="-1"><h4>Artículo 2</h4>
-<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
-</div><div class="articulo" id="art-9" tabindex="-1"><h4>Artículo 9</h4>
-<ol>
-<li>
-<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
-</li>
-<li>
-<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
-</li>
-<li>
-<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título I. De los derechos y deberes fundamentales (arts. 10, 13, 14, 15, 28, 29, 30, 35, 43, 49, 53, 54 y 55)</h3>
-<div class="articulo" id="art-10" tabindex="-1"><h4>Artículo 10</h4>
-<ol>
-<li>
-<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
-</li>
-<li>
-<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-13" tabindex="-1"><h4>Artículo 13</h4>
-<ol>
-<li>
-<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
-</li>
-<li>
-<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
-</li>
-<li>
-<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
-</li>
-<li>
-<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
-</blockquote>
-</div><div class="articulo" id="art-14" tabindex="-1"><h4>Artículo 14</h4>
-<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
-</div><div class="articulo" id="art-15" tabindex="-1"><h4>Artículo 15</h4>
-<p>Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.</p>
-</div><div class="articulo" id="art-28" tabindex="-1"><h4>Artículo 28</h4>
-<ol>
-<li>
-<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
-</li>
-<li>
-<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-29" tabindex="-1"><h4>Artículo 29</h4>
-<ol>
-<li>
-<p>Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.</p>
-</li>
-<li>
-<p>Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-30" tabindex="-1"><h4>Artículo 30</h4>
-<ol>
-<li>
-<p>Los españoles tienen el derecho y el deber de defender a España.</p>
-</li>
-<li>
-<p>La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio militar obligatorio, pudiendo imponer, en su caso, una prestación social sustitutoria.</p>
-</li>
-<li>
-<p>Podrá establecerse un servicio civil para el cumplimiento de fines de interés general.</p>
-</li>
-<li>
-<p>Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-35" tabindex="-1"><h4>Artículo 35</h4>
-<ol>
-<li>
-<p>Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo.</p>
-</li>
-<li>
-<p>La ley regulará un estatuto de los trabajadores.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-43" tabindex="-1"><h4>Artículo 43</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho a la protección de la salud.</p>
-</li>
-<li>
-<p>Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos y deberes de todos al respecto.</p>
-</li>
-<li>
-<p>Los poderes públicos fomentarán la educación sanitaria, la educación física y el deporte. Asimismo facilitarán la adecuada utilización del ocio.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-49" tabindex="-1"><h4>Artículo 49</h4>
-<ol>
-<li>
-<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
-</li>
-<li>
-<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
-</blockquote>
-</div><div class="articulo" id="art-53" tabindex="-1"><h4>Artículo 53</h4>
-<ol>
-<li>
-<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
-</li>
-<li>
-<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
-</li>
-<li>
-<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-54" tabindex="-1"><h4>Artículo 54</h4>
-<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
-</div><div class="articulo" id="art-55" tabindex="-1"><h4>Artículo 55</h4>
-<ol>
-<li>
-<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
-</li>
-<li>
-<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
-</li>
-</ol>
-<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
-</div><h3 class="ley-grupo">Título II. De la Corona (art. 57)</h3>
-<div class="articulo" id="art-57" tabindex="-1"><h4>Artículo 57</h4>
-<ol>
-<li>
-<p>La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.</p>
-</li>
-<li>
-<p>El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España.</p>
-</li>
-<li>
-<p>Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.</p>
-</li>
-<li>
-<p>Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.</p>
-</li>
-<li>
-<p>Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título III. De las Cortes Generales (arts. 68, 69, 81 y 87)</h3>
-<div class="articulo" id="art-68" tabindex="-1"><h4>Artículo 68</h4>
-<ol>
-<li>
-<p>El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la ley.</p>
-</li>
-<li>
-<p>La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de Diputados, asignando una representación mínima inicial a cada circunscripción y distribuyendo los demás en proporción a la población.</p>
-</li>
-<li>
-<p>La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional.</p>
-</li>
-<li>
-<p>El Congreso es elegido por cuatro años. El mandato de los Diputados termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
-</li>
-<li>
-<p>Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.</p>
-</li>
-</ol>
-<p>La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.</p>
-<ol start="6">
-<li>Las elecciones tendrán lugar entre los treinta días y sesenta días desde la terminación del mandato. El Congreso electo deberá ser convocado dentro de los veinticinco días siguientes a la celebración de las elecciones.</li>
-</ol>
-</div><div class="articulo" id="art-69" tabindex="-1"><h4>Artículo 69</h4>
-<ol>
-<li>
-<p>El Senado es la Cámara de representación territorial.</p>
-</li>
-<li>
-<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
-</li>
-<li>
-<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
-</li>
-<li>
-<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
-</li>
-<li>
-<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
-</li>
-<li>
-<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
-</blockquote>
-</div><div class="articulo" id="art-81" tabindex="-1"><h4>Artículo 81</h4>
-<ol>
-<li>
-<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
-</li>
-<li>
-<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-87" tabindex="-1"><h4>Artículo 87</h4>
-<ol>
-<li>
-<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
-</li>
-<li>
-<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título V. De las relaciones entre el Gobierno y las Cortes Generales (arts. 113 y 116)</h3>
-<div class="articulo" id="art-113" tabindex="-1"><h4>Artículo 113</h4>
-<ol>
-<li>
-<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
-</li>
-<li>
-<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
-</li>
-<li>
-<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-116" tabindex="-1"><h4>Artículo 116</h4>
-<ol>
-<li>
-<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
-</li>
-<li>
-<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
-</li>
-<li>
-<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
-</li>
-<li>
-<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
-</li>
-<li>
-<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
-</li>
-</ol>
-<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
-<ol start="6">
-<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
-</ol>
-</div><h3 class="ley-grupo">Título VII. Economía y Hacienda (art. 135)</h3>
-<div class="articulo" id="art-135" tabindex="-1"><h4>Artículo 135</h4>
-<ol>
-<li>
-<p>Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria.</p>
-</li>
-<li>
-<p>El Estado y las Comunidades Autónomas no podrán incurrir en un déficit estructural que supere los márgenes establecidos, en su caso, por la Unión Europea para sus Estados Miembros.</p>
-</li>
-</ol>
-<p>Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.</p>
-<ol start="3">
-<li>El Estado y las Comunidades Autónomas habrán de estar autorizados por ley para emitir deuda pública o contraer crédito.</li>
-</ol>
-<p>Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y su pago gozará de prioridad absoluta. Estos créditos no podrán ser objeto de enmienda o modificación, mientras se ajusten a las condiciones de la ley de emisión.</p>
-<p>El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia establecido en el Tratado de Funcionamiento de la Unión Europea.</p>
-<ol start="4">
-<li>
-<p>Los límites de déficit estructural y de volumen de deuda pública sólo podrán superarse en caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera o la sostenibilidad económica o social del Estado, apreciadas por la mayoría absoluta de los miembros del Congreso de los Diputados.</p>
-</li>
-<li>
-<p>Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institucional entre las Administraciones Públicas en materia de política fiscal y financiera. En todo caso, regulará:</p>
-</li>
-</ol>
-<p>a) La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de corrección de las desviaciones que sobre uno y otro pudieran producirse.</p>
-<p>b) La metodología y el procedimiento para el cálculo del déficit estructural.</p>
-<p>c) La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria.</p>
-<ol start="6">
-<li>Las Comunidades Autónomas, de acuerdo con sus respectivos Estatutos y dentro de los límites a que se refiere este artículo, adoptarán las disposiciones que procedan para la aplicación efectiva del principio de estabilidad en sus normas y decisiones presupuestarias.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único de la Reforma de 27 de septiembre de 2011. Ref. BOE-A-2011-15210.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Los límites de déficit estructural establecidos en el apartado 2 entran en vigor a partir de 2020, según establece la disposición adicional única.3.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Título VIII. De la Organización Territorial del Estado (art. 140)</h3>
-<div class="articulo" id="art-140" tabindex="-1"><h4>Artículo 140</h4>
-<p>La Constitución garantiza la autonomía de los municipios. Estos gozarán de personalidad jurídica plena. Su gobierno y administración corresponde a sus respectivos Ayuntamientos, integrados por los Alcaldes y los Concejales. Los Concejales serán elegidos por los vecinos del municipio mediante sufragio universal, igual, libre, directo y secreto, en la forma establecida por la ley. Los Alcaldes serán elegidos por los Concejales o por los vecinos. La ley regulará las condiciones en las que proceda el régimen del concejo abierto.</p>
-</div><h3 class="ley-grupo">Título X. De la reforma constitucional (arts. 166 a 169)</h3>
-<div class="articulo" id="art-166" tabindex="-1"><h4>Artículo 166</h4>
-<p>La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados 1 y 2 del artículo 87.</p>
-</div><div class="articulo" id="art-167" tabindex="-1"><h4>Artículo 167</h4>
-<ol>
-<li>
-<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
-</li>
-<li>
-<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-168" tabindex="-1"><h4>Artículo 168</h4>
-<ol>
-<li>
-<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
-</li>
-<li>
-<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-169" tabindex="-1"><h4>Artículo 169</h4>
-<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
-</div><h3 class="ley-grupo">Disposiciones adicionales (cuatro)</h3>
-<div class="articulo" id="disposicion-adicional-primera" tabindex="-1"><h4>Disposición adicional primera</h4>
-<p>La Constitución ampara y respeta los derechos históricos de los territorios forales.</p>
-<p>La actualización general de dicho régimen foral se llevará a cabo, en su caso, en el marco de la Constitución y de los Estatutos de Autonomía.</p>
-</div><div class="articulo" id="disposicion-adicional-segunda" tabindex="-1"><h4>Disposición adicional segunda</h4>
-<p>La declaración de mayoría de edad contenida en el artículo 12 de esta Constitución no perjudica las situaciones amparadas por los derechos forales en el ámbito del Derecho privado.</p>
-</div><div class="articulo" id="disposicion-adicional-tercera" tabindex="-1"><h4>Disposición adicional tercera</h4>
-<p>La modificación del régimen económico y fiscal del archipiélago canario requerirá informe previo de la Comunidad Autónoma o, en su caso, del órgano provisional autonómico.</p>
-</div><div class="articulo" id="disposicion-adicional-cuarta" tabindex="-1"><h4>Disposición adicional cuarta</h4>
-<p>En las Comunidades Autónomas donde tengan su sede más de una Audiencia Territorial, los Estatutos de Autonomía respectivos podrán mantener las existentes, distribuyendo las competencias entre ellas, siempre de conformidad con lo previsto en la ley orgánica del poder judicial y dentro de la unidad e independencia de éste.</p>
-</div><h3 class="ley-grupo">Disposiciones transitorias (nueve)</h3>
-<div class="articulo" id="disposicion-transitoria-primera" tabindex="-1"><h4>Disposición transitoria primera</h4>
-<p>En los territorios dotados de un régimen provisional de autonomía, sus órganos colegiados superiores, mediante acuerdo adoptado por la mayoría absoluta de sus miembros, podrán sustituir la iniciativa que en el apartado 2 del artículo 143 atribuye a las Diputaciones Provinciales o a los órganos interinsulares correspondientes.</p>
-</div><div class="articulo" id="disposicion-transitoria-segunda" tabindex="-1"><h4>Disposición transitoria segunda</h4>
-<p>Los territorios que en el pasado hubiesen plebiscitado afirmativamente proyectos de Estatuto de autonomía y cuenten, al tiempo de promulgarse esta Constitución, con regímenes provisionales de autonomía podrán proceder inmediatamente en la forma que se prevé en el apartado 2 del artículo 148, cuando así lo acordaren, por mayoría absoluta, sus órganos preautonómicos colegiados superiores, comunicándolo al Gobierno. El proyecto de Estatuto será elaborado de acuerdo con lo establecido en el artículo 151, número 2, a convocatoria del órgano colegiado preautonómico.</p>
-</div><div class="articulo" id="disposicion-transitoria-tercera" tabindex="-1"><h4>Disposición transitoria tercera</h4>
-<p>La iniciativa del proceso autonómico por parte de las Corporaciones locales o de sus miembros, prevista en el apartado 2 del artículo 143, se entiende diferida, con todos sus efectos, hasta la celebración de las primeras elecciones locales una vez vigente la Constitución.</p>
-</div><div class="articulo" id="disposicion-transitoria-cuarta" tabindex="-1"><h4>Disposición transitoria cuarta</h4>
-<ol>
-<li>
-<p>En el caso de Navarra, y a efectos de su incorporación al Consejo General Vasco o al régimen autonómico vasco que le sustituya, en lugar de lo que establece el artículo 143 de la Constitución, la iniciativa corresponde al Órgano Foral competente, el cual adoptará su decisión por mayoría de los miembros que lo componen. Para la validez de dicha iniciativa será preciso, además, que la decisión del Órgano Foral competente sea ratificada por referéndum expresamente convocado al efecto, y aprobado por mayoría de los votos válidos emitidos.</p>
-</li>
-<li>
-<p>Si la iniciativa no prosperase, solamente se podrá reproducir la misma en distinto período del mandato del Órgano Foral competente, y en todo caso, cuando haya transcurrido el plazo mínimo que establece el artículo 143.</p>
-</li>
-</ol>
-</div><div class="articulo" id="disposicion-transitoria-quinta" tabindex="-1"><h4>Disposición transitoria quinta</h4>
-<p>Las ciudades de Ceuta y Melilla podrán constituirse en Comunidades Autónomas si así lo deciden sus respectivos Ayuntamientos, mediante acuerdo adoptado por la mayoría absoluta de sus miembros y así lo autorizan las Cortes Generales, mediante una ley orgánica, en los términos previstos en el artículo 144.</p>
-</div><div class="articulo" id="disposicion-transitoria-sexta" tabindex="-1"><h4>Disposición transitoria sexta</h4>
-<p>Cuando se remitieran a la Comisión Constitucional del Congreso varios proyectos de Estatuto, se dictaminarán por el orden de entrada en aquélla, y el plazo de dos meses a que se refiere el artículo 151 empezará a contar desde que la Comisión termine el estudio del proyecto o proyectos de que sucesivamente haya conocido.</p>
-</div><div class="articulo" id="disposicion-transitoria-septima" tabindex="-1"><h4>Disposición transitoria séptima</h4>
-<p>Los organismos provisionales autonómicos se considerarán disueltos en los siguientes casos:</p>
-<p>a) Una vez constituidos los órganos que establezcan los Estatutos de Autonomía aprobados conforme a esta Constitución.</p>
-<p>b) En el supuesto de que la iniciativa del proceso autonómico no llegara a prosperar por no cumplir los requisitos previstos en el artículo 143.</p>
-<p>c) Si el organismo no hubiera ejercido el derecho que le reconoce la disposición transitoria primera en el plazo de tres años.</p>
-</div><div class="articulo" id="disposicion-transitoria-octava" tabindex="-1"><h4>Disposición transitoria octava</h4>
-<ol>
-<li>
-<p>Las Cámaras que han aprobado la presente Constitución asumirán, tras la entrada en vigor de la misma, las funciones y competencias que en ella se señalan, respectivamente, para el Congreso y el Senado, sin que en ningún caso su mandato se extienda más allá del 15 de junio de 1981.</p>
-</li>
-<li>
-<p>A los efectos de lo establecido en el artículo 99, la promulgación de la Constitución se considerará como supuesto constitucional en el que procede su aplicación. A tal efecto, a partir de la citada promulgación se abrirá un período de treinta días para la aplicación de lo dispuesto en dicho artículo.</p>
-</li>
-</ol>
-<p>Durante este período, el actual Presidente del Gobierno, que asumirá las funciones y competencias que para dicho cargo establece la Constitución, podrá optar por utilizar la facultad que le reconoce el artículo 115 o dar paso, mediante la dimisión, a la aplicación de lo establecido en el artículo 99, quedando en este último caso en la situación prevista en el apartado 2 del artículo 101.</p>
-<ol start="3">
-<li>En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación en las elecciones las normas vigentes con anterioridad, con las solas excepciones de que en lo referente a inelegibilidades e incompatibilidades se aplicará directamente lo previsto en el inciso segundo de la letra b) del apartado 1 del artículo 70 de la Constitución, así como lo dispuesto en la misma respecto a la edad para el voto y lo establecido en el artículo 69,3.</li>
-</ol>
-</div><div class="articulo" id="disposicion-transitoria-novena" tabindex="-1"><h4>Disposición transitoria novena</h4>
-<p>A los tres años de la elección por vez primera de los miembros del Tribunal Constitucional se procederá por sorteo para la designación de un grupo de cuatro miembros de la misma procedencia electiva que haya de cesar y renovarse. A estos solos efectos se entenderán agrupados como miembros de la misma procedencia a los dos designados a propuesta del Gobierno y a los dos que proceden de la formulada por el Consejo General del Poder Judicial. Del mismo modo se procederá transcurridos otros tres años entre los dos grupos no afectados por el sorteo anterior. A partir de entonces se estará a lo establecido en el número 3 del artículo 159.</p>
-</div><h3 class="ley-grupo">Disposición derogatoria y disposición final</h3>
-<div class="articulo" id="disposicion-derogatoria" tabindex="-1"><h4>Disposición derogatoria</h4>
-<ol>
-<li>
-<p>Queda derogada la Ley 1/1977, de 4 de enero, para la Reforma Política, así como, en tanto en cuanto no estuvieran ya derogadas por la anteriormente mencionada Ley, la de Principios del Movimiento Nacional, de 17 de mayo de 1958; el Fuero de los Españoles, de 17 de julio de 1945; el del Trabajo, de 9 de marzo de 1938; la Ley Constitutiva de las Cortes, de 17 de julio de 1942; la Ley de Sucesión en la Jefatura del Estado, de 26 de julio de 1947, todas ellas modificadas por la Ley Orgánica del Estado, de 10 de enero de 1967, y en los mismos términos esta última y la de Referéndum Nacional de 22 de octubre de 1945.</p>
-</li>
-<li>
-<p>En tanto en cuanto pudiera conservar alguna vigencia, se considera definitivamente derogada la Ley de 25 de octubre de 1839 en lo que pudiera afectar a las provincias de Álava, Guipúzcoa y Vizcaya.</p>
-</li>
-</ol>
-<p>En los mismos términos se considera definitivamente derogada la Ley de 21 de julio de 1876.</p>
-<ol start="3">
-<li>Asimismo quedan derogadas cuantas disposiciones se opongan a lo establecido en esta Constitución.</li>
-</ol>
-</div><div class="articulo" id="disposicion-final" tabindex="-1"><h4>Disposición final</h4>
-<p>Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado. Se publicará también en las demás lenguas de España.</p>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-162-loreg" tabindex="-1"><h4>Artículo 162 LOREG</h4>
-<ol>
-<li>
-<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
-</li>
-<li>
-<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
-</li>
-<li>
-<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
-</li>
-</ol>
-<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
-<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
-<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
-<ol start="4">
-<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><span></span><a class="siguiente" href="../unidad-02/index.html"><small>Tema siguiente · 2</small><strong>Título Preliminar (arts. 1–9)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2678,7 +2716,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2697,7 +2736,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2713,11 +2752,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

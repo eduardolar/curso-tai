@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#la-puerta-y-el-mapa-del-título-x-art-79"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La puerta y el mapa del Título X (art. 79)</span></a></li><li><a href="#estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</span></a></li><li><a href="#menores-y-noticias-arts-84-a-86"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Menores y noticias (arts. 84 a 86)</span></a></li><li><a href="#en-el-trabajo-arts-87-a-91"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">En el trabajo (arts. 87 a 91)</span></a></li><li><a href="#tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</span></a></li><li><a href="#testamento-digital-art-96"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Testamento digital (art. 96)</span></a></li><li><a href="#lo-que-hace-el-gobierno-art-97"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que hace el Gobierno (art. 97)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones"><span>Bloque I</span><span>Tema oficial I.7</span><span>Tema 27</span></p>
 <h1>Los derechos digitales (Título X de la LOPDGDD)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#la-puerta-y-el-mapa-del-título-x-art-79"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La puerta y el mapa del Título X (art. 79)</span></a></li><li><a href="#estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</span></a></li><li><a href="#menores-y-noticias-arts-84-a-86"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Menores y noticias (arts. 84 a 86)</span></a></li><li><a href="#en-el-trabajo-arts-87-a-91"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">En el trabajo (arts. 87 a 91)</span></a></li><li><a href="#tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</span></a></li><li><a href="#testamento-digital-art-96"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Testamento digital (art. 96)</span></a></li><li><a href="#lo-que-hace-el-gobierno-art-97"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que hace el Gobierno (art. 97)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#la-puerta-y-el-mapa-del-título-x-art-79"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La puerta y el mapa del Título X (art. 79)</span></a></li><li><a href="#estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</span></a></li><li><a href="#menores-y-noticias-arts-84-a-86"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Menores y noticias (arts. 84 a 86)</span></a></li><li><a href="#en-el-trabajo-arts-87-a-91"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">En el trabajo (arts. 87 a 91)</span></a></li><li><a href="#tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</span></a></li><li><a href="#testamento-digital-art-96"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Testamento digital (art. 96)</span></a></li><li><a href="#lo-que-hace-el-gobierno-art-97"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que hace el Gobierno (art. 97)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> reconoces cada derecho digital del Título X con su artículo, sabes quién lo ejerce y ante quién, y lo aplicas a un caso del trabajo, de una noticia, de una red social o de una persona fallecida.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué es y qué no es un derecho digital del Título X, y en qué artículo está cada uno.</li>
 <li>Los límites del empleador: dispositivos, desconexión, cámaras, sonido y geolocalización.</li>
 <li>Olvido en buscadores frente a olvido en redes, la portabilidad y quién decide en el testamento digital.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#la-puerta-y-el-mapa-del-título-x-art-79"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La puerta y el mapa del Título X (art. 79)</span></a></li><li><a href="#estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</span></a></li><li><a href="#menores-y-noticias-arts-84-a-86"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Menores y noticias (arts. 84 a 86)</span></a></li><li><a href="#en-el-trabajo-arts-87-a-91"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">En el trabajo (arts. 87 a 91)</span></a></li><li><a href="#tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</span></a></li><li><a href="#testamento-digital-art-96"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Testamento digital (art. 96)</span></a></li><li><a href="#lo-que-hace-el-gobierno-art-97"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que hace el Gobierno (art. 97)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="la-puerta-y-el-mapa-del-título-x-art-79"><h2 id="la-puerta-y-el-mapa-del-título-x-art-79" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>La puerta y el mapa del Título X (art. 79)</h2><p>La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) tiene diez títulos. Los nueve primeros tratan de la protección de datos: el Título III, por ejemplo, recoge los derechos sobre los propios datos (acceso, rectificación, supresión, oposición, limitación y portabilidad). El <strong>Título X</strong> trata de otra cosa: los <strong>derechos digitales</strong>.</p>
+<section class="seccion apartado" aria-labelledby="la-puerta-y-el-mapa-del-título-x-art-79"><h3 id="la-puerta-y-el-mapa-del-título-x-art-79" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>La puerta y el mapa del Título X (art. 79)</h3><p>La Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales (LOPDGDD) tiene diez títulos. Los nueve primeros tratan de la protección de datos: el Título III, por ejemplo, recoge los derechos sobre los propios datos (acceso, rectificación, supresión, oposición, limitación y portabilidad). El <strong>Título X</strong> trata de otra cosa: los <strong>derechos digitales</strong>.</p>
 <p>Su primer artículo, el 79, es la puerta: los derechos y libertades de la Constitución y de los tratados y convenios internacionales en que España sea parte son <strong>plenamente aplicables en Internet</strong>. Los prestadores de servicios de la sociedad de la información y los proveedores de servicios de Internet <strong>contribuyen a garantizar</strong> que se apliquen.</p>
 <figure class="figura"><a class="ampliar" href="img/27-mapa-titulo-x.png"><img class="ampliable" width="1500" height="898" src="img/27-mapa-titulo-x.png" alt="Mapa del Título X de la LOPDGDD: arriba, el artículo 79 como puerta, con la idea de que los derechos de la Constitución y de los tratados también valen en Internet; debajo, seis zonas con sus artículos: 80 a 83 estar conectado, 84 a 86 menores y noticias, 87 a 91 en el trabajo, 92 a 95 tus datos en la red, 96 después de la muerte y 97 lo que hace el Gobierno; abajo, un aviso en verde de que son 19 artículos seguidos y otro en naranja de que el Título X remite a artículos de fuera, como el 7 y el 22"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: la puerta del Título X
@@ -881,7 +917,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Según la disposición final primera, del Título X tienen carácter de <strong>ley ordinaria</strong> los arts. <strong>79, 80, 81, 82, 88, 95, 96 y 97</strong>. El resto (83 a 87 y 89 a 94) son orgánicos.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><h2 id="estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</h2><p>Recorre la tabla fila a fila.</p>
+<section class="seccion apartado" aria-labelledby="estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83"><h3 id="estar-conectado-neutralidad-acceso-seguridad-y-educación-arts-80-a-83" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Estar conectado: neutralidad, acceso, seguridad y educación (arts. 80 a 83)</h3><p>Recorre la tabla fila a fila.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cuatro condiciones para estar conectado
 tabla conexion:
 Artículo;Quién tiene el derecho;Qué garantiza;Lo que hay que recordar
@@ -936,7 +972,7 @@ marcar: D5
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> neutralidad y seguridad no son lo mismo. La neutralidad (art. 80) mira la oferta; la seguridad (art. 82), las comunicaciones, y añade el deber de informar de los derechos.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el art. 83 no se queda en los colegios. Tiene cuatro destinatarios: el alumnado y su currículo, el profesorado, los planes de estudio universitarios y los temarios de acceso al empleo público.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="menores-y-noticias-arts-84-a-86"><h2 id="menores-y-noticias-arts-84-a-86" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Menores y noticias (arts. 84 a 86)</h2><p>Los <strong>arts. 85 y 86</strong> tratan de lo que se publica sobre ti. Compara los dos:</p>
+<section class="seccion apartado" aria-labelledby="menores-y-noticias-arts-84-a-86"><h3 id="menores-y-noticias-arts-84-a-86" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Menores y noticias (arts. 84 a 86)</h3><p>Los <strong>arts. 85 y 86</strong> tratan de lo que se publica sobre ti. Compara los dos:</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Rectificación o actualización
 tabla avisos:
 Qué mirar;Art. 85 · Rectificación;Art. 86 · Actualización
@@ -994,7 +1030,7 @@ marcar: B6:C6
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> rectificar, actualizar y olvidar son tres derechos distintos. Ni la rectificación ni la actualización borran la noticia: añaden un aviso junto a ella.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> en el art. 84.1 los padres «procurarán» un uso equilibrado y responsable. No es una prohibición de acceso ni carga todo en una sola persona: la lista incluye tutores, curadores y representantes legales.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="en-el-trabajo-arts-87-a-91"><h2 id="en-el-trabajo-arts-87-a-91" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>En el trabajo (arts. 87 a 91)</h2><p>Cinco artículos seguidos protegen a quien trabaja, en la empresa privada o en la Administración. Mira las cinco paradas y la pregunta de cada una.</p>
+<section class="seccion apartado" aria-labelledby="en-el-trabajo-arts-87-a-91"><h3 id="en-el-trabajo-arts-87-a-91" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>En el trabajo (arts. 87 a 91)</h3><p>Cinco artículos seguidos protegen a quien trabaja, en la empresa privada o en la Administración. Mira las cinco paradas y la pregunta de cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/27-cinco-paradas.png"><img loading="lazy" class="ampliable" width="1500" height="710" src="img/27-cinco-paradas.png" alt="Cinco paradas de los derechos digitales en el trabajo, con su artículo y una sílaba para recordar el orden: 87 DI, el ordenador o el móvil de la empresa, con la pregunta de para qué puede mirar el empleador lo que hay dentro; 88 DES, desconexión digital, quién fija cómo se ejerce y qué protege; 89 VI, cámaras y grabación de sonidos, cuándo, cómo se avisa y dónde nunca; 90 GEO, geolocalización, de qué hay que informar antes; 91 CO, convenio colectivo, qué puede añadir a la ley; una flecha va del equipo de cada persona a lo pactado para toda la plantilla; abajo, en verde, la regla DI-DES-VI-GEO-CO y, en naranja, el aviso de que cada parada tiene su propio verbo para los representantes"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Ahora, las respuestas, artículo por artículo:</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Lo que puede y no puede el empleador
@@ -1067,7 +1103,7 @@ resaltar: A7:D7
 <p>La LOPDGDD llevó estos derechos a las dos leyes laborales: el <strong>art. 20 bis</strong> del Estatuto de los Trabajadores (disposición final decimotercera) y la <strong>letra j bis) del art. 14 TREBEP</strong> (disposición final decimocuarta).</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><h2 id="tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</h2><p>Primero, pon juntos los tres derechos que tienes ante una información publicada sobre ti:</p>
+<section class="seccion apartado" aria-labelledby="tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95"><h3 id="tus-datos-en-la-red-menores-olvido-y-portabilidad-arts-92-a-95" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Tus datos en la red: menores, olvido y portabilidad (arts. 92 a 95)</h3><p>Primero, pon juntos los tres derechos que tienes ante una información publicada sobre ti:</p>
 <figure class="figura"><a class="ampliar" href="img/27-tres-caminos-noticia.png"><img loading="lazy" class="ampliable" width="1500" height="761" src="img/27-tres-caminos-noticia.png" alt="Tres caminos ante una información sobre ti en Internet: rectificación, artículo 85, cuando un contenido ataca tu honor o tu intimidad o no es veraz, ante el usuario que lo difunde por los protocolos de la red social o ante el medio digital; actualización, artículo 86, cuando la noticia era cierta pero lo que pasó después cambió tu situación y te perjudica, ante el medio digital; olvido en buscadores, artículo 93, cuando al buscar tu nombre sale un enlace inadecuado, inexacto, no pertinente, no actualizado o excesivo, ante el motor de búsqueda; abajo, en verde, la pregunta para elegir y, en naranja, el aviso de que ninguno de los tres borra la noticia original"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p><strong>Olvido en buscadores (art. 93).</strong> Puedes pedir a un buscador que, al buscar tu nombre, deje de mostrar enlaces con información sobre ti inadecuada, inexacta, no pertinente, no actualizada o excesiva, o que lo sea con el paso del tiempo. Se valoran los fines, el tiempo transcurrido y la naturaleza e interés público de la información. También procede si tus circunstancias personales hacen que tus derechos pesen más que el enlace.</p>
 <p>En las redes sociales, el <strong>art. 94</strong> mira quién facilitó el dato y cuándo:</p>
@@ -1132,7 +1168,7 @@ marcar: B4
 <p>Propios: simple solicitud. De terceros: los criterios del apartado 2, con su excepción doméstica. Durante la minoría de edad: simple solicitud y supresión sin dilación, aunque los subiera otro.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el olvido en buscadores no borra la noticia. Quita el enlace de los resultados que salen al buscar el nombre, y la información sigue accesible con otros criterios de búsqueda (art. 93.2).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="testamento-digital-art-96"><h2 id="testamento-digital-art-96" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Testamento digital (art. 96)</h2><p>Cuando alguien muere, sus correos, fotos y perfiles siguen en manos de los prestadores de servicios. El art. 96 dice quién puede dirigirse a ellos.</p>
+<section class="seccion apartado" aria-labelledby="testamento-digital-art-96"><h3 id="testamento-digital-art-96" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Testamento digital (art. 96)</h3><p>Cuando alguien muere, sus correos, fotos y perfiles siguen en manos de los prestadores de servicios. El art. 96 dice quién puede dirigirse a ellos.</p>
 <figure class="figura"><a class="ampliar" href="img/27-testamento-digital.png"><img loading="lazy" class="ampliable" width="1500" height="914" src="img/27-testamento-digital.png" alt="Quién puede pedir los contenidos de una persona fallecida según el artículo 96.1: casilla 1, letra a, familia, personas vinculadas de hecho y herederos; casilla 2, letra b, albacea o persona o institución designada expresamente; casilla 3, letra c, si era menor de edad, además sus representantes legales y el Ministerio Fiscal, en el marco de sus competencias; casilla 4, letra d, si tenía discapacidad, además los de la letra c y quienes prestaban apoyo, si las medidas lo comprenden; debajo, el artículo 96.2: las mismas personas pueden decidir si el perfil en redes se mantiene o se elimina; en verde, que las casillas 3 y 4 se suman a las 1 y 2, y en naranja, que lo que dejó dicho el fallecido cambia las reglas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Cuatro reglas más:</p>
 <ul>
@@ -1176,7 +1212,7 @@ marcar: B4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la prohibición del fallecido tiene una salvedad, el caudal relicto de los herederos. Y si el fallecido decidió sobre su perfil, manda lo que dijo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="lo-que-hace-el-gobierno-art-97"><h2 id="lo-que-hace-el-gobierno-art-97" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Lo que hace el Gobierno (art. 97)</h2><p>El último artículo pasa de los derechos a las políticas públicas. Prevé tres instrumentos:</p>
+<section class="seccion apartado" aria-labelledby="lo-que-hace-el-gobierno-art-97"><h3 id="lo-que-hace-el-gobierno-art-97" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Lo que hace el Gobierno (art. 97)</h3><p>El último artículo pasa de los derechos a las políticas públicas. Prevé tres instrumentos:</p>
 <ol>
 <li><strong>Plan de Acceso a Internet</strong>, del Gobierno con las comunidades autónomas: superar brechas (por ejemplo, con un <strong>bono social de acceso</strong>), impulsar <strong>espacios de conexión de acceso público</strong> y formar en competencias digitales básicas.</li>
 <li><strong>Plan de Actuación</strong>: formación, difusión y concienciación para que los menores usen de forma equilibrada y responsable dispositivos y redes.</li>
@@ -1211,8 +1247,376 @@ marcar: B4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el art. 97 no tiene un instrumento, sino tres: el Plan de Acceso a Internet, el Plan de Actuación para menores y el informe anual ante la comisión del Congreso.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el Plan de Acceso lo hace el Gobierno «en colaboración con las comunidades autónomas». Si una opción dice que lo hace solo el Gobierno o solo las autonomías, es falsa.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de un dato de examen o de una diferencia de palabras de la ley. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-conexión-y-educación-arts-79-a-83">1. Conexión y educación (arts. 79 a 83)</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes en qué artículo está un derecho</th>
+<td>Usa el mapa: 79 puerta, 80–83 conexión, 84–86 menores y noticias, 87–91 trabajo, 92–95 datos en la red, 96 fallecidos, 97 Gobierno</td>
+</tr>
+<tr><th scope="row">Confundes rectificar, actualizar y olvidar</th>
+<td>Pregúntate si el problema es lo que dice la noticia (85), lo que pasó después (86) o cómo te encuentran al buscar tu nombre (93)</td>
+</tr>
+<tr><th scope="row">Mezclas los verbos de los representantes</th>
+<td>Dispositivos: participan (87). Desconexión: negocian o acuerdan (88.2) y se les oye para la política (88.3)</td>
+</tr>
+<tr><th scope="row">Dudas entre olvido en buscadores y en redes</th>
+<td>Buscador: quita enlaces por tu nombre. Red: suprime datos, y mira quién los subió y cuándo (94)</td>
+</tr>
+<tr><th scope="row">No sabes quién decide en el testamento digital</th>
+<td>Primero, qué dejó dicho el fallecido. Después, la lista del art. 96.1 y, si era menor o tenía discapacidad, los que se suman</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lopdgdd"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: el Título X entero de la LOPDGDD («Garantía de los derechos digitales», arts. 79 a 97), los arts. 3, 7 y 22 a los que remite, las disposiciones finales que se citan, los arts. 20 y 20 bis del Estatuto de los Trabajadores y el art. 14 del TREBEP. Bajo cada artículo va su título y, si la tiene, la nota del BOE sobre sus reformas.</p>
+<details class="ley-todo"><summary>Ver los 25 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">LOPDGDD, Título X: la puerta, la conexión, menores y noticias (arts. 79 a 86)</h4>
+<div class="articulo" id="art-79-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 79 LOPDGDD</h5>
+<p><strong>Los derechos en la Era digital.</strong></p>
+<p>Los derechos y libertades consagrados en la Constitución y en los Tratados y Convenios Internacionales en que España sea parte son plenamente aplicables en Internet. Los prestadores de servicios de la sociedad de la información y los proveedores de servicios de Internet contribuirán a garantizar su aplicación.</p>
+</div><div class="articulo" id="art-80-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 80 LOPDGDD</h5>
+<p><strong>Derecho a la neutralidad de Internet.</strong></p>
+<p>Los usuarios tienen derecho a la neutralidad de Internet. Los proveedores de servicios de Internet proporcionarán una oferta transparente de servicios sin discriminación por motivos técnicos o económicos.</p>
+</div><div class="articulo" id="art-81-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 81 LOPDGDD</h5>
+<p><strong>Derecho de acceso universal a Internet.</strong></p>
+<ol>
+<li>
+<p>Todos tienen derecho a acceder a Internet independientemente de su condición personal, social, económica o geográfica.</p>
+</li>
+<li>
+<p>Se garantizará un acceso universal, asequible, de calidad y no discriminatorio para toda la población.</p>
+</li>
+<li>
+<p>El acceso a Internet de hombres y mujeres procurará la superación de la brecha de género tanto en el ámbito personal como laboral.</p>
+</li>
+<li>
+<p>El acceso a Internet procurará la superación de la brecha generacional mediante acciones dirigidas a la formación y el acceso a las personas mayores.</p>
+</li>
+<li>
+<p>La garantía efectiva del derecho de acceso a Internet atenderá la realidad específica de los entornos rurales.</p>
+</li>
+<li>
+<p>El acceso a Internet deberá garantizar condiciones de igualdad para las personas que cuenten con necesidades especiales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-82-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 82 LOPDGDD</h5>
+<p><strong>Derecho a la seguridad digital.</strong></p>
+<p>Los usuarios tienen derecho a la seguridad de las comunicaciones que transmitan y reciban a través de Internet. Los proveedores de servicios de Internet informarán a los usuarios de sus derechos.</p>
+</div><div class="articulo" id="art-83-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 83 LOPDGDD</h5>
+<p><strong>Derecho a la educación digital.</strong></p>
+<ol>
+<li>El sistema educativo garantizará la plena inserción del alumnado en la sociedad digital y el aprendizaje de un consumo responsable y un uso crítico y seguro de los medios digitales y respetuoso con la dignidad humana, la justicia social y la sostenibilidad medioambiental, los valores constitucionales, los derechos fundamentales y, particularmente con el respeto y la garantía de la intimidad personal y familiar y la protección de datos personales. Las actuaciones realizadas en este ámbito tendrán carácter inclusivo, en particular en lo que respecta al alumnado con necesidades educativas especiales.</li>
+</ol>
+<p>Las Administraciones educativas deberán incluir en el desarrollo del currículo la competencia digital a la que se refiere el apartado anterior, así como los elementos relacionados con las situaciones de riesgo derivadas de la inadecuada utilización de las TIC, con especial atención a las situaciones de violencia en la red.</p>
+<ol start="2">
+<li>
+<p>El profesorado recibirá las competencias digitales y la formación necesaria para la enseñanza y transmisión de los valores y derechos referidos en el apartado anterior.</p>
+</li>
+<li>
+<p>Los planes de estudio de los títulos universitarios, en especial, aquellos que habiliten para el desempeño profesional en la formación del alumnado, garantizarán la formación en el uso y seguridad de los medios digitales y en la garantía de los derechos fundamentales en Internet.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas incorporarán a los temarios de las pruebas de acceso a los cuerpos superiores y a aquéllos en que habitualmente se desempeñen funciones que impliquen el acceso a datos personales materias relacionadas con la garantía de los derechos digitales y en particular el de protección de datos.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 4 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264</p>
+</blockquote>
+</div><div class="articulo" id="art-84-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 84 LOPDGDD</h5>
+<p><strong>Protección de los menores en Internet.</strong></p>
+<ol>
+<li>
+<p>Los padres, madres, tutores, curadores o representantes legales procurarán que los menores de edad hagan un uso equilibrado y responsable de los dispositivos digitales y de los servicios de la sociedad de la información a fin de garantizar el adecuado desarrollo de su personalidad y preservar su dignidad y sus derechos fundamentales.</p>
+</li>
+<li>
+<p>La utilización o difusión de imágenes o información personal de menores en las redes sociales y servicios de la sociedad de la información equivalentes que puedan implicar una intromisión ilegítima en sus derechos fundamentales determinará la intervención del Ministerio Fiscal, que instará las medidas cautelares y de protección previstas en la Ley Orgánica 1/1996, de 15 de enero, de Protección Jurídica del Menor.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-85-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 85 LOPDGDD</h5>
+<p><strong>Derecho de rectificación en Internet.</strong></p>
+<ol>
+<li>
+<p>Todos tienen derecho a la libertad de expresión en Internet.</p>
+</li>
+<li>
+<p>Los responsables de redes sociales y servicios equivalentes adoptarán protocolos adecuados para posibilitar el ejercicio del derecho de rectificación ante los usuarios que difundan contenidos que atenten contra el derecho al honor, la intimidad personal y familiar en Internet y el derecho a comunicar o recibir libremente información veraz, atendiendo a los requisitos y procedimientos previstos en la Ley Orgánica 2/1984, de 26 de marzo, reguladora del derecho de rectificación.</p>
+</li>
+</ol>
+<p>Cuando los medios de comunicación digitales deban atender la solicitud de rectificación formulada contra ellos deberán proceder a la publicación en sus archivos digitales de un aviso aclaratorio que ponga de manifiesto que la noticia original no refleja la situación actual del individuo. Dicho aviso deberá aparecer en lugar visible junto con la información original.</p>
+</div><div class="articulo" id="art-86-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 86 LOPDGDD</h5>
+<p><strong>Derecho a la actualización de informaciones en medios de comunicación digitales.</strong></p>
+<p>Toda persona tiene derecho a solicitar motivadamente de los medios de comunicación digitales la inclusión de un aviso de actualización suficientemente visible junto a las noticias que le conciernan cuando la información contenida en la noticia original no refleje su situación actual como consecuencia de circunstancias que hubieran tenido lugar después de la publicación, causándole un perjuicio.</p>
+<p>En particular, procederá la inclusión de dicho aviso cuando las informaciones originales se refieran a actuaciones policiales o judiciales que se hayan visto afectadas en beneficio del interesado como consecuencia de decisiones judiciales posteriores. En este caso, el aviso hará referencia a la decisión posterior.</p>
+</div><h4 class="ley-grupo">LOPDGDD, Título X: derechos digitales en el trabajo (arts. 87 a 91)</h4>
+<div class="articulo" id="art-87-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 87 LOPDGDD</h5>
+<p><strong>Derecho a la intimidad y uso de dispositivos digitales en el ámbito laboral.</strong></p>
+<ol>
+<li>
+<p>Los trabajadores y los empleados públicos tendrán derecho a la protección de su intimidad en el uso de los dispositivos digitales puestos a su disposición por su empleador.</p>
+</li>
+<li>
+<p>El empleador podrá acceder a los contenidos derivados del uso de medios digitales facilitados a los trabajadores a los solos efectos de controlar el cumplimiento de las obligaciones laborales o estatutarias y de garantizar la integridad de dichos dispositivos.</p>
+</li>
+<li>
+<p>Los empleadores deberán establecer criterios de utilización de los dispositivos digitales respetando en todo caso los estándares mínimos de protección de su intimidad de acuerdo con los usos sociales y los derechos reconocidos constitucional y legalmente. En su elaboración deberán participar los representantes de los trabajadores.</p>
+</li>
+</ol>
+<p>El acceso por el empleador al contenido de dispositivos digitales respecto de los que haya admitido su uso con fines privados requerirá que se especifiquen de modo preciso los usos autorizados y se establezcan garantías para preservar la intimidad de los trabajadores, tales como, en su caso, la determinación de los períodos en que los dispositivos podrán utilizarse para fines privados.</p>
+<p>Los trabajadores deberán ser informados de los criterios de utilización a los que se refiere este apartado.</p>
+</div><div class="articulo" id="art-88-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 88 LOPDGDD</h5>
+<p><strong>Derecho a la desconexión digital en el ámbito laboral.</strong></p>
+<ol>
+<li>
+<p>Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.</p>
+</li>
+<li>
+<p>Las modalidades de ejercicio de este derecho atenderán a la naturaleza y objeto de la relación laboral, potenciarán el derecho a la conciliación de la actividad laboral y la vida personal y familiar y se sujetarán a lo establecido en la negociación colectiva o, en su defecto, a lo acordado entre la empresa y los representantes de los trabajadores.</p>
+</li>
+<li>
+<p>El empleador, previa audiencia de los representantes de los trabajadores, elaborará una política interna dirigida a trabajadores, incluidos los que ocupen puestos directivos, en la que definirán las modalidades de ejercicio del derecho a la desconexión y las acciones de formación y de sensibilización del personal sobre un uso razonable de las herramientas tecnológicas que evite el riesgo de fatiga informática. En particular, se preservará el derecho a la desconexión digital en los supuestos de realización total o parcial del trabajo a distancia así como en el domicilio del empleado vinculado al uso con fines laborales de herramientas tecnológicas.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-89-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 89 LOPDGDD</h5>
+<p><strong>Derecho a la intimidad frente al uso de dispositivos de videovigilancia y de grabación de sonidos en el lugar de trabajo.</strong></p>
+<ol>
+<li>Los empleadores podrán tratar las imágenes obtenidas a través de sistemas de cámaras o videocámaras para el ejercicio de las funciones de control de los trabajadores o los empleados públicos previstas, respectivamente, en el artículo 20.3 del Estatuto de los Trabajadores y en la legislación de función pública, siempre que estas funciones se ejerzan dentro de su marco legal y con los límites inherentes al mismo. Los empleadores habrán de informar con carácter previo, y de forma expresa, clara y concisa, a los trabajadores o los empleados públicos y, en su caso, a sus representantes, acerca de esta medida.</li>
+</ol>
+<p>En el supuesto de que se haya captado la comisión flagrante de un acto ilícito por los trabajadores o los empleados públicos se entenderá cumplido el deber de informar cuando existiese al menos el dispositivo al que se refiere el artículo 22.4 de esta ley orgánica.</p>
+<ol start="2">
+<li>
+<p>En ningún caso se admitirá la instalación de sistemas de grabación de sonidos ni de videovigilancia en lugares destinados al descanso o esparcimiento de los trabajadores o los empleados públicos, tales como vestuarios, aseos, comedores y análogos.</p>
+</li>
+<li>
+<p>La utilización de sistemas similares a los referidos en los apartados anteriores para la grabación de sonidos en el lugar de trabajo se admitirá únicamente cuando resulten relevantes los riesgos para la seguridad de las instalaciones, bienes y personas derivados de la actividad que se desarrolle en el centro de trabajo y siempre respetando el principio de proporcionalidad, el de intervención mínima y las garantías previstas en los apartados anteriores. La supresión de los sonidos conservados por estos sistemas de grabación se realizará atendiendo a lo dispuesto en el apartado 3 del artículo 22 de esta ley.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-90-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 90 LOPDGDD</h5>
+<p><strong>Derecho a la intimidad ante la utilización de sistemas de geolocalización en el ámbito laboral.</strong></p>
+<ol>
+<li>
+<p>Los empleadores podrán tratar los datos obtenidos a través de sistemas de geolocalización para el ejercicio de las funciones de control de los trabajadores o los empleados públicos previstas, respectivamente, en el artículo 20.3 del Estatuto de los Trabajadores y en la legislación de función pública, siempre que estas funciones se ejerzan dentro de su marco legal y con los límites inherentes al mismo.</p>
+</li>
+<li>
+<p>Con carácter previo, los empleadores habrán de informar de forma expresa, clara e inequívoca a los trabajadores o los empleados públicos y, en su caso, a sus representantes, acerca de la existencia y características de estos dispositivos. Igualmente deberán informarles acerca del posible ejercicio de los derechos de acceso, rectificación, limitación del tratamiento y supresión.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-91-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 91 LOPDGDD</h5>
+<p><strong>Derechos digitales en la negociación colectiva.</strong></p>
+<p>Los convenios colectivos podrán establecer garantías adicionales de los derechos y libertades relacionados con el tratamiento de los datos personales de los trabajadores y la salvaguarda de derechos digitales en el ámbito laboral.</p>
+</div><h4 class="ley-grupo">LOPDGDD, Título X: datos en Internet, testamento digital y políticas (arts. 92 a 97)</h4>
+<div class="articulo" id="art-92-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 92 LOPDGDD</h5>
+<p><strong>Protección de datos de los menores en Internet.</strong></p>
+<p>Los centros educativos y cualesquiera personas físicas o jurídicas que desarrollen actividades en las que participen menores de edad garantizarán la protección del interés superior del menor y sus derechos fundamentales, especialmente el derecho a la protección de datos personales, en la publicación o difusión de sus datos personales a través de servicios de la sociedad de la información.</p>
+<p>Cuando dicha publicación o difusión fuera a tener lugar a través de servicios de redes sociales o servicios equivalentes deberán contar con el consentimiento del menor o sus representantes legales, conforme a lo prescrito en el artículo 7 de esta ley orgánica.</p>
+</div><div class="articulo" id="art-93-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 93 LOPDGDD</h5>
+<p><strong>Derecho al olvido en búsquedas de Internet.</strong></p>
+<ol>
+<li>Toda persona tiene derecho a que los motores de búsqueda en Internet eliminen de las listas de resultados que se obtuvieran tras una búsqueda efectuada a partir de su nombre los enlaces publicados que contuvieran información relativa a esa persona cuando fuesen inadecuados, inexactos, no pertinentes, no actualizados o excesivos o hubieren devenido como tales por el transcurso del tiempo, teniendo en cuenta los fines para los que se recogieron o trataron, el tiempo transcurrido y la naturaleza e interés público de la información.</li>
+</ol>
+<p>Del mismo modo deberá procederse cuando las circunstancias personales que en su caso invocase el afectado evidenciasen la prevalencia de sus derechos sobre el mantenimiento de los enlaces por el servicio de búsqueda en Internet.</p>
+<p>Este derecho subsistirá aun cuando fuera lícita la conservación de la información publicada en el sitio web al que se dirigiera el enlace y no se procediese por la misma a su borrado previo o simultáneo.</p>
+<ol start="2">
+<li>El ejercicio del derecho al que se refiere este artículo no impedirá el acceso a la información publicada en el sitio web a través de la utilización de otros criterios de búsqueda distintos del nombre de quien ejerciera el derecho.</li>
+</ol>
+</div><div class="articulo" id="art-94-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 94 LOPDGDD</h5>
+<p><strong>Derecho al olvido en servicios de redes sociales y servicios equivalentes.</strong></p>
+<ol>
+<li>
+<p>Toda persona tiene derecho a que sean suprimidos, a su simple solicitud, los datos personales que hubiese facilitado para su publicación por servicios de redes sociales y servicios de la sociedad de la información equivalentes.</p>
+</li>
+<li>
+<p>Toda persona tiene derecho a que sean suprimidos los datos personales que le conciernan y que hubiesen sido facilitados por terceros para su publicación por los servicios de redes sociales y servicios de la sociedad de la información equivalentes cuando fuesen inadecuados, inexactos, no pertinentes, no actualizados o excesivos o hubieren devenido como tales por el transcurso del tiempo, teniendo en cuenta los fines para los que se recogieron o trataron, el tiempo transcurrido y la naturaleza e interés público de la información.</p>
+</li>
+</ol>
+<p>Del mismo modo deberá procederse a la supresión de dichos datos cuando las circunstancias personales que en su caso invocase el afectado evidenciasen la prevalencia de sus derechos sobre el mantenimiento de los datos por el servicio.</p>
+<p>Se exceptúan de lo dispuesto en este apartado los datos que hubiesen sido facilitados por personas físicas en el ejercicio de actividades personales o domésticas.</p>
+<ol start="3">
+<li>En caso de que el derecho se ejercitase por un afectado respecto de datos que hubiesen sido facilitados al servicio, por él o por terceros, durante su minoría de edad, el prestador deberá proceder sin dilación a su supresión por su simple solicitud, sin necesidad de que concurran las circunstancias mencionadas en el apartado 2.</li>
+</ol>
+</div><div class="articulo" id="art-95-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 95 LOPDGDD</h5>
+<p><strong>Derecho de portabilidad en servicios de redes sociales y servicios equivalentes.</strong></p>
+<p>Los usuarios de servicios de redes sociales y servicios de la sociedad de la información equivalentes tendrán derecho a recibir y transmitir los contenidos que hubieran facilitado a los prestadores de dichos servicios, así como a que los prestadores los transmitan directamente a otro prestador designado por el usuario, siempre que sea técnicamente posible.</p>
+<p>Los prestadores podrán conservar, sin difundirla a través de Internet, copia de los contenidos cuando dicha conservación sea necesaria para el cumplimiento de una obligación legal.</p>
+</div><div class="articulo" id="art-96-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 96 LOPDGDD</h5>
+<p><strong>Derecho al testamento digital.</strong></p>
+<ol>
+<li>El acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas se regirá por las siguientes reglas:</li>
+</ol>
+<p>a) Las personas vinculadas al fallecido por razones familiares o de hecho, así como sus herederos podrán dirigirse a los prestadores de servicios de la sociedad de la información al objeto de acceder a dichos contenidos e impartirles las instrucciones que estimen oportunas sobre su utilización, destino o supresión.</p>
+<p>Como excepción, las personas mencionadas no podrán acceder a los contenidos del causante, ni solicitar su modificación o eliminación, cuando la persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley. Dicha prohibición no afectará al derecho de los herederos a acceder a los contenidos que pudiesen formar parte del caudal relicto.</p>
+<p>b) El albacea testamentario así como aquella persona o institución a la que el fallecido hubiese designado expresamente para ello también podrá solicitar, con arreglo a las instrucciones recibidas, el acceso a los contenidos con vistas a dar cumplimiento a tales instrucciones.</p>
+<p>c) En caso de personas fallecidas menores de edad, estas facultades podrán ejercerse también por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.</p>
+<p>d) En caso de fallecimiento de personas con discapacidad, estas facultades podrán ejercerse también, además de por quienes señala la letra anterior, por quienes hubiesen sido designados para el ejercicio de funciones de apoyo si tales facultades se entendieran comprendidas en las medidas de apoyo prestadas por el designado.</p>
+<ol start="2">
+<li>Las personas legitimadas en el apartado anterior podrán decidir acerca del mantenimiento o eliminación de los perfiles personales de personas fallecidas en redes sociales o servicios equivalentes, a menos que el fallecido hubiera decidido acerca de esta circunstancia, en cuyo caso se estará a sus instrucciones.</li>
+</ol>
+<p>El responsable del servicio al que se le comunique, con arreglo al párrafo anterior, la solicitud de eliminación del perfil, deberá proceder sin dilación a la misma.</p>
+<ol start="3">
+<li>
+<p>Mediante real decreto se establecerán los requisitos y condiciones para acreditar la validez y vigencia de los mandatos e instrucciones y, en su caso, el registro de los mismos, que podrá coincidir con el previsto en el artículo 3 de esta ley orgánica.</p>
+</li>
+<li>
+<p>Lo establecido en este artículo en relación con las personas fallecidas en las comunidades autónomas con derecho civil, foral o especial, propio se regirá por lo establecido por estas dentro de su ámbito de aplicación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-97-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 97 LOPDGDD</h5>
+<p><strong>Políticas de impulso de los derechos digitales.</strong></p>
+<ol>
+<li>El Gobierno, en colaboración con las comunidades autónomas, elaborará un Plan de Acceso a Internet con los siguientes objetivos:</li>
+</ol>
+<p>a) superar las brechas digitales y garantizar el acceso a Internet de colectivos vulnerables o con necesidades especiales y de entornos familiares y sociales económicamente desfavorecidos mediante, entre otras medidas, un bono social de acceso a Internet;</p>
+<p>b) impulsar la existencia de espacios de conexión de acceso público; y</p>
+<p>c) fomentar medidas educativas que promuevan la formación en competencias y habilidades digitales básicas a personas y colectivos en riesgo de exclusión digital y la capacidad de todas las personas para realizar un uso autónomo y responsable de Internet y de las tecnologías digitales.</p>
+<ol start="2">
+<li>
+<p>Asimismo se aprobará un Plan de Actuación dirigido a promover las acciones de formación, difusión y concienciación necesarias para lograr que los menores de edad hagan un uso equilibrado y responsable de los dispositivos digitales y de las redes sociales y de los servicios de la sociedad de la información equivalentes de Internet con la finalidad de garantizar su adecuado desarrollo de la personalidad y de preservar su dignidad y derechos fundamentales.</p>
+</li>
+<li>
+<p>El Gobierno presentará un informe anual ante la comisión parlamentaria correspondiente del Congreso de los Diputados en el que se dará cuenta de la evolución de los derechos, garantías y mandatos contemplados en el presente Título y de las medidas necesarias para promover su impulso y efectividad.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">LOPDGDD: artículos de fuera del Título X a los que remite (arts. 3, 7 y 22)</h4>
+<div class="articulo" id="art-3-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 3 LOPDGDD</h5>
+<p><strong>Datos de las personas fallecidas.</strong></p>
+<ol>
+<li>Las personas vinculadas al fallecido por razones familiares o de hecho así como sus herederos podrán dirigirse al responsable o encargado del tratamiento al objeto de solicitar el acceso a los datos personales de aquella y, en su caso, su rectificación o supresión.</li>
+</ol>
+<p>Como excepción, las personas a las que se refiere el párrafo anterior no podrán acceder a los datos del causante, ni solicitar su rectificación o supresión, cuando la persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley. Dicha prohibición no afectará al derecho de los herederos a acceder a los datos de carácter patrimonial del causante.</p>
+<ol start="2">
+<li>Las personas o instituciones a las que el fallecido hubiese designado expresamente para ello podrán también solicitar, con arreglo a las instrucciones recibidas, el acceso a los datos personales de este y, en su caso su rectificación o supresión.</li>
+</ol>
+<p>Mediante real decreto se establecerán los requisitos y condiciones para acreditar la validez y vigencia de estos mandatos e instrucciones y, en su caso, el registro de los mismos.</p>
+<ol start="3">
+<li>En caso de fallecimiento de menores, estas facultades podrán ejercerse también por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.</li>
+</ol>
+<p>En caso de fallecimiento de personas con discapacidad, estas facultades también podrán ejercerse, además de por quienes señala el párrafo anterior, por quienes hubiesen sido designados para el ejercicio de funciones de apoyo, si tales facultades se entendieran comprendidas en las medidas de apoyo prestadas por el designado.</p>
+</div><div class="articulo" id="art-7-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 7 LOPDGDD</h5>
+<p><strong>Consentimiento de los menores de edad.</strong></p>
+<ol>
+<li>El tratamiento de los datos personales de un menor de edad únicamente podrá fundarse en su consentimiento cuando sea mayor de catorce años.</li>
+</ol>
+<p>Se exceptúan los supuestos en que la ley exija la asistencia de los titulares de la patria potestad o tutela para la celebración del acto o negocio jurídico en cuyo contexto se recaba el consentimiento para el tratamiento.</p>
+<ol start="2">
+<li>El tratamiento de los datos de los menores de catorce años, fundado en el consentimiento, solo será lícito si consta el del titular de la patria potestad o tutela, con el alcance que determinen los titulares de la patria potestad o tutela.</li>
+</ol>
+</div><div class="articulo" id="art-22-lopdgdd" tabindex="-1"><h5 class="art-titulo">Artículo 22 LOPDGDD</h5>
+<p><strong>Tratamientos con fines de videovigilancia.</strong></p>
+<ol>
+<li>
+<p>Las personas físicas o jurídicas, públicas o privadas, podrán llevar a cabo el tratamiento de imágenes a través de sistemas de cámaras o videocámaras con la finalidad de preservar la seguridad de las personas y bienes, así como de sus instalaciones.</p>
+</li>
+<li>
+<p>Solo podrán captarse imágenes de la vía pública en la medida en que resulte imprescindible para la finalidad mencionada en el apartado anterior.</p>
+</li>
+</ol>
+<p>No obstante, será posible la captación de la vía pública en una extensión superior cuando fuese necesario para garantizar la seguridad de bienes o instalaciones estratégicos o de infraestructuras vinculadas al transporte, sin que en ningún caso pueda suponer la captación de imágenes del interior de un domicilio privado.</p>
+<ol start="3">
+<li>Los datos serán suprimidos en el plazo máximo de un mes desde su captación, salvo cuando hubieran de ser conservados para acreditar la comisión de actos que atenten contra la integridad de personas, bienes o instalaciones. En tal caso, las imágenes deberán ser puestas a disposición de la autoridad competente en un plazo máximo de setenta y dos horas desde que se tuviera conocimiento de la existencia de la grabación.</li>
+</ol>
+<p>No será de aplicación a estos tratamientos la obligación de bloqueo prevista en el artículo 32 de esta ley orgánica.</p>
+<ol start="4">
+<li>El deber de información previsto en el artículo 12 del Reglamento (UE) 2016/679 se entenderá cumplido mediante la colocación de un dispositivo informativo en lugar suficientemente visible identificando, al menos, la existencia del tratamiento, la identidad del responsable y la posibilidad de ejercitar los derechos previstos en los artículos 15 a 22 del Reglamento (UE) 2016/679. También podrá incluirse en el dispositivo informativo un código de conexión o dirección de internet a esta información.</li>
+</ol>
+<p>En todo caso, el responsable del tratamiento deberá mantener a disposición de los afectados la información a la que se refiere el citado reglamento.</p>
+<ol start="5">
+<li>Al amparo del artículo 2.2.c) del Reglamento (UE) 2016/679, se considera excluido de su ámbito de aplicación el tratamiento por una persona física de imágenes que solamente capten el interior de su propio domicilio.</li>
+</ol>
+<p>Esta exclusión no abarca el tratamiento realizado por una entidad de seguridad privada que hubiera sido contratada para la vigilancia de un domicilio y tuviese acceso a las imágenes.</p>
+<ol start="6">
+<li>
+<p>El tratamiento de los datos personales procedentes de las imágenes y sonidos obtenidos mediante la utilización de cámaras y videocámaras por las Fuerzas y Cuerpos de Seguridad y por los órganos competentes para la vigilancia y control en los centros penitenciarios y para el control, regulación, vigilancia y disciplina del tráfico, se regirá por la legislación de transposición de la Directiva (UE) 2016/680, cuando el tratamiento tenga fines de prevención, investigación, detección o enjuiciamiento de infracciones penales o de ejecución de sanciones penales, incluidas la protección y la prevención frente a las amenazas contra la seguridad pública. Fuera de estos supuestos, dicho tratamiento se regirá por su legislación específica y supletoriamente por el Reglamento (UE) 2016/679 y la presente ley orgánica.</p>
+</li>
+<li>
+<p>Lo regulado en el presente artículo se entiende sin perjuicio de lo previsto en la Ley 5/2014, de 4 de abril, de Seguridad Privada y sus disposiciones de desarrollo.</p>
+</li>
+<li>
+<p>El tratamiento por el empleador de datos obtenidos a través de sistemas de cámaras o videocámaras se somete a lo dispuesto en el artículo 89 de esta ley orgánica.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">LOPDGDD: disposiciones finales citadas</h4>
+<div class="articulo" id="disposicion-final-primera-lopdgdd" tabindex="-1"><h5 class="art-titulo">Disposición final primera LOPDGDD</h5>
+<p><strong>Naturaleza de la presente ley.</strong></p>
+<p>La presente ley tiene el carácter de ley orgánica.</p>
+<p>No obstante, tienen carácter de ley ordinaria:</p>
+<p>– El Título IV,</p>
+<p>– el Título VII, salvo los artículos 52 y 53, que tienen carácter orgánico,</p>
+<p>– el Título VIII,</p>
+<p>– el Título IX,</p>
+<p>– los artículos 79, 80, 81, 82, 88, 95, 96 y 97 del Título X,</p>
+<p>– las disposiciones adicionales, salvo la disposición adicional segunda y la disposición adicional decimoséptima, que tienen carácter orgánico,</p>
+<p>– las disposiciones transitorias,</p>
+<p>– y las disposiciones finales, salvo las disposiciones finales primera, segunda, tercera, cuarta, octava, décima y decimosexta, que tienen carácter orgánico.</p>
+</div><div class="articulo" id="disposicion-final-decimotercera-lopdgdd" tabindex="-1"><h5 class="art-titulo">Disposición final decimotercera LOPDGDD</h5>
+<p><strong>Modificación del texto refundido de la Ley del Estatuto de los Trabajadores.</strong></p>
+<p>Se añade un nuevo artículo 20 bis al texto refundido de la Ley del Estatuto de los Trabajadores, aprobado por Real Decreto Legislativo 2/2015, de 23 de octubre, con el siguiente contenido:</p>
+<p>«Artículo 20 bis. Derechos de los trabajadores a la intimidad en relación con el entorno digital y a la desconexión.</p>
+<p>Los trabajadores tienen derecho a la intimidad en el uso de los dispositivos digitales puestos a su disposición por el empleador, a la desconexión digital y a la intimidad frente al uso de dispositivos de videovigilancia y geolocalización en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.»</p>
+</div><div class="articulo" id="disposicion-final-decimocuarta-lopdgdd" tabindex="-1"><h5 class="art-titulo">Disposición final decimocuarta LOPDGDD</h5>
+<p><strong>Modificación del texto refundido de la Ley del Estatuto Básico del Empleado Público.</strong></p>
+<p>Se añade una nueva letra j bis) en el artículo 14 del texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre, que quedará redactada como sigue:</p>
+<p>«j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.»</p>
+</div><div class="articulo" id="disposicion-final-decimosexta-lopdgdd" tabindex="-1"><h5 class="art-titulo">Disposición final decimosexta LOPDGDD</h5>
+<p><strong>Entrada en vigor.</strong></p>
+<p>La presente ley orgánica entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Estado.</p>
+</div><h4 class="ley-grupo">Estatuto de los Trabajadores (arts. 20 y 20 bis)</h4>
+<div class="articulo" id="art-20-et" tabindex="-1"><h5 class="art-titulo">Artículo 20 ET</h5>
+<p><strong>Dirección y control de la actividad laboral.</strong></p>
+<ol>
+<li>
+<p>El trabajador estará obligado a realizar el trabajo convenido bajo la dirección del empresario o persona en quien este delegue.</p>
+</li>
+<li>
+<p>En el cumplimiento de la obligación de trabajar asumida en el contrato, el trabajador debe al empresario la diligencia y la colaboración en el trabajo que marquen las disposiciones legales, los convenios colectivos y las órdenes o instrucciones adoptadas por aquel en el ejercicio regular de sus facultades de dirección y, en su defecto, por los usos y costumbres. En cualquier caso, el trabajador y el empresario se someterán en sus prestaciones recíprocas a las exigencias de la buena fe.</p>
+</li>
+<li>
+<p>El empresario podrá adoptar las medidas que estime más oportunas de vigilancia y control para verificar el cumplimiento por el trabajador de sus obligaciones y deberes laborales, guardando en su adopción y aplicación la consideración debida a su dignidad y teniendo en cuenta, en su caso, la capacidad real de los trabajadores con discapacidad.</p>
+</li>
+<li>
+<p>El empresario podrá verificar el estado de salud del trabajador que sea alegado por este para justificar sus faltas de asistencia al trabajo, mediante reconocimiento a cargo de personal médico. La negativa del trabajador a dichos reconocimientos podrá determinar la suspensión de los derechos económicos que pudieran existir a cargo del empresario por dichas situaciones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-20-bis-et" tabindex="-1"><h5 class="art-titulo">Artículo 20 bis ET</h5>
+<p><strong>Derechos de los trabajadores a la intimidad en relación con el entorno digital y a la desconexión.</strong></p>
+<p>Los trabajadores tienen derecho a la intimidad en el uso de los dispositivos digitales puestos a su disposición por el empleador, a la desconexión digital y a la intimidad frente al uso de dispositivos de videovigilancia y geolocalización en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
+<blockquote>
+<p>Nota del BOE: Se añade por la disposición final 13 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-13</p>
+</blockquote>
+</div><h4 class="ley-grupo">TREBEP (art. 14)</h4>
+<div class="articulo" id="art-14-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 14 TREBEP</h5>
+<p><strong>Derechos individuales.</strong></p>
+<p>Los empleados públicos tienen los siguientes derechos de carácter individual en correspondencia con la naturaleza jurídica de su relación de servicio:</p>
+<p>a) A la inamovilidad en la condición de funcionario de carrera.</p>
+<p>b) Al desempeño efectivo de las funciones o tareas propias de su condición profesional y de acuerdo con la progresión alcanzada en su carrera profesional.</p>
+<p>c) A la progresión en la carrera profesional y promoción interna según principios constitucionales de igualdad, mérito y capacidad mediante la implantación de sistemas objetivos y transparentes de evaluación.</p>
+<p>d) A percibir las retribuciones y las indemnizaciones por razón del servicio.</p>
+<p>e) A participar en la consecución de los objetivos atribuidos a la unidad donde preste sus servicios y a ser informado por sus superiores de las tareas a desarrollar.</p>
+<p>f) A la defensa jurídica y protección de la Administración Pública en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos.</p>
+<p>g) A la formación continua y a la actualización permanente de sus conocimientos y capacidades profesionales, preferentemente en horario laboral.</p>
+<p>h) Al respeto de su intimidad, orientación e identidad sexual, expresión de género, características sexuales, propia imagen y dignidad en el trabajo, especialmente frente al acoso sexual y por razón de sexo, de orientación e identidad sexual, expresión de género o características sexuales, moral y laboral.</p>
+<p>i) A la no discriminación por razón de nacimiento, origen racial o étnico, género, sexo u orientación e identidad sexual, expresión de género, características sexuales, religión o convicciones, opinión, discapacidad, edad o cualquier otra condición o circunstancia personal o social.</p>
+<p>j) A la adopción de medidas que favorezcan la conciliación de la vida personal, familiar y laboral.</p>
+<p>j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
+<p>k) A la libertad de expresión dentro de los límites del ordenamiento jurídico.</p>
+<p>l) A recibir protección eficaz en materia de seguridad y salud en el trabajo.</p>
+<p>m) A las vacaciones, descansos, permisos y licencias.</p>
+<p>n) A la jubilación según los términos y condiciones establecidas en las normas aplicables.</p>
+<p>o) A las prestaciones de la Seguridad Social correspondientes al régimen que les sea de aplicación.</p>
+<p>p) A la libre asociación profesional.</p>
+<p>q) A los demás derechos reconocidos por el ordenamiento jurídico.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican las letras h) e i) por la disposición final 16.1 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade la letra j bis) por la disposición final 14 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-14</p>
+</blockquote>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-conexión-y-educación-arts-79-a-83">1. Conexión y educación (arts. 79 a 83)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: conexión y educación
 ? Según el art. 80, la oferta de los proveedores de servicios de Internet no puede discriminar por motivos…
 + técnicos o económicos
@@ -1262,7 +1666,7 @@ marcar: B4
 &gt; Art. 82: «Los usuarios tienen derecho a la seguridad de las comunicaciones que transmitan y reciban a través de Internet». Es un derecho del usuario, no una regla sobre los sistemas de la Administración o de los operadores.
 ~ Art. 82: objeto de la seguridad digital.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-menores-y-noticias-arts-84-a-86">2. Menores y noticias (arts. 84 a 86)</h3>
+<h4 class="n3" id="2-menores-y-noticias-arts-84-a-86">2. Menores y noticias (arts. 84 a 86)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: menores y noticias
 ? ¿A quién encarga el art. 84.1 procurar que los menores hagan un uso equilibrado y responsable de los dispositivos digitales?
 + A sus padres y madres, tutores, curadores o representantes
@@ -1304,7 +1708,7 @@ marcar: B4
 &gt; Arts. 85.2 y 86: el aviso aclaratorio va «en lugar visible junto con la información original» y el de actualización, «suficientemente visible junto a las noticias». La decisión judicial es un caso del art. 86, la LO 2/1984 es solo de la rectificación y el Fiscal no interviene.
 ~ Compara el final del art. 85.2 con el art. 86.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-en-el-trabajo-arts-87-a-91">3. En el trabajo (arts. 87 a 91)</h3>
+<h4 class="n3" id="3-en-el-trabajo-arts-87-a-91">3. En el trabajo (arts. 87 a 91)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: en el trabajo
 ? Una Administración permite usar el portátil oficial para asuntos personales en la pausa de la comida. Si quiere acceder a su contenido, ¿qué exige el art. 87.3?
 + Haber precisado los usos privados y las garantías de intimidad
@@ -1362,7 +1766,7 @@ marcar: B4
 &gt; Art. 91: los convenios «podrán establecer garantías adicionales de los derechos y libertades relacionados con el tratamiento de los datos personales de los trabajadores y la salvaguarda de derechos digitales en el ámbito laboral». Suman, no restan, y no se limitan a la desconexión.
 ~ Art. 91.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-datos-de-menores-olvido-y-portabilidad-arts-92-a-95">4. Datos de menores, olvido y portabilidad (arts. 92 a 95)</h3>
+<h4 class="n3" id="4-datos-de-menores-olvido-y-portabilidad-arts-92-a-95">4. Datos de menores, olvido y portabilidad (arts. 92 a 95)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: datos en la red
 ? ¿A quién obliga el art. 92 a proteger los datos de los menores cuando los publica en Internet?
 + A los centros educativos y a cualquiera que organice actividades con menores
@@ -1412,7 +1816,7 @@ marcar: B4
 &gt; Art. 95: los prestadores transmiten los contenidos directamente a otro designado por el usuario «siempre que sea técnicamente posible». El artículo no pone plazo ni exige convenios o autorizaciones.
 ~ Art. 95: transmisión directa entre prestadores.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-testamento-digital-y-políticas-arts-96-y-97">5. Testamento digital y políticas (arts. 96 y 97)</h3>
+<h4 class="n3" id="5-testamento-digital-y-políticas-arts-96-y-97">5. Testamento digital y políticas (arts. 96 y 97)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: testamento digital y políticas
 ? ¿Con qué fin puede pedir el albacea testamentario el acceso a los contenidos del fallecido?
 + Para dar cumplimiento a las instrucciones que recibió
@@ -1447,7 +1851,7 @@ marcar: B4
 ~ Art. 97.1, al principio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué dice el art. 79 y a quién pide que colabore?</li>
@@ -1474,7 +1878,7 @@ marcar: B4
 <li>El Plan de Acceso a Internet (Gobierno con las comunidades autónomas), el Plan de Actuación para menores y el informe anual ante la comisión correspondiente del Congreso.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo. Las fechas valen como «7 de diciembre de 2018» o como «7/12/2018».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Cuántos artículos tiene el Título X de la LOPDGDD?
@@ -1560,7 +1964,7 @@ marcar: B4
 &gt; Art. 90: la cuarta parada del recorrido por el trabajo.
 ~ Está en la zona del trabajo, arts. 87 a 91.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Indique según el título X de la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, ¿cuál de los siguientes NO es un derecho digital? (TAI 2020-22, libre)
@@ -1596,33 +2000,7 @@ marcar: B4
 ~ Compara cada opción con los arts. 81.5, 87.2, 88.1 y 93.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes en qué artículo está un derecho</th>
-<td>Usa el mapa: 79 puerta, 80–83 conexión, 84–86 menores y noticias, 87–91 trabajo, 92–95 datos en la red, 96 fallecidos, 97 Gobierno</td>
-</tr>
-<tr><th scope="row">Confundes rectificar, actualizar y olvidar</th>
-<td>Pregúntate si el problema es lo que dice la noticia (85), lo que pasó después (86) o cómo te encuentran al buscar tu nombre (93)</td>
-</tr>
-<tr><th scope="row">Mezclas los verbos de los representantes</th>
-<td>Dispositivos: participan (87). Desconexión: negocian o acuerdan (88.2) y se les oye para la política (88.3)</td>
-</tr>
-<tr><th scope="row">Dudas entre olvido en buscadores y en redes</th>
-<td>Buscador: quita enlaces por tu nombre. Red: suprime datos, y mira quién los subió y cuándo (94)</td>
-</tr>
-<tr><th scope="row">No sabes quién decide en el testamento digital</th>
-<td>Primero, qué dejó dicho el fallecido. Después, la lista del art. 96.1 y, si era menor o tenía discapacidad, los que se suman</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 27
 examen: si
@@ -1786,7 +2164,7 @@ examen: si
 &gt; Art. 92: garantizarán el interés superior del menor y sus derechos fundamentales, «especialmente el derecho a la protección de datos personales». Las demás opciones no están en el artículo.
 ~ Art. 92: el derecho que cita expresamente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1794,347 +2172,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lopdgdd"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: el Título X entero de la LOPDGDD («Garantía de los derechos digitales», arts. 79 a 97), los arts. 3, 7 y 22 a los que remite, las disposiciones finales que se citan, los arts. 20 y 20 bis del Estatuto de los Trabajadores y el art. 14 del TREBEP. Bajo cada artículo va su título y, si la tiene, la nota del BOE sobre sus reformas.</p>
-<details class="ley-todo"><summary>Ver los 25 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">LOPDGDD, Título X: la puerta, la conexión, menores y noticias (arts. 79 a 86)</h3>
-<div class="articulo" id="art-79-lopdgdd" tabindex="-1"><h4>Artículo 79 LOPDGDD</h4>
-<p><strong>Los derechos en la Era digital.</strong></p>
-<p>Los derechos y libertades consagrados en la Constitución y en los Tratados y Convenios Internacionales en que España sea parte son plenamente aplicables en Internet. Los prestadores de servicios de la sociedad de la información y los proveedores de servicios de Internet contribuirán a garantizar su aplicación.</p>
-</div><div class="articulo" id="art-80-lopdgdd" tabindex="-1"><h4>Artículo 80 LOPDGDD</h4>
-<p><strong>Derecho a la neutralidad de Internet.</strong></p>
-<p>Los usuarios tienen derecho a la neutralidad de Internet. Los proveedores de servicios de Internet proporcionarán una oferta transparente de servicios sin discriminación por motivos técnicos o económicos.</p>
-</div><div class="articulo" id="art-81-lopdgdd" tabindex="-1"><h4>Artículo 81 LOPDGDD</h4>
-<p><strong>Derecho de acceso universal a Internet.</strong></p>
-<ol>
-<li>
-<p>Todos tienen derecho a acceder a Internet independientemente de su condición personal, social, económica o geográfica.</p>
-</li>
-<li>
-<p>Se garantizará un acceso universal, asequible, de calidad y no discriminatorio para toda la población.</p>
-</li>
-<li>
-<p>El acceso a Internet de hombres y mujeres procurará la superación de la brecha de género tanto en el ámbito personal como laboral.</p>
-</li>
-<li>
-<p>El acceso a Internet procurará la superación de la brecha generacional mediante acciones dirigidas a la formación y el acceso a las personas mayores.</p>
-</li>
-<li>
-<p>La garantía efectiva del derecho de acceso a Internet atenderá la realidad específica de los entornos rurales.</p>
-</li>
-<li>
-<p>El acceso a Internet deberá garantizar condiciones de igualdad para las personas que cuenten con necesidades especiales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-82-lopdgdd" tabindex="-1"><h4>Artículo 82 LOPDGDD</h4>
-<p><strong>Derecho a la seguridad digital.</strong></p>
-<p>Los usuarios tienen derecho a la seguridad de las comunicaciones que transmitan y reciban a través de Internet. Los proveedores de servicios de Internet informarán a los usuarios de sus derechos.</p>
-</div><div class="articulo" id="art-83-lopdgdd" tabindex="-1"><h4>Artículo 83 LOPDGDD</h4>
-<p><strong>Derecho a la educación digital.</strong></p>
-<ol>
-<li>El sistema educativo garantizará la plena inserción del alumnado en la sociedad digital y el aprendizaje de un consumo responsable y un uso crítico y seguro de los medios digitales y respetuoso con la dignidad humana, la justicia social y la sostenibilidad medioambiental, los valores constitucionales, los derechos fundamentales y, particularmente con el respeto y la garantía de la intimidad personal y familiar y la protección de datos personales. Las actuaciones realizadas en este ámbito tendrán carácter inclusivo, en particular en lo que respecta al alumnado con necesidades educativas especiales.</li>
-</ol>
-<p>Las Administraciones educativas deberán incluir en el desarrollo del currículo la competencia digital a la que se refiere el apartado anterior, así como los elementos relacionados con las situaciones de riesgo derivadas de la inadecuada utilización de las TIC, con especial atención a las situaciones de violencia en la red.</p>
-<ol start="2">
-<li>
-<p>El profesorado recibirá las competencias digitales y la formación necesaria para la enseñanza y transmisión de los valores y derechos referidos en el apartado anterior.</p>
-</li>
-<li>
-<p>Los planes de estudio de los títulos universitarios, en especial, aquellos que habiliten para el desempeño profesional en la formación del alumnado, garantizarán la formación en el uso y seguridad de los medios digitales y en la garantía de los derechos fundamentales en Internet.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas incorporarán a los temarios de las pruebas de acceso a los cuerpos superiores y a aquéllos en que habitualmente se desempeñen funciones que impliquen el acceso a datos personales materias relacionadas con la garantía de los derechos digitales y en particular el de protección de datos.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 4 de la Ley Orgánica 3/2020, de 29 de diciembre. Ref. BOE-A-2020-17264</p>
-</blockquote>
-</div><div class="articulo" id="art-84-lopdgdd" tabindex="-1"><h4>Artículo 84 LOPDGDD</h4>
-<p><strong>Protección de los menores en Internet.</strong></p>
-<ol>
-<li>
-<p>Los padres, madres, tutores, curadores o representantes legales procurarán que los menores de edad hagan un uso equilibrado y responsable de los dispositivos digitales y de los servicios de la sociedad de la información a fin de garantizar el adecuado desarrollo de su personalidad y preservar su dignidad y sus derechos fundamentales.</p>
-</li>
-<li>
-<p>La utilización o difusión de imágenes o información personal de menores en las redes sociales y servicios de la sociedad de la información equivalentes que puedan implicar una intromisión ilegítima en sus derechos fundamentales determinará la intervención del Ministerio Fiscal, que instará las medidas cautelares y de protección previstas en la Ley Orgánica 1/1996, de 15 de enero, de Protección Jurídica del Menor.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-85-lopdgdd" tabindex="-1"><h4>Artículo 85 LOPDGDD</h4>
-<p><strong>Derecho de rectificación en Internet.</strong></p>
-<ol>
-<li>
-<p>Todos tienen derecho a la libertad de expresión en Internet.</p>
-</li>
-<li>
-<p>Los responsables de redes sociales y servicios equivalentes adoptarán protocolos adecuados para posibilitar el ejercicio del derecho de rectificación ante los usuarios que difundan contenidos que atenten contra el derecho al honor, la intimidad personal y familiar en Internet y el derecho a comunicar o recibir libremente información veraz, atendiendo a los requisitos y procedimientos previstos en la Ley Orgánica 2/1984, de 26 de marzo, reguladora del derecho de rectificación.</p>
-</li>
-</ol>
-<p>Cuando los medios de comunicación digitales deban atender la solicitud de rectificación formulada contra ellos deberán proceder a la publicación en sus archivos digitales de un aviso aclaratorio que ponga de manifiesto que la noticia original no refleja la situación actual del individuo. Dicho aviso deberá aparecer en lugar visible junto con la información original.</p>
-</div><div class="articulo" id="art-86-lopdgdd" tabindex="-1"><h4>Artículo 86 LOPDGDD</h4>
-<p><strong>Derecho a la actualización de informaciones en medios de comunicación digitales.</strong></p>
-<p>Toda persona tiene derecho a solicitar motivadamente de los medios de comunicación digitales la inclusión de un aviso de actualización suficientemente visible junto a las noticias que le conciernan cuando la información contenida en la noticia original no refleje su situación actual como consecuencia de circunstancias que hubieran tenido lugar después de la publicación, causándole un perjuicio.</p>
-<p>En particular, procederá la inclusión de dicho aviso cuando las informaciones originales se refieran a actuaciones policiales o judiciales que se hayan visto afectadas en beneficio del interesado como consecuencia de decisiones judiciales posteriores. En este caso, el aviso hará referencia a la decisión posterior.</p>
-</div><h3 class="ley-grupo">LOPDGDD, Título X: derechos digitales en el trabajo (arts. 87 a 91)</h3>
-<div class="articulo" id="art-87-lopdgdd" tabindex="-1"><h4>Artículo 87 LOPDGDD</h4>
-<p><strong>Derecho a la intimidad y uso de dispositivos digitales en el ámbito laboral.</strong></p>
-<ol>
-<li>
-<p>Los trabajadores y los empleados públicos tendrán derecho a la protección de su intimidad en el uso de los dispositivos digitales puestos a su disposición por su empleador.</p>
-</li>
-<li>
-<p>El empleador podrá acceder a los contenidos derivados del uso de medios digitales facilitados a los trabajadores a los solos efectos de controlar el cumplimiento de las obligaciones laborales o estatutarias y de garantizar la integridad de dichos dispositivos.</p>
-</li>
-<li>
-<p>Los empleadores deberán establecer criterios de utilización de los dispositivos digitales respetando en todo caso los estándares mínimos de protección de su intimidad de acuerdo con los usos sociales y los derechos reconocidos constitucional y legalmente. En su elaboración deberán participar los representantes de los trabajadores.</p>
-</li>
-</ol>
-<p>El acceso por el empleador al contenido de dispositivos digitales respecto de los que haya admitido su uso con fines privados requerirá que se especifiquen de modo preciso los usos autorizados y se establezcan garantías para preservar la intimidad de los trabajadores, tales como, en su caso, la determinación de los períodos en que los dispositivos podrán utilizarse para fines privados.</p>
-<p>Los trabajadores deberán ser informados de los criterios de utilización a los que se refiere este apartado.</p>
-</div><div class="articulo" id="art-88-lopdgdd" tabindex="-1"><h4>Artículo 88 LOPDGDD</h4>
-<p><strong>Derecho a la desconexión digital en el ámbito laboral.</strong></p>
-<ol>
-<li>
-<p>Los trabajadores y los empleados públicos tendrán derecho a la desconexión digital a fin de garantizar, fuera del tiempo de trabajo legal o convencionalmente establecido, el respeto de su tiempo de descanso, permisos y vacaciones, así como de su intimidad personal y familiar.</p>
-</li>
-<li>
-<p>Las modalidades de ejercicio de este derecho atenderán a la naturaleza y objeto de la relación laboral, potenciarán el derecho a la conciliación de la actividad laboral y la vida personal y familiar y se sujetarán a lo establecido en la negociación colectiva o, en su defecto, a lo acordado entre la empresa y los representantes de los trabajadores.</p>
-</li>
-<li>
-<p>El empleador, previa audiencia de los representantes de los trabajadores, elaborará una política interna dirigida a trabajadores, incluidos los que ocupen puestos directivos, en la que definirán las modalidades de ejercicio del derecho a la desconexión y las acciones de formación y de sensibilización del personal sobre un uso razonable de las herramientas tecnológicas que evite el riesgo de fatiga informática. En particular, se preservará el derecho a la desconexión digital en los supuestos de realización total o parcial del trabajo a distancia así como en el domicilio del empleado vinculado al uso con fines laborales de herramientas tecnológicas.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-89-lopdgdd" tabindex="-1"><h4>Artículo 89 LOPDGDD</h4>
-<p><strong>Derecho a la intimidad frente al uso de dispositivos de videovigilancia y de grabación de sonidos en el lugar de trabajo.</strong></p>
-<ol>
-<li>Los empleadores podrán tratar las imágenes obtenidas a través de sistemas de cámaras o videocámaras para el ejercicio de las funciones de control de los trabajadores o los empleados públicos previstas, respectivamente, en el artículo 20.3 del Estatuto de los Trabajadores y en la legislación de función pública, siempre que estas funciones se ejerzan dentro de su marco legal y con los límites inherentes al mismo. Los empleadores habrán de informar con carácter previo, y de forma expresa, clara y concisa, a los trabajadores o los empleados públicos y, en su caso, a sus representantes, acerca de esta medida.</li>
-</ol>
-<p>En el supuesto de que se haya captado la comisión flagrante de un acto ilícito por los trabajadores o los empleados públicos se entenderá cumplido el deber de informar cuando existiese al menos el dispositivo al que se refiere el artículo 22.4 de esta ley orgánica.</p>
-<ol start="2">
-<li>
-<p>En ningún caso se admitirá la instalación de sistemas de grabación de sonidos ni de videovigilancia en lugares destinados al descanso o esparcimiento de los trabajadores o los empleados públicos, tales como vestuarios, aseos, comedores y análogos.</p>
-</li>
-<li>
-<p>La utilización de sistemas similares a los referidos en los apartados anteriores para la grabación de sonidos en el lugar de trabajo se admitirá únicamente cuando resulten relevantes los riesgos para la seguridad de las instalaciones, bienes y personas derivados de la actividad que se desarrolle en el centro de trabajo y siempre respetando el principio de proporcionalidad, el de intervención mínima y las garantías previstas en los apartados anteriores. La supresión de los sonidos conservados por estos sistemas de grabación se realizará atendiendo a lo dispuesto en el apartado 3 del artículo 22 de esta ley.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-90-lopdgdd" tabindex="-1"><h4>Artículo 90 LOPDGDD</h4>
-<p><strong>Derecho a la intimidad ante la utilización de sistemas de geolocalización en el ámbito laboral.</strong></p>
-<ol>
-<li>
-<p>Los empleadores podrán tratar los datos obtenidos a través de sistemas de geolocalización para el ejercicio de las funciones de control de los trabajadores o los empleados públicos previstas, respectivamente, en el artículo 20.3 del Estatuto de los Trabajadores y en la legislación de función pública, siempre que estas funciones se ejerzan dentro de su marco legal y con los límites inherentes al mismo.</p>
-</li>
-<li>
-<p>Con carácter previo, los empleadores habrán de informar de forma expresa, clara e inequívoca a los trabajadores o los empleados públicos y, en su caso, a sus representantes, acerca de la existencia y características de estos dispositivos. Igualmente deberán informarles acerca del posible ejercicio de los derechos de acceso, rectificación, limitación del tratamiento y supresión.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-91-lopdgdd" tabindex="-1"><h4>Artículo 91 LOPDGDD</h4>
-<p><strong>Derechos digitales en la negociación colectiva.</strong></p>
-<p>Los convenios colectivos podrán establecer garantías adicionales de los derechos y libertades relacionados con el tratamiento de los datos personales de los trabajadores y la salvaguarda de derechos digitales en el ámbito laboral.</p>
-</div><h3 class="ley-grupo">LOPDGDD, Título X: datos en Internet, testamento digital y políticas (arts. 92 a 97)</h3>
-<div class="articulo" id="art-92-lopdgdd" tabindex="-1"><h4>Artículo 92 LOPDGDD</h4>
-<p><strong>Protección de datos de los menores en Internet.</strong></p>
-<p>Los centros educativos y cualesquiera personas físicas o jurídicas que desarrollen actividades en las que participen menores de edad garantizarán la protección del interés superior del menor y sus derechos fundamentales, especialmente el derecho a la protección de datos personales, en la publicación o difusión de sus datos personales a través de servicios de la sociedad de la información.</p>
-<p>Cuando dicha publicación o difusión fuera a tener lugar a través de servicios de redes sociales o servicios equivalentes deberán contar con el consentimiento del menor o sus representantes legales, conforme a lo prescrito en el artículo 7 de esta ley orgánica.</p>
-</div><div class="articulo" id="art-93-lopdgdd" tabindex="-1"><h4>Artículo 93 LOPDGDD</h4>
-<p><strong>Derecho al olvido en búsquedas de Internet.</strong></p>
-<ol>
-<li>Toda persona tiene derecho a que los motores de búsqueda en Internet eliminen de las listas de resultados que se obtuvieran tras una búsqueda efectuada a partir de su nombre los enlaces publicados que contuvieran información relativa a esa persona cuando fuesen inadecuados, inexactos, no pertinentes, no actualizados o excesivos o hubieren devenido como tales por el transcurso del tiempo, teniendo en cuenta los fines para los que se recogieron o trataron, el tiempo transcurrido y la naturaleza e interés público de la información.</li>
-</ol>
-<p>Del mismo modo deberá procederse cuando las circunstancias personales que en su caso invocase el afectado evidenciasen la prevalencia de sus derechos sobre el mantenimiento de los enlaces por el servicio de búsqueda en Internet.</p>
-<p>Este derecho subsistirá aun cuando fuera lícita la conservación de la información publicada en el sitio web al que se dirigiera el enlace y no se procediese por la misma a su borrado previo o simultáneo.</p>
-<ol start="2">
-<li>El ejercicio del derecho al que se refiere este artículo no impedirá el acceso a la información publicada en el sitio web a través de la utilización de otros criterios de búsqueda distintos del nombre de quien ejerciera el derecho.</li>
-</ol>
-</div><div class="articulo" id="art-94-lopdgdd" tabindex="-1"><h4>Artículo 94 LOPDGDD</h4>
-<p><strong>Derecho al olvido en servicios de redes sociales y servicios equivalentes.</strong></p>
-<ol>
-<li>
-<p>Toda persona tiene derecho a que sean suprimidos, a su simple solicitud, los datos personales que hubiese facilitado para su publicación por servicios de redes sociales y servicios de la sociedad de la información equivalentes.</p>
-</li>
-<li>
-<p>Toda persona tiene derecho a que sean suprimidos los datos personales que le conciernan y que hubiesen sido facilitados por terceros para su publicación por los servicios de redes sociales y servicios de la sociedad de la información equivalentes cuando fuesen inadecuados, inexactos, no pertinentes, no actualizados o excesivos o hubieren devenido como tales por el transcurso del tiempo, teniendo en cuenta los fines para los que se recogieron o trataron, el tiempo transcurrido y la naturaleza e interés público de la información.</p>
-</li>
-</ol>
-<p>Del mismo modo deberá procederse a la supresión de dichos datos cuando las circunstancias personales que en su caso invocase el afectado evidenciasen la prevalencia de sus derechos sobre el mantenimiento de los datos por el servicio.</p>
-<p>Se exceptúan de lo dispuesto en este apartado los datos que hubiesen sido facilitados por personas físicas en el ejercicio de actividades personales o domésticas.</p>
-<ol start="3">
-<li>En caso de que el derecho se ejercitase por un afectado respecto de datos que hubiesen sido facilitados al servicio, por él o por terceros, durante su minoría de edad, el prestador deberá proceder sin dilación a su supresión por su simple solicitud, sin necesidad de que concurran las circunstancias mencionadas en el apartado 2.</li>
-</ol>
-</div><div class="articulo" id="art-95-lopdgdd" tabindex="-1"><h4>Artículo 95 LOPDGDD</h4>
-<p><strong>Derecho de portabilidad en servicios de redes sociales y servicios equivalentes.</strong></p>
-<p>Los usuarios de servicios de redes sociales y servicios de la sociedad de la información equivalentes tendrán derecho a recibir y transmitir los contenidos que hubieran facilitado a los prestadores de dichos servicios, así como a que los prestadores los transmitan directamente a otro prestador designado por el usuario, siempre que sea técnicamente posible.</p>
-<p>Los prestadores podrán conservar, sin difundirla a través de Internet, copia de los contenidos cuando dicha conservación sea necesaria para el cumplimiento de una obligación legal.</p>
-</div><div class="articulo" id="art-96-lopdgdd" tabindex="-1"><h4>Artículo 96 LOPDGDD</h4>
-<p><strong>Derecho al testamento digital.</strong></p>
-<ol>
-<li>El acceso a contenidos gestionados por prestadores de servicios de la sociedad de la información sobre personas fallecidas se regirá por las siguientes reglas:</li>
-</ol>
-<p>a) Las personas vinculadas al fallecido por razones familiares o de hecho, así como sus herederos podrán dirigirse a los prestadores de servicios de la sociedad de la información al objeto de acceder a dichos contenidos e impartirles las instrucciones que estimen oportunas sobre su utilización, destino o supresión.</p>
-<p>Como excepción, las personas mencionadas no podrán acceder a los contenidos del causante, ni solicitar su modificación o eliminación, cuando la persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley. Dicha prohibición no afectará al derecho de los herederos a acceder a los contenidos que pudiesen formar parte del caudal relicto.</p>
-<p>b) El albacea testamentario así como aquella persona o institución a la que el fallecido hubiese designado expresamente para ello también podrá solicitar, con arreglo a las instrucciones recibidas, el acceso a los contenidos con vistas a dar cumplimiento a tales instrucciones.</p>
-<p>c) En caso de personas fallecidas menores de edad, estas facultades podrán ejercerse también por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.</p>
-<p>d) En caso de fallecimiento de personas con discapacidad, estas facultades podrán ejercerse también, además de por quienes señala la letra anterior, por quienes hubiesen sido designados para el ejercicio de funciones de apoyo si tales facultades se entendieran comprendidas en las medidas de apoyo prestadas por el designado.</p>
-<ol start="2">
-<li>Las personas legitimadas en el apartado anterior podrán decidir acerca del mantenimiento o eliminación de los perfiles personales de personas fallecidas en redes sociales o servicios equivalentes, a menos que el fallecido hubiera decidido acerca de esta circunstancia, en cuyo caso se estará a sus instrucciones.</li>
-</ol>
-<p>El responsable del servicio al que se le comunique, con arreglo al párrafo anterior, la solicitud de eliminación del perfil, deberá proceder sin dilación a la misma.</p>
-<ol start="3">
-<li>
-<p>Mediante real decreto se establecerán los requisitos y condiciones para acreditar la validez y vigencia de los mandatos e instrucciones y, en su caso, el registro de los mismos, que podrá coincidir con el previsto en el artículo 3 de esta ley orgánica.</p>
-</li>
-<li>
-<p>Lo establecido en este artículo en relación con las personas fallecidas en las comunidades autónomas con derecho civil, foral o especial, propio se regirá por lo establecido por estas dentro de su ámbito de aplicación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-97-lopdgdd" tabindex="-1"><h4>Artículo 97 LOPDGDD</h4>
-<p><strong>Políticas de impulso de los derechos digitales.</strong></p>
-<ol>
-<li>El Gobierno, en colaboración con las comunidades autónomas, elaborará un Plan de Acceso a Internet con los siguientes objetivos:</li>
-</ol>
-<p>a) superar las brechas digitales y garantizar el acceso a Internet de colectivos vulnerables o con necesidades especiales y de entornos familiares y sociales económicamente desfavorecidos mediante, entre otras medidas, un bono social de acceso a Internet;</p>
-<p>b) impulsar la existencia de espacios de conexión de acceso público; y</p>
-<p>c) fomentar medidas educativas que promuevan la formación en competencias y habilidades digitales básicas a personas y colectivos en riesgo de exclusión digital y la capacidad de todas las personas para realizar un uso autónomo y responsable de Internet y de las tecnologías digitales.</p>
-<ol start="2">
-<li>
-<p>Asimismo se aprobará un Plan de Actuación dirigido a promover las acciones de formación, difusión y concienciación necesarias para lograr que los menores de edad hagan un uso equilibrado y responsable de los dispositivos digitales y de las redes sociales y de los servicios de la sociedad de la información equivalentes de Internet con la finalidad de garantizar su adecuado desarrollo de la personalidad y de preservar su dignidad y derechos fundamentales.</p>
-</li>
-<li>
-<p>El Gobierno presentará un informe anual ante la comisión parlamentaria correspondiente del Congreso de los Diputados en el que se dará cuenta de la evolución de los derechos, garantías y mandatos contemplados en el presente Título y de las medidas necesarias para promover su impulso y efectividad.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">LOPDGDD: artículos de fuera del Título X a los que remite (arts. 3, 7 y 22)</h3>
-<div class="articulo" id="art-3-lopdgdd" tabindex="-1"><h4>Artículo 3 LOPDGDD</h4>
-<p><strong>Datos de las personas fallecidas.</strong></p>
-<ol>
-<li>Las personas vinculadas al fallecido por razones familiares o de hecho así como sus herederos podrán dirigirse al responsable o encargado del tratamiento al objeto de solicitar el acceso a los datos personales de aquella y, en su caso, su rectificación o supresión.</li>
-</ol>
-<p>Como excepción, las personas a las que se refiere el párrafo anterior no podrán acceder a los datos del causante, ni solicitar su rectificación o supresión, cuando la persona fallecida lo hubiese prohibido expresamente o así lo establezca una ley. Dicha prohibición no afectará al derecho de los herederos a acceder a los datos de carácter patrimonial del causante.</p>
-<ol start="2">
-<li>Las personas o instituciones a las que el fallecido hubiese designado expresamente para ello podrán también solicitar, con arreglo a las instrucciones recibidas, el acceso a los datos personales de este y, en su caso su rectificación o supresión.</li>
-</ol>
-<p>Mediante real decreto se establecerán los requisitos y condiciones para acreditar la validez y vigencia de estos mandatos e instrucciones y, en su caso, el registro de los mismos.</p>
-<ol start="3">
-<li>En caso de fallecimiento de menores, estas facultades podrán ejercerse también por sus representantes legales o, en el marco de sus competencias, por el Ministerio Fiscal, que podrá actuar de oficio o a instancia de cualquier persona física o jurídica interesada.</li>
-</ol>
-<p>En caso de fallecimiento de personas con discapacidad, estas facultades también podrán ejercerse, además de por quienes señala el párrafo anterior, por quienes hubiesen sido designados para el ejercicio de funciones de apoyo, si tales facultades se entendieran comprendidas en las medidas de apoyo prestadas por el designado.</p>
-</div><div class="articulo" id="art-7-lopdgdd" tabindex="-1"><h4>Artículo 7 LOPDGDD</h4>
-<p><strong>Consentimiento de los menores de edad.</strong></p>
-<ol>
-<li>El tratamiento de los datos personales de un menor de edad únicamente podrá fundarse en su consentimiento cuando sea mayor de catorce años.</li>
-</ol>
-<p>Se exceptúan los supuestos en que la ley exija la asistencia de los titulares de la patria potestad o tutela para la celebración del acto o negocio jurídico en cuyo contexto se recaba el consentimiento para el tratamiento.</p>
-<ol start="2">
-<li>El tratamiento de los datos de los menores de catorce años, fundado en el consentimiento, solo será lícito si consta el del titular de la patria potestad o tutela, con el alcance que determinen los titulares de la patria potestad o tutela.</li>
-</ol>
-</div><div class="articulo" id="art-22-lopdgdd" tabindex="-1"><h4>Artículo 22 LOPDGDD</h4>
-<p><strong>Tratamientos con fines de videovigilancia.</strong></p>
-<ol>
-<li>
-<p>Las personas físicas o jurídicas, públicas o privadas, podrán llevar a cabo el tratamiento de imágenes a través de sistemas de cámaras o videocámaras con la finalidad de preservar la seguridad de las personas y bienes, así como de sus instalaciones.</p>
-</li>
-<li>
-<p>Solo podrán captarse imágenes de la vía pública en la medida en que resulte imprescindible para la finalidad mencionada en el apartado anterior.</p>
-</li>
-</ol>
-<p>No obstante, será posible la captación de la vía pública en una extensión superior cuando fuese necesario para garantizar la seguridad de bienes o instalaciones estratégicos o de infraestructuras vinculadas al transporte, sin que en ningún caso pueda suponer la captación de imágenes del interior de un domicilio privado.</p>
-<ol start="3">
-<li>Los datos serán suprimidos en el plazo máximo de un mes desde su captación, salvo cuando hubieran de ser conservados para acreditar la comisión de actos que atenten contra la integridad de personas, bienes o instalaciones. En tal caso, las imágenes deberán ser puestas a disposición de la autoridad competente en un plazo máximo de setenta y dos horas desde que se tuviera conocimiento de la existencia de la grabación.</li>
-</ol>
-<p>No será de aplicación a estos tratamientos la obligación de bloqueo prevista en el artículo 32 de esta ley orgánica.</p>
-<ol start="4">
-<li>El deber de información previsto en el artículo 12 del Reglamento (UE) 2016/679 se entenderá cumplido mediante la colocación de un dispositivo informativo en lugar suficientemente visible identificando, al menos, la existencia del tratamiento, la identidad del responsable y la posibilidad de ejercitar los derechos previstos en los artículos 15 a 22 del Reglamento (UE) 2016/679. También podrá incluirse en el dispositivo informativo un código de conexión o dirección de internet a esta información.</li>
-</ol>
-<p>En todo caso, el responsable del tratamiento deberá mantener a disposición de los afectados la información a la que se refiere el citado reglamento.</p>
-<ol start="5">
-<li>Al amparo del artículo 2.2.c) del Reglamento (UE) 2016/679, se considera excluido de su ámbito de aplicación el tratamiento por una persona física de imágenes que solamente capten el interior de su propio domicilio.</li>
-</ol>
-<p>Esta exclusión no abarca el tratamiento realizado por una entidad de seguridad privada que hubiera sido contratada para la vigilancia de un domicilio y tuviese acceso a las imágenes.</p>
-<ol start="6">
-<li>
-<p>El tratamiento de los datos personales procedentes de las imágenes y sonidos obtenidos mediante la utilización de cámaras y videocámaras por las Fuerzas y Cuerpos de Seguridad y por los órganos competentes para la vigilancia y control en los centros penitenciarios y para el control, regulación, vigilancia y disciplina del tráfico, se regirá por la legislación de transposición de la Directiva (UE) 2016/680, cuando el tratamiento tenga fines de prevención, investigación, detección o enjuiciamiento de infracciones penales o de ejecución de sanciones penales, incluidas la protección y la prevención frente a las amenazas contra la seguridad pública. Fuera de estos supuestos, dicho tratamiento se regirá por su legislación específica y supletoriamente por el Reglamento (UE) 2016/679 y la presente ley orgánica.</p>
-</li>
-<li>
-<p>Lo regulado en el presente artículo se entiende sin perjuicio de lo previsto en la Ley 5/2014, de 4 de abril, de Seguridad Privada y sus disposiciones de desarrollo.</p>
-</li>
-<li>
-<p>El tratamiento por el empleador de datos obtenidos a través de sistemas de cámaras o videocámaras se somete a lo dispuesto en el artículo 89 de esta ley orgánica.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">LOPDGDD: disposiciones finales citadas</h3>
-<div class="articulo" id="disposicion-final-primera-lopdgdd" tabindex="-1"><h4>Disposición final primera LOPDGDD</h4>
-<p><strong>Naturaleza de la presente ley.</strong></p>
-<p>La presente ley tiene el carácter de ley orgánica.</p>
-<p>No obstante, tienen carácter de ley ordinaria:</p>
-<p>– El Título IV,</p>
-<p>– el Título VII, salvo los artículos 52 y 53, que tienen carácter orgánico,</p>
-<p>– el Título VIII,</p>
-<p>– el Título IX,</p>
-<p>– los artículos 79, 80, 81, 82, 88, 95, 96 y 97 del Título X,</p>
-<p>– las disposiciones adicionales, salvo la disposición adicional segunda y la disposición adicional decimoséptima, que tienen carácter orgánico,</p>
-<p>– las disposiciones transitorias,</p>
-<p>– y las disposiciones finales, salvo las disposiciones finales primera, segunda, tercera, cuarta, octava, décima y decimosexta, que tienen carácter orgánico.</p>
-</div><div class="articulo" id="disposicion-final-decimotercera-lopdgdd" tabindex="-1"><h4>Disposición final decimotercera LOPDGDD</h4>
-<p><strong>Modificación del texto refundido de la Ley del Estatuto de los Trabajadores.</strong></p>
-<p>Se añade un nuevo artículo 20 bis al texto refundido de la Ley del Estatuto de los Trabajadores, aprobado por Real Decreto Legislativo 2/2015, de 23 de octubre, con el siguiente contenido:</p>
-<p>«Artículo 20 bis. Derechos de los trabajadores a la intimidad en relación con el entorno digital y a la desconexión.</p>
-<p>Los trabajadores tienen derecho a la intimidad en el uso de los dispositivos digitales puestos a su disposición por el empleador, a la desconexión digital y a la intimidad frente al uso de dispositivos de videovigilancia y geolocalización en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.»</p>
-</div><div class="articulo" id="disposicion-final-decimocuarta-lopdgdd" tabindex="-1"><h4>Disposición final decimocuarta LOPDGDD</h4>
-<p><strong>Modificación del texto refundido de la Ley del Estatuto Básico del Empleado Público.</strong></p>
-<p>Se añade una nueva letra j bis) en el artículo 14 del texto refundido de la Ley del Estatuto Básico del Empleado Público, aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre, que quedará redactada como sigue:</p>
-<p>«j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.»</p>
-</div><div class="articulo" id="disposicion-final-decimosexta-lopdgdd" tabindex="-1"><h4>Disposición final decimosexta LOPDGDD</h4>
-<p><strong>Entrada en vigor.</strong></p>
-<p>La presente ley orgánica entrará en vigor el día siguiente al de su publicación en el Boletín Oficial del Estado.</p>
-</div><h3 class="ley-grupo">Estatuto de los Trabajadores (arts. 20 y 20 bis)</h3>
-<div class="articulo" id="art-20-et" tabindex="-1"><h4>Artículo 20 ET</h4>
-<p><strong>Dirección y control de la actividad laboral.</strong></p>
-<ol>
-<li>
-<p>El trabajador estará obligado a realizar el trabajo convenido bajo la dirección del empresario o persona en quien este delegue.</p>
-</li>
-<li>
-<p>En el cumplimiento de la obligación de trabajar asumida en el contrato, el trabajador debe al empresario la diligencia y la colaboración en el trabajo que marquen las disposiciones legales, los convenios colectivos y las órdenes o instrucciones adoptadas por aquel en el ejercicio regular de sus facultades de dirección y, en su defecto, por los usos y costumbres. En cualquier caso, el trabajador y el empresario se someterán en sus prestaciones recíprocas a las exigencias de la buena fe.</p>
-</li>
-<li>
-<p>El empresario podrá adoptar las medidas que estime más oportunas de vigilancia y control para verificar el cumplimiento por el trabajador de sus obligaciones y deberes laborales, guardando en su adopción y aplicación la consideración debida a su dignidad y teniendo en cuenta, en su caso, la capacidad real de los trabajadores con discapacidad.</p>
-</li>
-<li>
-<p>El empresario podrá verificar el estado de salud del trabajador que sea alegado por este para justificar sus faltas de asistencia al trabajo, mediante reconocimiento a cargo de personal médico. La negativa del trabajador a dichos reconocimientos podrá determinar la suspensión de los derechos económicos que pudieran existir a cargo del empresario por dichas situaciones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-20-bis-et" tabindex="-1"><h4>Artículo 20 bis ET</h4>
-<p><strong>Derechos de los trabajadores a la intimidad en relación con el entorno digital y a la desconexión.</strong></p>
-<p>Los trabajadores tienen derecho a la intimidad en el uso de los dispositivos digitales puestos a su disposición por el empleador, a la desconexión digital y a la intimidad frente al uso de dispositivos de videovigilancia y geolocalización en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
-<blockquote>
-<p>Nota del BOE: Se añade por la disposición final 13 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-13</p>
-</blockquote>
-</div><h3 class="ley-grupo">TREBEP (art. 14)</h3>
-<div class="articulo" id="art-14-trebep" tabindex="-1"><h4>Artículo 14 TREBEP</h4>
-<p><strong>Derechos individuales.</strong></p>
-<p>Los empleados públicos tienen los siguientes derechos de carácter individual en correspondencia con la naturaleza jurídica de su relación de servicio:</p>
-<p>a) A la inamovilidad en la condición de funcionario de carrera.</p>
-<p>b) Al desempeño efectivo de las funciones o tareas propias de su condición profesional y de acuerdo con la progresión alcanzada en su carrera profesional.</p>
-<p>c) A la progresión en la carrera profesional y promoción interna según principios constitucionales de igualdad, mérito y capacidad mediante la implantación de sistemas objetivos y transparentes de evaluación.</p>
-<p>d) A percibir las retribuciones y las indemnizaciones por razón del servicio.</p>
-<p>e) A participar en la consecución de los objetivos atribuidos a la unidad donde preste sus servicios y a ser informado por sus superiores de las tareas a desarrollar.</p>
-<p>f) A la defensa jurídica y protección de la Administración Pública en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos.</p>
-<p>g) A la formación continua y a la actualización permanente de sus conocimientos y capacidades profesionales, preferentemente en horario laboral.</p>
-<p>h) Al respeto de su intimidad, orientación e identidad sexual, expresión de género, características sexuales, propia imagen y dignidad en el trabajo, especialmente frente al acoso sexual y por razón de sexo, de orientación e identidad sexual, expresión de género o características sexuales, moral y laboral.</p>
-<p>i) A la no discriminación por razón de nacimiento, origen racial o étnico, género, sexo u orientación e identidad sexual, expresión de género, características sexuales, religión o convicciones, opinión, discapacidad, edad o cualquier otra condición o circunstancia personal o social.</p>
-<p>j) A la adopción de medidas que favorezcan la conciliación de la vida personal, familiar y laboral.</p>
-<p>j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
-<p>k) A la libertad de expresión dentro de los límites del ordenamiento jurídico.</p>
-<p>l) A recibir protección eficaz en materia de seguridad y salud en el trabajo.</p>
-<p>m) A las vacaciones, descansos, permisos y licencias.</p>
-<p>n) A la jubilación según los términos y condiciones establecidas en las normas aplicables.</p>
-<p>o) A las prestaciones de la Seguridad Social correspondientes al régimen que les sea de aplicación.</p>
-<p>p) A la libre asociación profesional.</p>
-<p>q) A los demás derechos reconocidos por el ordenamiento jurídico.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican las letras h) e i) por la disposición final 16.1 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade la letra j bis) por la disposición final 14 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-14</p>
-</blockquote>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-26/index.html"><small>Tema anterior · 26</small><strong>Obligaciones, DPD, brechas y sanciones (RGPD y LOPDGDD)</strong></a><a class="siguiente" href="../unidad-28/index.html"><small>Tema siguiente · 28</small><strong>Protección de datos en la Administración electrónica y tendencias</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2515,7 +2553,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2534,7 +2573,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2550,11 +2589,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

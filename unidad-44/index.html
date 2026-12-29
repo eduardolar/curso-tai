@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#datos-base-de-datos-y-sgbd"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Datos, base de datos y SGBD</span></a></li><li><a href="#los-tres-niveles-ansisparc-y-la-independencia-de-datos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tres niveles ANSI/SPARC y la independencia de datos</span></a></li><li><a href="#el-modelo-relacional-relación-tupla-atributo-y-dominio"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El modelo relacional: relación, tupla, atributo y dominio</span></a></li><li><a href="#claves-e-integridad"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Claves e integridad</span></a></li><li><a href="#las-reglas-de-codd"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las reglas de Codd</span></a></li><li><a href="#álgebra-relacional-básica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Álgebra relacional básica</span></a></li><li><a href="#transacciones-y-propiedades-acid"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Transacciones y propiedades ACID</span></a></li><li><a href="#concurrencia-anomalías-aislamiento-y-bloqueos"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Concurrencia: anomalías, aislamiento y bloqueos</span></a></li><li><a href="#recuperación-ante-fallos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recuperación ante fallos</span></a></li><li><a href="#componentes-del-sgbd"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Componentes del SGBD</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes"><span>Bloque II</span><span>Tema oficial II.5</span><span>Tema 44</span></p>
 <h1>Bases de datos relacionales</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#datos-base-de-datos-y-sgbd"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Datos, base de datos y SGBD</span></a></li><li><a href="#los-tres-niveles-ansisparc-y-la-independencia-de-datos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tres niveles ANSI/SPARC y la independencia de datos</span></a></li><li><a href="#el-modelo-relacional-relación-tupla-atributo-y-dominio"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El modelo relacional: relación, tupla, atributo y dominio</span></a></li><li><a href="#claves-e-integridad"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Claves e integridad</span></a></li><li><a href="#las-reglas-de-codd"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las reglas de Codd</span></a></li><li><a href="#álgebra-relacional-básica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Álgebra relacional básica</span></a></li><li><a href="#transacciones-y-propiedades-acid"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Transacciones y propiedades ACID</span></a></li><li><a href="#concurrencia-anomalías-aislamiento-y-bloqueos"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Concurrencia: anomalías, aislamiento y bloqueos</span></a></li><li><a href="#recuperación-ante-fallos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recuperación ante fallos</span></a></li><li><a href="#componentes-del-sgbd"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Componentes del SGBD</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#datos-base-de-datos-y-sgbd"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Datos, base de datos y SGBD</span></a></li><li><a href="#los-tres-niveles-ansisparc-y-la-independencia-de-datos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tres niveles ANSI/SPARC y la independencia de datos</span></a></li><li><a href="#el-modelo-relacional-relación-tupla-atributo-y-dominio"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El modelo relacional: relación, tupla, atributo y dominio</span></a></li><li><a href="#claves-e-integridad"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Claves e integridad</span></a></li><li><a href="#las-reglas-de-codd"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las reglas de Codd</span></a></li><li><a href="#álgebra-relacional-básica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Álgebra relacional básica</span></a></li><li><a href="#transacciones-y-propiedades-acid"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Transacciones y propiedades ACID</span></a></li><li><a href="#concurrencia-anomalías-aislamiento-y-bloqueos"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Concurrencia: anomalías, aislamiento y bloqueos</span></a></li><li><a href="#recuperación-ante-fallos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recuperación ante fallos</span></a></li><li><a href="#componentes-del-sgbd"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Componentes del SGBD</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues los tres niveles de una base de datos y qué independencia protege cada uno, lees una tabla con el vocabulario del modelo relacional, aplicas las reglas de integridad y las operaciones del álgebra a un caso, y explicas ACID, aislamiento y recuperación.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>El vocabulario formal: relación, tupla, atributo, dominio, grado, cardinalidad y los tipos de clave.</li>
 <li>Las reglas de integridad, las reglas de Codd y las operaciones del álgebra relacional.</li>
 <li>Las propiedades ACID, las anomalías de concurrencia y los niveles de aislamiento.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#datos-base-de-datos-y-sgbd"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Datos, base de datos y SGBD</span></a></li><li><a href="#los-tres-niveles-ansisparc-y-la-independencia-de-datos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tres niveles ANSI/SPARC y la independencia de datos</span></a></li><li><a href="#el-modelo-relacional-relación-tupla-atributo-y-dominio"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El modelo relacional: relación, tupla, atributo y dominio</span></a></li><li><a href="#claves-e-integridad"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Claves e integridad</span></a></li><li><a href="#las-reglas-de-codd"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las reglas de Codd</span></a></li><li><a href="#álgebra-relacional-básica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Álgebra relacional básica</span></a></li><li><a href="#transacciones-y-propiedades-acid"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Transacciones y propiedades ACID</span></a></li><li><a href="#concurrencia-anomalías-aislamiento-y-bloqueos"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Concurrencia: anomalías, aislamiento y bloqueos</span></a></li><li><a href="#recuperación-ante-fallos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recuperación ante fallos</span></a></li><li><a href="#componentes-del-sgbd"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Componentes del SGBD</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="datos-base-de-datos-y-sgbd"><h2 id="datos-base-de-datos-y-sgbd" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Datos, base de datos y SGBD</h2><p>Un <strong>dato</strong> es un hecho suelto, sin contexto: el número 42 o la palabra «García». Una <strong>base de datos</strong> es una colección organizada de datos relacionados entre sí, pensada para consultarlos y actualizarlos con eficacia.</p>
+<section class="seccion apartado" aria-labelledby="datos-base-de-datos-y-sgbd"><h3 id="datos-base-de-datos-y-sgbd" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Datos, base de datos y SGBD</h3><p>Un <strong>dato</strong> es un hecho suelto, sin contexto: el número 42 o la palabra «García». Una <strong>base de datos</strong> es una colección organizada de datos relacionados entre sí, pensada para consultarlos y actualizarlos con eficacia.</p>
 <p>El <strong>SGBD</strong> (sistema gestor de bases de datos) es el programa que se coloca entre las aplicaciones y los datos del disco. Piensa en un restaurante: los clientes no entran en la cocina, piden al camarero. Las aplicaciones tampoco leen ni escriben ficheros: piden «dame los empleados de Madrid» y el SGBD decide cómo localizar, leer, bloquear y escribir los datos.</p>
 <p>Antes de los SGBD, cada aplicación llevaba sus propios ficheros. Con ficheros sueltos aparecen siete problemas, y el SGBD resuelve cada uno:</p>
 <div class="tabla"><table>
@@ -916,7 +952,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/44-sgbd-camarero.png"><img class="ampliable" width="1500" height="681" src="img/44-sgbd-camarero.png" alt="Esquema del SGBD como camarero entre las aplicaciones y los datos en disco, y siete problemas de los ficheros sueltos con lo que aporta el SGBD a cada uno: fuente única de verdad, SQL, esquema único, restricciones de integridad, transacciones ACID, control de concurrencia y control de acceso."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="los-tres-niveles-ansisparc-y-la-independencia-de-datos"><h2 id="los-tres-niveles-ansisparc-y-la-independencia-de-datos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los tres niveles ANSI/SPARC y la independencia de datos</h2><p>La arquitectura <strong>ANSI/SPARC</strong> (1975) separa los datos en tres capas para que cada una pueda cambiar sin arrastrar a las demás.</p>
+<section class="seccion apartado" aria-labelledby="los-tres-niveles-ansisparc-y-la-independencia-de-datos"><h3 id="los-tres-niveles-ansisparc-y-la-independencia-de-datos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los tres niveles ANSI/SPARC y la independencia de datos</h3><p>La arquitectura <strong>ANSI/SPARC</strong> (1975) separa los datos en tres capas para que cada una pueda cambiar sin arrastrar a las demás.</p>
 <figure class="figura"><a class="ampliar" href="img/44-tres-niveles.png"><img loading="lazy" class="ampliable" width="1500" height="730" src="img/44-tres-niveles.png" alt="Tres bloques apilados: arriba el nivel externo, con lo que ve cada usuario o aplicación; en medio el conceptual, con todos los datos de la organización en un esquema único; abajo el interno, con la forma de guardarlos en disco"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Esa separación se llama <strong>independencia de datos</strong>, y tiene dos versiones:</p>
 <ul>
@@ -958,7 +994,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Piensa en qué independencia afecta a lo que las consultas ya usan.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="el-modelo-relacional-relación-tupla-atributo-y-dominio"><h2 id="el-modelo-relacional-relación-tupla-atributo-y-dominio" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El modelo relacional: relación, tupla, atributo y dominio</h2><p>El modelo relacional lo propuso <strong>Codd en 1970</strong>. Representa los datos como tablas con una base matemática (teoría de conjuntos), lo que lo hace preciso y sin ambigüedades. Entre los objetivos de Codd estaban la independencia física, la independencia lógica y la uniformidad (todo son tablas).</p>
+<section class="seccion apartado" aria-labelledby="el-modelo-relacional-relación-tupla-atributo-y-dominio"><h3 id="el-modelo-relacional-relación-tupla-atributo-y-dominio" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El modelo relacional: relación, tupla, atributo y dominio</h3><p>El modelo relacional lo propuso <strong>Codd en 1970</strong>. Representa los datos como tablas con una base matemática (teoría de conjuntos), lo que lo hace preciso y sin ambigüedades. Entre los objetivos de Codd estaban la independencia física, la independencia lógica y la uniformidad (todo son tablas).</p>
 <figure class="figura"><a class="ampliar" href="img/44-tabla-relacional.png"><img loading="lazy" class="ampliable" width="1500" height="752" src="img/44-tabla-relacional.png" alt="Una tabla EMPLEADO con cuatro columnas y tres filas, con etiquetas para relación, tupla, atributo, dominio, grado, cardinalidad, clave primaria y clave ajena"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1016,7 +1052,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Es el «tipo» de valores que admite una columna.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="claves-e-integridad"><h2 id="claves-e-integridad" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Claves e integridad</h2><p>Una <strong>superclave</strong> es cualquier conjunto de atributos que identifica cada tupla, aunque tenga atributos sobrantes. Si es <strong>mínima</strong> (no se puede quitar ninguno sin perder la identificación), es una <strong>clave candidata</strong>. De las candidatas se elige una y solo una como <strong>clave primaria (PK)</strong>, que no admite NULL; las demás son <strong>claves alternativas</strong> (suelen llevar la restricción UNIQUE). La <strong>clave ajena (FK)</strong> no identifica su fila: referencia una clave candidata de otra tabla (o de la misma) y así enlaza las tablas.</p>
+<section class="seccion apartado" aria-labelledby="claves-e-integridad"><h3 id="claves-e-integridad" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Claves e integridad</h3><p>Una <strong>superclave</strong> es cualquier conjunto de atributos que identifica cada tupla, aunque tenga atributos sobrantes. Si es <strong>mínima</strong> (no se puede quitar ninguno sin perder la identificación), es una <strong>clave candidata</strong>. De las candidatas se elige una y solo una como <strong>clave primaria (PK)</strong>, que no admite NULL; las demás son <strong>claves alternativas</strong> (suelen llevar la restricción UNIQUE). La <strong>clave ajena (FK)</strong> no identifica su fila: referencia una clave candidata de otra tabla (o de la misma) y así enlaza las tablas.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Clasifica las claves de EMPLEADO
 tabla empleado:
 dni;email;nombre;dept_id
@@ -1093,7 +1129,7 @@ resaltar: D1:D4
 ~ La regla exige que, si hay valor, exista su padre.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="las-reglas-de-codd"><h2 id="las-reglas-de-codd" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las reglas de Codd</h2><p>Codd formuló doce reglas (más una «regla 0») para decidir si un sistema es de verdad relacional. La regla 0 dice que el sistema debe gestionar la base de datos usando solo sus capacidades relacionales. Para no perderte, las doce se pueden agrupar en cuatro familias:</p>
+<section class="seccion apartado" aria-labelledby="las-reglas-de-codd"><h3 id="las-reglas-de-codd" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las reglas de Codd</h3><p>Codd formuló doce reglas (más una «regla 0») para decidir si un sistema es de verdad relacional. La regla 0 dice que el sistema debe gestionar la base de datos usando solo sus capacidades relacionales. Para no perderte, las doce se pueden agrupar en cuatro familias:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1143,7 +1179,7 @@ resaltar: D1:D4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/44-codd-familias.png"><img loading="lazy" class="ampliable" width="1500" height="810" src="img/44-codd-familias.png" alt="Las doce reglas de Codd agrupadas en cuatro familias: cómo se guardan y se encuentran los datos (reglas 1 a 4), cómo se manejan (5 a 7), independencias (8 a 11) y protección (regla 12, no subversión), más la regla 0."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="álgebra-relacional-básica"><h2 id="álgebra-relacional-básica" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Álgebra relacional básica</h2><p>El álgebra relacional es el fundamento formal de SQL: define las operaciones que se pueden hacer con relaciones. Se dividen en dos grupos.</p>
+<section class="seccion apartado" aria-labelledby="álgebra-relacional-básica"><h3 id="álgebra-relacional-básica" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Álgebra relacional básica</h3><p>El álgebra relacional es el fundamento formal de SQL: define las operaciones que se pueden hacer con relaciones. Se dividen en dos grupos.</p>
 <p><strong>Fundamentales (cinco):</strong></p>
 <div class="tabla"><table>
 <thead>
@@ -1222,7 +1258,7 @@ marcar: B2,B3,B5
 ~ Quita de R lo que no está en S.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="transacciones-y-propiedades-acid"><h2 id="transacciones-y-propiedades-acid" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Transacciones y propiedades ACID</h2><p>Una <strong>transacción</strong> es una unidad de trabajo formada por una o más operaciones que se ejecutan de forma atómica: o todas tienen éxito o ninguna tiene efecto.</p>
+<section class="seccion apartado" aria-labelledby="transacciones-y-propiedades-acid"><h3 id="transacciones-y-propiedades-acid" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Transacciones y propiedades ACID</h3><p>Una <strong>transacción</strong> es una unidad de trabajo formada por una o más operaciones que se ejecutan de forma atómica: o todas tienen éxito o ninguna tiene efecto.</p>
 <figure class="figura"><a class="ampliar" href="img/44-transferencia.png"><img loading="lazy" class="ampliable" width="1500" height="545" src="img/44-transferencia.png" alt="Cuatro pasos de una transferencia de 100 euros entre dos cuentas: inicio, resta en la cuenta A, suma en la cuenta B y confirmación, con una rama que vuelve al inicio si algo falla antes de confirmar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las propiedades <strong>ACID</strong> garantizan que las transacciones son correctas:</p>
 <div class="tabla"><table>
@@ -1288,7 +1324,7 @@ marcar: B2,B3,B5
 ~ El punto intermedio sirve para volver atrás solo hasta él.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="concurrencia-anomalías-aislamiento-y-bloqueos"><h2 id="concurrencia-anomalías-aislamiento-y-bloqueos" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Concurrencia: anomalías, aislamiento y bloqueos</h2><p>Si no hay aislamiento adecuado, dos transacciones a la vez (T1 y T2) pueden causar tres anomalías:</p>
+<section class="seccion apartado" aria-labelledby="concurrencia-anomalías-aislamiento-y-bloqueos"><h3 id="concurrencia-anomalías-aislamiento-y-bloqueos" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Concurrencia: anomalías, aislamiento y bloqueos</h3><p>Si no hay aislamiento adecuado, dos transacciones a la vez (T1 y T2) pueden causar tres anomalías:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1369,7 +1405,7 @@ marcar: D5
 ~ El bloqueo para leer admite compañía.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="recuperación-ante-fallos"><h2 id="recuperación-ante-fallos" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Recuperación ante fallos</h2><p>El <strong>gestor de recuperación</strong> asegura la atomicidad y la durabilidad ante caídas y fallos. Su pieza central es el <strong>log de transacciones</strong>, un fichero secuencial donde se anota cada cambio antes de tocar los datos. Es el principio <strong>WAL</strong> (write-ahead logging, «escribir el log por delante»), con dos reglas: el registro del cambio debe estar en el log persistente antes de modificar la página en disco, y todos los registros de una transacción deben estar persistidos antes de su COMMIT.</p>
+<section class="seccion apartado" aria-labelledby="recuperación-ante-fallos"><h3 id="recuperación-ante-fallos" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Recuperación ante fallos</h3><p>El <strong>gestor de recuperación</strong> asegura la atomicidad y la durabilidad ante caídas y fallos. Su pieza central es el <strong>log de transacciones</strong>, un fichero secuencial donde se anota cada cambio antes de tocar los datos. Es el principio <strong>WAL</strong> (write-ahead logging, «escribir el log por delante»), con dos reglas: el registro del cambio debe estar en el log persistente antes de modificar la página en disco, y todos los registros de una transacción deben estar persistidos antes de su COMMIT.</p>
 <p>Cada registro lleva un número, el <strong>LSN</strong>, y los valores «antes» y «después». El <strong>undo</strong> (valores «antes») permite deshacer transacciones no confirmadas y sustenta la atomicidad. El <strong>redo</strong> (valores «después») permite rehacer las confirmadas cuyas páginas aún no llegaron a disco y sustenta la durabilidad. Un <strong>checkpoint</strong> deja una marca de referencia para que, tras una caída, no haga falta recorrer todo el log.</p>
 <p><strong>ARIES</strong> (IBM, 1992) es el modelo clásico y actúa en tres fases tras un fallo: <strong>análisis</strong> (qué transacciones estaban activas y qué páginas sucias había), <strong>redo</strong> (reaplica las operaciones para llevar la base al estado del momento del fallo) y <strong>undo</strong> (deshace las de las transacciones que estaban activas). Admite que las páginas sucias se escriban en disco antes del COMMIT (steal) y que no se fuerce su escritura al confirmar (no-force): el log basta. El LSN de cada página dice qué registros ya se aplicaron.</p>
 <p><strong>El log no es una copia de seguridad:</strong> si se pierde el disco, hace falta un backup.</p>
@@ -1444,7 +1480,7 @@ marcar: D5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/44-recuperacion.png"><img loading="lazy" class="ampliable" width="1500" height="922" src="img/44-recuperacion.png" alt="Esquema de la recuperación ante fallos: el log se escribe antes de tocar los datos (WAL), ARIES actúa en tres fases (análisis, redo y undo), qué hay que restaurar con copias completa, incremental y diferencial, y las ideas de RPO, RTO y regla 3-2-1."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="componentes-del-sgbd"><h2 id="componentes-del-sgbd" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Componentes del SGBD</h2><p>Dentro del SGBD hay varias piezas que trabajan juntas. Sigue en la imagen el camino de una consulta.</p>
+<section class="seccion apartado" aria-labelledby="componentes-del-sgbd"><h3 id="componentes-del-sgbd" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Componentes del SGBD</h3><p>Dentro del SGBD hay varias piezas que trabajan juntas. Sigue en la imagen el camino de una consulta.</p>
 <figure class="figura"><a class="ampliar" href="img/44-piezas-sgbd.png"><img loading="lazy" class="ampliable" width="1500" height="707" src="img/44-piezas-sgbd.png" alt="Esquema de un SGBD: la consulta del usuario pasa por analizador, optimizador y ejecutor, consulta el diccionario de datos, llega al gestor de almacenamiento y al disco, y todo está vigilado por el gestor de transacciones"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>Diccionario de datos (catálogo):</strong> guarda los <strong>metadatos</strong>, es decir, datos sobre los datos: tablas, columnas, tipos, claves, índices, restricciones, usuarios y permisos. El SGBD lo consulta continuamente. Según Codd (regla 4), está guardado como tablas y se consulta con el mismo lenguaje que los datos.</li>
@@ -1479,8 +1515,36 @@ marcar: D5
 ~ Son datos sobre los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-base-de-datos-sgbd-y-niveles">1. Base de datos, SGBD y niveles</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes grado y cardinalidad</th>
+<td>El grado cuenta columnas (atributos) y la cardinalidad, filas (tuplas). Los dos empiezan por letras que no ayudan: dibuja la tabla</td>
+</tr>
+<tr><th scope="row">No sabes si un cambio es físico o lógico</th>
+<td>Pregúntate si cambia la estructura de los datos (lógico) o solo cómo se guardan en disco (físico)</td>
+</tr>
+<tr><th scope="row">Mezclas selección y proyección</th>
+<td>La selección recorta filas, a lo alto; la proyección recorta columnas, a lo ancho</td>
+</tr>
+<tr><th scope="row">Dudas entre las tres anomalías</th>
+<td>Sucia: leíste algo sin confirmar. No repetible: la fila cambió. Fantasma: cambió el conjunto de filas</td>
+</tr>
+<tr><th scope="row">Confundes atomicidad y durabilidad</th>
+<td>Las dos hablan de fallos: la atomicidad, durante la transacción; la durabilidad, después del COMMIT</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-base-de-datos-sgbd-y-niveles">1. Base de datos, SGBD y niveles</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 1 y 2: SGBD y niveles
 ? Una aplicación nueva de reservas se conecta a un SGBD. ¿Qué tarea ya no tiene que programar la aplicación?
 + Bloquear y escribir los datos físicamente
@@ -1514,7 +1578,7 @@ marcar: D5
 &gt; Las vistas externas permiten ver cada cosa a cada usuario sin modificar el esquema global ni el almacenamiento. Quitar la columna de la tabla afectaría a todos.
 ~ Una vista solo cambia lo que se muestra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-modelo-relacional-claves-e-integridad">2. Modelo relacional, claves e integridad</h3>
+<h4 class="n3" id="2-modelo-relacional-claves-e-integridad">2. Modelo relacional, claves e integridad</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 3 y 4: tablas y claves
 ? En EMPLEADO, el dni identifica a cada persona. ¿Qué es el conjunto de atributos (dni, nombre)?
 + Una superclave no candidata
@@ -1564,7 +1628,7 @@ marcar: D5
 &gt; En el modelo relacional, cardinalidad es el número de tuplas. El sentido «uno a muchos» corresponde al modelado con entidades y relaciones. 1.200 columnas serían el grado.
 ~ Cuenta filas, no vínculos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-reglas-de-codd-y-álgebra-relacional">3. Reglas de Codd y álgebra relacional</h3>
+<h4 class="n3" id="3-reglas-de-codd-y-álgebra-relacional">3. Reglas de Codd y álgebra relacional</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 5 y 6: Codd y álgebra
 ? Un SGBD guarda los datos en tablas, pero los vínculos entre ellas con punteros ocultos que el usuario no ve. ¿Qué regla de Codd incumple?
 + La regla de la información
@@ -1630,7 +1694,7 @@ marcar: D5
 &gt; Ambos usan igualdad, pero el natural quita columnas repetidas. La condición cualquiera es del theta-join, y el natural sí se define a partir del producto.
 ~ Piensa en qué pasa con los atributos comunes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-transacciones-concurrencia-y-recuperación">4. Transacciones, concurrencia y recuperación</h3>
+<h4 class="n3" id="4-transacciones-concurrencia-y-recuperación">4. Transacciones, concurrencia y recuperación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 7 a 9: transacciones y fallos
 ? T2 lee un saldo que T1 ha modificado pero no ha confirmado. Después T1 hace ROLLBACK. ¿Qué anomalía ha sufrido T2?
 + Lectura sucia
@@ -1688,7 +1752,7 @@ marcar: D5
 &gt; El checkpoint deja una referencia que limita el trabajo de la recuperación. No es un backup, no confirma transacciones y no tiene que ver con los bloqueos.
 ~ Reduce el trabajo del recovery.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-componentes-del-sgbd">5. Componentes del SGBD</h3>
+<h4 class="n3" id="5-componentes-del-sgbd">5. Componentes del SGBD</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 10: las piezas
 ? Alguien consulta qué restricciones y permisos tiene una tabla. ¿Qué tipo de información consulta?
 + Metadatos del diccionario de datos
@@ -1715,7 +1779,7 @@ marcar: D5
 ~ Pregunta cómo se va a resolver la consulta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di los tres niveles ANSI/SPARC. ¿Qué independencia protege el paso del conceptual al interno y cuál el del externo al conceptual?</li>
@@ -1744,7 +1808,7 @@ marcar: D5
 <li>Analizador, optimizador, ejecutor y gestor de almacenamiento, con el diccionario de datos al lado y el gestor de transacciones (concurrencia y recuperación) vigilando.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra o el año.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y fechas del tema
 ? ¿En qué año propuso Codd el modelo relacional?
@@ -1803,7 +1867,7 @@ marcar: D5
 &gt; Tres copias, dos soportes y una fuera del emplazamiento.
 ~ Piensa en protegerse de un incendio del edificio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la teoría vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? El modelo de datos relacional fue introducido por: (TAI 2015, libre)
@@ -2015,33 +2079,7 @@ marcar: D5
 ~ Es la orden que marca un punto intermedio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes grado y cardinalidad</th>
-<td>El grado cuenta columnas (atributos) y la cardinalidad, filas (tuplas). Los dos empiezan por letras que no ayudan: dibuja la tabla</td>
-</tr>
-<tr><th scope="row">No sabes si un cambio es físico o lógico</th>
-<td>Pregúntate si cambia la estructura de los datos (lógico) o solo cómo se guardan en disco (físico)</td>
-</tr>
-<tr><th scope="row">Mezclas selección y proyección</th>
-<td>La selección recorta filas, a lo alto; la proyección recorta columnas, a lo ancho</td>
-</tr>
-<tr><th scope="row">Dudas entre las tres anomalías</th>
-<td>Sucia: leíste algo sin confirmar. No repetible: la fila cambió. Fantasma: cambió el conjunto de filas</td>
-</tr>
-<tr><th scope="row">Confundes atomicidad y durabilidad</th>
-<td>Las dos hablan de fallos: la atomicidad, durante la transacción; la durabilidad, después del COMMIT</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 44
 examen: si
@@ -2205,7 +2243,7 @@ examen: si
 &gt; Lo confirmado debe sobrevivir, así que se rehace (redo, durabilidad); lo no confirmado debe desaparecer, así que se deshace (undo, atomicidad). Las otras combinaciones pierden lo confirmado o conservan lo no confirmado.
 ~ Confirmada se rehace; no confirmada, se deshace.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2213,7 +2251,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-43/index.html"><small>Tema anterior · 43</small><strong>Sistemas operativos: Windows, Unix/Linux y móviles</strong></a><a class="siguiente" href="../unidad-45/index.html"><small>Tema siguiente · 45</small><strong>SGBD relacionales, orientados a objetos y NoSQL</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2594,7 +2632,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2613,7 +2652,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2629,11 +2668,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

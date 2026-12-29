@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: un artículo suelto, cinco capítulos y dos secciones</span></a></li><li><a href="#el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</span></a></li><li><a href="#la-sección-1ª-los-derechos-fundamentales-arts-1529"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">La Sección 1.ª: los derechos fundamentales (arts. 15–29)</span></a></li><li><a href="#la-sección-2ª-y-los-principios-rectores-arts-3052"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La Sección 2.ª y los principios rectores (arts. 30–52)</span></a></li><li><a href="#la-protección-tres-círculos-arts-53-y-811"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La protección: tres círculos (arts. 53 y 81.1)</span></a></li><li><a href="#la-suspensión-art-55"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La suspensión (art. 55)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La Constitución Española de 1978"><span>Bloque I</span><span>Tema oficial I.1</span><span>Tema 3</span></p>
 <h1>Derechos y deberes (arts. 10–55)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: un artículo suelto, cinco capítulos y dos secciones</span></a></li><li><a href="#el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</span></a></li><li><a href="#la-sección-1ª-los-derechos-fundamentales-arts-1529"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">La Sección 1.ª: los derechos fundamentales (arts. 15–29)</span></a></li><li><a href="#la-sección-2ª-y-los-principios-rectores-arts-3052"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La Sección 2.ª y los principios rectores (arts. 30–52)</span></a></li><li><a href="#la-protección-tres-círculos-arts-53-y-811"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La protección: tres círculos (arts. 53 y 81.1)</span></a></li><li><a href="#la-suspensión-art-55"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La suspensión (art. 55)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: un artículo suelto, cinco capítulos y dos secciones</span></a></li><li><a href="#el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</span></a></li><li><a href="#la-sección-1ª-los-derechos-fundamentales-arts-1529"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">La Sección 1.ª: los derechos fundamentales (arts. 15–29)</span></a></li><li><a href="#la-sección-2ª-y-los-principios-rectores-arts-3052"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La Sección 2.ª y los principios rectores (arts. 30–52)</span></a></li><li><a href="#la-protección-tres-círculos-arts-53-y-811"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La protección: tres círculos (arts. 53 y 81.1)</span></a></li><li><a href="#la-suspensión-art-55"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La suspensión (art. 55)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> dices en qué capítulo y sección está cada derecho, qué protección tiene y cuándo se puede suspender.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Dónde está un derecho concreto: capítulo, sección y artículo.</li>
 <li>Qué vía de protección le toca (art. 53) y si su desarrollo exige ley orgánica (art. 81.1).</li>
 <li>Qué derechos se suspenden en la excepción y en el sitio, y por qué en la alarma no se suspende ninguno (art. 55).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: un artículo suelto, cinco capítulos y dos secciones</span></a></li><li><a href="#el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</span></a></li><li><a href="#la-sección-1ª-los-derechos-fundamentales-arts-1529"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">La Sección 1.ª: los derechos fundamentales (arts. 15–29)</span></a></li><li><a href="#la-sección-2ª-y-los-principios-rectores-arts-3052"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La Sección 2.ª y los principios rectores (arts. 30–52)</span></a></li><li><a href="#la-protección-tres-círculos-arts-53-y-811"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La protección: tres círculos (arts. 53 y 81.1)</span></a></li><li><a href="#la-suspensión-art-55"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La suspensión (art. 55)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><h2 id="el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El mapa: un artículo suelto, cinco capítulos y dos secciones</h2><p>Casi todas las preguntas del tema se resuelven igual: primero localizas el artículo y después sacas su régimen. Mira el mapa del Título I.</p>
+<section class="seccion apartado" aria-labelledby="el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones"><h3 id="el-mapa-un-artículo-suelto-cinco-capítulos-y-dos-secciones" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El mapa: un artículo suelto, cinco capítulos y dos secciones</h3><p>Casi todas las preguntas del tema se resuelven igual: primero localizas el artículo y después sacas su régimen. Mira el mapa del Título I.</p>
 <figure class="figura"><a class="ampliar" href="img/03-mapa-titulo-i.png"><img class="ampliable" width="1500" height="819" src="img/03-mapa-titulo-i.png" alt="Mapa del Título I de la Constitución: el art. 10, sin capítulo, dignidad e interpretación; el Capítulo I, arts. 11 a 13, españoles y extranjeros; el Capítulo II, arts. 14 a 38, derechos y libertades, con el art. 14 suelto y marcado en naranja porque no está en ninguna sección, la Sección 1.ª, arts. 15 a 29, y la Sección 2.ª, arts. 30 a 38; el Capítulo III, arts. 39 a 52, principios rectores; el Capítulo IV, arts. 53 y 54, garantías; y el Capítulo V, art. 55, suspensión"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué capítulo y sección está?
 ? El derecho de fundación para fines de interés general, ¿dónde está?
@@ -885,7 +921,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el art. 10 no está en ningún capítulo y el art. 14 no está en ninguna sección. Son los dos artículos «sueltos» del Título I.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> un artículo que dice «derecho» no es por eso un derecho fundamental. La salud (43) y el medio ambiente (45) usan esa palabra y son principios rectores.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><h2 id="el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</h2><p>El art. 10 abre el Título I con dos ideas: la dignidad de la persona (10.1) y una regla para interpretar todos los derechos (10.2). Contesta sin mirar.</p>
+<section class="seccion apartado" aria-labelledby="el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros"><h3 id="el-art-10-y-el-capítulo-i-dignidad-nacionalidad-y-extranjeros" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El art. 10 y el Capítulo I: dignidad, nacionalidad y extranjeros</h3><p>El art. 10 abre el Título I con dos ideas: la dignidad de la persona (10.1) y una regla para interpretar todos los derechos (10.2). Contesta sin mirar.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el art. 10 y los arts. 11 a 13
 ? ¿Qué papel da la Constitución a la dignidad de la persona?
 + Es fundamento del orden político y de la paz social
@@ -947,7 +983,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el art. 11.2 protege al español «de origen», no a todo español.</p>
 <figure class="figura"><a class="ampliar" href="img/05-art10-capitulo1.png"><img loading="lazy" class="ampliable" width="1500" height="821" src="img/05-art10-capitulo1.png" alt="Dos columnas. A la izquierda el art. 10: el 10.1 sobre la dignidad de la persona como fundamento del orden político y de la paz social y el 10.2 sobre la interpretación conforme a la Declaración Universal de Derechos Humanos y los tratados ratificados. A la derecha el Capítulo I: el art. 11 sobre la nacionalidad, el 12 sobre la mayoría de edad a los 18 años y el 13 sobre los extranjeros, con extradición y asilo. Debajo, un recuadro verde sobre la extradición y otro naranja con la trampa del art. 11.2"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="la-sección-1ª-los-derechos-fundamentales-arts-1529"><h2 id="la-sección-1ª-los-derechos-fundamentales-arts-1529" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>La Sección 1.ª: los derechos fundamentales (arts. 15–29)</h2><p>Quince artículos, casi todos con un dato literal que se pregunta. Contesta antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="la-sección-1ª-los-derechos-fundamentales-arts-1529"><h3 id="la-sección-1ª-los-derechos-fundamentales-arts-1529" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>La Sección 1.ª: los derechos fundamentales (arts. 15–29)</h3><p>Quince artículos, casi todos con un dato literal que se pregunta. Contesta antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: la Sección 1.ª
 ? La policía detiene a una persona. ¿Cuánto puede durar como máximo la detención preventiva antes de liberarla o llevarla al juez?
 + 72 horas
@@ -1078,7 +1114,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-sección-2ª-y-los-principios-rectores-arts-3052"><h2 id="la-sección-2ª-y-los-principios-rectores-arts-3052" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>La Sección 2.ª y los principios rectores (arts. 30–52)</h2><p>La Sección 2.ª (arts. 30–38) mezcla derechos y deberes, de la defensa de España a la libertad de empresa. El Capítulo III (arts. 39–52) orienta a los poderes públicos.</p>
+<section class="seccion apartado" aria-labelledby="la-sección-2ª-y-los-principios-rectores-arts-3052"><h3 id="la-sección-2ª-y-los-principios-rectores-arts-3052" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>La Sección 2.ª y los principios rectores (arts. 30–52)</h3><p>La Sección 2.ª (arts. 30–38) mezcla derechos y deberes, de la defensa de España a la libertad de empresa. El Capítulo III (arts. 39–52) orienta a los poderes públicos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Sección 2.ª y Capítulo III
 ? En una fábrica, los trabajadores hacen huelga y la empresa responde con un cierre patronal. ¿Dónde está el derecho de la empresa a adoptar esa medida de conflicto?
 + Art. 37.2, Sección 2.ª
@@ -1116,7 +1152,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la propiedad y la herencia (art. 33) están en la Sección 2.ª. La expropiación exige causa de utilidad pública o interés social, indemnización y respetar las leyes (33.3).</p>
 <figure class="figura"><a class="ampliar" href="img/07-seccion2-principios.png"><img loading="lazy" class="ampliable" width="1500" height="1228" src="img/07-seccion2-principios.png" alt="Dos columnas con los artículos y su materia. A la izquierda la Sección 2.ª, artículos 30 a 38: defender a España, gastos públicos, matrimonio, propiedad y herencia, fundaciones, trabajo, colegios profesionales, negociación colectiva y libertad de empresa. A la derecha los principios rectores, Capítulo III: familia, empleo, Seguridad Social, salud, cultura, medio ambiente, patrimonio, vivienda, juventud, discapacidad, tercera edad y consumidores. Debajo, la regla de expropiación del art. 33.3 y el truco del verbo de los principios rectores"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="la-protección-tres-círculos-arts-53-y-811"><h2 id="la-protección-tres-círculos-arts-53-y-811" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La protección: tres círculos (arts. 53 y 81.1)</h2><p>Cuanto más al centro está un derecho, más vías tiene. Mira los tres círculos.</p>
+<section class="seccion apartado" aria-labelledby="la-protección-tres-círculos-arts-53-y-811"><h3 id="la-protección-tres-círculos-arts-53-y-811" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La protección: tres círculos (arts. 53 y 81.1)</h3><p>Cuanto más al centro está un derecho, más vías tiene. Mira los tres círculos.</p>
 <figure class="figura"><a class="ampliar" href="img/03-circulos-proteccion.png"><img loading="lazy" class="ampliable" width="1500" height="857" src="img/03-circulos-proteccion.png" alt="Tres círculos concéntricos: el de fuera, el Capítulo III, arts. 39 a 52, con el art. 53.3, que informan las leyes, a los jueces y a los poderes públicos y solo se alegan según las leyes que los desarrollen; el del medio, el Capítulo II, arts. 14 a 38, con el art. 53.1, que vinculan a todos los poderes públicos, solo se regulan por ley que respete su contenido esencial y se protegen con el recurso de inconstitucionalidad; y el del centro, el art. 14, la Sección 1.ª y la objeción de conciencia del art. 30.2, con el art. 53.2, procedimiento preferente y sumario y recurso de amparo, que en la objeción es lo único que se extiende"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Falta una pieza: la <strong>ley orgánica</strong>. El art. 81.1 la exige para el desarrollo de «los derechos fundamentales y de las libertades públicas», que es el título de la Sección 1.ª. El Tribunal Constitucional lo ha interpretado así: solo los arts. 15 a 29 exigen ley orgánica. Por eso el art. 14 tiene amparo, pero no reserva de ley orgánica.</p>
 <p><strong>Regla del amparo: el 14, del 15 al 29 y el objetor.</strong> Ningún otro derecho tiene recurso de amparo.</p>
@@ -1182,7 +1218,7 @@ marcar: B2, B3, B5
 <p>El art. 54 cierra el Capítulo IV con el <strong>Defensor del Pueblo</strong>: alto comisionado de las Cortes Generales, elegido por ellas para defender los derechos de <strong>todo</strong> el Título I. Supervisa la Administración y da cuenta a las Cortes. Lo regula una ley orgánica (Tema 7).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el Defensor no es un juez ni depende del Gobierno. No dicta sentencias ni anula actos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-suspensión-art-55"><h2 id="la-suspensión-art-55" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La suspensión (art. 55)</h2><p>Antes de ver qué se suspende, separa tres palabras que el examen mezcla a propósito.</p>
+<section class="seccion apartado" aria-labelledby="la-suspensión-art-55"><h3 id="la-suspensión-art-55" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La suspensión (art. 55)</h3><p>Antes de ver qué se suspende, separa tres palabras que el examen mezcla a propósito.</p>
 <figure class="figura"><a class="ampliar" href="img/03-regular-limitar-suspender.png"><img loading="lazy" class="ampliable" width="1500" height="875" src="img/03-regular-limitar-suspender.png" alt="Tres tarjetas con la imagen de un grifo: regular es fijar las normas de uso, por ley que respete el contenido esencial, y por ley orgánica para los arts. 15 a 29, por ejemplo la ley que fija los requisitos para inscribir una asociación; limitar es que salga menos agua en un caso concreto, por los motivos que admite cada artículo, por ejemplo prohibir una manifestación por peligro para personas o bienes; suspender es cortar el agua un tiempo, solo por el art. 55, por ejemplo dejar sin efecto la libertad de circulación en un estado de excepción; debajo, un aviso en naranja: restringir no es suspender; en la alarma solo se puede restringir y suspender exige el art. 55"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: regular, limitar o suspender
 ? Un juez autoriza el registro de un domicilio en una investigación por robo. ¿Cómo se califica eso?
@@ -1255,8 +1291,572 @@ marcar: B2, B3, B5
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-el-art-10-y-los-españoles-y-extranjeros">1. El art. 10 y los españoles y extranjeros</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes en qué capítulo está un derecho</th>
+<td>Vuelve al mapa de la Sesión 1 y di en voz alta los cortes: 10, 11–13, 14, 15–29, 30–38, 39–52, 53–55</td>
+</tr>
+<tr><th scope="row">Dudas si un derecho tiene amparo</th>
+<td>Repite la regla del amparo: el 14, del 15 al 29 y el objetor. Si no es ninguno, no tiene</td>
+</tr>
+<tr><th scope="row">Confundes amparo y ley orgánica</th>
+<td>Según la doctrina del Tribunal Constitucional, la ley orgánica es solo para los arts. 15–29. El 14 y la objeción de conciencia tienen amparo, pero no ley orgánica</td>
+</tr>
+<tr><th scope="row">Mezclas lo que se suspende en cada estado</th>
+<td>Regla «nada, casi todo, todo», y el 17.3 es el «casi» de la excepción</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de la Constitución copiado del BOE (texto consolidado): el Título I entero, del art. 10 al 55, agrupado por capítulos y secciones, y los demás artículos que cita el tema. Las notas del BOE que importan van debajo de su artículo. Al final, en «Otras leyes que cita el tema», tienes también la Ley de Enjuiciamiento Criminal (art. 520 bis).</p>
+<details class="ley-todo"><summary>Ver los 56 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Título Preliminar (arts. 1 y 9, citados en el tema)</h4>
+<div class="articulo" id="art-1" tabindex="-1"><h5 class="art-titulo">Artículo 1</h5>
+<ol>
+<li>
+<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
+</li>
+<li>
+<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
+</li>
+<li>
+<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-9" tabindex="-1"><h5 class="art-titulo">Artículo 9</h5>
+<ol>
+<li>
+<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+</li>
+<li>
+<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
+</li>
+<li>
+<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título I, artículo 10 (antes de los capítulos)</h4>
+<div class="articulo" id="art-10" tabindex="-1"><h5 class="art-titulo">Artículo 10</h5>
+<ol>
+<li>
+<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
+</li>
+<li>
+<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Capítulo I. De los españoles y los extranjeros (arts. 11 a 13)</h4>
+<div class="articulo" id="art-11" tabindex="-1"><h5 class="art-titulo">Artículo 11</h5>
+<ol>
+<li>
+<p>La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.</p>
+</li>
+<li>
+<p>Ningún español de origen podrá ser privado de su nacionalidad.</p>
+</li>
+<li>
+<p>El Estado podrá concertar tratados de doble nacionalidad con los países iberoamericanos o con aquellos que hayan tenido o tengan una particular vinculación con España. En estos mismos países, aun cuando no reconozcan a sus ciudadanos un derecho recíproco, podrán naturalizarse los españoles sin perder su nacionalidad de origen.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-12" tabindex="-1"><h5 class="art-titulo">Artículo 12</h5>
+<p>Los españoles son mayores de edad a los dieciocho años.</p>
+</div><div class="articulo" id="art-13" tabindex="-1"><h5 class="art-titulo">Artículo 13</h5>
+<ol>
+<li>
+<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
+</li>
+<li>
+<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
+</li>
+<li>
+<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
+</li>
+<li>
+<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
+</blockquote>
+</div><h4 class="ley-grupo">Capítulo II. Derechos y libertades: artículo 14 (fuera de las secciones)</h4>
+<div class="articulo" id="art-14" tabindex="-1"><h5 class="art-titulo">Artículo 14</h5>
+<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+</div><h4 class="ley-grupo">Capítulo II, Sección 1.ª De los derechos fundamentales y de las libertades públicas (arts. 15 a 29)</h4>
+<div class="articulo" id="art-15" tabindex="-1"><h5 class="art-titulo">Artículo 15</h5>
+<p>Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.</p>
+</div><div class="articulo" id="art-16" tabindex="-1"><h5 class="art-titulo">Artículo 16</h5>
+<ol>
+<li>
+<p>Se garantiza la libertad ideológica, religiosa y de culto de los individuos y las comunidades sin más limitación, en sus manifestaciones, que la necesaria para el mantenimiento del orden público protegido por la ley.</p>
+</li>
+<li>
+<p>Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.</p>
+</li>
+<li>
+<p>Ninguna confesión tendrá carácter estatal. Los poderes públicos tendrán en cuenta las creencias religiosas de la sociedad española y mantendrán las consiguientes relaciones de cooperación con la Iglesia Católica y las demás confesiones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-17" tabindex="-1"><h5 class="art-titulo">Artículo 17</h5>
+<ol>
+<li>
+<p>Toda persona tiene derecho a la libertad y a la seguridad. Nadie puede ser privado de su libertad, sino con la observancia de lo establecido en este artículo y en los casos y en la forma previstos en la ley.</p>
+</li>
+<li>
+<p>La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo caso, en el plazo máximo de setenta y dos horas, el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial.</p>
+</li>
+<li>
+<p>Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a declarar. Se garantiza la asistencia de abogado al detenido en las diligencias policiales y judiciales, en los términos que la ley establezca.</p>
+</li>
+<li>
+<p>La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determinará el plazo máximo de duración de la prisión provisional.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-18" tabindex="-1"><h5 class="art-titulo">Artículo 18</h5>
+<ol>
+<li>
+<p>Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.</p>
+</li>
+<li>
+<p>El domicilio es inviolable. Ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito.</p>
+</li>
+<li>
+<p>Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial.</p>
+</li>
+<li>
+<p>La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-19" tabindex="-1"><h5 class="art-titulo">Artículo 19</h5>
+<p>Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional.</p>
+<p>Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos.</p>
+</div><div class="articulo" id="art-20" tabindex="-1"><h5 class="art-titulo">Artículo 20</h5>
+<ol>
+<li>Se reconocen y protegen los derechos:</li>
+</ol>
+<p>a) A expresar y difundir libremente los pensamientos, ideas y opiniones mediante la palabra, el escrito o cualquier otro medio de reproducción.</p>
+<p>b) A la producción y creación literaria, artística, científica y técnica.</p>
+<p>c) A la libertad de cátedra.</p>
+<p>d) A comunicar o recibir libremente información veraz por cualquier medio de difusión. La ley regulará el derecho a la cláusula de conciencia y al secreto profesional en el ejercicio de estas libertades.</p>
+<ol start="2">
+<li>
+<p>El ejercicio de estos derechos no puede restringirse mediante ningún tipo de censura previa.</p>
+</li>
+<li>
+<p>La ley regulará la organización y el control parlamentario de los medios de comunicación social dependientes del Estado o de cualquier ente público y garantizará el acceso a dichos medios de los grupos sociales y políticos significativos, respetando el pluralismo de la sociedad y de las diversas lenguas de España.</p>
+</li>
+<li>
+<p>Estas libertades tienen su límite en el respeto a los derechos reconocidos en este Título, en los preceptos de las leyes que lo desarrollen y, especialmente, en el derecho al honor, a la intimidad, a la propia imagen y a la protección de la juventud y de la infancia.</p>
+</li>
+<li>
+<p>Sólo podrá acordarse el secuestro de publicaciones, grabaciones y otros medios de información en virtud de resolución judicial.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-21" tabindex="-1"><h5 class="art-titulo">Artículo 21</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa.</p>
+</li>
+<li>
+<p>En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas de alteración del orden público, con peligro para personas o bienes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-22" tabindex="-1"><h5 class="art-titulo">Artículo 22</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho de asociación.</p>
+</li>
+<li>
+<p>Las asociaciones que persigan fines o utilicen medios tipificados como delito son ilegales.</p>
+</li>
+<li>
+<p>Las asociaciones constituidas al amparo de este artículo deberán inscribirse en un registro a los solos efectos de publicidad.</p>
+</li>
+<li>
+<p>Las asociaciones sólo podrán ser disueltas o suspendidas en sus actividades en virtud de resolución judicial motivada.</p>
+</li>
+<li>
+<p>Se prohíben las asociaciones secretas y las de carácter paramilitar.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-23" tabindex="-1"><h5 class="art-titulo">Artículo 23</h5>
+<ol>
+<li>
+<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
+</li>
+<li>
+<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-24" tabindex="-1"><h5 class="art-titulo">Artículo 24</h5>
+<ol>
+<li>
+<p>Todas las personas tienen derecho a obtener la tutela efectiva de los jueces y tribunales en el ejercicio de sus derechos e intereses legítimos, sin que, en ningún caso, pueda producirse indefensión.</p>
+</li>
+<li>
+<p>Asimismo, todos tienen derecho al Juez ordinario predeterminado por la ley, a la defensa y a la asistencia de letrado, a ser informados de la acusación formulada contra ellos, a un proceso público sin dilaciones indebidas y con todas las garantías, a utilizar los medios de prueba pertinentes para su defensa, a no declarar contra sí mismos, a no confesarse culpables y a la presunción de inocencia.</p>
+</li>
+</ol>
+<p>La ley regulará los casos en que, por razón de parentesco o de secreto profesional, no se estará obligado a declarar sobre hechos presuntamente delictivos.</p>
+</div><div class="articulo" id="art-25" tabindex="-1"><h5 class="art-titulo">Artículo 25</h5>
+<ol>
+<li>
+<p>Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa, según la legislación vigente en aquel momento.</p>
+</li>
+<li>
+<p>Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia la reeducación y reinserción social y no podrán consistir en trabajos forzados. El condenado a pena de prisión que estuviere cumpliendo la misma gozará de los derechos fundamentales de este Capítulo, a excepción de los que se vean expresamente limitados por el contenido del fallo condenatorio, el sentido de la pena y la ley penitenciaria. En todo caso, tendrá derecho a un trabajo remunerado y a los beneficios correspondientes de la Seguridad Social, así como al acceso a la cultura y al desarrollo integral de su personalidad.</p>
+</li>
+<li>
+<p>La Administración civil no podrá imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-26" tabindex="-1"><h5 class="art-titulo">Artículo 26</h5>
+<p>Se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.</p>
+</div><div class="articulo" id="art-27" tabindex="-1"><h5 class="art-titulo">Artículo 27</h5>
+<ol>
+<li>
+<p>Todos tienen el derecho a la educación. Se reconoce la libertad de enseñanza.</p>
+</li>
+<li>
+<p>La educación tendrá por objeto el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales.</p>
+</li>
+<li>
+<p>Los poderes públicos garantizan el derecho que asiste a los padres para que sus hijos reciban la formación religiosa y moral que esté de acuerdo con sus propias convicciones.</p>
+</li>
+<li>
+<p>La enseñanza básica es obligatoria y gratuita.</p>
+</li>
+<li>
+<p>Los poderes públicos garantizan el derecho de todos a la educación, mediante una programación general de la enseñanza, con participación efectiva de todos los sectores afectados y la creación de centros docentes.</p>
+</li>
+<li>
+<p>Se reconoce a las personas físicas y jurídicas la libertad de creación de centros docentes, dentro del respeto a los principios constitucionales.</p>
+</li>
+<li>
+<p>Los profesores, los padres y, en su caso, los alumnos intervendrán en el control y gestión de todos los centros sostenidos por la Administración con fondos públicos, en los términos que la ley establezca.</p>
+</li>
+<li>
+<p>Los poderes públicos inspeccionarán y homologarán el sistema educativo para garantizar el cumplimiento de las leyes.</p>
+</li>
+<li>
+<p>Los poderes públicos ayudarán a los centros docentes que reúnan los requisitos que la ley establezca.</p>
+</li>
+<li>
+<p>Se reconoce la autonomía de las Universidades, en los términos que la ley establezca.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-28" tabindex="-1"><h5 class="art-titulo">Artículo 28</h5>
+<ol>
+<li>
+<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
+</li>
+<li>
+<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-29" tabindex="-1"><h5 class="art-titulo">Artículo 29</h5>
+<ol>
+<li>
+<p>Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.</p>
+</li>
+<li>
+<p>Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Capítulo II, Sección 2.ª De los derechos y deberes de los ciudadanos (arts. 30 a 38)</h4>
+<div class="articulo" id="art-30" tabindex="-1"><h5 class="art-titulo">Artículo 30</h5>
+<ol>
+<li>
+<p>Los españoles tienen el derecho y el deber de defender a España.</p>
+</li>
+<li>
+<p>La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio militar obligatorio, pudiendo imponer, en su caso, una prestación social sustitutoria.</p>
+</li>
+<li>
+<p>Podrá establecerse un servicio civil para el cumplimiento de fines de interés general.</p>
+</li>
+<li>
+<p>Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-31" tabindex="-1"><h5 class="art-titulo">Artículo 31</h5>
+<ol>
+<li>
+<p>Todos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad que, en ningún caso, tendrá alcance confiscatorio.</p>
+</li>
+<li>
+<p>El gasto público realizará una asignación equitativa de los recursos públicos, y su programación y ejecución responderán a los criterios de eficiencia y economía.</p>
+</li>
+<li>
+<p>Sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-32" tabindex="-1"><h5 class="art-titulo">Artículo 32</h5>
+<ol>
+<li>
+<p>El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad jurídica.</p>
+</li>
+<li>
+<p>La ley regulará las formas de matrimonio, la edad y capacidad para contraerlo, los derechos y deberes de los cónyuges, las causas de separación y disolución y sus efectos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-33" tabindex="-1"><h5 class="art-titulo">Artículo 33</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho a la propiedad privada y a la herencia.</p>
+</li>
+<li>
+<p>La función social de estos derechos delimitará su contenido, de acuerdo con las leyes.</p>
+</li>
+<li>
+<p>Nadie podrá ser privado de sus bienes y derechos sino por causa justificada de utilidad pública o interés social, mediante la correspondiente indemnización y de conformidad con lo dispuesto por las leyes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-34" tabindex="-1"><h5 class="art-titulo">Artículo 34</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho de fundación para fines de interés general, con arreglo a la ley.</p>
+</li>
+<li>
+<p>Regirá también para las fundaciones lo dispuesto en los apartados 2 y 4 del artículo 22.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-35" tabindex="-1"><h5 class="art-titulo">Artículo 35</h5>
+<ol>
+<li>
+<p>Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo.</p>
+</li>
+<li>
+<p>La ley regulará un estatuto de los trabajadores.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-36" tabindex="-1"><h5 class="art-titulo">Artículo 36</h5>
+<p>La ley regulará las peculiaridades propias del régimen jurídico de los Colegios Profesionales y el ejercicio de las profesiones tituladas. La estructura interna y el funcionamiento de los Colegios deberán ser democráticos.</p>
+</div><div class="articulo" id="art-37" tabindex="-1"><h5 class="art-titulo">Artículo 37</h5>
+<ol>
+<li>
+<p>La ley garantizará el derecho a la negociación colectiva laboral entre los representantes de los trabajadores y empresarios, así como la fuerza vinculante de los convenios.</p>
+</li>
+<li>
+<p>Se reconoce el derecho de los trabajadores y empresarios a adoptar medidas de conflicto colectivo. La ley que regule el ejercicio de este derecho, sin perjuicio de las limitaciones que puedan establecer, incluirá las garantías precisas para asegurar el funcionamiento de los servicios esenciales de la comunidad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-38" tabindex="-1"><h5 class="art-titulo">Artículo 38</h5>
+<p>Se reconoce la libertad de empresa en el marco de la economía de mercado. Los poderes públicos garantizan y protegen su ejercicio y la defensa de la productividad, de acuerdo con las exigencias de la economía general y, en su caso, de la planificación.</p>
+</div><h4 class="ley-grupo">Capítulo III. De los principios rectores de la política social y económica (arts. 39 a 52)</h4>
+<div class="articulo" id="art-39" tabindex="-1"><h5 class="art-titulo">Artículo 39</h5>
+<ol>
+<li>
+<p>Los poderes públicos aseguran la protección social, económica y jurídica de la familia.</p>
+</li>
+<li>
+<p>Los poderes públicos aseguran, asimismo, la protección integral de los hijos, iguales éstos ante la ley con independencia de su filiación, y de las madres, cualquiera que sea su estado civil. La ley posibilitará la investigación de la paternidad.</p>
+</li>
+<li>
+<p>Los padres deben prestar asistencia de todo orden a los hijos habidos dentro o fuera del matrimonio, durante su minoría de edad y en los demás casos en que legalmente proceda.</p>
+</li>
+<li>
+<p>Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-40" tabindex="-1"><h5 class="art-titulo">Artículo 40</h5>
+<ol>
+<li>
+<p>Los poderes públicos promoverán las condiciones favorables para el progreso social y económico y para una distribución de la renta regional y personal más equitativa, en el marco de una política de estabilidad económica. De manera especial realizarán una política orientada al pleno empleo.</p>
+</li>
+<li>
+<p>Asimismo, los poderes públicos fomentarán una política que garantice la formación y readaptación profesionales; velarán por la seguridad e higiene en el trabajo y garantizarán el descanso necesario, mediante la limitación de la jornada laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-41" tabindex="-1"><h5 class="art-titulo">Artículo 41</h5>
+<p>Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad, especialmente en caso de desempleo. La asistencia y prestaciones complementarias serán libres.</p>
+</div><div class="articulo" id="art-42" tabindex="-1"><h5 class="art-titulo">Artículo 42</h5>
+<p>El Estado velará especialmente por la salvaguardia de los derechos económicos y sociales de los trabajadores españoles en el extranjero y orientará su política hacia su retorno.</p>
+</div><div class="articulo" id="art-43" tabindex="-1"><h5 class="art-titulo">Artículo 43</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho a la protección de la salud.</p>
+</li>
+<li>
+<p>Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos y deberes de todos al respecto.</p>
+</li>
+<li>
+<p>Los poderes públicos fomentarán la educación sanitaria, la educación física y el deporte. Asimismo facilitarán la adecuada utilización del ocio.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-44" tabindex="-1"><h5 class="art-titulo">Artículo 44</h5>
+<ol>
+<li>
+<p>Los poderes públicos promoverán y tutelarán el acceso a la cultura, a la que todos tienen derecho.</p>
+</li>
+<li>
+<p>Los poderes públicos promoverán la ciencia y la investigación científica y técnica en beneficio del interés general.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-45" tabindex="-1"><h5 class="art-titulo">Artículo 45</h5>
+<ol>
+<li>
+<p>Todos tienen el derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.</p>
+</li>
+<li>
+<p>Los poderes públicos velarán por la utilización racional de todos los recursos naturales, con el fin de proteger y mejorar la calidad de la vida y defender y restaurar el medio ambiente, apoyándose en la indispensable solidaridad colectiva.</p>
+</li>
+<li>
+<p>Para quienes violen lo dispuesto en el apartado anterior, en los términos que la ley fije se establecerán sanciones penales o, en su caso, administrativas, así como la obligación de reparar el daño causado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-46" tabindex="-1"><h5 class="art-titulo">Artículo 46</h5>
+<p>Los poderes públicos garantizarán la conservación y promoverán el enriquecimiento del patrimonio histórico, cultural y artístico de los pueblos de España y de los bienes que lo integran, cualquiera que sea su régimen jurídico y su titularidad. La ley penal sancionará los atentados contra este patrimonio.</p>
+</div><div class="articulo" id="art-47" tabindex="-1"><h5 class="art-titulo">Artículo 47</h5>
+<p>Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes para hacer efectivo este derecho, regulando la utilización del suelo de acuerdo con el interés general para impedir la especulación. La comunidad participará en las plusvalías que genere la acción urbanística de los entes públicos.</p>
+</div><div class="articulo" id="art-48" tabindex="-1"><h5 class="art-titulo">Artículo 48</h5>
+<p>Los poderes públicos promoverán las condiciones para la participación libre y eficaz de la juventud en el desarrollo político, social, económico y cultural.</p>
+</div><div class="articulo" id="art-49" tabindex="-1"><h5 class="art-titulo">Artículo 49</h5>
+<ol>
+<li>
+<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
+</li>
+<li>
+<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
+</blockquote>
+</div><div class="articulo" id="art-50" tabindex="-1"><h5 class="art-titulo">Artículo 50</h5>
+<p>Los poderes públicos garantizarán, mediante pensiones adecuadas y periódicamente actualizadas, la suficiencia económica a los ciudadanos durante la tercera edad. Asimismo, y con independencia de las obligaciones familiares, promoverán su bienestar mediante un sistema de servicios sociales que atenderán sus problemas específicos de salud, vivienda, cultura y ocio.</p>
+</div><div class="articulo" id="art-51" tabindex="-1"><h5 class="art-titulo">Artículo 51</h5>
+<ol>
+<li>
+<p>Los poderes públicos garantizarán la defensa de los consumidores y usuarios, protegiendo, mediante procedimientos eficaces, la seguridad, la salud y los legítimos intereses económicos de los mismos.</p>
+</li>
+<li>
+<p>Los poderes públicos promoverán la información y la educación de los consumidores y usuarios, fomentarán sus organizaciones y oirán a éstas en las cuestiones que puedan afectar a aquéllos, en los términos que la ley establezca.</p>
+</li>
+<li>
+<p>En el marco de lo dispuesto por los apartados anteriores, la ley regulará el comercio interior y el régimen de autorización de productos comerciales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-52" tabindex="-1"><h5 class="art-titulo">Artículo 52</h5>
+<p>La ley regulará las organizaciones profesionales que contribuyan a la defensa de los intereses económicos que les sean propios. Su estructura interna y funcionamiento deberán ser democráticos.</p>
+</div><h4 class="ley-grupo">Capítulo IV. De las garantías de las libertades y derechos fundamentales (arts. 53 y 54)</h4>
+<div class="articulo" id="art-53" tabindex="-1"><h5 class="art-titulo">Artículo 53</h5>
+<ol>
+<li>
+<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
+</li>
+<li>
+<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
+</li>
+<li>
+<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-54" tabindex="-1"><h5 class="art-titulo">Artículo 54</h5>
+<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
+</div><h4 class="ley-grupo">Capítulo V. De la suspensión de los derechos y libertades (art. 55)</h4>
+<div class="articulo" id="art-55" tabindex="-1"><h5 class="art-titulo">Artículo 55</h5>
+<ol>
+<li>
+<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
+</li>
+<li>
+<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
+</li>
+</ol>
+<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
+</div><h4 class="ley-grupo">Otros artículos de la Constitución que cita el tema (arts. 58, 81, 103, 105, 116, 161 y 162)</h4>
+<div class="articulo" id="art-58" tabindex="-1"><h5 class="art-titulo">Artículo 58</h5>
+<p>La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.</p>
+</div><div class="articulo" id="art-81" tabindex="-1"><h5 class="art-titulo">Artículo 81</h5>
+<ol>
+<li>
+<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
+</li>
+<li>
+<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-103" tabindex="-1"><h5 class="art-titulo">Artículo 103</h5>
+<ol>
+<li>
+<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
+</li>
+<li>
+<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-105" tabindex="-1"><h5 class="art-titulo">Artículo 105</h5>
+<p>La ley regulará:</p>
+<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
+<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
+<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
+</div><div class="articulo" id="art-116" tabindex="-1"><h5 class="art-titulo">Artículo 116</h5>
+<ol>
+<li>
+<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
+</li>
+<li>
+<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
+</li>
+<li>
+<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
+</li>
+<li>
+<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
+</li>
+<li>
+<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
+</li>
+</ol>
+<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
+<ol start="6">
+<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+</ol>
+</div><div class="articulo" id="art-161" tabindex="-1"><h5 class="art-titulo">Artículo 161</h5>
+<ol>
+<li>El Tribunal Constitucional tiene jurisdicción en todo el territorio español y es competente para conocer:</li>
+</ol>
+<p>a) Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada.</p>
+<p>b) Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca.</p>
+<p>c) De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí.</p>
+<p>d) De las demás materias que le atribuyan la Constitución o las leyes orgánicas.</p>
+<ol start="2">
+<li>El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y resoluciones adoptadas por los órganos de las Comunidades Autónomas. La impugnación producirá la suspensión de la disposición o resolución recurrida, pero el Tribunal, en su caso, deberá ratificarla o levantarla en un plazo no superior a cinco meses.</li>
+</ol>
+</div><div class="articulo" id="art-162" tabindex="-1"><h5 class="art-titulo">Artículo 162</h5>
+<ol>
+<li>Están legitimados:</li>
+</ol>
+<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
+<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<ol start="2">
+<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
+</ol>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-520-bis-lecrim" tabindex="-1"><h5 class="art-titulo">Artículo 520 bis LECrim</h5>
+<ol>
+<li>
+<p>Toda persona detenida como presunto partícipe de alguno de los delitos a que se refiere el artículo 384 bis será puesta a disposición del Juez competente dentro de las setenta y dos horas siguientes a la detención. No obstante, podrá prolongarse la detención el tiempo necesario para los fines investigadores, hasta un límite máximo de otras cuarenta y ocho horas, siempre que, solicitada tal prórroga mediante comunicación motivada dentro de las primeras cuarenta y ocho horas desde la detención, sea autorizada por el Juez en las veinticuatro horas siguientes. Tanto la autorización cuanto la denegación de la prórroga se adoptarán en resolución motivada.</p>
+</li>
+<li>
+<p>Detenida una persona por los motivos expresados en el número anterior, podrá solicitarse del Juez que decrete su incomunicación, el cual deberá pronunciarse sobre la misma, en resolución motivada, en el plazo de veinticuatro horas. Solicitada la incomunicación, el detenido quedará en todo caso incomunicado sin perjuicio del derecho de defensa que le asiste y de lo establecido en los artículos 520 y 527, hasta que el Juez hubiere dictado la resolución pertinente.</p>
+</li>
+<li>
+<p>Durante la detención, el Juez podrá en todo momento requerir información y conocer, personalmente o mediante delegación en el Juez de Instrucción del partido o demarcación donde se encuentre el detenido, la situación de éste.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-el-art-10-y-los-españoles-y-extranjeros">1. El art. 10 y los españoles y extranjeros</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: art. 10 y Capítulo I
 ? ¿Dónde se fija que la mayoría de edad de los españoles es a los 18 años?
 + En la propia Constitución, art. 12
@@ -1298,7 +1898,7 @@ marcar: B2, B3, B5
 &gt; Art. 13.4: «La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España». Los países de particular vinculación son los de la doble nacionalidad (11.3).
 ~ Art. 13.4.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-la-sección-1ª">2. La Sección 1.ª</h3>
+<h4 class="n3" id="2-la-sección-1ª">2. La Sección 1.ª</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: la Sección 1.ª
 ? El derecho a elegir residencia y a circular por el territorio (art. 19), ¿de quién es según la Constitución?
 + De los españoles
@@ -1356,7 +1956,7 @@ marcar: B2, B3, B5
 &gt; Art. 28.1: «La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados» y a los cuerpos con disciplina militar. La regla de «solo individualmente» es del derecho de petición (29.2).
 ~ Art. 28.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-la-sección-2ª-y-los-principios-rectores">3. La Sección 2.ª y los principios rectores</h3>
+<h4 class="n3" id="3-la-sección-2ª-y-los-principios-rectores">3. La Sección 2.ª y los principios rectores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: Sección 2.ª y Capítulo III
 ? El derecho a contraer matrimonio con plena igualdad jurídica, ¿dónde está?
 + Art. 32, Sección 2.ª
@@ -1398,7 +1998,7 @@ marcar: B2, B3, B5
 &gt; Art. 45.1: todos tienen derecho a disfrutarlo «así como el deber de conservarlo». Quien lo dañe tendrá sanciones penales o administrativas y la obligación de reparar (45.3).
 ~ Art. 45.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-las-garantías">4. Las garantías</h3>
+<h4 class="n3" id="4-las-garantías">4. Las garantías</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: garantías (arts. 53 y 54)
 ? Una ley ordinaria regula el derecho al trabajo y vacía su contenido esencial. ¿Qué vía prevé el art. 53.1?
 + El recurso de inconstitucionalidad (art. 161.1.a)
@@ -1440,7 +2040,7 @@ marcar: B2, B3, B5
 &gt; Art. 54: es designado por las Cortes «para la defensa de los derechos comprendidos en este Título». El Título I entero, del art. 10 al 55.
 ~ Art. 54.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-la-suspensión">5. La suspensión</h3>
+<h4 class="n3" id="5-la-suspensión">5. La suspensión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: suspensión (art. 55)
 ? Durante un estado de alarma, ¿puede el Gobierno suspender la libertad de circulación (art. 19)?
 + No: el art. 55.1 solo permite suspender en la excepción y el sitio
@@ -1483,7 +2083,7 @@ marcar: B2, B3, B5
 ~ Art. 116.5.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Recorre el Título I: ¿qué hay en el art. 10, en cada capítulo y en cada sección, con sus artículos?</li>
@@ -1508,7 +2108,7 @@ marcar: B2, B3, B5
 <li>17.2, 18.2 y 18.3 (regla DDC). Por ley orgánica, con intervención judicial y control parlamentario, en investigaciones de bandas armadas o terrorismo.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número del artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿A qué edad son mayores de edad los españoles según la Constitución?
@@ -1580,7 +2180,7 @@ marcar: B2, B3, B5
 &gt; Art. 55, único artículo del Capítulo V y último del Título I.
 ~ Cierra el Título I.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? La Constitución Española reconoce el derecho de reunión: (TAI 2015, libre)
@@ -1656,30 +2256,7 @@ marcar: B2, B3, B5
 ~ Mira la lista del art. 55.1 CE y fíjate en las letras del art. 20.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes en qué capítulo está un derecho</th>
-<td>Vuelve al mapa de la Sesión 1 y di en voz alta los cortes: 10, 11–13, 14, 15–29, 30–38, 39–52, 53–55</td>
-</tr>
-<tr><th scope="row">Dudas si un derecho tiene amparo</th>
-<td>Repite la regla del amparo: el 14, del 15 al 29 y el objetor. Si no es ninguno, no tiene</td>
-</tr>
-<tr><th scope="row">Confundes amparo y ley orgánica</th>
-<td>Según la doctrina del Tribunal Constitucional, la ley orgánica es solo para los arts. 15–29. El 14 y la objeción de conciencia tienen amparo, pero no ley orgánica</td>
-</tr>
-<tr><th scope="row">Mezclas lo que se suspende en cada estado</th>
-<td>Regla «nada, casi todo, todo», y el 17.3 es el «casi» de la excepción</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 3
 examen: si
@@ -1843,7 +2420,7 @@ examen: si
 &gt; Art. 10.2: Declaración Universal de Derechos Humanos y tratados y acuerdos internacionales sobre esas materias ratificados por España. No lo son la jurisprudencia del Tribunal Supremo, las leyes orgánicas de desarrollo ni la Carta de las Naciones Unidas con las resoluciones de su Asamblea.
 ~ Art. 10.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1851,546 +2428,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de la Constitución copiado del BOE (texto consolidado): el Título I entero, del art. 10 al 55, agrupado por capítulos y secciones, y los demás artículos que cita el tema. Las notas del BOE que importan van debajo de su artículo. Al final, en «Otras leyes que cita el tema», tienes también la Ley de Enjuiciamiento Criminal (art. 520 bis).</p>
-<details class="ley-todo"><summary>Ver los 56 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Título Preliminar (arts. 1 y 9, citados en el tema)</h3>
-<div class="articulo" id="art-1" tabindex="-1"><h4>Artículo 1</h4>
-<ol>
-<li>
-<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
-</li>
-<li>
-<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
-</li>
-<li>
-<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-9" tabindex="-1"><h4>Artículo 9</h4>
-<ol>
-<li>
-<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
-</li>
-<li>
-<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
-</li>
-<li>
-<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título I, artículo 10 (antes de los capítulos)</h3>
-<div class="articulo" id="art-10" tabindex="-1"><h4>Artículo 10</h4>
-<ol>
-<li>
-<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
-</li>
-<li>
-<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Capítulo I. De los españoles y los extranjeros (arts. 11 a 13)</h3>
-<div class="articulo" id="art-11" tabindex="-1"><h4>Artículo 11</h4>
-<ol>
-<li>
-<p>La nacionalidad española se adquiere, se conserva y se pierde de acuerdo con lo establecido por la ley.</p>
-</li>
-<li>
-<p>Ningún español de origen podrá ser privado de su nacionalidad.</p>
-</li>
-<li>
-<p>El Estado podrá concertar tratados de doble nacionalidad con los países iberoamericanos o con aquellos que hayan tenido o tengan una particular vinculación con España. En estos mismos países, aun cuando no reconozcan a sus ciudadanos un derecho recíproco, podrán naturalizarse los españoles sin perder su nacionalidad de origen.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-12" tabindex="-1"><h4>Artículo 12</h4>
-<p>Los españoles son mayores de edad a los dieciocho años.</p>
-</div><div class="articulo" id="art-13" tabindex="-1"><h4>Artículo 13</h4>
-<ol>
-<li>
-<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
-</li>
-<li>
-<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
-</li>
-<li>
-<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
-</li>
-<li>
-<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
-</blockquote>
-</div><h3 class="ley-grupo">Capítulo II. Derechos y libertades: artículo 14 (fuera de las secciones)</h3>
-<div class="articulo" id="art-14" tabindex="-1"><h4>Artículo 14</h4>
-<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
-</div><h3 class="ley-grupo">Capítulo II, Sección 1.ª De los derechos fundamentales y de las libertades públicas (arts. 15 a 29)</h3>
-<div class="articulo" id="art-15" tabindex="-1"><h4>Artículo 15</h4>
-<p>Todos tienen derecho a la vida y a la integridad física y moral, sin que, en ningún caso, puedan ser sometidos a tortura ni a penas o tratos inhumanos o degradantes. Queda abolida la pena de muerte, salvo lo que puedan disponer las leyes penales militares para tiempos de guerra.</p>
-</div><div class="articulo" id="art-16" tabindex="-1"><h4>Artículo 16</h4>
-<ol>
-<li>
-<p>Se garantiza la libertad ideológica, religiosa y de culto de los individuos y las comunidades sin más limitación, en sus manifestaciones, que la necesaria para el mantenimiento del orden público protegido por la ley.</p>
-</li>
-<li>
-<p>Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.</p>
-</li>
-<li>
-<p>Ninguna confesión tendrá carácter estatal. Los poderes públicos tendrán en cuenta las creencias religiosas de la sociedad española y mantendrán las consiguientes relaciones de cooperación con la Iglesia Católica y las demás confesiones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-17" tabindex="-1"><h4>Artículo 17</h4>
-<ol>
-<li>
-<p>Toda persona tiene derecho a la libertad y a la seguridad. Nadie puede ser privado de su libertad, sino con la observancia de lo establecido en este artículo y en los casos y en la forma previstos en la ley.</p>
-</li>
-<li>
-<p>La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo caso, en el plazo máximo de setenta y dos horas, el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial.</p>
-</li>
-<li>
-<p>Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a declarar. Se garantiza la asistencia de abogado al detenido en las diligencias policiales y judiciales, en los términos que la ley establezca.</p>
-</li>
-<li>
-<p>La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determinará el plazo máximo de duración de la prisión provisional.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-18" tabindex="-1"><h4>Artículo 18</h4>
-<ol>
-<li>
-<p>Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.</p>
-</li>
-<li>
-<p>El domicilio es inviolable. Ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito.</p>
-</li>
-<li>
-<p>Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial.</p>
-</li>
-<li>
-<p>La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-19" tabindex="-1"><h4>Artículo 19</h4>
-<p>Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional.</p>
-<p>Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos.</p>
-</div><div class="articulo" id="art-20" tabindex="-1"><h4>Artículo 20</h4>
-<ol>
-<li>Se reconocen y protegen los derechos:</li>
-</ol>
-<p>a) A expresar y difundir libremente los pensamientos, ideas y opiniones mediante la palabra, el escrito o cualquier otro medio de reproducción.</p>
-<p>b) A la producción y creación literaria, artística, científica y técnica.</p>
-<p>c) A la libertad de cátedra.</p>
-<p>d) A comunicar o recibir libremente información veraz por cualquier medio de difusión. La ley regulará el derecho a la cláusula de conciencia y al secreto profesional en el ejercicio de estas libertades.</p>
-<ol start="2">
-<li>
-<p>El ejercicio de estos derechos no puede restringirse mediante ningún tipo de censura previa.</p>
-</li>
-<li>
-<p>La ley regulará la organización y el control parlamentario de los medios de comunicación social dependientes del Estado o de cualquier ente público y garantizará el acceso a dichos medios de los grupos sociales y políticos significativos, respetando el pluralismo de la sociedad y de las diversas lenguas de España.</p>
-</li>
-<li>
-<p>Estas libertades tienen su límite en el respeto a los derechos reconocidos en este Título, en los preceptos de las leyes que lo desarrollen y, especialmente, en el derecho al honor, a la intimidad, a la propia imagen y a la protección de la juventud y de la infancia.</p>
-</li>
-<li>
-<p>Sólo podrá acordarse el secuestro de publicaciones, grabaciones y otros medios de información en virtud de resolución judicial.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-21" tabindex="-1"><h4>Artículo 21</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa.</p>
-</li>
-<li>
-<p>En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas de alteración del orden público, con peligro para personas o bienes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-22" tabindex="-1"><h4>Artículo 22</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho de asociación.</p>
-</li>
-<li>
-<p>Las asociaciones que persigan fines o utilicen medios tipificados como delito son ilegales.</p>
-</li>
-<li>
-<p>Las asociaciones constituidas al amparo de este artículo deberán inscribirse en un registro a los solos efectos de publicidad.</p>
-</li>
-<li>
-<p>Las asociaciones sólo podrán ser disueltas o suspendidas en sus actividades en virtud de resolución judicial motivada.</p>
-</li>
-<li>
-<p>Se prohíben las asociaciones secretas y las de carácter paramilitar.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-23" tabindex="-1"><h4>Artículo 23</h4>
-<ol>
-<li>
-<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
-</li>
-<li>
-<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-24" tabindex="-1"><h4>Artículo 24</h4>
-<ol>
-<li>
-<p>Todas las personas tienen derecho a obtener la tutela efectiva de los jueces y tribunales en el ejercicio de sus derechos e intereses legítimos, sin que, en ningún caso, pueda producirse indefensión.</p>
-</li>
-<li>
-<p>Asimismo, todos tienen derecho al Juez ordinario predeterminado por la ley, a la defensa y a la asistencia de letrado, a ser informados de la acusación formulada contra ellos, a un proceso público sin dilaciones indebidas y con todas las garantías, a utilizar los medios de prueba pertinentes para su defensa, a no declarar contra sí mismos, a no confesarse culpables y a la presunción de inocencia.</p>
-</li>
-</ol>
-<p>La ley regulará los casos en que, por razón de parentesco o de secreto profesional, no se estará obligado a declarar sobre hechos presuntamente delictivos.</p>
-</div><div class="articulo" id="art-25" tabindex="-1"><h4>Artículo 25</h4>
-<ol>
-<li>
-<p>Nadie puede ser condenado o sancionado por acciones u omisiones que en el momento de producirse no constituyan delito, falta o infracción administrativa, según la legislación vigente en aquel momento.</p>
-</li>
-<li>
-<p>Las penas privativas de libertad y las medidas de seguridad estarán orientadas hacia la reeducación y reinserción social y no podrán consistir en trabajos forzados. El condenado a pena de prisión que estuviere cumpliendo la misma gozará de los derechos fundamentales de este Capítulo, a excepción de los que se vean expresamente limitados por el contenido del fallo condenatorio, el sentido de la pena y la ley penitenciaria. En todo caso, tendrá derecho a un trabajo remunerado y a los beneficios correspondientes de la Seguridad Social, así como al acceso a la cultura y al desarrollo integral de su personalidad.</p>
-</li>
-<li>
-<p>La Administración civil no podrá imponer sanciones que, directa o subsidiariamente, impliquen privación de libertad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-26" tabindex="-1"><h4>Artículo 26</h4>
-<p>Se prohíben los Tribunales de Honor en el ámbito de la Administración civil y de las organizaciones profesionales.</p>
-</div><div class="articulo" id="art-27" tabindex="-1"><h4>Artículo 27</h4>
-<ol>
-<li>
-<p>Todos tienen el derecho a la educación. Se reconoce la libertad de enseñanza.</p>
-</li>
-<li>
-<p>La educación tendrá por objeto el pleno desarrollo de la personalidad humana en el respeto a los principios democráticos de convivencia y a los derechos y libertades fundamentales.</p>
-</li>
-<li>
-<p>Los poderes públicos garantizan el derecho que asiste a los padres para que sus hijos reciban la formación religiosa y moral que esté de acuerdo con sus propias convicciones.</p>
-</li>
-<li>
-<p>La enseñanza básica es obligatoria y gratuita.</p>
-</li>
-<li>
-<p>Los poderes públicos garantizan el derecho de todos a la educación, mediante una programación general de la enseñanza, con participación efectiva de todos los sectores afectados y la creación de centros docentes.</p>
-</li>
-<li>
-<p>Se reconoce a las personas físicas y jurídicas la libertad de creación de centros docentes, dentro del respeto a los principios constitucionales.</p>
-</li>
-<li>
-<p>Los profesores, los padres y, en su caso, los alumnos intervendrán en el control y gestión de todos los centros sostenidos por la Administración con fondos públicos, en los términos que la ley establezca.</p>
-</li>
-<li>
-<p>Los poderes públicos inspeccionarán y homologarán el sistema educativo para garantizar el cumplimiento de las leyes.</p>
-</li>
-<li>
-<p>Los poderes públicos ayudarán a los centros docentes que reúnan los requisitos que la ley establezca.</p>
-</li>
-<li>
-<p>Se reconoce la autonomía de las Universidades, en los términos que la ley establezca.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-28" tabindex="-1"><h4>Artículo 28</h4>
-<ol>
-<li>
-<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
-</li>
-<li>
-<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-29" tabindex="-1"><h4>Artículo 29</h4>
-<ol>
-<li>
-<p>Todos los españoles tendrán el derecho de petición individual y colectiva, por escrito, en la forma y con los efectos que determine la ley.</p>
-</li>
-<li>
-<p>Los miembros de las Fuerzas o Institutos armados o de los Cuerpos sometidos a disciplina militar podrán ejercer este derecho sólo individualmente y con arreglo a lo dispuesto en su legislación específica.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Capítulo II, Sección 2.ª De los derechos y deberes de los ciudadanos (arts. 30 a 38)</h3>
-<div class="articulo" id="art-30" tabindex="-1"><h4>Artículo 30</h4>
-<ol>
-<li>
-<p>Los españoles tienen el derecho y el deber de defender a España.</p>
-</li>
-<li>
-<p>La ley fijará las obligaciones militares de los españoles y regulará, con las debidas garantías, la objeción de conciencia, así como las demás causas de exención del servicio militar obligatorio, pudiendo imponer, en su caso, una prestación social sustitutoria.</p>
-</li>
-<li>
-<p>Podrá establecerse un servicio civil para el cumplimiento de fines de interés general.</p>
-</li>
-<li>
-<p>Mediante ley podrán regularse los deberes de los ciudadanos en los casos de grave riesgo, catástrofe o calamidad pública.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-31" tabindex="-1"><h4>Artículo 31</h4>
-<ol>
-<li>
-<p>Todos contribuirán al sostenimiento de los gastos públicos de acuerdo con su capacidad económica mediante un sistema tributario justo inspirado en los principios de igualdad y progresividad que, en ningún caso, tendrá alcance confiscatorio.</p>
-</li>
-<li>
-<p>El gasto público realizará una asignación equitativa de los recursos públicos, y su programación y ejecución responderán a los criterios de eficiencia y economía.</p>
-</li>
-<li>
-<p>Sólo podrán establecerse prestaciones personales o patrimoniales de carácter público con arreglo a la ley.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-32" tabindex="-1"><h4>Artículo 32</h4>
-<ol>
-<li>
-<p>El hombre y la mujer tienen derecho a contraer matrimonio con plena igualdad jurídica.</p>
-</li>
-<li>
-<p>La ley regulará las formas de matrimonio, la edad y capacidad para contraerlo, los derechos y deberes de los cónyuges, las causas de separación y disolución y sus efectos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-33" tabindex="-1"><h4>Artículo 33</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho a la propiedad privada y a la herencia.</p>
-</li>
-<li>
-<p>La función social de estos derechos delimitará su contenido, de acuerdo con las leyes.</p>
-</li>
-<li>
-<p>Nadie podrá ser privado de sus bienes y derechos sino por causa justificada de utilidad pública o interés social, mediante la correspondiente indemnización y de conformidad con lo dispuesto por las leyes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-34" tabindex="-1"><h4>Artículo 34</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho de fundación para fines de interés general, con arreglo a la ley.</p>
-</li>
-<li>
-<p>Regirá también para las fundaciones lo dispuesto en los apartados 2 y 4 del artículo 22.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-35" tabindex="-1"><h4>Artículo 35</h4>
-<ol>
-<li>
-<p>Todos los españoles tienen el deber de trabajar y el derecho al trabajo, a la libre elección de profesión u oficio, a la promoción a través del trabajo y a una remuneración suficiente para satisfacer sus necesidades y las de su familia, sin que en ningún caso pueda hacerse discriminación por razón de sexo.</p>
-</li>
-<li>
-<p>La ley regulará un estatuto de los trabajadores.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-36" tabindex="-1"><h4>Artículo 36</h4>
-<p>La ley regulará las peculiaridades propias del régimen jurídico de los Colegios Profesionales y el ejercicio de las profesiones tituladas. La estructura interna y el funcionamiento de los Colegios deberán ser democráticos.</p>
-</div><div class="articulo" id="art-37" tabindex="-1"><h4>Artículo 37</h4>
-<ol>
-<li>
-<p>La ley garantizará el derecho a la negociación colectiva laboral entre los representantes de los trabajadores y empresarios, así como la fuerza vinculante de los convenios.</p>
-</li>
-<li>
-<p>Se reconoce el derecho de los trabajadores y empresarios a adoptar medidas de conflicto colectivo. La ley que regule el ejercicio de este derecho, sin perjuicio de las limitaciones que puedan establecer, incluirá las garantías precisas para asegurar el funcionamiento de los servicios esenciales de la comunidad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-38" tabindex="-1"><h4>Artículo 38</h4>
-<p>Se reconoce la libertad de empresa en el marco de la economía de mercado. Los poderes públicos garantizan y protegen su ejercicio y la defensa de la productividad, de acuerdo con las exigencias de la economía general y, en su caso, de la planificación.</p>
-</div><h3 class="ley-grupo">Capítulo III. De los principios rectores de la política social y económica (arts. 39 a 52)</h3>
-<div class="articulo" id="art-39" tabindex="-1"><h4>Artículo 39</h4>
-<ol>
-<li>
-<p>Los poderes públicos aseguran la protección social, económica y jurídica de la familia.</p>
-</li>
-<li>
-<p>Los poderes públicos aseguran, asimismo, la protección integral de los hijos, iguales éstos ante la ley con independencia de su filiación, y de las madres, cualquiera que sea su estado civil. La ley posibilitará la investigación de la paternidad.</p>
-</li>
-<li>
-<p>Los padres deben prestar asistencia de todo orden a los hijos habidos dentro o fuera del matrimonio, durante su minoría de edad y en los demás casos en que legalmente proceda.</p>
-</li>
-<li>
-<p>Los niños gozarán de la protección prevista en los acuerdos internacionales que velan por sus derechos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-40" tabindex="-1"><h4>Artículo 40</h4>
-<ol>
-<li>
-<p>Los poderes públicos promoverán las condiciones favorables para el progreso social y económico y para una distribución de la renta regional y personal más equitativa, en el marco de una política de estabilidad económica. De manera especial realizarán una política orientada al pleno empleo.</p>
-</li>
-<li>
-<p>Asimismo, los poderes públicos fomentarán una política que garantice la formación y readaptación profesionales; velarán por la seguridad e higiene en el trabajo y garantizarán el descanso necesario, mediante la limitación de la jornada laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-41" tabindex="-1"><h4>Artículo 41</h4>
-<p>Los poderes públicos mantendrán un régimen público de Seguridad Social para todos los ciudadanos, que garantice la asistencia y prestaciones sociales suficientes ante situaciones de necesidad, especialmente en caso de desempleo. La asistencia y prestaciones complementarias serán libres.</p>
-</div><div class="articulo" id="art-42" tabindex="-1"><h4>Artículo 42</h4>
-<p>El Estado velará especialmente por la salvaguardia de los derechos económicos y sociales de los trabajadores españoles en el extranjero y orientará su política hacia su retorno.</p>
-</div><div class="articulo" id="art-43" tabindex="-1"><h4>Artículo 43</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho a la protección de la salud.</p>
-</li>
-<li>
-<p>Compete a los poderes públicos organizar y tutelar la salud pública a través de medidas preventivas y de las prestaciones y servicios necesarios. La ley establecerá los derechos y deberes de todos al respecto.</p>
-</li>
-<li>
-<p>Los poderes públicos fomentarán la educación sanitaria, la educación física y el deporte. Asimismo facilitarán la adecuada utilización del ocio.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-44" tabindex="-1"><h4>Artículo 44</h4>
-<ol>
-<li>
-<p>Los poderes públicos promoverán y tutelarán el acceso a la cultura, a la que todos tienen derecho.</p>
-</li>
-<li>
-<p>Los poderes públicos promoverán la ciencia y la investigación científica y técnica en beneficio del interés general.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-45" tabindex="-1"><h4>Artículo 45</h4>
-<ol>
-<li>
-<p>Todos tienen el derecho a disfrutar de un medio ambiente adecuado para el desarrollo de la persona, así como el deber de conservarlo.</p>
-</li>
-<li>
-<p>Los poderes públicos velarán por la utilización racional de todos los recursos naturales, con el fin de proteger y mejorar la calidad de la vida y defender y restaurar el medio ambiente, apoyándose en la indispensable solidaridad colectiva.</p>
-</li>
-<li>
-<p>Para quienes violen lo dispuesto en el apartado anterior, en los términos que la ley fije se establecerán sanciones penales o, en su caso, administrativas, así como la obligación de reparar el daño causado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-46" tabindex="-1"><h4>Artículo 46</h4>
-<p>Los poderes públicos garantizarán la conservación y promoverán el enriquecimiento del patrimonio histórico, cultural y artístico de los pueblos de España y de los bienes que lo integran, cualquiera que sea su régimen jurídico y su titularidad. La ley penal sancionará los atentados contra este patrimonio.</p>
-</div><div class="articulo" id="art-47" tabindex="-1"><h4>Artículo 47</h4>
-<p>Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes para hacer efectivo este derecho, regulando la utilización del suelo de acuerdo con el interés general para impedir la especulación. La comunidad participará en las plusvalías que genere la acción urbanística de los entes públicos.</p>
-</div><div class="articulo" id="art-48" tabindex="-1"><h4>Artículo 48</h4>
-<p>Los poderes públicos promoverán las condiciones para la participación libre y eficaz de la juventud en el desarrollo político, social, económico y cultural.</p>
-</div><div class="articulo" id="art-49" tabindex="-1"><h4>Artículo 49</h4>
-<ol>
-<li>
-<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
-</li>
-<li>
-<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
-</blockquote>
-</div><div class="articulo" id="art-50" tabindex="-1"><h4>Artículo 50</h4>
-<p>Los poderes públicos garantizarán, mediante pensiones adecuadas y periódicamente actualizadas, la suficiencia económica a los ciudadanos durante la tercera edad. Asimismo, y con independencia de las obligaciones familiares, promoverán su bienestar mediante un sistema de servicios sociales que atenderán sus problemas específicos de salud, vivienda, cultura y ocio.</p>
-</div><div class="articulo" id="art-51" tabindex="-1"><h4>Artículo 51</h4>
-<ol>
-<li>
-<p>Los poderes públicos garantizarán la defensa de los consumidores y usuarios, protegiendo, mediante procedimientos eficaces, la seguridad, la salud y los legítimos intereses económicos de los mismos.</p>
-</li>
-<li>
-<p>Los poderes públicos promoverán la información y la educación de los consumidores y usuarios, fomentarán sus organizaciones y oirán a éstas en las cuestiones que puedan afectar a aquéllos, en los términos que la ley establezca.</p>
-</li>
-<li>
-<p>En el marco de lo dispuesto por los apartados anteriores, la ley regulará el comercio interior y el régimen de autorización de productos comerciales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-52" tabindex="-1"><h4>Artículo 52</h4>
-<p>La ley regulará las organizaciones profesionales que contribuyan a la defensa de los intereses económicos que les sean propios. Su estructura interna y funcionamiento deberán ser democráticos.</p>
-</div><h3 class="ley-grupo">Capítulo IV. De las garantías de las libertades y derechos fundamentales (arts. 53 y 54)</h3>
-<div class="articulo" id="art-53" tabindex="-1"><h4>Artículo 53</h4>
-<ol>
-<li>
-<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
-</li>
-<li>
-<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
-</li>
-<li>
-<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-54" tabindex="-1"><h4>Artículo 54</h4>
-<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
-</div><h3 class="ley-grupo">Capítulo V. De la suspensión de los derechos y libertades (art. 55)</h3>
-<div class="articulo" id="art-55" tabindex="-1"><h4>Artículo 55</h4>
-<ol>
-<li>
-<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
-</li>
-<li>
-<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
-</li>
-</ol>
-<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
-</div><h3 class="ley-grupo">Otros artículos de la Constitución que cita el tema (arts. 58, 81, 103, 105, 116, 161 y 162)</h3>
-<div class="articulo" id="art-58" tabindex="-1"><h4>Artículo 58</h4>
-<p>La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.</p>
-</div><div class="articulo" id="art-81" tabindex="-1"><h4>Artículo 81</h4>
-<ol>
-<li>
-<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
-</li>
-<li>
-<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-103" tabindex="-1"><h4>Artículo 103</h4>
-<ol>
-<li>
-<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
-</li>
-<li>
-<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-105" tabindex="-1"><h4>Artículo 105</h4>
-<p>La ley regulará:</p>
-<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
-<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
-<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
-</div><div class="articulo" id="art-116" tabindex="-1"><h4>Artículo 116</h4>
-<ol>
-<li>
-<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
-</li>
-<li>
-<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
-</li>
-<li>
-<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
-</li>
-<li>
-<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
-</li>
-<li>
-<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
-</li>
-</ol>
-<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
-<ol start="6">
-<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
-</ol>
-</div><div class="articulo" id="art-161" tabindex="-1"><h4>Artículo 161</h4>
-<ol>
-<li>El Tribunal Constitucional tiene jurisdicción en todo el territorio español y es competente para conocer:</li>
-</ol>
-<p>a) Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada.</p>
-<p>b) Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca.</p>
-<p>c) De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí.</p>
-<p>d) De las demás materias que le atribuyan la Constitución o las leyes orgánicas.</p>
-<ol start="2">
-<li>El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y resoluciones adoptadas por los órganos de las Comunidades Autónomas. La impugnación producirá la suspensión de la disposición o resolución recurrida, pero el Tribunal, en su caso, deberá ratificarla o levantarla en un plazo no superior a cinco meses.</li>
-</ol>
-</div><div class="articulo" id="art-162" tabindex="-1"><h4>Artículo 162</h4>
-<ol>
-<li>Están legitimados:</li>
-</ol>
-<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
-<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<ol start="2">
-<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
-</ol>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-520-bis-lecrim" tabindex="-1"><h4>Artículo 520 bis LECrim</h4>
-<ol>
-<li>
-<p>Toda persona detenida como presunto partícipe de alguno de los delitos a que se refiere el artículo 384 bis será puesta a disposición del Juez competente dentro de las setenta y dos horas siguientes a la detención. No obstante, podrá prolongarse la detención el tiempo necesario para los fines investigadores, hasta un límite máximo de otras cuarenta y ocho horas, siempre que, solicitada tal prórroga mediante comunicación motivada dentro de las primeras cuarenta y ocho horas desde la detención, sea autorizada por el Juez en las veinticuatro horas siguientes. Tanto la autorización cuanto la denegación de la prórroga se adoptarán en resolución motivada.</p>
-</li>
-<li>
-<p>Detenida una persona por los motivos expresados en el número anterior, podrá solicitarse del Juez que decrete su incomunicación, el cual deberá pronunciarse sobre la misma, en resolución motivada, en el plazo de veinticuatro horas. Solicitada la incomunicación, el detenido quedará en todo caso incomunicado sin perjuicio del derecho de defensa que le asiste y de lo establecido en los artículos 520 y 527, hasta que el Juez hubiere dictado la resolución pertinente.</p>
-</li>
-<li>
-<p>Durante la detención, el Juez podrá en todo momento requerir información y conocer, personalmente o mediante delegación en el Juez de Instrucción del partido o demarcación donde se encuentre el detenido, la situación de éste.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-02/index.html"><small>Tema anterior · 2</small><strong>Título Preliminar (arts. 1–9)</strong></a><a class="siguiente" href="../unidad-04/index.html"><small>Tema siguiente · 4</small><strong>La Corona (arts. 56–65)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2771,7 +2809,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2790,7 +2829,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2806,11 +2845,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

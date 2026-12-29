@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una aplicación web y cómo se reparte el trabajo</span></a></li><li><a href="#mpa-spa-ssr-csr-y-ssg"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">MPA, SPA, SSR, CSR y SSG</span></a></li><li><a href="#html-estructura-y-semántica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">HTML: estructura y semántica</span></a></li><li><a href="#html-formularios-idioma-y-multimedia"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">HTML: formularios, idioma y multimedia</span></a></li><li><a href="#css-cascada-caja-y-diseño-adaptable"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">CSS: cascada, caja y diseño adaptable</span></a></li><li><a href="#dom-y-eventos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">DOM y eventos</span></a></li><li><a href="#javascript-ecmascript-tipos-y-asincronía"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">JavaScript: ECMAScript, tipos y asincronía</span></a></li><li><a href="#scripts-en-la-página-y-lenguajes-de-script"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Scripts en la página y lenguajes de script</span></a></li><li><a href="#desarrollo-web-en-servidor"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Desarrollo web en servidor</span></a></li><li><a href="#sesión-y-cookies"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Sesión y cookies</span></a></li><li><a href="#desarrollo-multiplataforma-y-multidispositivo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Desarrollo multiplataforma y multidispositivo</span></a></li><li><a href="#xml-y-sus-derivaciones"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">XML y sus derivaciones</span></a></li><li><a href="#json"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">JSON</span></a></li><li><a href="#navegadores-web"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Navegadores web</span></a></li><li><a href="#integración-y-diagnóstico-un-supuesto"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Integración y diagnóstico: un supuesto</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Aplicaciones web"><span>Bloque III</span><span>Tema oficial III.7</span><span>Tema 54</span></p>
 <h1>Aplicaciones web: front-end y servidor, HTML, XML, navegadores y lenguajes de script</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una aplicación web y cómo se reparte el trabajo</span></a></li><li><a href="#mpa-spa-ssr-csr-y-ssg"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">MPA, SPA, SSR, CSR y SSG</span></a></li><li><a href="#html-estructura-y-semántica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">HTML: estructura y semántica</span></a></li><li><a href="#html-formularios-idioma-y-multimedia"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">HTML: formularios, idioma y multimedia</span></a></li><li><a href="#css-cascada-caja-y-diseño-adaptable"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">CSS: cascada, caja y diseño adaptable</span></a></li><li><a href="#dom-y-eventos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">DOM y eventos</span></a></li><li><a href="#javascript-ecmascript-tipos-y-asincronía"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">JavaScript: ECMAScript, tipos y asincronía</span></a></li><li><a href="#scripts-en-la-página-y-lenguajes-de-script"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Scripts en la página y lenguajes de script</span></a></li><li><a href="#desarrollo-web-en-servidor"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Desarrollo web en servidor</span></a></li><li><a href="#sesión-y-cookies"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Sesión y cookies</span></a></li><li><a href="#desarrollo-multiplataforma-y-multidispositivo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Desarrollo multiplataforma y multidispositivo</span></a></li><li><a href="#xml-y-sus-derivaciones"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">XML y sus derivaciones</span></a></li><li><a href="#json"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">JSON</span></a></li><li><a href="#navegadores-web"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Navegadores web</span></a></li><li><a href="#integración-y-diagnóstico-un-supuesto"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Integración y diagnóstico: un supuesto</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una aplicación web y cómo se reparte el trabajo</span></a></li><li><a href="#mpa-spa-ssr-csr-y-ssg"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">MPA, SPA, SSR, CSR y SSG</span></a></li><li><a href="#html-estructura-y-semántica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">HTML: estructura y semántica</span></a></li><li><a href="#html-formularios-idioma-y-multimedia"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">HTML: formularios, idioma y multimedia</span></a></li><li><a href="#css-cascada-caja-y-diseño-adaptable"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">CSS: cascada, caja y diseño adaptable</span></a></li><li><a href="#dom-y-eventos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">DOM y eventos</span></a></li><li><a href="#javascript-ecmascript-tipos-y-asincronía"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">JavaScript: ECMAScript, tipos y asincronía</span></a></li><li><a href="#scripts-en-la-página-y-lenguajes-de-script"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Scripts en la página y lenguajes de script</span></a></li><li><a href="#desarrollo-web-en-servidor"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Desarrollo web en servidor</span></a></li><li><a href="#sesión-y-cookies"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Sesión y cookies</span></a></li><li><a href="#desarrollo-multiplataforma-y-multidispositivo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Desarrollo multiplataforma y multidispositivo</span></a></li><li><a href="#xml-y-sus-derivaciones"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">XML y sus derivaciones</span></a></li><li><a href="#json"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">JSON</span></a></li><li><a href="#navegadores-web"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Navegadores web</span></a></li><li><a href="#integración-y-diagnóstico-un-supuesto"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Integración y diagnóstico: un supuesto</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> explicas cómo se reparte el trabajo en una aplicación web entre navegador, servidor y datos, lees HTML, CSS, JavaScript, XML y JSON sin confundir sus papeles, y diagnosticas un fallo siguiendo la cadena cliente, red, proxy y servidor.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>HTML5 (etiquetas nuevas y eliminadas, formularios), XML (bien formado frente a válido, DTD, XSD, XPath, XSLT) y JSON, que vuelven en casi todas las convocatorias.</li>
 <li>JavaScript: <code class="formula">===</code>, <code>const</code>, <code>defer</code> y <code>async</code>, orden de ejecución, y qué es del navegador y qué de Node.js.</li>
 <li>Cookies (<code>HttpOnly</code>, <code>SameSite</code>, <code>Secure</code>), motores de navegador y lenguajes de servidor.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una aplicación web y cómo se reparte el trabajo</span></a></li><li><a href="#mpa-spa-ssr-csr-y-ssg"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">MPA, SPA, SSR, CSR y SSG</span></a></li><li><a href="#html-estructura-y-semántica"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">HTML: estructura y semántica</span></a></li><li><a href="#html-formularios-idioma-y-multimedia"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">HTML: formularios, idioma y multimedia</span></a></li><li><a href="#css-cascada-caja-y-diseño-adaptable"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">CSS: cascada, caja y diseño adaptable</span></a></li><li><a href="#dom-y-eventos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">DOM y eventos</span></a></li><li><a href="#javascript-ecmascript-tipos-y-asincronía"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">JavaScript: ECMAScript, tipos y asincronía</span></a></li><li><a href="#scripts-en-la-página-y-lenguajes-de-script"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Scripts en la página y lenguajes de script</span></a></li><li><a href="#desarrollo-web-en-servidor"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Desarrollo web en servidor</span></a></li><li><a href="#sesión-y-cookies"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Sesión y cookies</span></a></li><li><a href="#desarrollo-multiplataforma-y-multidispositivo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Desarrollo multiplataforma y multidispositivo</span></a></li><li><a href="#xml-y-sus-derivaciones"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">XML y sus derivaciones</span></a></li><li><a href="#json"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">JSON</span></a></li><li><a href="#navegadores-web"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Navegadores web</span></a></li><li><a href="#integración-y-diagnóstico-un-supuesto"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Integración y diagnóstico: un supuesto</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><h2 id="qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una aplicación web y cómo se reparte el trabajo</h2><p>Una <strong>aplicación web</strong> es un programa que usas desde el navegador y que mantiene reglas, datos y estado. Una página informativa solo muestra un documento. Una aplicación te deja identificarte, rellenar una solicitud, adjuntar documentos y consultar el expediente.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo"><h3 id="qué-es-una-aplicación-web-y-cómo-se-reparte-el-trabajo" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una aplicación web y cómo se reparte el trabajo</h3><p>Una <strong>aplicación web</strong> es un programa que usas desde el navegador y que mantiene reglas, datos y estado. Una página informativa solo muestra un documento. Una aplicación te deja identificarte, rellenar una solicitud, adjuntar documentos y consultar el expediente.</p>
 <p>Funciona con el modelo <strong>cliente-servidor</strong>. Piensa en un restaurante.</p>
 <figure class="figura"><a class="ampliar" href="img/54-arquitectura.png"><img class="ampliable" width="1500" height="647" src="img/54-arquitectura.png" alt="Tres piezas de una aplicación web: el navegador es la mesa, el servidor es la cocina y la base de datos es la despensa, con las peticiones y respuestas que viajan entre ellas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El <strong>front-end</strong> (parte cliente) es lo que llega al dispositivo y se ejecuta o se representa allí: estructura de la página, estado de la interfaz, eventos, validación inmediata y comunicación con el servidor. No equivale a diseño gráfico. El <strong>back-end</strong> (parte servidora) reúne reglas de negocio, autorización, sesiones, integraciones y generación de respuestas. Tampoco equivale a la base de datos.</p>
@@ -871,7 +907,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Una petición puede construirse sin pasar por la página.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="mpa-spa-ssr-csr-y-ssg"><h2 id="mpa-spa-ssr-csr-y-ssg" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>MPA, SPA, SSR, CSR y SSG</h2><p>Hay dos ejes que se confunden con facilidad. El primero es la <strong>navegación</strong>. En una <strong>MPA</strong> (multipágina) cada navegación importante pide un documento HTML nuevo. En una <strong>SPA</strong> (página única) se carga un documento y JavaScript cambia las vistas y pide datos sin reemplazarlo.</p>
+<section class="seccion apartado" aria-labelledby="mpa-spa-ssr-csr-y-ssg"><h3 id="mpa-spa-ssr-csr-y-ssg" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>MPA, SPA, SSR, CSR y SSG</h3><p>Hay dos ejes que se confunden con facilidad. El primero es la <strong>navegación</strong>. En una <strong>MPA</strong> (multipágina) cada navegación importante pide un documento HTML nuevo. En una <strong>SPA</strong> (página única) se carga un documento y JavaScript cambia las vistas y pide datos sin reemplazarlo.</p>
 <p>El segundo eje es <strong>dónde se genera el HTML</strong>.</p>
 <div class="tabla"><table>
 <thead>
@@ -926,7 +962,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/54-dos-ejes-render.png"><img loading="lazy" class="ampliable" width="1500" height="914" src="img/54-dos-ejes-render.png" alt="Dos ejes: navegación, con MPA de varios documentos y SPA de un documento; y dónde se genera el HTML, con SSR, CSR, SSG e híbrido; tabla de ventaja y precaución de cada estrategia y nota sobre la hidratación"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> SPA no es sinónimo de CSR y SSR no excluye JavaScript. Son ejes distintos: navegación, lugar de renderizado y grado de interacción.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="html-estructura-y-semántica"><h2 id="html-estructura-y-semántica" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>HTML: estructura y semántica</h2><p><strong>HTML</strong> dice <em>qué es</em> cada parte del documento. Se mantiene como un <strong>Living Standard</strong> (norma viva) del grupo WHATWG; no hay «HTML6». Una página empieza con <code>&lt;!doctype html&gt;</code>, en la primera línea y antes de <code>&lt;html&gt;</code>: activa el modo estándar y no es una DTD.</p>
+<section class="seccion apartado" aria-labelledby="html-estructura-y-semántica"><h3 id="html-estructura-y-semántica" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>HTML: estructura y semántica</h3><p><strong>HTML</strong> dice <em>qué es</em> cada parte del documento. Se mantiene como un <strong>Living Standard</strong> (norma viva) del grupo WHATWG; no hay «HTML6». Una página empieza con <code>&lt;!doctype html&gt;</code>, en la primera línea y antes de <code>&lt;html&gt;</code>: activa el modo estándar y no es una DTD.</p>
 <figure class="figura"><a class="ampliar" href="img/54-pagina-semantica.png"><img loading="lazy" class="ampliable" width="1500" height="703" src="img/54-pagina-semantica.png" alt="Maqueta de una página con etiquetas semánticas: header con h1, nav, main que contiene article con h2 y aside, y footer; a la derecha section, button y a con href, y un aviso de las etiquetas de puro aspecto que ya no existen"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <figure class="codigo"><figcaption>HTML</figcaption><pre><code class="language-html">&lt;!doctype html&gt;
 &lt;html lang=&quot;es&quot;&gt;
@@ -1005,7 +1041,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ La semántica comunica la función.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="html-formularios-idioma-y-multimedia"><h2 id="html-formularios-idioma-y-multimedia" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>HTML: formularios, idioma y multimedia</h2><p>Un formulario envía datos al servidor. Cada control necesita varias cosas: un <code>label</code> asociado con <code>for</code> al <code>id</code> del control, un <code>name</code> (el nombre con que viaja el dato), un <code>value</code> y un <code>type</code>. Atributos como <code>required</code>, <code>min</code>, <code>max</code>, <code>maxlength</code> o <code>pattern</code> añaden restricciones del cliente.</p>
+<section class="seccion apartado" aria-labelledby="html-formularios-idioma-y-multimedia"><h3 id="html-formularios-idioma-y-multimedia" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>HTML: formularios, idioma y multimedia</h3><p>Un formulario envía datos al servidor. Cada control necesita varias cosas: un <code>label</code> asociado con <code>for</code> al <code>id</code> del control, un <code>name</code> (el nombre con que viaja el dato), un <code>value</code> y un <code>type</code>. Atributos como <code>required</code>, <code>min</code>, <code>max</code>, <code>maxlength</code> o <code>pattern</code> añaden restricciones del cliente.</p>
 <figure class="codigo"><figcaption>HTML</figcaption><pre><code class="language-html">&lt;form action=&quot;/solicitud&quot; method=&quot;post&quot;&gt;
   &lt;label for=&quot;correo&quot;&gt;Correo&lt;/label&gt;
   &lt;input id=&quot;correo&quot; name=&quot;correo&quot; type=&quot;email&quot; required maxlength=&quot;100&quot;&gt;
@@ -1041,7 +1077,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/54-formulario-controles.png"><img loading="lazy" class="ampliable" width="1500" height="754" src="img/54-formulario-controles.png" alt="Código de un campo de correo con label for, id, name, type, required y maxlength; id identifica el elemento en el documento y name el campo en los datos enviados; checkbox permite varias, radio con el mismo name una sola y select una salvo multiple; fieldset con legend, lang y alt"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="css-cascada-caja-y-diseño-adaptable"><h2 id="css-cascada-caja-y-diseño-adaptable" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>CSS: cascada, caja y diseño adaptable</h2><p><strong>CSS</strong> dice <em>cómo se ve</em>. Una regla tiene un <strong>selector</strong> y un bloque de declaraciones propiedad-valor.</p>
+<section class="seccion apartado" aria-labelledby="css-cascada-caja-y-diseño-adaptable"><h3 id="css-cascada-caja-y-diseño-adaptable" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>CSS: cascada, caja y diseño adaptable</h3><p><strong>CSS</strong> dice <em>cómo se ve</em>. Una regla tiene un <strong>selector</strong> y un bloque de declaraciones propiedad-valor.</p>
 <figure class="codigo"><figcaption>CSS</figcaption><pre><code class="language-css">.titulo { color: #146c43; }
 li &gt; a  { font-weight: bold; }
 #menu   { margin: 0; }
@@ -1110,7 +1146,7 @@ marcar: B5
 ~ Resta lo que ocupan ambos lados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="dom-y-eventos"><h2 id="dom-y-eventos" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>DOM y eventos</h2><p>El navegador lee el HTML y construye el <strong>DOM</strong> (<em>Document Object Model</em>): un árbol de objetos con nodos de documento, elementos y texto. JavaScript no edita el fichero recibido: modifica ese árbol vivo.</p>
+<section class="seccion apartado" aria-labelledby="dom-y-eventos"><h3 id="dom-y-eventos" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>DOM y eventos</h3><p>El navegador lee el HTML y construye el <strong>DOM</strong> (<em>Document Object Model</em>): un árbol de objetos con nodos de documento, elementos y texto. JavaScript no edita el fichero recibido: modifica ese árbol vivo.</p>
 <figure class="figura"><a class="ampliar" href="img/54-dom-eventos.png"><img loading="lazy" class="ampliable" width="1500" height="740" src="img/54-dom-eventos.png" alt="Árbol del DOM con document, body, script, ul con id lista y un li destino; el viaje de un evento en tres pasos: captura hacia el destino, objetivo y burbujeo hacia los antecesores; addEventListener y los eventos onclick, onmouseover, onmouseout y onmousedown"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <figure class="codigo"><figcaption>HTML</figcaption><pre><code class="language-html">&lt;ul id=&quot;lista&quot;&gt;&lt;li&gt;Expediente 1&lt;/li&gt;&lt;/ul&gt;
 &lt;script&gt;
@@ -1161,7 +1197,7 @@ marcar: B5
 ~ Una cosa es la acción por defecto y otra la propagación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="javascript-ecmascript-tipos-y-asincronía"><h2 id="javascript-ecmascript-tipos-y-asincronía" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>JavaScript: ECMAScript, tipos y asincronía</h2><p><strong>JavaScript</strong> es el lenguaje de programación de la web. Su núcleo está normalizado como <strong>ECMAScript</strong> (ECMA-262); motores como V8, SpiderMonkey o JavaScriptCore lo implementan. Lo demás lo aporta el anfitrión: el navegador añade DOM, <code>fetch</code>, almacenamiento o geolocalización; <strong>Node.js</strong> ejecuta JavaScript con otras APIs, por lo que allí no existe <code>document</code> pero sí el sistema de ficheros. Java y JavaScript son lenguajes distintos.</p>
+<section class="seccion apartado" aria-labelledby="javascript-ecmascript-tipos-y-asincronía"><h3 id="javascript-ecmascript-tipos-y-asincronía" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>JavaScript: ECMAScript, tipos y asincronía</h3><p><strong>JavaScript</strong> es el lenguaje de programación de la web. Su núcleo está normalizado como <strong>ECMAScript</strong> (ECMA-262); motores como V8, SpiderMonkey o JavaScriptCore lo implementan. Lo demás lo aporta el anfitrión: el navegador añade DOM, <code>fetch</code>, almacenamiento o geolocalización; <strong>Node.js</strong> ejecuta JavaScript con otras APIs, por lo que allí no existe <code>document</code> pero sí el sistema de ficheros. Java y JavaScript son lenguajes distintos.</p>
 <p>Es un lenguaje imperativo, de tipado dinámico (el valor tiene tipo, la variable no), basado en prototipos y con funciones de primera clase: se pueden pasar y devolver como valores.</p>
 <figure class="codigo"><figcaption>JS</figcaption><pre><code class="language-js">console.log(10 === '10');   // false: distinto tipo
 console.log(10 == '10');    // true: == convierte el tipo
@@ -1214,7 +1250,7 @@ marcar: C4
 ~ Aplica el orden Ejecución, Microtareas, Tarea.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="scripts-en-la-página-y-lenguajes-de-script"><h2 id="scripts-en-la-página-y-lenguajes-de-script" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Scripts en la página y lenguajes de script</h2><p>Un <strong>lenguaje de script</strong> automatiza o coordina componentes dentro de un entorno anfitrión (el navegador, un servidor, el sistema) y suele ejecutarse con un intérprete o una máquina virtual. La frontera con «compilado» no es absoluta: los motores modernos compilan en tiempo de ejecución (JIT) y JavaScript sigue llamándose lenguaje de script. En el navegador el único interoperable es JavaScript; VBScript quedó ligado a Internet Explorer y es obsoleto. En servidor se usan PHP, Python o Ruby, y también JavaScript con Node.js.</p>
+<section class="seccion apartado" aria-labelledby="scripts-en-la-página-y-lenguajes-de-script"><h3 id="scripts-en-la-página-y-lenguajes-de-script" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Scripts en la página y lenguajes de script</h3><p>Un <strong>lenguaje de script</strong> automatiza o coordina componentes dentro de un entorno anfitrión (el navegador, un servidor, el sistema) y suele ejecutarse con un intérprete o una máquina virtual. La frontera con «compilado» no es absoluta: los motores modernos compilan en tiempo de ejecución (JIT) y JavaScript sigue llamándose lenguaje de script. En el navegador el único interoperable es JavaScript; VBScript quedó ligado a Internet Explorer y es obsoleto. En servidor se usan PHP, Python o Ruby, y también JavaScript con Node.js.</p>
 <p>La etiqueta <code>&lt;script&gt;</code> incorpora código en línea o externo. Un script clásico normal <strong>bloquea</strong> el análisis del HTML mientras se descarga y se ejecuta. Con <code>defer</code> se descarga en paralelo y se ejecuta al terminar el análisis, <strong>conservando el orden</strong>. Con <code>async</code> se descarga en paralelo y se ejecuta <strong>en cuanto llega</strong>, sin orden garantizado y pudiendo interrumpir el análisis. Un script <code>type=&quot;module&quot;</code> tiene ámbito propio, se difiere por defecto y puede importar dependencias.</p>
 <figure class="codigo"><figcaption>HTML</figcaption><pre><code class="language-html">&lt;script src=&quot;jquery.js&quot; defer&gt;&lt;/script&gt;
 &lt;script src=&quot;app.js&quot; defer&gt;&lt;/script&gt;
@@ -1273,7 +1309,7 @@ marcar: C4
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="desarrollo-web-en-servidor"><h2 id="desarrollo-web-en-servidor" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Desarrollo web en servidor</h2><p>El <strong>servidor web</strong> recibe conexiones y entrega recursos estáticos, termina TLS, comprime, registra accesos o hace de <strong>proxy inverso</strong>. El <strong>servidor de aplicaciones</strong> ejecuta la lógica dinámica. Pueden ser el mismo producto o estar separados: un proxy puede servir imágenes y enviar <code>/api</code> a varios procesos de aplicación.</p>
+<section class="seccion apartado" aria-labelledby="desarrollo-web-en-servidor"><h3 id="desarrollo-web-en-servidor" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Desarrollo web en servidor</h3><p>El <strong>servidor web</strong> recibe conexiones y entrega recursos estáticos, termina TLS, comprime, registra accesos o hace de <strong>proxy inverso</strong>. El <strong>servidor de aplicaciones</strong> ejecuta la lógica dinámica. Pueden ser el mismo producto o estar separados: un proxy puede servir imágenes y enviar <code>/api</code> a varios procesos de aplicación.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Ciclo típico de una petición en el servidor
 tabla ciclo:
 Paso;Pieza;Qué hace
@@ -1378,7 +1414,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 ~ El coste está en crear procesos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="sesión-y-cookies"><h2 id="sesión-y-cookies" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Sesión y cookies</h2><p>HTTP no conserva estado entre peticiones: cada una es independiente. Para reconocerte, la aplicación abre una <strong>sesión</strong>: el servidor envía un identificador en una <strong>cookie</strong> y lo usa como clave para recuperar tus datos (en memoria, en base de datos o en un almacén compartido). La cookie suele llevar solo un identificador opaco; el estado vive en el servidor. Las cookies se definen en el RFC 6265.</p>
+<section class="seccion apartado" aria-labelledby="sesión-y-cookies"><h3 id="sesión-y-cookies" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Sesión y cookies</h3><p>HTTP no conserva estado entre peticiones: cada una es independiente. Para reconocerte, la aplicación abre una <strong>sesión</strong>: el servidor envía un identificador en una <strong>cookie</strong> y lo usa como clave para recuperar tus datos (en memoria, en base de datos o en un almacén compartido). La cookie suele llevar solo un identificador opaco; el estado vive en el servidor. Las cookies se definen en el RFC 6265.</p>
 <figure class="figura"><a class="ampliar" href="img/54-sesion-cookie.png"><img loading="lazy" class="ampliable" width="1500" height="651" src="img/54-sesion-cookie.png" alt="Tres pasos de una sesión: el usuario inicia sesión, el servidor crea la sesión y responde con una cookie que contiene un identificador, y en cada petición posterior el navegador devuelve la cookie para que el servidor encuentre la sesión"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Cada atributo de la cookie acota un uso.</p>
 <div class="tabla"><table>
@@ -1424,7 +1460,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 ~ Piensa en el cifrado del canal.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="desarrollo-multiplataforma-y-multidispositivo"><h2 id="desarrollo-multiplataforma-y-multidispositivo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Desarrollo multiplataforma y multidispositivo</h2><p><strong>Multiplataforma</strong> significa que la aplicación funciona en distintos sistemas o navegadores sin una implementación independiente para cada uno. <strong>Multidispositivo</strong> añade la diversidad de tamaño, densidad, orientación, potencia, entrada (táctil, teclado, ratón) y conectividad. No basta con encoger la página de escritorio.</p>
+<section class="seccion apartado" aria-labelledby="desarrollo-multiplataforma-y-multidispositivo"><h3 id="desarrollo-multiplataforma-y-multidispositivo" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Desarrollo multiplataforma y multidispositivo</h3><p><strong>Multiplataforma</strong> significa que la aplicación funciona en distintos sistemas o navegadores sin una implementación independiente para cada uno. <strong>Multidispositivo</strong> añade la diversidad de tamaño, densidad, orientación, potencia, entrada (táctil, teclado, ratón) y conectividad. No basta con encoger la página de escritorio.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1487,7 +1523,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/54-multiplataforma-pwa.png"><img loading="lazy" class="ampliable" width="1500" height="851" src="img/54-multiplataforma-pwa.png" alt="Técnicas multidispositivo: diseño adaptable, diseño adaptativo, mejora progresiva y degradación elegante; las tres piezas de una PWA, manifiesto, trabajador de servicio y Cache Storage; avisos: instalable no significa disponible sin conexión y User-Agent es frágil"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="xml-y-sus-derivaciones"><h2 id="xml-y-sus-derivaciones" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>XML y sus derivaciones</h2><p><strong>XML</strong> es un metalenguaje de marcado: no tiene una lista cerrada de etiquetas, sino reglas para crear vocabularios que representen información estructurada. La referencia es XML 1.0, quinta edición. A diferencia del analizador tolerante de HTML, un procesador XML debe informar de las infracciones.</p>
+<section class="seccion apartado" aria-labelledby="xml-y-sus-derivaciones"><h3 id="xml-y-sus-derivaciones" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>XML y sus derivaciones</h3><p><strong>XML</strong> es un metalenguaje de marcado: no tiene una lista cerrada de etiquetas, sino reglas para crear vocabularios que representen información estructurada. La referencia es XML 1.0, quinta edición. A diferencia del analizador tolerante de HTML, un procesador XML debe informar de las infracciones.</p>
 <figure class="figura"><a class="ampliar" href="img/54-xml-arbol.png"><img loading="lazy" class="ampliable" width="1500" height="701" src="img/54-xml-arbol.png" alt="Un documento XML de una biblioteca con tres libros junto a su árbol de nodos, con el elemento raíz arriba y los elementos libro, título y precio debajo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Reglas de <strong>buena formación</strong>: se distinguen mayúsculas y minúsculas, hay un único elemento raíz, las etiquetas se anidan y se cierran bien, los atributos van entre comillas y los nombres son válidos (no empiezan por número ni llevan espacios). Los caracteres <code>&lt;</code> y <code>&amp;</code> en los datos se escapan (<code>&amp;lt;</code>, <code>&amp;amp;</code>) o van en una sección <code>CDATA</code>, que no convierte ese texto en nodos. Los comentarios son <code>&lt;!-- así --&gt;</code>. La declaración <code>&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</code> es opcional y los procesadores admiten UTF-8 y UTF-16.</p>
 <p>Un documento <strong>válido</strong> además cumple una DTD asociada (XML 1.0) o un esquema XSD. <strong>Bien formado no significa válido</strong>, y un XML no necesita DTD ni esquema.</p>
@@ -1614,7 +1650,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 ~ Primero filtra y después elige lo que se pide con la arroba.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="json"><h2 id="json" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>JSON</h2><p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) es un formato de texto para intercambiar datos, definido en el RFC 8259. No es un lenguaje de programación, ni una API, ni una gramática XML. Un valor JSON es uno de estos: objeto, array, número, cadena, <code>true</code>, <code>false</code> o <code>null</code>.</p>
+<section class="seccion apartado" aria-labelledby="json"><h3 id="json" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>JSON</h3><p><strong>JSON</strong> (<em>JavaScript Object Notation</em>) es un formato de texto para intercambiar datos, definido en el RFC 8259. No es un lenguaje de programación, ni una API, ni una gramática XML. Un valor JSON es uno de estos: objeto, array, número, cadena, <code>true</code>, <code>false</code> o <code>null</code>.</p>
 <ul>
 <li>Un <strong>objeto</strong> va entre llaves: una colección <strong>no ordenada</strong> de pares nombre/valor. Los nombres llevan comillas dobles.</li>
 <li>Un <strong>array</strong> va entre corchetes: una lista ordenada.</li>
@@ -1634,7 +1670,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/54-json-valores.png"><img loading="lazy" class="ampliable" width="1500" height="862" src="img/54-json-valores.png" alt="Los siete valores de JSON, objeto sin orden con nombres entre comillas dobles y array ordenado; lista de lo que no admite: comentarios, comillas simples, claves sin comillas, coma final, undefined, funciones, fechas y NaN; JSON.parse y JSON.stringify; comparación con XML"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="navegadores-web"><h2 id="navegadores-web" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Navegadores web</h2><p>Un <strong>navegador</strong> es un agente de usuario que resuelve navegación, red, seguridad, almacenamiento, representación, ejecución de scripts e interacción. La interfaz visible (pestañas, barra, marcadores) no es el motor de representación. Los navegadores modernos separan procesos para aislar sitios y contener fallos.</p>
+<section class="seccion apartado" aria-labelledby="navegadores-web"><h3 id="navegadores-web" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Navegadores web</h3><p>Un <strong>navegador</strong> es un agente de usuario que resuelve navegación, red, seguridad, almacenamiento, representación, ejecución de scripts e interacción. La interfaz visible (pestañas, barra, marcadores) no es el motor de representación. Los navegadores modernos separan procesos para aislar sitios y contener fallos.</p>
 <p>Tiene dos motores: el <strong>de representación</strong> (implementa HTML, CSS y DOM) y el <strong>de JavaScript</strong> (ejecuta ECMAScript).</p>
 <div class="tabla"><table>
 <thead>
@@ -1713,7 +1749,7 @@ $_SESSION['usuario'] = $nombre;   // datos de sesión del usuario
 ~ Edge actual se apoya en la base de Chromium.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="integración-y-diagnóstico-un-supuesto"><h2 id="integración-y-diagnóstico-un-supuesto" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Integración y diagnóstico: un supuesto</h2><p>El desarrollo termina en artefactos desplegables: los recursos del cliente se minimizan y se nombran con huella para la caché, el servidor se configura por entorno sin revelar secretos, un proxy inverso publica una entrada estable, las comprobaciones de salud retiran instancias defectuosas y registros, métricas y trazas distinguen un error de JavaScript, un fallo HTTP y una excepción de servidor.</p>
+<section class="seccion apartado" aria-labelledby="integración-y-diagnóstico-un-supuesto"><h3 id="integración-y-diagnóstico-un-supuesto" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Integración y diagnóstico: un supuesto</h3><p>El desarrollo termina en artefactos desplegables: los recursos del cliente se minimizan y se nombran con huella para la caché, el servidor se configura por entorno sin revelar secretos, un proxy inverso publica una entrada estable, las comprobaciones de salud retiran instancias defectuosas y registros, métricas y trazas distinguen un error de JavaScript, un fallo HTTP y una excepción de servidor.</p>
 <p>Supuesto: una aplicación interna muestra la pantalla inicial, pero al pulsar «Buscar expedientes» queda un indicador girando. La consola dice que <code>response.json()</code> falla porque recibió HTML, y la pestaña de red muestra estado 502 con una página del proxy.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De un síntoma visual a la causa
 tabla capas:
@@ -1733,8 +1769,39 @@ marcar: C5
 </pre></div>
 <p>Cambiar el analizador del cliente solo ocultaría el síntoma. Una vez reparado el servidor, conviene que el cliente compruebe el <code>Content-Type</code> y que la respuesta fue correcta antes de analizarla, y que muestre un mensaje accesible. Si solo falla una instancia, la comprobación de salud y el balanceador deben retirarla; si fallan todas al acceder a datos, se revisan credenciales, grupo de conexiones y dependencia de base de datos.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por bloque de apartados. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-arquitectura-y-renderizado">1. Arquitectura y renderizado</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes bien formado con válido</th>
+<td>Pregunta primero «¿cumple la sintaxis?» (bien formado) y después «¿cumple su DTD o XSD?» (válido)</td>
+</tr>
+<tr><th scope="row">Mezclas <code>defer</code> y <code>async</code></th>
+<td><code>defer</code> espera al final del análisis y conserva el orden; <code>async</code> ejecuta al llegar y no garantiza orden</td>
+</tr>
+<tr><th scope="row">No sabes en qué orden salen los mensajes</th>
+<td>Aplica E-M-T: termina la Ejecución, vacía las Microtareas (promesas) y toma la siguiente Tarea</td>
+</tr>
+<tr><th scope="row">Dudas entre SPA, CSR, SSR y SSG</th>
+<td>Separa dos ejes: cómo se navega (MPA o SPA) y dónde nace el HTML (servidor, cliente o construcción)</td>
+</tr>
+<tr><th scope="row">No sabes qué atributo de cookie usar</th>
+<td>Pregunta qué quieres controlar: lectura desde JavaScript, conexión cifrada, origen cruzado o destino</td>
+</tr>
+<tr><th scope="row">Confundes motor y navegador</th>
+<td>Motor: Blink, Gecko, WebKit. Navegador: Chrome, Firefox, Safari. Cada uno suma interfaz y funciones</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-arquitectura-y-renderizado">1. Arquitectura y renderizado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 1: arquitectura y renderizado
 ? ¿Cuál de estas tareas corresponde al front-end?
 + Validar un campo al instante y mostrar el error junto a él
@@ -1776,7 +1843,7 @@ marcar: C5
 &gt; Es la hidratación de un enfoque híbrido: el cliente asocia el HTML ya generado con su estado y manejadores. No hay una nueva generación en servidor ni intervención directa de la base de datos.
 ~ El HTML llegó antes que la interactividad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-html-y-css">2. HTML y CSS</h3>
+<h4 class="n3" id="2-html-y-css">2. HTML y CSS</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 2: HTML y CSS
 ? ¿Cuál de estos elementos HTML es vacío, es decir, no tiene etiqueta de cierre?
 + `img`
@@ -1834,7 +1901,7 @@ marcar: C5
 &gt; Examina características (ancho, preferencias de movimiento o de color) pero no identifica con certeza un dispositivo ni modifica el HTML.
 ~ Examina características, no marcas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-javascript-y-scripts">3. JavaScript y scripts</h3>
+<h4 class="n3" id="3-javascript-y-scripts">3. JavaScript y scripts</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 3: JavaScript y scripts
 ? ¿Cuál de estos valores NO es de un tipo primitivo de JavaScript?
 + Una lista (`[1, 2]`)
@@ -1892,7 +1959,7 @@ marcar: C5
 &gt; Los módulos ECMAScript tienen ámbito propio, pueden importar dependencias y se difieren por defecto. Ejecutar al descargar es de `async` y bloquear es del script clásico normal.
 ~ Piensa en importar dependencias.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-servidor-y-sesión">4. Servidor y sesión</h3>
+<h4 class="n3" id="4-servidor-y-sesión">4. Servidor y sesión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 4: servidor y sesión
 ? Un proxy inverso sirve las imágenes y envía las peticiones de `/api` a varios procesos de aplicación. ¿Qué papeles aparecen?
 + Servidor web (y proxy) y servidores de aplicaciones
@@ -1942,7 +2009,7 @@ marcar: C5
 &gt; La concurrencia obliga a distinguir datos de petición y estado compartido: con hilos, una variable compartida puede mezclar solicitudes.
 ~ Dos peticiones, una sola variable.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-multiplataforma-multidispositivo-y-pwa">5. Multiplataforma, multidispositivo y PWA</h3>
+<h4 class="n3" id="5-multiplataforma-multidispositivo-y-pwa">5. Multiplataforma, multidispositivo y PWA</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 5: multiplataforma y PWA
 ? ¿Basta con encoger la página de escritorio para que sea multidispositivo?
 + No: debe ser legible, operable y eficiente en cada dispositivo
@@ -1984,7 +2051,7 @@ marcar: C5
 &gt; Son los cuatro principios de las WCAG: contenido perceptible, interfaz operable, información comprensible y tecnología robusta.
 ~ Cuatro adjetivos sobre el contenido y la tecnología.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-xml-y-json">6. XML y JSON</h3>
+<h4 class="n3" id="6-xml-y-json">6. XML y JSON</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 6: XML y JSON
 ? Un fichero HTML tiene un `&lt;p&gt;` sin cerrar y se ve bien. El mismo defecto en un XML, ¿qué provoca?
 + Un error: no está bien formado y el procesador lo avisa
@@ -2034,7 +2101,7 @@ marcar: C5
 &gt; `stringify` convierte un valor en texto JSON, con las claves entre comillas dobles. `parse` hace el camino inverso.
 ~ Pasa de valor a texto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-navegadores-y-diagnóstico">7. Navegadores y diagnóstico</h3>
+<h4 class="n3" id="7-navegadores-y-diagnóstico">7. Navegadores y diagnóstico</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 7: navegadores y diagnóstico
 ? ¿Qué relación hay entre WebKit y Safari?
 + WebKit es el motor de representación de Safari
@@ -2077,7 +2144,7 @@ marcar: C5
 ~ Un móvil no tiene puntero.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué hace cada una de las tres piezas de una aplicación web y qué dos cosas debe repetir siempre el servidor?</li>
@@ -2104,7 +2171,7 @@ marcar: C5
 <li>Blink y V8 (Chromium, Chrome, Edge), Gecko y SpiderMonkey (Firefox), WebKit y JavaScriptCore (Safari). Cookies, <code>localStorage</code>, <code>sessionStorage</code>, IndexedDB y Cache Storage.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o el dato. Si es un número, pon solo el número.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Qué RFC define CGI/1.1, la interfaz entre servidor web y programa externo?
@@ -2198,7 +2265,7 @@ marcar: C5
 &gt; Chromium, Chrome y Edge actual usan Blink y V8.
 ~ Lo usa Chromium.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. El código de las opciones va entre comillas inversas para que se vea tal cual.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Cómo se especifica en HTML5 un target por defecto para todos los enlaces de una página, que abra el contenido de los mismos en una nueva ventana/pestaña del navegador una vez seleccionados? (TAI 2015, libre)
@@ -2450,36 +2517,7 @@ marcar: C5
 ~ ¿Qué hace == con los tipos?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes bien formado con válido</th>
-<td>Pregunta primero «¿cumple la sintaxis?» (bien formado) y después «¿cumple su DTD o XSD?» (válido)</td>
-</tr>
-<tr><th scope="row">Mezclas <code>defer</code> y <code>async</code></th>
-<td><code>defer</code> espera al final del análisis y conserva el orden; <code>async</code> ejecuta al llegar y no garantiza orden</td>
-</tr>
-<tr><th scope="row">No sabes en qué orden salen los mensajes</th>
-<td>Aplica E-M-T: termina la Ejecución, vacía las Microtareas (promesas) y toma la siguiente Tarea</td>
-</tr>
-<tr><th scope="row">Dudas entre SPA, CSR, SSR y SSG</th>
-<td>Separa dos ejes: cómo se navega (MPA o SPA) y dónde nace el HTML (servidor, cliente o construcción)</td>
-</tr>
-<tr><th scope="row">No sabes qué atributo de cookie usar</th>
-<td>Pregunta qué quieres controlar: lectura desde JavaScript, conexión cifrada, origen cruzado o destino</td>
-</tr>
-<tr><th scope="row">Confundes motor y navegador</th>
-<td>Motor: Blink, Gecko, WebKit. Navegador: Chrome, Firefox, Safari. Cada uno suma interfaz y funciones</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 54
 examen: si
@@ -2643,7 +2681,7 @@ examen: si
 &gt; La degradación elegante intenta que una función avanzada falle sin inutilizar el conjunto. La mejora progresiva parte de lo esencial y añade funciones donde hay soporte, y el diseño adaptativo y el CSR son otras cuestiones.
 ~ El sentido del camino: de lo completo a lo que aún funciona.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2651,7 +2689,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-53/index.html"><small>Tema anterior · 53</small><strong>Arquitecturas cliente/servidor y multicapa, servicios web y protocolos asociados</strong></a><a class="siguiente" href="../unidad-55/index.html"><small>Tema siguiente · 55</small><strong>Accesibilidad web, usabilidad y datos abiertos</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3032,7 +3070,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3051,7 +3090,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3067,11 +3106,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

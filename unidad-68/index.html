@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-pide-un-acceso-remoto-seguro"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué pide un acceso remoto seguro</span></a></li><li><a href="#ssh-telnet-rdp-bastión-y-pam"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">SSH, Telnet, RDP, bastión y PAM</span></a></li><li><a href="#quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede entrar, hasta cuándo y qué queda registrado</span></a></li><li><a href="#vpn-el-túnel-entre-dos-extremos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">VPN: el túnel entre dos extremos</span></a></li><li><a href="#ipsec-esp-ah-y-los-dos-modos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">IPsec: ESP, AH y los dos modos</span></a></li><li><a href="#ike-cómo-se-pactan-las-claves"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IKE: cómo se pactan las claves</span></a></li><li><a href="#vpn-con-tls-wireguard-y-las-clásicas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">VPN con TLS, WireGuard y las clásicas</span></a></li><li><a href="#wi-fi-segura"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Wi-Fi segura</span></a></li><li><a href="#seguridad-en-el-puesto-del-usuario"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el puesto del usuario</span></a></li><li><a href="#casos-de-decisión-y-distinciones-rápidas"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Casos de decisión y distinciones rápidas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Seguridad y protección en redes de comunicaciones"><span>Bloque IV</span><span>Tema oficial IV.9</span><span>Tema 68</span></p>
 <h1>Seguridad en redes (II): acceso remoto seguro, VPN, IPsec, Wi-Fi segura y seguridad en el puesto de usuario</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-pide-un-acceso-remoto-seguro"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué pide un acceso remoto seguro</span></a></li><li><a href="#ssh-telnet-rdp-bastión-y-pam"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">SSH, Telnet, RDP, bastión y PAM</span></a></li><li><a href="#quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede entrar, hasta cuándo y qué queda registrado</span></a></li><li><a href="#vpn-el-túnel-entre-dos-extremos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">VPN: el túnel entre dos extremos</span></a></li><li><a href="#ipsec-esp-ah-y-los-dos-modos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">IPsec: ESP, AH y los dos modos</span></a></li><li><a href="#ike-cómo-se-pactan-las-claves"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IKE: cómo se pactan las claves</span></a></li><li><a href="#vpn-con-tls-wireguard-y-las-clásicas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">VPN con TLS, WireGuard y las clásicas</span></a></li><li><a href="#wi-fi-segura"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Wi-Fi segura</span></a></li><li><a href="#seguridad-en-el-puesto-del-usuario"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el puesto del usuario</span></a></li><li><a href="#casos-de-decisión-y-distinciones-rápidas"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Casos de decisión y distinciones rápidas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-pide-un-acceso-remoto-seguro"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué pide un acceso remoto seguro</span></a></li><li><a href="#ssh-telnet-rdp-bastión-y-pam"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">SSH, Telnet, RDP, bastión y PAM</span></a></li><li><a href="#quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede entrar, hasta cuándo y qué queda registrado</span></a></li><li><a href="#vpn-el-túnel-entre-dos-extremos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">VPN: el túnel entre dos extremos</span></a></li><li><a href="#ipsec-esp-ah-y-los-dos-modos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">IPsec: ESP, AH y los dos modos</span></a></li><li><a href="#ike-cómo-se-pactan-las-claves"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IKE: cómo se pactan las claves</span></a></li><li><a href="#vpn-con-tls-wireguard-y-las-clásicas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">VPN con TLS, WireGuard y las clásicas</span></a></li><li><a href="#wi-fi-segura"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Wi-Fi segura</span></a></li><li><a href="#seguridad-en-el-puesto-del-usuario"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el puesto del usuario</span></a></li><li><a href="#casos-de-decisión-y-distinciones-rápidas"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Casos de decisión y distinciones rápidas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> diseñas un acceso remoto seguro, eliges el tipo de VPN adecuado, distingues ESP de AH y los modos transporte y túnel de IPsec, sabes qué protege cada versión de Wi-Fi y qué controles hacen falta en el puesto de usuario.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>IPsec: ESP frente a AH, transporte frente a túnel, IKE y NAT-T, y qué es una SA.</li>
 <li>VPN: sitio a sitio frente a acceso remoto, túnel completo frente a split tunneling, y protocolos clásicos (PPTP, L2TP, OpenVPN) frente a los modernos (IPsec, TLS, WireGuard).</li>
 <li>Wi-Fi segura (WEP, WPA2, WPA3, 802.1X) y la diferencia entre antivirus y EDR.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-pide-un-acceso-remoto-seguro"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué pide un acceso remoto seguro</span></a></li><li><a href="#ssh-telnet-rdp-bastión-y-pam"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">SSH, Telnet, RDP, bastión y PAM</span></a></li><li><a href="#quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede entrar, hasta cuándo y qué queda registrado</span></a></li><li><a href="#vpn-el-túnel-entre-dos-extremos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">VPN: el túnel entre dos extremos</span></a></li><li><a href="#ipsec-esp-ah-y-los-dos-modos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">IPsec: ESP, AH y los dos modos</span></a></li><li><a href="#ike-cómo-se-pactan-las-claves"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IKE: cómo se pactan las claves</span></a></li><li><a href="#vpn-con-tls-wireguard-y-las-clásicas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">VPN con TLS, WireGuard y las clásicas</span></a></li><li><a href="#wi-fi-segura"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Wi-Fi segura</span></a></li><li><a href="#seguridad-en-el-puesto-del-usuario"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el puesto del usuario</span></a></li><li><a href="#casos-de-decisión-y-distinciones-rápidas"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Casos de decisión y distinciones rápidas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-pide-un-acceso-remoto-seguro"><h2 id="qué-pide-un-acceso-remoto-seguro" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué pide un acceso remoto seguro</h2><p>Piensa en una oficina con portería. Quien llega desde fuera debe identificarse, entrar por un solo sitio, ir solo a las plantas que le tocan y dejar constancia. El acceso remoto a una red funciona igual: no basta con que la conexión esté cifrada.</p>
+<section class="seccion apartado" aria-labelledby="qué-pide-un-acceso-remoto-seguro"><h3 id="qué-pide-un-acceso-remoto-seguro" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué pide un acceso remoto seguro</h3><p>Piensa en una oficina con portería. Quien llega desde fuera debe identificarse, entrar por un solo sitio, ir solo a las plantas que le tocan y dejar constancia. El acceso remoto a una red funciona igual: no basta con que la conexión esté cifrada.</p>
 <p>Un acceso remoto seguro debe <strong>autenticar</strong> al usuario y al servicio, <strong>cifrar</strong> la sesión, <strong>limitar</strong> privilegios y recursos, <strong>registrar</strong> la actividad y permitir <strong>revocar</strong> el acceso. Por eso una buena arquitectura no publica en Internet los servicios de administración: usa una <strong>VPN</strong> o un <strong>ZTNA</strong> (acceso a la red de confianza cero, que da acceso a aplicaciones concretas y no a la red entera), una pasarela, un <strong>bastión</strong> y MFA.</p>
 <figure class="figura"><a class="ampliar" href="img/68-acceso-remoto.png"><img class="ampliable" width="1500" height="724" src="img/68-acceso-remoto.png" alt="Cinco cajas en fila: el portátil de la técnica, Internet como red no confiable, la pasarela VPN o ZTNA que autentica, el bastión como único salto administrativo con registro de sesión y el servidor, que solo acepta conexiones del bastión; debajo, tres notas sobre un solo camino, el rastro de cada paso y lo que el camino no arregla"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
@@ -907,7 +943,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Se quita la identidad, no se toca el canal.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ssh-telnet-rdp-bastión-y-pam"><h2 id="ssh-telnet-rdp-bastión-y-pam" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>SSH, Telnet, RDP, bastión y PAM</h2><p>Para administrar un equipo desde lejos hacen falta unos programas que abran una sesión. Unos protegen la conversación y otros no.</p>
+<section class="seccion apartado" aria-labelledby="ssh-telnet-rdp-bastión-y-pam"><h3 id="ssh-telnet-rdp-bastión-y-pam" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>SSH, Telnet, RDP, bastión y PAM</h3><p>Para administrar un equipo desde lejos hacen falta unos programas que abran una sesión. Unos protegen la conversación y otros no.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -993,7 +1029,7 @@ $ head -1 demo_key                 # la PRIVADA: no sale del equipo de Ana
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/68-servicios-remotos.png"><img loading="lazy" class="ampliable" width="1500" height="713" src="img/68-servicios-remotos.png" alt="Tres tarjetas: SSH por el puerto TCP 22, que cifra y autentica al servidor; Telnet por el TCP 23, que transmite sin cifrar; y RDP por el TCP 3389, que debe ir con TLS, NLA, MFA y tras una pasarela o VPN"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><h2 id="quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Quién puede entrar, hasta cuándo y qué queda registrado</h2><p>El acceso se concede por <strong>rol y por tiempo</strong>, con <strong>privilegio mínimo</strong>: cada persona recibe solo lo que necesita y solo mientras lo necesita. Además se limitan los intentos, se protegen las credenciales, se parchean clientes y pasarelas y se revisan los logs.</p>
+<section class="seccion apartado" aria-labelledby="quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado"><h3 id="quién-puede-entrar-hasta-cuándo-y-qué-queda-registrado" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Quién puede entrar, hasta cuándo y qué queda registrado</h3><p>El acceso se concede por <strong>rol y por tiempo</strong>, con <strong>privilegio mínimo</strong>: cada persona recibe solo lo que necesita y solo mientras lo necesita. Además se limitan los intentos, se protegen las credenciales, se parchean clientes y pasarelas y se revisan los logs.</p>
 <p>Una sesión de soporte puede quedar abierta aunque nadie la esté usando. Hay dos límites distintos, y pueden aplicarse a la vez: la <strong>caducidad por inactividad</strong> cierra la sesión cuando pasa el tiempo configurado sin actividad, y el <strong>límite absoluto</strong> termina la autorización al cabo de un plazo aunque la sesión se siga usando.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Dos límites sobre la misma sesión de soporte
 tabla sesiones:
@@ -1046,7 +1082,7 @@ marcar: A5:C5
 ~ Estar conectada no es dar el control.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="vpn-el-túnel-entre-dos-extremos"><h2 id="vpn-el-túnel-entre-dos-extremos" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>VPN: el túnel entre dos extremos</h2><p>Una <strong>VPN</strong> (red privada virtual) crea una conexión lógica protegida sobre una red que no es de fiar, como Internet. Es como un tubo opaco que atraviesa un parque público: lo de dentro no se ve ni se manipula, pero el tubo no te dice quién lo usa a ambos lados.</p>
+<section class="seccion apartado" aria-labelledby="vpn-el-túnel-entre-dos-extremos"><h3 id="vpn-el-túnel-entre-dos-extremos" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>VPN: el túnel entre dos extremos</h3><p>Una <strong>VPN</strong> (red privada virtual) crea una conexión lógica protegida sobre una red que no es de fiar, como Internet. Es como un tubo opaco que atraviesa un parque público: lo de dentro no se ve ni se manipula, pero el tubo no te dice quién lo usa a ambos lados.</p>
 <figure class="figura"><a class="ampliar" href="img/68-dos-vpn.png"><img loading="lazy" class="ampliable" width="1500" height="691" src="img/68-dos-vpn.png" alt="Dos esquemas: a la izquierda, VPN sitio a sitio entre las pasarelas de las sedes de Madrid y Sevilla; a la derecha, VPN de acceso remoto entre un portátil con cliente VPN y la pasarela de la organización; debajo, un aviso: el túnel no vuelve fiable al equipo del otro lado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1108,7 +1144,7 @@ marcar: A5:C5
 ~ El tipo de VPN no sustituye a los filtros.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ipsec-esp-ah-y-los-dos-modos"><h2 id="ipsec-esp-ah-y-los-dos-modos" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>IPsec: ESP, AH y los dos modos</h2><p><strong>IPsec</strong> protege tráfico IP. Piensa en el correo: ESP es un sobre opaco y con sello, AH es un sobre transparente con sello, y los dos modos dicen si metes la carta en un sobre nuevo con otra dirección o solo la cierras.</p>
+<section class="seccion apartado" aria-labelledby="ipsec-esp-ah-y-los-dos-modos"><h3 id="ipsec-esp-ah-y-los-dos-modos" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>IPsec: ESP, AH y los dos modos</h3><p><strong>IPsec</strong> protege tráfico IP. Piensa en el correo: ESP es un sobre opaco y con sello, AH es un sobre transparente con sello, y los dos modos dicen si metes la carta en un sobre nuevo con otra dirección o solo la cierras.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1186,7 +1222,7 @@ marcar: A5:C5
 ~ No se añade ninguna cabecera nueva.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ike-cómo-se-pactan-las-claves"><h2 id="ike-cómo-se-pactan-las-claves" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>IKE: cómo se pactan las claves</h2><p>IPsec no sabe por sí solo con quién habla ni qué claves usar: de eso se encarga <strong>IKE</strong>. Es el apretón de manos previo, donde los dos extremos se identifican y acuerdan cómo protegerse. Una <strong>SA</strong> (<em>security association</em>) es el «contrato» ya acordado: algoritmos, claves y duración.</p>
+<section class="seccion apartado" aria-labelledby="ike-cómo-se-pactan-las-claves"><h3 id="ike-cómo-se-pactan-las-claves" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>IKE: cómo se pactan las claves</h3><p>IPsec no sabe por sí solo con quién habla ni qué claves usar: de eso se encarga <strong>IKE</strong>. Es el apretón de manos previo, donde los dos extremos se identifican y acuerdan cómo protegerse. Una <strong>SA</strong> (<em>security association</em>) es el «contrato» ya acordado: algoritmos, claves y duración.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo se establece un túnel IPsec con IKEv2
 tabla sa:
 SA;Para qué sirve
@@ -1246,7 +1282,7 @@ marcar: A5:B5
 ~ Habla de claves pasadas y futuras.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="vpn-con-tls-wireguard-y-las-clásicas"><h2 id="vpn-con-tls-wireguard-y-las-clásicas" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>VPN con TLS, WireGuard y las clásicas</h2><p>Una <strong>VPN basada en TLS</strong> puede ofrecer un portal para aplicaciones o un túnel de red mediante un cliente. Usa TLS, igual que HTTPS, pero <strong>no equivale a HTTPS de una sola aplicación</strong>: la VPN transporta conectividad o acceso a varios recursos, según su diseño.</p>
+<section class="seccion apartado" aria-labelledby="vpn-con-tls-wireguard-y-las-clásicas"><h3 id="vpn-con-tls-wireguard-y-las-clásicas" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>VPN con TLS, WireGuard y las clásicas</h3><p>Una <strong>VPN basada en TLS</strong> puede ofrecer un portal para aplicaciones o un túnel de red mediante un cliente. Usa TLS, igual que HTTPS, pero <strong>no equivale a HTTPS de una sola aplicación</strong>: la VPN transporta conectividad o acceso a varios recursos, según su diseño.</p>
 <p><strong>WireGuard</strong> crea una interfaz de red y asocia <strong>claves públicas</strong> con cada <em>peer</em> (el otro extremo) y con los <strong>prefijos permitidos</strong>. Su configuración es pequeña y eso facilita la auditoría. Pero sigue haciendo falta distribuir y revocar claves, rutas, filtrado, DNS y monitorización.</p>
 <p>Un ejemplo de la forma que tiene su configuración (es ilustrativo, no se ha ejecutado):</p>
 <figure class="esquema"><figcaption>Esquema</figcaption><pre><code class="language-text">[Interface]
@@ -1325,7 +1361,7 @@ Endpoint = vpn.ejemplo.es:51820
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/68-vpn-niveles.png"><img loading="lazy" class="ampliable" width="1500" height="870" src="img/68-vpn-niveles.png" alt="Tres niveles de VPN: enlace con PPTP obsoleto y L2F y L2TP, red con IPsec y WireGuard, y transporte con TLS y OpenVPN; debajo, lo que lleva cada peer de WireGuard y lo que sigue haciendo falta, y el aviso de que una VPN con TLS no es HTTPS de una sola aplicación"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="wi-fi-segura"><h2 id="wi-fi-segura" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Wi-Fi segura</h2><p>En una red inalámbrica cualquiera que esté cerca puede escuchar. Por eso el cifrado y la forma de identificarse importan más que en un cable.</p>
+<section class="seccion apartado" aria-labelledby="wi-fi-segura"><h3 id="wi-fi-segura" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Wi-Fi segura</h3><p>En una red inalámbrica cualquiera que esté cerca puede escuchar. Por eso el cifrado y la forma de identificarse importan más que en un cable.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1403,7 +1439,7 @@ Endpoint = vpn.ejemplo.es:51820
 ~ Las dos partes presentan algo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-en-el-puesto-del-usuario"><h2 id="seguridad-en-el-puesto-del-usuario" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Seguridad en el puesto del usuario</h2><p>El puesto es parte del perímetro: un portátil con VPN pero sin parchear puede meter malware dentro de la red. La seguridad del puesto no es un control, sino varios complementarios. El cifrado de disco, el bloqueo automático, el MFA, la gestión de dispositivos (MDM) y la copia de seguridad se vieron en el tema 56; aquí van los controles de sistema y de red.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-en-el-puesto-del-usuario"><h3 id="seguridad-en-el-puesto-del-usuario" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Seguridad en el puesto del usuario</h3><p>El puesto es parte del perímetro: un portátil con VPN pero sin parchear puede meter malware dentro de la red. La seguridad del puesto no es un control, sino varios complementarios. El cifrado de disco, el bloqueo automático, el MFA, la gestión de dispositivos (MDM) y la copia de seguridad se vieron en el tema 56; aquí van los controles de sistema y de red.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1496,7 +1532,7 @@ paso: **Erradicar.** Se elimina la causa. Reinstalar sin analizar antes puede de
 paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueba que el problema no vuelve.
 </pre></div>
 </section>
-<section class="seccion apartado" aria-labelledby="casos-de-decisión-y-distinciones-rápidas"><h2 id="casos-de-decisión-y-distinciones-rápidas" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Casos de decisión y distinciones rápidas</h2><p>Junta lo anterior en cuatro situaciones reales.</p>
+<section class="seccion apartado" aria-labelledby="casos-de-decisión-y-distinciones-rápidas"><h3 id="casos-de-decisión-y-distinciones-rápidas" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Casos de decisión y distinciones rápidas</h3><p>Junta lo anterior en cuatro situaciones reales.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Casos de decisión
 ? Una web pública debe ser visible desde Internet. ¿Qué diseño es el adecuado?
 + Servidor o proxy inverso en la DMZ, con solo los puertos necesarios
@@ -1567,8 +1603,39 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 </tbody>
 </table></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por bloque del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-acceso-remoto-ssh-y-sesiones">1. Acceso remoto, SSH y sesiones</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes ESP y AH</th>
+<td>ESP es el protocolo 50 y puede cifrar. AH es el 51 y solo autentica e integra</td>
+</tr>
+<tr><th scope="row">No sabes si es transporte o túnel</th>
+<td>Pregunta si el paquete original va dentro de uno nuevo: túnel. Si conserva su cabecera IP: transporte</td>
+</tr>
+<tr><th scope="row">Mezclas IKE, SPD y SAD</th>
+<td>IKE negocia. La SPD es la política. La SAD guarda las SA activas</td>
+</tr>
+<tr><th scope="row">Dudas entre túnel completo y split tunneling</th>
+<td>Mira cuánto tráfico del cliente pasa por la organización: todo o solo el corporativo</td>
+</tr>
+<tr><th scope="row">No recuerdas qué Wi-Fi es seguro</th>
+<td>WEP y WPA/TKIP, obsoletos. WPA2 con AES-CCMP. WPA3-Personal con SAE. Enterprise, con 802.1X</td>
+</tr>
+<tr><th scope="row">Confundes antivirus y EDR</th>
+<td>El antivirus previene y detecta. El EDR añade telemetría, investigación y respuesta</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-acceso-remoto-ssh-y-sesiones">1. Acceso remoto, SSH y sesiones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 1: acceso remoto seguro
 ? ¿Qué ventaja tiene SSH frente a Telnet?
 + Autentica al servidor con su host key y cifra la sesión
@@ -1602,7 +1669,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; La autorización se concede por rol y por tiempo, con privilegio mínimo, y se revoca cuando acaba. Lo permanente, lo compartido o lo que no deja registro rompe la trazabilidad y el principio de mínimo privilegio.
 ~ El permiso también caduca.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-vpn">2. VPN</h3>
+<h4 class="n3" id="2-vpn">2. VPN</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 2: VPN
 ? Cuatro sedes quieren comunicarse todas con todas por VPN sitio a sitio, con un túnel por cada pareja de sedes. ¿Cuántos túneles hay?
 + 6
@@ -1628,7 +1695,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; El túnel aporta confidencialidad e integridad, pero no vuelve confiable al equipo remoto ni concede autorización ilimitada. Tampoco mejora la velocidad ni da anonimato.
 ~ Protege el camino, no los extremos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-ipsec-e-ike">3. IPsec e IKE</h3>
+<h4 class="n3" id="3-ipsec-e-ike">3. IPsec e IKE</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 3: IPsec e IKE
 ? En modo transporte, ¿qué autentica AH?
 + La carga y los campos no mutables de la cabecera IP original
@@ -1662,7 +1729,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; La renovación limita el tráfico protegido con una misma clave: si una cae, expone menos. No elimina la autenticación, no arregla el NAT con AH y no reemplaza la ventana anti-repetición.
 ~ Cuánto material cifrado hay por clave.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-vpn-con-tls-wireguard-y-protocolos-clásicos">4. VPN con TLS, WireGuard y protocolos clásicos</h3>
+<h4 class="n3" id="4-vpn-con-tls-wireguard-y-protocolos-clásicos">4. VPN con TLS, WireGuard y protocolos clásicos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 4: TLS, WireGuard y clásicas
 ? ¿Cuál de estas VPN es de nivel de enlace?
 + L2TP
@@ -1688,7 +1755,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; Una VPN con TLS puede ofrecer un portal para aplicaciones o un túnel de red con cliente. No se limita a una web ni a sitio a sitio, y ESP es de IPsec.
 ~ Tiene dos formas de uso.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-wi-fi-segura">5. Wi-Fi segura</h3>
+<h4 class="n3" id="5-wi-fi-segura">5. Wi-Fi segura</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 5: Wi-Fi segura
 ? En una red Wi-Fi con 802.1X, ¿qué hace el punto de acceso cuando un equipo pide entrar?
 + Reenvía la identificación y abre la red si el servidor la admite
@@ -1714,7 +1781,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; WPA2 usa AES-CCMP. TKIP es el de WPA y está obsoleto, SAE es el método de acuerdo de clave de WPA3-Personal, y RC4 era el cifrado del WEP, que está obsoleto.
 ~ Es una forma de AES.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-puesto-de-usuario">6. Puesto de usuario</h3>
+<h4 class="n3" id="6-puesto-de-usuario">6. Puesto de usuario</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 6: seguridad en el puesto
 ? ¿Qué hace Secure Boot?
 + Hace que el equipo arranque solo software de confianza
@@ -1749,7 +1816,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 ~ Antes de borrar, entender qué pasó.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di los cinco requisitos de un acceso remoto seguro y qué hacen un bastión y un PAM.</li>
@@ -1774,7 +1841,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 <li>El antivirus previene y detecta malware. El EDR añade telemetría, investigación y respuesta. Con un equipo sospechoso, primero se aísla (sin apagarlo) y después se investiga, erradica, recupera y verifica.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o el dato.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Qué número de protocolo IP usa ESP?
@@ -1840,7 +1907,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 &gt; 802.1X, con EAP y un servidor RADIUS.
 ~ Es del grupo 802.1, el de arquitectura de redes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? De entre los siguientes, ¿qué protocolo es utilizado para implantar Redes Privadas Virtuales? (TAI 2015, libre)
@@ -1940,36 +2007,7 @@ paso: **Recuperar y verificar.** Se devuelve el equipo al servicio y se comprueb
 ~ Piensa en cuál está obsoleto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes ESP y AH</th>
-<td>ESP es el protocolo 50 y puede cifrar. AH es el 51 y solo autentica e integra</td>
-</tr>
-<tr><th scope="row">No sabes si es transporte o túnel</th>
-<td>Pregunta si el paquete original va dentro de uno nuevo: túnel. Si conserva su cabecera IP: transporte</td>
-</tr>
-<tr><th scope="row">Mezclas IKE, SPD y SAD</th>
-<td>IKE negocia. La SPD es la política. La SAD guarda las SA activas</td>
-</tr>
-<tr><th scope="row">Dudas entre túnel completo y split tunneling</th>
-<td>Mira cuánto tráfico del cliente pasa por la organización: todo o solo el corporativo</td>
-</tr>
-<tr><th scope="row">No recuerdas qué Wi-Fi es seguro</th>
-<td>WEP y WPA/TKIP, obsoletos. WPA2 con AES-CCMP. WPA3-Personal con SAE. Enterprise, con 802.1X</td>
-</tr>
-<tr><th scope="row">Confundes antivirus y EDR</th>
-<td>El antivirus previene y detecta. El EDR añade telemetría, investigación y respuesta</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 68
 examen: si
@@ -2133,7 +2171,7 @@ examen: si
 &gt; 802.1X con EAP autentica usuarios o dispositivos, habitualmente con RADIUS, por ejemplo con certificados en EAP/TLS. No se limita a contraseñas ni a la MAC, que se puede suplantar.
 ~ La identidad puede ser de una persona o de un equipo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2141,7 +2179,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-67/index.html"><small>Tema anterior · 67</small><strong>Seguridad en redes (I): perímetro, cortafuegos, DMZ, proxy, IDS/IPS y SIEM</strong></a><a class="siguiente" href="../unidad-69/index.html"><small>Tema siguiente · 69</small><strong>Redes locales: tipología, transmisión, acceso al medio y dispositivos de interconexión</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2522,7 +2560,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2541,7 +2580,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2557,11 +2596,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#ingeniería-del-software-y-ciclo-de-vida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Ingeniería del software y ciclo de vida</span></a></li><li><a href="#modelos-de-proceso-clásicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Modelos de proceso clásicos</span></a></li><li><a href="#métrica-v3-la-metodología-de-las-administraciones-públicas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Métrica v3: la metodología de las Administraciones públicas</span></a></li><li><a href="#el-manifiesto-ágil"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El Manifiesto Ágil</span></a></li><li><a href="#scrum-roles-artefactos-y-eventos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Scrum: roles, artefactos y eventos</span></a></li><li><a href="#kanban-xp-y-crystal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Kanban, XP y Crystal</span></a></li><li><a href="#las-pruebas-del-software"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las pruebas del software</span></a></li><li><a href="#control-de-versiones-y-repositorios"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Control de versiones y repositorios</span></a></li><li><a href="#git-en-la-práctica-comandos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Git en la práctica: comandos</span></a></li><li><a href="#repositorios-remotos-clone-fetch-pull-y-push"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Repositorios remotos: clone, fetch, pull y push</span></a></li><li><a href="#flujos-de-trabajo-y-plataformas-colaborativas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Flujos de trabajo y plataformas colaborativas</span></a></li><li><a href="#integración-y-entrega-continuas-cicd"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Integración y entrega continuas (CI/CD)</span></a></li><li><a href="#generación-de-código-y-documentación"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generación de código y documentación</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Repositorios: estructura y actualización"><span>Bloque III</span><span>Tema oficial III.9</span><span>Tema 57</span></p>
 <h1>Ingeniería del software: ciclo de vida, metodologías clásicas y ágiles, repositorios, control de versiones, integración continua y pruebas</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#ingeniería-del-software-y-ciclo-de-vida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Ingeniería del software y ciclo de vida</span></a></li><li><a href="#modelos-de-proceso-clásicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Modelos de proceso clásicos</span></a></li><li><a href="#métrica-v3-la-metodología-de-las-administraciones-públicas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Métrica v3: la metodología de las Administraciones públicas</span></a></li><li><a href="#el-manifiesto-ágil"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El Manifiesto Ágil</span></a></li><li><a href="#scrum-roles-artefactos-y-eventos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Scrum: roles, artefactos y eventos</span></a></li><li><a href="#kanban-xp-y-crystal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Kanban, XP y Crystal</span></a></li><li><a href="#las-pruebas-del-software"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las pruebas del software</span></a></li><li><a href="#control-de-versiones-y-repositorios"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Control de versiones y repositorios</span></a></li><li><a href="#git-en-la-práctica-comandos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Git en la práctica: comandos</span></a></li><li><a href="#repositorios-remotos-clone-fetch-pull-y-push"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Repositorios remotos: clone, fetch, pull y push</span></a></li><li><a href="#flujos-de-trabajo-y-plataformas-colaborativas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Flujos de trabajo y plataformas colaborativas</span></a></li><li><a href="#integración-y-entrega-continuas-cicd"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Integración y entrega continuas (CI/CD)</span></a></li><li><a href="#generación-de-código-y-documentación"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generación de código y documentación</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#ingeniería-del-software-y-ciclo-de-vida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Ingeniería del software y ciclo de vida</span></a></li><li><a href="#modelos-de-proceso-clásicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Modelos de proceso clásicos</span></a></li><li><a href="#métrica-v3-la-metodología-de-las-administraciones-públicas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Métrica v3: la metodología de las Administraciones públicas</span></a></li><li><a href="#el-manifiesto-ágil"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El Manifiesto Ágil</span></a></li><li><a href="#scrum-roles-artefactos-y-eventos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Scrum: roles, artefactos y eventos</span></a></li><li><a href="#kanban-xp-y-crystal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Kanban, XP y Crystal</span></a></li><li><a href="#las-pruebas-del-software"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las pruebas del software</span></a></li><li><a href="#control-de-versiones-y-repositorios"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Control de versiones y repositorios</span></a></li><li><a href="#git-en-la-práctica-comandos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Git en la práctica: comandos</span></a></li><li><a href="#repositorios-remotos-clone-fetch-pull-y-push"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Repositorios remotos: clone, fetch, pull y push</span></a></li><li><a href="#flujos-de-trabajo-y-plataformas-colaborativas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Flujos de trabajo y plataformas colaborativas</span></a></li><li><a href="#integración-y-entrega-continuas-cicd"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Integración y entrega continuas (CI/CD)</span></a></li><li><a href="#generación-de-código-y-documentación"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generación de código y documentación</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sitúas cada fase y cada modelo del ciclo de vida, distingues las metodologías clásicas de las ágiles (Scrum, Kanban, XP), sabes qué hace cada comando de Git y cada nivel de prueba, y explicas cómo una plataforma colaborativa y un pipeline de integración continua llevan un cambio hasta producción.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Git: qué hace cada comando (commit, fetch, pull, push, merge, rebase) y las zonas del repositorio.</li>
 <li>Scrum: roles, eventos y artefactos, y el Manifiesto Ágil.</li>
 <li>Pruebas: niveles, caja blanca y caja negra, regresión, y las herramientas de cada tarea.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#ingeniería-del-software-y-ciclo-de-vida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Ingeniería del software y ciclo de vida</span></a></li><li><a href="#modelos-de-proceso-clásicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Modelos de proceso clásicos</span></a></li><li><a href="#métrica-v3-la-metodología-de-las-administraciones-públicas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Métrica v3: la metodología de las Administraciones públicas</span></a></li><li><a href="#el-manifiesto-ágil"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El Manifiesto Ágil</span></a></li><li><a href="#scrum-roles-artefactos-y-eventos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Scrum: roles, artefactos y eventos</span></a></li><li><a href="#kanban-xp-y-crystal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Kanban, XP y Crystal</span></a></li><li><a href="#las-pruebas-del-software"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las pruebas del software</span></a></li><li><a href="#control-de-versiones-y-repositorios"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Control de versiones y repositorios</span></a></li><li><a href="#git-en-la-práctica-comandos"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Git en la práctica: comandos</span></a></li><li><a href="#repositorios-remotos-clone-fetch-pull-y-push"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Repositorios remotos: clone, fetch, pull y push</span></a></li><li><a href="#flujos-de-trabajo-y-plataformas-colaborativas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Flujos de trabajo y plataformas colaborativas</span></a></li><li><a href="#integración-y-entrega-continuas-cicd"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Integración y entrega continuas (CI/CD)</span></a></li><li><a href="#generación-de-código-y-documentación"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generación de código y documentación</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="ingeniería-del-software-y-ciclo-de-vida"><h2 id="ingeniería-del-software-y-ciclo-de-vida" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Ingeniería del software y ciclo de vida</h2><p>En los años sesenta los programas grandes llegaban tarde, costaban más de lo previsto y fallaban. En 1968, una conferencia de la OTAN llamó a eso la «crisis del software» y propuso trabajar como en la ingeniería de puentes o de aviones: con método. De ahí nace la <strong>ingeniería del software</strong>: aplicar un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software (definición del estándar IEEE 610.12).</p>
+<section class="seccion apartado" aria-labelledby="ingeniería-del-software-y-ciclo-de-vida"><h3 id="ingeniería-del-software-y-ciclo-de-vida" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Ingeniería del software y ciclo de vida</h3><p>En los años sesenta los programas grandes llegaban tarde, costaban más de lo previsto y fallaban. En 1968, una conferencia de la OTAN llamó a eso la «crisis del software» y propuso trabajar como en la ingeniería de puentes o de aviones: con método. De ahí nace la <strong>ingeniería del software</strong>: aplicar un enfoque sistemático, disciplinado y cuantificable al desarrollo, la operación y el mantenimiento del software (definición del estándar IEEE 610.12).</p>
 <p>El <strong>ciclo de vida</strong> es todo lo que le pasa a un programa desde que alguien tiene la idea hasta que se retira. Piensa en construir una casa: primero preguntas qué necesita la familia, luego haces los planos, construyes, compruebas, entregas las llaves y después arreglas goteras.</p>
 <figure class="figura"><a class="ampliar" href="img/57-ciclo-de-vida.png"><img class="ampliable" width="1500" height="603" src="img/57-ciclo-de-vida.png" alt="Las seis fases del ciclo de vida del software dibujadas como la construcción de una casa: análisis, diseño, implementación, pruebas, despliegue y mantenimiento, cada una con lo que entrega"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
@@ -983,7 +1019,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ La revisión posterior añadió una.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="modelos-de-proceso-clásicos"><h2 id="modelos-de-proceso-clásicos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Modelos de proceso clásicos</h2><p>Un <strong>modelo de proceso</strong> dice en qué orden se hacen las fases. Los clásicos son más pesados y más documentados que los ágiles. Empieza con los dos más sencillos.</p>
+<section class="seccion apartado" aria-labelledby="modelos-de-proceso-clásicos"><h3 id="modelos-de-proceso-clásicos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Modelos de proceso clásicos</h3><p>Un <strong>modelo de proceso</strong> dice en qué orden se hacen las fases. Los clásicos son más pesados y más documentados que los ágiles. Empieza con los dos más sencillos.</p>
 <p>El <strong>modelo en cascada</strong> (Winston Royce, 1970) hace las fases una detrás de otra: no se empieza la siguiente hasta que la anterior entrega su documento. Es muy previsible y fácil de contratar, pero un requisito mal entendido al principio se descubre cuando el usuario ve el producto, y corregirlo cuesta mucho. Encaja con trabajos bien delimitados y regulados.</p>
 <p>El <strong>modelo en V</strong> es una cascada que dobla hacia arriba: cada fase de desarrollo tiene su fase de pruebas enfrentada. Los requisitos se comprueban con las <strong>pruebas de aceptación</strong>, el diseño del sistema con las <strong>pruebas del sistema</strong>, el diseño de módulos con las <strong>pruebas de integración</strong> y la codificación con las <strong>pruebas unitarias</strong>.</p>
 <p>El <strong>modelo incremental</strong> no entrega todo al final: divide el sistema en partes (incrementos) y entrega cada una ya funcionando. Primero sale el registro de solicitudes, después los informes, después las estadísticas. Se parece a abrir un restaurante con tres platos y añadir más cada mes. Cada incremento es un producto utilizable, no un borrador.</p>
@@ -1079,7 +1115,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="métrica-v3-la-metodología-de-las-administraciones-públicas"><h2 id="métrica-v3-la-metodología-de-las-administraciones-públicas" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Métrica v3: la metodología de las Administraciones públicas</h2><p><strong>Métrica v3</strong> es la metodología de planificación, desarrollo y mantenimiento de sistemas de información que publicó el Consejo Superior de Informática para las Administraciones públicas españolas. No impone un único modelo de ciclo de vida: sirve tanto para un enfoque estructurado como para uno orientado a objetos. Se organiza en <strong>procesos principales</strong> y en <strong>interfaces</strong> que los acompañan.</p>
+<section class="seccion apartado" aria-labelledby="métrica-v3-la-metodología-de-las-administraciones-públicas"><h3 id="métrica-v3-la-metodología-de-las-administraciones-públicas" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Métrica v3: la metodología de las Administraciones públicas</h3><p><strong>Métrica v3</strong> es la metodología de planificación, desarrollo y mantenimiento de sistemas de información que publicó el Consejo Superior de Informática para las Administraciones públicas españolas. No impone un único modelo de ciclo de vida: sirve tanto para un enfoque estructurado como para uno orientado a objetos. Se organiza en <strong>procesos principales</strong> y en <strong>interfaces</strong> que los acompañan.</p>
 <p>Los tres procesos principales son: <strong>PSI</strong> (planificación de sistemas de información, decide qué sistemas necesita la organización), <strong>DSI</strong> (desarrollo, construye cada sistema) y <strong>MSI</strong> (mantenimiento, lo mantiene una vez en uso). Las cuatro interfaces son: gestión de proyectos, seguridad, aseguramiento de la calidad y gestión de la configuración.</p>
 <p>El <strong>DSI</strong> es el proceso que más cae en el examen y tiene <strong>cinco procesos</strong> dentro, que se leen como una cascada de siglas: <strong>EVS</strong> (estudio de viabilidad del sistema), <strong>ASI</strong> (análisis del sistema de información), <strong>DSI</strong> (diseño del sistema de información), <strong>CSI</strong> (construcción del sistema de información) e <strong>IAS</strong> (implantación y aceptación del sistema).</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Situar cada pieza en Métrica v3
@@ -1110,7 +1146,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/57-metrica-v3.png"><img loading="lazy" class="ampliable" width="1500" height="947" src="img/57-metrica-v3.png" alt="Métrica v3: tres procesos principales (PSI, DSI y MSI), los cinco procesos en cascada dentro del DSI (EVS, ASI, DSI, CSI e IAS), dónde van las pruebas (CSI e IAS) y las cuatro interfaces: gestión de proyectos, seguridad, aseguramiento de la calidad y gestión de la configuración."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> en Métrica v3 las pruebas se reparten así: unitarias, de integración y del sistema en CSI; pruebas de implantación y de aceptación en IAS. Las de <strong>integración</strong> verifican que los componentes interactúan bien a través de sus interfaces; las de <strong>rendimiento</strong> comprueban que los tiempos de respuesta están dentro de los intervalos fijados en las especificaciones.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-manifiesto-ágil"><h2 id="el-manifiesto-ágil" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El Manifiesto Ágil</h2><p>A finales de los noventa, varios desarrolladores propusieron otra forma de trabajar: entregar en ciclos cortos, hablar con el cliente y aceptar que los requisitos cambian. En <strong>2001</strong>, 17 de ellos firmaron el <strong>Manifiesto Ágil</strong>, con <strong>4 valores</strong> y <strong>12 principios</strong>.</p>
+<section class="seccion apartado" aria-labelledby="el-manifiesto-ágil"><h3 id="el-manifiesto-ágil" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El Manifiesto Ágil</h3><p>A finales de los noventa, varios desarrolladores propusieron otra forma de trabajar: entregar en ciclos cortos, hablar con el cliente y aceptar que los requisitos cambian. En <strong>2001</strong>, 17 de ellos firmaron el <strong>Manifiesto Ágil</strong>, con <strong>4 valores</strong> y <strong>12 principios</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1163,7 +1199,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/57-manifiesto-agil.png"><img loading="lazy" class="ampliable" width="1500" height="907" src="img/57-manifiesto-agil.png" alt="Los cuatro valores del Manifiesto Ágil en pares (individuos e interacciones más que procesos y herramientas, software funcionando más que documentación extensiva, colaboración con el cliente más que negociación contractual, respuesta ante el cambio más que seguir un plan), firmado en 2001 con 4 valores y 12 principios."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el Manifiesto Ágil no es una metodología concreta: es una declaración de valores. Scrum, XP, Kanban o Crystal son maneras concretas de aplicarlo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="scrum-roles-artefactos-y-eventos"><h2 id="scrum-roles-artefactos-y-eventos" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Scrum: roles, artefactos y eventos</h2><p><strong>Scrum</strong> es el marco ágil más usado. No impone prácticas técnicas: define responsabilidades, artefactos y eventos. El <strong>Scrum Team</strong> (Guía de Scrum 2020) es autogestionado y tiene <strong>10 personas o menos</strong>; dentro hay tres responsabilidades.</p>
+<section class="seccion apartado" aria-labelledby="scrum-roles-artefactos-y-eventos"><h3 id="scrum-roles-artefactos-y-eventos" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Scrum: roles, artefactos y eventos</h3><p><strong>Scrum</strong> es el marco ágil más usado. No impone prácticas técnicas: define responsabilidades, artefactos y eventos. El <strong>Scrum Team</strong> (Guía de Scrum 2020) es autogestionado y tiene <strong>10 personas o menos</strong>; dentro hay tres responsabilidades.</p>
 <figure class="figura"><a class="ampliar" href="img/57-sprint-scrum.png"><img loading="lazy" class="ampliable" width="1500" height="731" src="img/57-sprint-scrum.png" alt="Un Sprint de Scrum como un círculo: el Product Backlog alimenta la Sprint Planning, que produce el Sprint Backlog; durante el Sprint hay una Daily Scrum, el resultado es el Incremento, y el Sprint termina con la Sprint Review y la Sprint Retrospective"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1310,7 +1346,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p><strong>Cálculo resuelto.</strong> Un equipo completó 16, 18 y 14 puntos en sus tres últimos Sprints. Su velocidad media es (16 + 18 + 14) / 3 = 48 / 3 = <strong>16 puntos por Sprint</strong>. Si el Product Backlog pendiente suma 80 puntos, harán falta 80 / 16 = <strong>5 Sprints</strong>.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la velocidad es una herramienta de planificación interna del propio equipo, no una medida de productividad ni un objetivo. No sirve para comparar equipos: cada uno calibra sus puntos a su manera, y exigir «más velocidad» solo infla las estimaciones.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="kanban-xp-y-crystal"><h2 id="kanban-xp-y-crystal" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Kanban, XP y Crystal</h2><p><strong>Kanban</strong> (David J. Anderson, inspirado en el sistema de Toyota) trabaja con <strong>flujo continuo</strong>, sin Sprints. El trabajo se ve en un tablero con columnas (Por hacer, En progreso, Hecho). Sus ideas clave son visualizar el flujo, <strong>limitar el trabajo en curso (WIP)</strong> y trabajar con un sistema <strong>pull</strong>: si una columna está llena, no se empuja más trabajo, se termina lo que está en marcha.</p>
+<section class="seccion apartado" aria-labelledby="kanban-xp-y-crystal"><h3 id="kanban-xp-y-crystal" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Kanban, XP y Crystal</h3><p><strong>Kanban</strong> (David J. Anderson, inspirado en el sistema de Toyota) trabaja con <strong>flujo continuo</strong>, sin Sprints. El trabajo se ve en un tablero con columnas (Por hacer, En progreso, Hecho). Sus ideas clave son visualizar el flujo, <strong>limitar el trabajo en curso (WIP)</strong> y trabajar con un sistema <strong>pull</strong>: si una columna está llena, no se empuja más trabajo, se termina lo que está en marcha.</p>
 <p>Se mide con el <strong>lead time</strong> (desde que se pide una tarea hasta que se entrega) y el <strong>cycle time</strong> (desde que se empieza a trabajar en ella hasta que se termina). <strong>Cálculo resuelto:</strong> una tarea se pide el lunes 1, se empieza el miércoles 3 y se entrega el viernes 5. Lead time: 5 − 1 = <strong>4 días</strong>. Cycle time: 5 − 3 = <strong>2 días</strong>.</p>
 <p><strong>XP</strong> (<em>Extreme Programming</em>, Kent Beck, 1999) se centra en prácticas técnicas: <strong>TDD</strong> (primero se escribe un test que falla, luego el código mínimo para que pase y después se refactoriza: rojo, verde, refactorizar), <strong>programación en pareja</strong> (uno escribe, el <em>driver</em>, y otro revisa, el <em>navigator</em>), refactorización continua, <strong>integración continua</strong>, versiones pequeñas y frecuentes, y propiedad colectiva del código.</p>
 <p><strong>Crystal</strong> (Alistair Cockburn) es una familia de procesos ligeros que crecen con el tamaño del equipo: Clear (hasta 6 personas), Yellow (20), Orange (50) y Red (100).</p>
@@ -1369,7 +1405,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p>Existe <strong>Scrumban</strong>, que combina los dos. El <strong>burndown chart</strong> dibuja el trabajo pendiente (eje vertical) frente al tiempo restante (eje horizontal) y permite ver pronto si el Sprint se desvía.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-pruebas-del-software"><h2 id="las-pruebas-del-software" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las pruebas del software</h2><p>Probar es comparar lo que hace el programa con lo que debería hacer para descubrir defectos. Las pruebas <strong>no demuestran que no hay errores</strong>: solo reducen la incertidumbre. Dependen de elegir buenos casos, no de ejecutar mucho código.</p>
+<section class="seccion apartado" aria-labelledby="las-pruebas-del-software"><h3 id="las-pruebas-del-software" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las pruebas del software</h3><p>Probar es comparar lo que hace el programa con lo que debería hacer para descubrir defectos. Las pruebas <strong>no demuestran que no hay errores</strong>: solo reducen la incertidumbre. Dependen de elegir buenos casos, no de ejecutar mucho código.</p>
 <p>Hay dos familias. Las <strong>estáticas</strong> examinan el código y los documentos <strong>sin ejecutarlos</strong> (revisiones, inspecciones, análisis estático, SAST) y son lo más barato para detectar defectos pronto. Las <strong>dinámicas</strong> ejecutan el software con datos y miran el resultado (unitarias, integración, sistema, aceptación, rendimiento, DAST).</p>
 <p>Los <strong>niveles</strong> de prueba se parecen a revisar un coche: primero cada pieza, luego cómo encajan, luego el coche entero y al final lo prueba su dueño.</p>
 <div class="tabla"><table>
@@ -1537,7 +1573,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Es legible por personal no técnico.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="control-de-versiones-y-repositorios"><h2 id="control-de-versiones-y-repositorios" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Control de versiones y repositorios</h2><p>Cuando varias personas editan los mismos ficheros hace falta un registro. El <strong>control de versiones</strong> anota cada cambio, permite volver a una versión anterior, trabajar en paralelo en <strong>ramas</strong> y colaborar sin pisarse. Es como un cuaderno compartido donde cada hoja nueva se guarda sin borrar la anterior.</p>
+<section class="seccion apartado" aria-labelledby="control-de-versiones-y-repositorios"><h3 id="control-de-versiones-y-repositorios" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Control de versiones y repositorios</h3><p>Cuando varias personas editan los mismos ficheros hace falta un registro. El <strong>control de versiones</strong> anota cada cambio, permite volver a una versión anterior, trabajar en paralelo en <strong>ramas</strong> y colaborar sin pisarse. Es como un cuaderno compartido donde cada hoja nueva se guarda sin borrar la anterior.</p>
 <p>Hay dos arquitecturas.</p>
 <div class="tabla"><table>
 <thead>
@@ -1650,7 +1686,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Convergencia de dos historias.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="git-en-la-práctica-comandos"><h2 id="git-en-la-práctica-comandos" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Git en la práctica: comandos</h2><p>Cada comando de este apartado se ha ejecutado de verdad en un repositorio de pruebas; la salida es la real (los identificadores cambian en cada ordenador). Empieza por el ciclo básico.</p>
+<section class="seccion apartado" aria-labelledby="git-en-la-práctica-comandos"><h3 id="git-en-la-práctica-comandos" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Git en la práctica: comandos</h3><p>Cada comando de este apartado se ha ejecutado de verdad en un repositorio de pruebas; la salida es la real (los identificadores cambian en cada ordenador). Empieza por el ciclo básico.</p>
 <figure class="esquema"><figcaption>Esquema</figcaption><pre><code class="language-text">$ git init -b main                 # crea un repositorio vacío con la rama main
 $ git status -s                    # ?? = fichero nuevo sin seguimiento
 ?? app.py
@@ -1782,7 +1818,7 @@ $ git log --oneline --graph
 <li><code>git diff</code> y <code>git diff --cached</code> muestran diferencias, como viste.</li>
 </ul>
 </section>
-<section class="seccion apartado" aria-labelledby="repositorios-remotos-clone-fetch-pull-y-push"><h2 id="repositorios-remotos-clone-fetch-pull-y-push" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Repositorios remotos: clone, fetch, pull y push</h2><p>Un <strong>remoto</strong> es un nombre (por convención <strong>origin</strong>) asociado a una URL de otro repositorio. Las referencias como <code>origin/main</code> son la <strong>última visión local</strong> que tienes de la rama remota: no se actualizan porque alguien publique, sino cuando haces <code>fetch</code> o una operación que lo incluya.</p>
+<section class="seccion apartado" aria-labelledby="repositorios-remotos-clone-fetch-pull-y-push"><h3 id="repositorios-remotos-clone-fetch-pull-y-push" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Repositorios remotos: clone, fetch, pull y push</h3><p>Un <strong>remoto</strong> es un nombre (por convención <strong>origin</strong>) asociado a una URL de otro repositorio. Las referencias como <code>origin/main</code> son la <strong>última visión local</strong> que tienes de la rama remota: no se actualizan porque alguien publique, sino cuando haces <code>fetch</code> o una operación que lo incluya.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1898,7 +1934,7 @@ $ git push origin main              # ahora sí
 ~ Es lo primero que se lee.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="flujos-de-trabajo-y-plataformas-colaborativas"><h2 id="flujos-de-trabajo-y-plataformas-colaborativas" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Flujos de trabajo y plataformas colaborativas</h2><p>Git guarda la historia distribuida. Una <strong>plataforma colaborativa</strong> (GitHub, GitLab, Bitbucket) aloja los repositorios y añade identidad, interfaz web, incidencias, solicitudes de integración, wiki, <em>releases</em> y CI. <strong>Git no es la plataforma.</strong> Piensa en Git como el motor y en la plataforma como el taller donde trabaja el equipo.</p>
+<section class="seccion apartado" aria-labelledby="flujos-de-trabajo-y-plataformas-colaborativas"><h3 id="flujos-de-trabajo-y-plataformas-colaborativas" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Flujos de trabajo y plataformas colaborativas</h3><p>Git guarda la historia distribuida. Una <strong>plataforma colaborativa</strong> (GitHub, GitLab, Bitbucket) aloja los repositorios y añade identidad, interfaz web, incidencias, solicitudes de integración, wiki, <em>releases</em> y CI. <strong>Git no es la plataforma.</strong> Piensa en Git como el motor y en la plataforma como el taller donde trabaja el equipo.</p>
 <p>El camino de un cambio es una cadena trazable:</p>
 <ol>
 <li>Una <strong>issue</strong> (incidencia) describe el defecto, la mejora o la tarea.</li>
@@ -2011,7 +2047,7 @@ marcar: B4
 ~ El parche se reinicia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="integración-y-entrega-continuas-cicd"><h2 id="integración-y-entrega-continuas-cicd" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Integración y entrega continuas (CI/CD)</h2><p><strong>CI</strong> (integración continua) es integrar el código de todo el equipo en un repositorio compartido muchas veces al día. Cada integración dispara un <strong>pipeline</strong> (cadena automática) que compila, ejecuta pruebas, analiza el código y genera el artefacto. Es como una línea de montaje que rechaza cualquier pieza defectuosa nada más entrar.</p>
+<section class="seccion apartado" aria-labelledby="integración-y-entrega-continuas-cicd"><h3 id="integración-y-entrega-continuas-cicd" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Integración y entrega continuas (CI/CD)</h3><p><strong>CI</strong> (integración continua) es integrar el código de todo el equipo en un repositorio compartido muchas veces al día. Cada integración dispara un <strong>pipeline</strong> (cadena automática) que compila, ejecuta pruebas, analiza el código y genera el artefacto. Es como una línea de montaje que rechaza cualquier pieza defectuosa nada más entrar.</p>
 <figure class="figura"><a class="ampliar" href="img/57-pipeline.png"><img loading="lazy" class="ampliable" width="1500" height="675" src="img/57-pipeline.png" alt="Las etapas de un pipeline de CI/CD de izquierda a derecha: disparo, descarga del código, compilación, pruebas unitarias, análisis estático, pruebas de integración, publicación del artefacto, despliegue en preproducción, pruebas de aceptación y despliegue en producción"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p><strong>CD</strong> puede significar dos cosas distintas. Es una escalera en la que cada peldaño automatiza un poco más.</p>
 <div class="tabla"><table>
@@ -2128,7 +2164,7 @@ marcar: B4
 ~ 0,1 % de los 30 días.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="generación-de-código-y-documentación"><h2 id="generación-de-código-y-documentación" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Generación de código y documentación</h2><p>La <strong>generación de código</strong> transforma una descripción de más alto nivel (un modelo, un contrato de API, una gramática o una plantilla) en código, configuración u otros ficheros repetitivos. Automatiza patrones mecánicos de forma coherente, pero <strong>no sustituye</strong> el diseño, la revisión ni las pruebas.</p>
+<section class="seccion apartado" aria-labelledby="generación-de-código-y-documentación"><h3 id="generación-de-código-y-documentación" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Generación de código y documentación</h3><p>La <strong>generación de código</strong> transforma una descripción de más alto nivel (un modelo, un contrato de API, una gramática o una plantilla) en código, configuración u otros ficheros repetitivos. Automatiza patrones mecánicos de forma coherente, pero <strong>no sustituye</strong> el diseño, la revisión ni las pruebas.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2215,8 +2251,36 @@ marcar: B4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/57-generacion-documentacion.png"><img loading="lazy" class="ampliable" width="1500" height="917" src="img/57-generacion-documentacion.png" alt="Cinco filas con enfoques de generación de código (scaffolding, modelo a código, contrato a código, DSL o gramática y metaprogramación) y cinco tarjetas con los documentos de la documentación como código: referencia, contrato de API, guía, ADR y notas de versión."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-ingeniería-del-software-y-ciclo-de-vida">1. Ingeniería del software y ciclo de vida</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas los tipos de mantenimiento</th>
+<td>Pregunta qué lo dispara: un fallo (correctivo), un cambio externo (adaptativo), una mejora (perfectivo) o un riesgo futuro (preventivo)</td>
+</tr>
+<tr><th scope="row">No sabes si es Review o Retrospective</th>
+<td>La Review mira el producto con los stakeholders; la Retrospective, cómo trabaja el equipo</td>
+</tr>
+<tr><th scope="row">Te lías con fetch, pull y push</th>
+<td>fetch baja sin integrar, pull baja e integra, push sube. Commit solo guarda en local</td>
+</tr>
+<tr><th scope="row">Dudas entre entrega y despliegue continuos</th>
+<td>Mira si hay una persona que decide el último paso: entrega. Si es automático: despliegue</td>
+</tr>
+<tr><th scope="row">No sabes qué prueba es</th>
+<td>Pregunta qué se prueba: una pieza (unitaria), la unión (integración), todo el sistema (sistema) o la necesidad del cliente (aceptación)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-ingeniería-del-software-y-ciclo-de-vida">1. Ingeniería del software y ciclo de vida</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: ingeniería y ciclo de vida
 ? ¿Qué situación dio origen al término «ingeniería del software» en 1968?
 + La crisis del software: retrasos y mala calidad
@@ -2258,7 +2322,7 @@ marcar: B4
 &gt; La mantenibilidad es una de las 8 características (facilidad para modificar, corregir y mejorar). Trazabilidad, escalabilidad y refactorización no son características de esa edición; la escalabilidad aparece como subcaracterística de la flexibilidad en 2023.
 ~ Es la que se mide al cambiar el software.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-modelos-de-proceso">2. Modelos de proceso</h3>
+<h4 class="n3" id="2-modelos-de-proceso">2. Modelos de proceso</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: modelos de proceso
 ? En el modelo en V, ¿a qué fase de desarrollo se enfrentan las pruebas de integración?
 + Al diseño de módulos
@@ -2308,7 +2372,7 @@ marcar: B4
 &gt; Royce, 1970. Boehm es la espiral (1986), Martin el RAD (1991) y Beck, XP (1999).
 ~ Es el más antiguo de los cuatro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-métrica-v3">3. Métrica v3</h3>
+<h4 class="n3" id="3-métrica-v3">3. Métrica v3</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: Métrica v3
 ? ¿Cuáles son los tres procesos principales de Métrica v3?
 + PSI, DSI y MSI
@@ -2350,7 +2414,7 @@ marcar: B4
 &gt; Rendimiento: tiempos de respuesta. La integración mira interfaces, la regresión repite pruebas y la implantación comprueba el sistema en su entorno final.
 ~ Tiempos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-metodologías-ágiles">4. Metodologías ágiles</h3>
+<h4 class="n3" id="4-metodologías-ágiles">4. Metodologías ágiles</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: Manifiesto, Scrum, Kanban y XP
 ? ¿Cuántos firmantes tuvo el Manifiesto Ágil de 2001 y cuántos valores declara?
 + 17 firmantes y 4 valores
@@ -2408,7 +2472,7 @@ marcar: B4
 &gt; El sistema pull evita cambios de contexto y cuellos de botella. En Kanban no hay Sprints.
 ~ Pull, no push.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-pruebas-del-software">5. Pruebas del software</h3>
+<h4 class="n3" id="5-pruebas-del-software">5. Pruebas del software</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: pruebas
 ? Una revisión formal del código por pares, sin ejecutarlo, ¿qué tipo de prueba es?
 + Estática
@@ -2458,7 +2522,7 @@ marcar: B4
 &gt; SAST es análisis estático de seguridad sobre el código fuente; DAST es dinámico, contra la aplicación en marcha.
 ~ La S de SAST viene de estático.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-repositorios-y-control-de-versiones">6. Repositorios y control de versiones</h3>
+<h4 class="n3" id="6-repositorios-y-control-de-versiones">6. Repositorios y control de versiones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: repositorios
 ? ¿Cuál de estas es una herramienta de control de versiones de Microsoft?
 + Team Foundation Server
@@ -2500,7 +2564,7 @@ marcar: B4
 &gt; HEAD indica la rama extraída (o directamente un commit, en estado detached HEAD). No tiene por qué ser main.
 ~ Dónde estás ahora.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-git-comandos">7. Git: comandos</h3>
+<h4 class="n3" id="7-git-comandos">7. Git: comandos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: comandos de Git
 ? ¿Qué hace git add .?
 + Añade todos los cambios al índice
@@ -2566,7 +2630,7 @@ marcar: B4
 &gt; Fast-forward: solo avanza el puntero, sin commit de fusión.
 ~ El puntero avanza en línea recta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-plataformas-flujos-e-integración-continua">8. Plataformas, flujos e integración continua</h3>
+<h4 class="n3" id="8-plataformas-flujos-e-integración-continua">8. Plataformas, flujos e integración continua</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: plataformas y CI/CD
 ? En GitLab, la propuesta para integrar una rama en otra se llama…
 + Merge request
@@ -2624,7 +2688,7 @@ marcar: B4
 &gt; Los jobs de la CI integrada se ejecutan en runners, que pueden ser propios o de la plataforma.
 ~ Piensa en la CI integrada.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-generación-de-código-y-documentación">9. Generación de código y documentación</h3>
+<h4 class="n3" id="9-generación-de-código-y-documentación">9. Generación de código y documentación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: generación y documentación
 ? Un equipo crea el esqueleto de un controlador, un servicio y sus pruebas a partir de una plantilla. ¿Qué enfoque de generación es?
 + Scaffolding
@@ -2667,7 +2731,7 @@ marcar: B4
 ~ En cada versión.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las seis fases del ciclo de vida y los cuatro tipos de mantenimiento con su disparador.</li>
@@ -2692,7 +2756,7 @@ marcar: B4
 <li>En la entrega, el paso a producción es bajo demanda; en el despliegue, es automático. SLI es el indicador, SLO el objetivo y SLA el acuerdo externo.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o el dato.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿En qué año se firmó el Manifiesto Ágil?
@@ -2780,7 +2844,7 @@ marcar: B4
 &gt; Parche: 1.7.5.
 ~ Solo sube el último número.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Son herramientas específicas de control de versiones de software: (TAI 2015, libre)
@@ -3072,33 +3136,7 @@ marcar: B4
 ~ Ficheros más historia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas los tipos de mantenimiento</th>
-<td>Pregunta qué lo dispara: un fallo (correctivo), un cambio externo (adaptativo), una mejora (perfectivo) o un riesgo futuro (preventivo)</td>
-</tr>
-<tr><th scope="row">No sabes si es Review o Retrospective</th>
-<td>La Review mira el producto con los stakeholders; la Retrospective, cómo trabaja el equipo</td>
-</tr>
-<tr><th scope="row">Te lías con fetch, pull y push</th>
-<td>fetch baja sin integrar, pull baja e integra, push sube. Commit solo guarda en local</td>
-</tr>
-<tr><th scope="row">Dudas entre entrega y despliegue continuos</th>
-<td>Mira si hay una persona que decide el último paso: entrega. Si es automático: despliegue</td>
-</tr>
-<tr><th scope="row">No sabes qué prueba es</th>
-<td>Pregunta qué se prueba: una pieza (unitaria), la unión (integración), todo el sistema (sistema) o la necesidad del cliente (aceptación)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 57
 examen: si
@@ -3262,7 +3300,7 @@ examen: si
 &gt; El generador forma parte de la cadena de suministro: se fija su versión, se revisan plantillas y se valida la salida.
 ~ Repetibilidad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -3270,7 +3308,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-56/index.html"><small>Tema anterior · 56</small><strong>Diseño universal, usabilidad TIC, puesto de usuario y seguridad en el desarrollo</strong></a><a class="siguiente" href="../unidad-58/index.html"><small>Tema siguiente · 58</small><strong>Administración del SO y software de base: actualización, mantenimiento y reparación</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3651,7 +3689,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3670,7 +3709,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3686,11 +3725,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

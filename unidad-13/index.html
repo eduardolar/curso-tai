@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-mapa-cinco-situaciones-art-85"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: cinco situaciones (art. 85)</span></a></li><li><a href="#servicio-activo-y-servicios-especiales-arts-86-y-87"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Servicio activo y servicios especiales (arts. 86 y 87)</span></a></li><li><a href="#servicio-en-otras-administraciones-art-88"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicio en otras Administraciones (art. 88)</span></a></li><li><a href="#las-cinco-excedencias-art-89"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las cinco excedencias (art. 89)</span></a></li><li><a href="#la-suspensión-de-funciones-art-90"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La suspensión de funciones (art. 90)</span></a></li><li><a href="#el-reingreso-art-91"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El reingreso (art. 91)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 13</span></p>
 <h1>Situaciones administrativas de los funcionarios</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-mapa-cinco-situaciones-art-85"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: cinco situaciones (art. 85)</span></a></li><li><a href="#servicio-activo-y-servicios-especiales-arts-86-y-87"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Servicio activo y servicios especiales (arts. 86 y 87)</span></a></li><li><a href="#servicio-en-otras-administraciones-art-88"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicio en otras Administraciones (art. 88)</span></a></li><li><a href="#las-cinco-excedencias-art-89"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las cinco excedencias (art. 89)</span></a></li><li><a href="#la-suspensión-de-funciones-art-90"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La suspensión de funciones (art. 90)</span></a></li><li><a href="#el-reingreso-art-91"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El reingreso (art. 91)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-mapa-cinco-situaciones-art-85"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: cinco situaciones (art. 85)</span></a></li><li><a href="#servicio-activo-y-servicios-especiales-arts-86-y-87"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Servicio activo y servicios especiales (arts. 86 y 87)</span></a></li><li><a href="#servicio-en-otras-administraciones-art-88"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicio en otras Administraciones (art. 88)</span></a></li><li><a href="#las-cinco-excedencias-art-89"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las cinco excedencias (art. 89)</span></a></li><li><a href="#la-suspensión-de-funciones-art-90"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La suspensión de funciones (art. 90)</span></a></li><li><a href="#el-reingreso-art-91"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El reingreso (art. 91)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> clasificas cualquier caso en su situación administrativa y sabes qué cobra el funcionario, si conserva su puesto y para qué le cuenta el tiempo.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Los supuestos de servicios especiales y la condición que lleva cada uno.</li>
 <li>Las cifras de las excedencias: los 5 años del interés particular, los 2 y 3 años del cuidado y los plazos de la violencia de género.</li>
 <li>La suspensión provisional frente a la firme: sus máximos y cuándo se pierde el puesto.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-mapa-cinco-situaciones-art-85"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El mapa: cinco situaciones (art. 85)</span></a></li><li><a href="#servicio-activo-y-servicios-especiales-arts-86-y-87"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Servicio activo y servicios especiales (arts. 86 y 87)</span></a></li><li><a href="#servicio-en-otras-administraciones-art-88"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicio en otras Administraciones (art. 88)</span></a></li><li><a href="#las-cinco-excedencias-art-89"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las cinco excedencias (art. 89)</span></a></li><li><a href="#la-suspensión-de-funciones-art-90"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La suspensión de funciones (art. 90)</span></a></li><li><a href="#el-reingreso-art-91"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El reingreso (art. 91)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-mapa-cinco-situaciones-art-85"><h2 id="el-mapa-cinco-situaciones-art-85" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El mapa: cinco situaciones (art. 85)</h2><p>Un funcionario de carrera siempre está en una situación administrativa. De ella dependen su sueldo, su puesto y si el tiempo le cuenta. El TREBEP las regula en su Título VI (arts. 85 a 92). Mira las cinco.</p>
+<section class="seccion apartado" aria-labelledby="el-mapa-cinco-situaciones-art-85"><h3 id="el-mapa-cinco-situaciones-art-85" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El mapa: cinco situaciones (art. 85)</h3><p>Un funcionario de carrera siempre está en una situación administrativa. De ella dependen su sueldo, su puesto y si el tiempo le cuenta. El TREBEP las regula en su Título VI (arts. 85 a 92). Mira las cinco.</p>
 <figure class="figura"><a class="ampliar" href="img/13-mapa-situaciones.png"><img class="ampliable" width="1500" height="765" src="img/13-mapa-situaciones.png" alt="Cinco tarjetas con las situaciones del artículo 85.1 del TREBEP: 1 servicio activo, artículo 86, presta servicios como funcionario y ninguna norma le manda a otra situación; 2 servicios especiales, artículo 87, pasa a uno de los cargos de la lista legal; 3 servicio en otras Administraciones Públicas, artículo 88, obtiene destino en una Administración distinta; 4 excedencia, artículo 89, deja de prestar servicios por una causa del artículo 89 sin perder la condición de funcionario; 5 suspensión de funciones, artículo 90, queda privado de sus funciones de forma provisional o firme; abajo, en verde, primero la causa, y en naranja, la trampa de decidir por los efectos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el mapa
 ? Un trabajador laboral fijo de un ministerio quiere dejar de trabajar dos años para un proyecto personal. ¿Qué norma regula su situación?
@@ -892,7 +928,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="servicio-activo-y-servicios-especiales-arts-86-y-87"><h2 id="servicio-activo-y-servicios-especiales-arts-86-y-87" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Servicio activo y servicios especiales (arts. 86 y 87)</h2><p>El servicio activo es la situación normal: el funcionario trabaja como tal y ninguna norma lo manda a otra (art. 86). Los servicios especiales protegen al que deja su puesto por un cargo de la lista del art. 87.1. Mira sus 12 letras.</p>
+<section class="seccion apartado" aria-labelledby="servicio-activo-y-servicios-especiales-arts-86-y-87"><h3 id="servicio-activo-y-servicios-especiales-arts-86-y-87" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Servicio activo y servicios especiales (arts. 86 y 87)</h3><p>El servicio activo es la situación normal: el funcionario trabaja como tal y ninguna norma lo manda a otra (art. 86). Los servicios especiales protegen al que deja su puesto por un cargo de la lista del art. 87.1. Mira sus 12 letras.</p>
 <figure class="figura"><a class="ampliar" href="img/13-servicios-especiales.png"><img loading="lazy" class="ampliable" width="1500" height="1047" src="img/13-servicios-especiales.png" alt="Las 12 letras del artículo 87.1 en cuatro bloques: 1 Gobierno y altos cargos, letras a, c e i; 2 internacional, letras b y j; 3 Parlamento e instituciones, letras d, e, g, h y k; 4 local y defensa, letras f y l; abajo, en verde, que también cuentan las que fijen las leyes de Función Pública según el artículo 87.4, y en naranja, que varias letras llevan una condición escondida"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: la condición de cada letra
 ? Un funcionario sale elegido diputado autonómico, pero su parlamento no le paga retribuciones periódicas. ¿Encaja en la letra e) del art. 87.1?
@@ -946,7 +982,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="servicio-en-otras-administraciones-art-88"><h2 id="servicio-en-otras-administraciones-art-88" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Servicio en otras Administraciones (art. 88)</h2><p>Un funcionario se va a otra Administración. Hay dos puertas, y cada una tiene sus efectos. Antes de leer, prueba qué intuyes.</p>
+<section class="seccion apartado" aria-labelledby="servicio-en-otras-administraciones-art-88"><h3 id="servicio-en-otras-administraciones-art-88" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Servicio en otras Administraciones (art. 88)</h3><p>Un funcionario se va a otra Administración. Hay dos puertas, y cada una tiene sus efectos. Antes de leer, prueba qué intuyes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: otras Administraciones
 ? Un funcionario del Estado consigue, por concurso, un puesto en una comunidad autónoma. ¿Qué legislación se le aplica en su trabajo de cada día?
 + La de la comunidad autónoma, donde está destinado
@@ -1011,7 +1047,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>El art. 88.1 añade que sigue en esta situación aunque una ley de la Administración de destino lo integre como personal propio.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="las-cinco-excedencias-art-89"><h2 id="las-cinco-excedencias-art-89" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las cinco excedencias (art. 89)</h2><p>La excedencia es dejar de prestar servicios sin perder la condición de funcionario. Mira las dos modalidades que más protegen.</p>
+<section class="seccion apartado" aria-labelledby="las-cinco-excedencias-art-89"><h3 id="las-cinco-excedencias-art-89" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las cinco excedencias (art. 89)</h3><p>La excedencia es dejar de prestar servicios sin perder la condición de funcionario. Mira las dos modalidades que más protegen.</p>
 <figure class="figura"><a class="ampliar" href="img/13-excedencias-tiempo.png"><img loading="lazy" class="ampliable" width="1500" height="905" src="img/13-excedencias-tiempo.png" alt="Dos líneas de tiempo: arriba, la excedencia por cuidado de familiares del artículo 89.4, con su puesto reservado como mínimo los años 0 a 2 y después un puesto en la misma localidad y de igual retribución, máximo 3 años por cada hijo o familiar; abajo, la excedencia por violencia de género o sexual del artículo 89.5, que también sigue la terrorista, con retribuciones íntegras los meses 0 a 2, reserva del puesto los meses 0 a 6 y prórrogas de 3 en 3 meses hasta 18 si lo exigen las actuaciones judiciales; un aviso en naranja: el 2 del cuidado son años, como mínimo, con su puesto y el 2 de la violencia, meses con el sueldo íntegro"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El art. 89.1 tiene cinco modalidades: voluntaria por interés particular, voluntaria por agrupación familiar, por cuidado de familiares, por violencia de género o sexual y por violencia terrorista. Prueba las condiciones que no salen en la imagen.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las otras condiciones
@@ -1070,7 +1106,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-suspensión-de-funciones-art-90"><h2 id="la-suspensión-de-funciones-art-90" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La suspensión de funciones (art. 90)</h2><p>Hay dos clases de suspensión: la provisional, mientras se decide, y la firme, cuando ya está decidido. Compáralas.</p>
+<section class="seccion apartado" aria-labelledby="la-suspensión-de-funciones-art-90"><h3 id="la-suspensión-de-funciones-art-90" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La suspensión de funciones (art. 90)</h3><p>Hay dos clases de suspensión: la provisional, mientras se decide, y la firme, cuando ya está decidido. Compáralas.</p>
 <figure class="figura"><a class="ampliar" href="img/13-suspension.png"><img loading="lazy" class="ampliable" width="1500" height="703" src="img/13-suspension.png" alt="Tabla que compara la suspensión provisional y la firme de los artículos 90 y 98 del TREBEP: la provisional es una medida cautelar por un expediente disciplinario o un procedimiento judicial en marcha, y dura 6 meses como máximo en el expediente, salvo paralización imputable al interesado, o lo que dure la prisión provisional u otra medida del juez; la firme es la consecuencia de una sentencia en causa criminal o de una sanción disciplinaria, con 6 años como máximo por sanción o lo que diga la sentencia; abajo, en verde, que pasados 6 meses la suspensión hace perder el puesto, y en naranja, la excepción de la provisional judicial del artículo 98.3"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Sigue ahora qué pasa con una suspensión provisional cuando el asunto se resuelve.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo termina la suspensión provisional (art. 98)
@@ -1126,7 +1162,7 @@ marcar: B4
 <p><strong>Regla del triple seis:</strong> 6 meses como máximo de la provisional en un expediente; 6 años como máximo de la firme por sanción disciplinaria; 6 meses como umbral para perder el puesto.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> algunos test dan el 75 % del sueldo para el suspenso provisional. Esa cifra sale del RD 365/1995 (art. 21.4), que es de 1995. La regla del TREBEP, con rango de ley y posterior, es la de las retribuciones básicas (art. 98.3).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-reingreso-art-91"><h2 id="el-reingreso-art-91" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El reingreso (art. 91)</h2><p>Al acabar la situación, el funcionario vuelve al servicio activo. El art. 91 deja al reglamento los plazos, el procedimiento y las condiciones, respetando la reserva de puesto cuando la haya. Sigue las comprobaciones.</p>
+<section class="seccion apartado" aria-labelledby="el-reingreso-art-91"><h3 id="el-reingreso-art-91" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El reingreso (art. 91)</h3><p>Al acabar la situación, el funcionario vuelve al servicio activo. El art. 91 deja al reglamento los plazos, el procedimiento y las condiciones, respetando la reserva de puesto cuando la haya. Sigue las comprobaciones.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo se resuelve un reingreso
 tabla reingreso:
 Comprobación;Qué preguntas;Dónde lo miras
@@ -1172,8 +1208,325 @@ marcar: C5
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el art. 91 no fija plazos. Los plazos de un mes son del RD 365/1995 para la AGE: tras perder el cargo de servicios especiales (art. 9.1) y tras cesar en el puesto del sector público (art. 15.3).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el art. 91 no crea por sí solo un derecho a recuperar el puesto anterior ni una adscripción provisional: solo remite al reglamento.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-el-mapa-y-el-servicio-activo">1. El mapa y el servicio activo</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas servicios especiales y servicio en otras Administraciones</th>
+<td>Pregunta por la causa: ¿un cargo de la lista del art. 87 o un puesto en otra Administración? Para el segundo, regla O-D</td>
+</tr>
+<tr><th scope="row">No sabes si una letra del art. 87.1 se cumple</th>
+<td>Busca la condición escondida: más de seis meses (b), retribuciones periódicas (e), retribuido y con dedicación exclusiva (f), no optar por el activo (i)</td>
+</tr>
+<tr><th scope="row">Confundes las cifras de las excedencias</th>
+<td>Regla 2-3 para el cuidado y regla 6-3-18-2 para la violencia, y vuelve a la imagen de la Sesión 1</td>
+</tr>
+<tr><th scope="row">Dudas si hay reserva de puesto</th>
+<td>Solo el cuidado y las dos de violencia; las dos voluntarias, no</td>
+</tr>
+<tr><th scope="row">Mezclas la provisional y la firme</th>
+<td>Regla del triple seis, con la excepción de la provisional judicial</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: el Título VI del TREBEP entero (arts. 85 a 92), sus arts. 96 y 98 y los artículos citados del RD 365/1995, el Reglamento de situaciones administrativas de la AGE. Para situarte: en el TREBEP, el Título III (arts. 14 a 54) trata de los derechos y deberes, el V (arts. 69 a 84) de la ordenación de la actividad profesional y el VII (arts. 93 a 98) del régimen disciplinario. Abre cada bloque y busca con Ctrl + F.</p>
+<details class="ley-todo"><summary>Ver los 18 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">TREBEP, Título VI: Situaciones administrativas (arts. 85 a 92)</h4>
+<div class="articulo" id="art-85-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 85 TREBEP</h5>
+<p><em>Situaciones administrativas de los funcionarios de carrera.</em></p>
+<ol>
+<li>Los funcionarios de carrera se hallarán en alguna de las siguientes situaciones:</li>
+</ol>
+<p>a) Servicio activo.</p>
+<p>b) Servicios especiales.</p>
+<p>c) Servicio en otras Administraciones Públicas.</p>
+<p>d) Excedencia.</p>
+<p>e) Suspensión de funciones.</p>
+<ol start="2">
+<li>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto podrán regular otras situaciones administrativas de los funcionarios de carrera, en los supuestos, en las condiciones y con los efectos que en las mismas se determinen, cuando concurra, entre otras, alguna de las circunstancias siguientes:</li>
+</ol>
+<p>a) Cuando por razones organizativas, de reestructuración interna o exceso de personal, resulte una imposibilidad transitoria de asignar un puesto de trabajo o la conveniencia de incentivar la cesación en el servicio activo.</p>
+<p>b) Cuando los funcionarios accedan, bien por promoción interna o por otros sistemas de acceso, a otros cuerpos o escalas y no les corresponda quedar en alguna de las situaciones previstas en este Estatuto, y cuando pasen a prestar servicios en organismos o entidades del sector público en régimen distinto al de funcionario de carrera.</p>
+<p>Dicha regulación, según la situación administrativa de que se trate, podrá conllevar garantías de índole retributiva o imponer derechos u obligaciones en relación con el reingreso al servicio activo.</p>
+</div><div class="articulo" id="art-86-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 86 TREBEP</h5>
+<p><em>Servicio activo.</em></p>
+<ol>
+<li>
+<p>Se hallarán en situación de servicio activo quienes, conforme a la normativa de función pública dictada en desarrollo del presente Estatuto, presten servicios en su condición de funcionarios públicos cualquiera que sea la Administración u organismo público o entidad en el que se encuentren destinados y no les corresponda quedar en otra situación.</p>
+</li>
+<li>
+<p>Los funcionarios de carrera en situación de servicio activo gozan de todos los derechos inherentes a su condición de funcionarios y quedan sujetos a los deberes y responsabilidades derivados de la misma. Se regirán por las normas de este Estatuto y por la normativa de función pública de la Administración Pública en que presten servicios.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-87-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 87 TREBEP</h5>
+<p><em>Servicios especiales.</em></p>
+<ol>
+<li>Los funcionarios de carrera serán declarados en situación de servicios especiales:</li>
+</ol>
+<p>a) Cuando sean designados miembros del Gobierno o de los órganos de gobierno de las comunidades autónomas y ciudades de Ceuta y Melilla, miembros de las Instituciones de la Unión Europea o de las organizaciones internacionales, o sean nombrados altos cargos de las citadas Administraciones Públicas o Instituciones.</p>
+<p>b) Cuando sean autorizados para realizar una misión por periodo determinado superior a seis meses en organismos internacionales, gobiernos o entidades públicas extranjeras o en programas de cooperación internacional.</p>
+<p>c) Cuando sean nombrados para desempeñar puestos o cargos en organismos públicos o entidades, dependientes o vinculados a las Administraciones Públicas que, de conformidad con lo que establezca la respectiva Administración Pública, estén asimilados en su rango administrativo a altos cargos.</p>
+<p>d) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal de Cuentas.</p>
+<p>e) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales o miembros de las asambleas legislativas de las comunidades autónomas si perciben retribuciones periódicas por la realización de la función. Aquellos que pierdan dicha condición por disolución de las correspondientes cámaras o terminación del mandato de las mismas podrán permanecer en la situación de servicios especiales hasta su nueva constitución.</p>
+<p>f) Cuando se desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Asambleas de las ciudades de Ceuta y Melilla y en las entidades locales, cuando se desempeñen responsabilidades de órganos superiores y directivos municipales y cuando se desempeñen responsabilidades de miembros de los órganos locales para el conocimiento y la resolución de las reclamaciones económico-administrativas.</p>
+<p>g) Cuando sean designados para formar parte del Consejo General del Poder Judicial o de los consejos de justicia de las comunidades autónomas.</p>
+<p>h) Cuando sean elegidos o designados para formar parte de los Órganos Constitucionales o de los órganos estatutarios de las comunidades autónomas u otros cuya elección corresponda al Congreso de los Diputados, al Senado o a las asambleas legislativas de las comunidades autónomas.</p>
+<p>i) Cuando sean designados como personal eventual por ocupar puestos de trabajo con funciones expresamente calificadas como de confianza o asesoramiento político y no opten por permanecer en la situación de servicio activo.</p>
+<p>j) Cuando adquieran la condición de funcionarios al servicio de organizaciones internacionales.</p>
+<p>k) Cuando sean designados asesores de los grupos parlamentarios de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas.</p>
+<p>l) Cuando sean activados como reservistas voluntarios para prestar servicios en las Fuerzas Armadas.</p>
+<ol start="2">
+<li>
+<p>Quienes se encuentren en situación de servicios especiales percibirán las retribuciones del puesto o cargo que desempeñen y no las que les correspondan como funcionarios de carrera, sin perjuicio del derecho a percibir los trienios que tengan reconocidos en cada momento. El tiempo que permanezcan en tal situación se les computará a efectos de ascensos, reconocimiento de trienios, promoción interna y derechos en el régimen de Seguridad Social que les sea de aplicación. No será de aplicación a los funcionarios públicos que, habiendo ingresado al servicio de las instituciones comunitarias europeas, o al de entidades y organismos asimilados, ejerciten el derecho de transferencia establecido en el estatuto de los funcionarios de las Comunidades Europeas.</p>
+</li>
+<li>
+<p>Quienes se encuentren en situación de servicios especiales tendrán derecho, al menos, a reingresar al servicio activo en la misma localidad, en las condiciones y con las retribuciones correspondientes a la categoría, nivel o escalón de la carrera consolidados, de acuerdo con el sistema de carrera administrativa vigente en la Administración Pública a la que pertenezcan. Tendrán, asimismo, los derechos que cada Administración Pública pueda establecer en función del cargo que haya originado el pase a la mencionada situación. En este sentido, las Administraciones Públicas velarán para que no haya menoscabo en el derecho a la carrera profesional de los funcionarios públicos que hayan sido nombrados altos cargos, miembros del Poder Judicial o de otros órganos constitucionales o estatutarios o que hayan sido elegidos alcaldes, retribuidos y con dedicación exclusiva, presidentes de diputaciones o de cabildos o consejos insulares, Diputados o Senadores de las Cortes Generales y miembros de las asambleas legislativas de las comunidades autónomas. Como mínimo, estos funcionarios recibirán el mismo tratamiento en la consolidación del grado y conjunto de complementos que el que se establezca para quienes hayan sido directores generales y otros cargos superiores de la correspondiente Administración Pública.</p>
+</li>
+<li>
+<p>La declaración de esta situación procederá en todo caso, en los supuestos que se determinen en el presente Estatuto y en las leyes de Función Pública que se dicten en desarrollo del mismo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-88-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 88 TREBEP</h5>
+<p><em>Servicio en otras Administraciones Públicas.</em></p>
+<ol>
+<li>
+<p>Los funcionarios de carrera que, en virtud de los procesos de transferencias o por los procedimientos de provisión de puestos de trabajo, obtengan destino en una Administración Pública distinta, serán declarados en la situación de servicio en otras Administraciones Públicas. Se mantendrán en esa situación en el caso de que por disposición legal de la Administración a la que acceden se integren como personal propio de ésta.</p>
+</li>
+<li>
+<p>Los funcionarios transferidos a las comunidades autónomas se integran plenamente en la organización de la Función Pública de las mismas, hallándose en la situación de servicio activo en la Función Pública de la comunidad autónoma en la que se integran.</p>
+</li>
+</ol>
+<p>Las comunidades autónomas al proceder a esta integración de los funcionarios transferidos como funcionarios propios, respetarán el Grupo o Subgrupo del cuerpo o escala de procedencia, así como los derechos económicos inherentes a la posición en la carrera que tuviesen reconocido.</p>
+<p>Los funcionarios transferidos mantienen todos sus derechos en la Administración Pública de origen como si se hallaran en servicio activo de acuerdo con lo establecido en los respectivos Estatutos de Autonomía.</p>
+<p>Se reconoce la igualdad entre todos los funcionarios propios de las comunidades autónomas con independencia de su Administración de procedencia.</p>
+<ol start="3">
+<li>
+<p>Los funcionarios de carrera en la situación de servicio en otras Administraciones Públicas que se encuentren en dicha situación por haber obtenido un puesto de trabajo mediante los sistemas de provisión previstos en este Estatuto, se rigen por la legislación de la Administración en la que estén destinados de forma efectiva y conservan su condición de funcionario de la Administración de origen y el derecho a participar en las convocatorias para la provisión de puestos de trabajo que se efectúen por esta última. El tiempo de servicio en la Administración Pública en la que estén destinados se les computará como de servicio activo en su cuerpo o escala de origen.</p>
+</li>
+<li>
+<p>Los funcionarios que reingresen al servicio activo en la Administración de origen, procedentes de la situación de servicio en otras Administraciones Públicas, obtendrán el reconocimiento profesional de los progresos alcanzados en el sistema de carrera profesional y sus efectos sobre la posición retributiva conforme al procedimiento previsto en los convenios de Conferencia Sectorial y demás instrumentos de colaboración que establecen medidas de movilidad interadministrativa, previstos en el artículo 84 del presente Estatuto. En defecto de tales convenios o instrumentos de colaboración, el reconocimiento se realizará por la Administración Pública en la que se produzca el reingreso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-89-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 89 TREBEP</h5>
+<p><em>Excedencia.</em></p>
+<ol>
+<li>La excedencia de los funcionarios de carrera podrá adoptar las siguientes modalidades:</li>
+</ol>
+<p>a) Excedencia voluntaria por interés particular.</p>
+<p>b) Excedencia voluntaria por agrupación familiar.</p>
+<p>c) Excedencia por cuidado de familiares.</p>
+<p>d) Excedencia por razón de violencia de género o de violencia sexual.</p>
+<p>e) Excedencia por razón de violencia terrorista.</p>
+<ol start="2">
+<li>Los funcionarios de carrera podrán obtener la excedencia voluntaria por interés particular cuando hayan prestado servicios efectivos en cualquiera de las Administraciones Públicas durante un periodo mínimo de cinco años inmediatamente anteriores.</li>
+</ol>
+<p>No obstante, las leyes de Función Pública que se dicten en desarrollo del presente Estatuto podrán establecer una duración menor del periodo de prestación de servicios exigido para que el funcionario de carrera pueda solicitar la excedencia y se determinarán los periodos mínimos de permanencia en la misma.</p>
+<p>La concesión de excedencia voluntaria por interés particular quedará subordinada a las necesidades del servicio debidamente motivadas. No podrá declararse cuando al funcionario público se le instruya expediente disciplinario.</p>
+<p>Procederá declarar de oficio la excedencia voluntaria por interés particular cuando finalizada la causa que determinó el pase a una situación distinta a la de servicio activo, se incumpla la obligación de solicitar el reingreso al servicio activo en el plazo en que se determine reglamentariamente.</p>
+<p>Quienes se encuentren en situación de excedencia por interés particular no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.</p>
+<ol start="3">
+<li>Podrá concederse la excedencia voluntaria por agrupación familiar sin el requisito de haber prestado servicios efectivos en cualquiera de las Administraciones Públicas durante el periodo establecido a los funcionarios cuyo cónyuge resida en otra localidad por haber obtenido y estar desempeñando un puesto de trabajo de carácter definitivo como funcionario de carrera o como laboral fijo en cualquiera de las Administraciones Públicas, organismos públicos y entidades de derecho público dependientes o vinculados a ellas, en los Órganos Constitucionales o del Poder Judicial y órganos similares de las comunidades autónomas, así como en la Unión Europea o en organizaciones internacionales.</li>
+</ol>
+<p>Quienes se encuentren en situación de excedencia voluntaria por agrupación familiar no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.</p>
+<ol start="4">
+<li>Los funcionarios de carrera tendrán derecho a un período de excedencia de duración no superior a tres años para atender al cuidado de cada hijo, tanto cuando lo sea por naturaleza como por adopción, o de cada menor sujeto a guarda con fines de adopción o acogimiento permanente, a contar desde la fecha de nacimiento o, en su caso, de la resolución judicial o administrativa.</li>
+</ol>
+<p>También tendrán derecho a un período de excedencia de duración no superior a tres años, para atender al cuidado de un familiar que se encuentre a su cargo, hasta el segundo grado inclusive de consanguinidad o afinidad que por razones de edad, accidente, enfermedad o discapacidad no pueda valerse por sí mismo y no desempeñe actividad retribuida.</p>
+<p>El período de excedencia será único por cada sujeto causante. Cuando un nuevo sujeto causante diera origen a una nueva excedencia, el inicio del período de la misma pondrá fin al que se viniera disfrutando.</p>
+<p>En el caso de que dos funcionarios generasen el derecho a disfrutarla por el mismo sujeto causante, la Administración podrá limitar su ejercicio simultáneo por razones justificadas relacionadas con el funcionamiento de los servicios.</p>
+<p>El tiempo de permanencia en esta situación será computable a efectos de trienios, carrera y derechos en el régimen de Seguridad Social que sea de aplicación. El puesto de trabajo desempeñado se reservará, al menos, durante dos años. Transcurrido este periodo, dicha reserva lo será a un puesto en la misma localidad y de igual retribución.</p>
+<p>Los funcionarios en esta situación podrán participar en los cursos de formación que convoque la Administración.</p>
+<ol start="5">
+<li>Las funcionarias víctimas de violencia de género o de violencia sexual, para hacer efectiva su protección o su derecho a la asistencia social integral, tendrán derecho a solicitar la situación de excedencia sin tener que haber prestado un tiempo mínimo de servicios previos y sin que sea exigible plazo de permanencia en la misma.</li>
+</ol>
+<p>Durante los seis primeros meses tendrán derecho a la reserva del puesto de trabajo que desempeñarán, siendo computable dicho período a efectos de antigüedad, carrera y derechos del régimen de Seguridad Social que sea de aplicación.</p>
+<p>Cuando las actuaciones judiciales lo exigieran se podrá prorrogar este periodo por tres meses, con un máximo de dieciocho, con idénticos efectos a los señalados anteriormente, a fin de garantizar la efectividad del derecho de protección de la víctima.</p>
+<p>Durante los dos primeros meses de esta excedencia la funcionaria tendrá derecho a percibir las retribuciones íntegras y, en su caso, las prestaciones familiares por hijo a cargo.</p>
+<ol start="6">
+<li>Los funcionarios que hayan sufrido daños físicos o psíquicos como consecuencia de la actividad terrorista, así como los amenazados en los términos del artículo 5 de la Ley 29/2011, de 22 de septiembre, de Reconocimiento y Protección Integral a las Víctimas del Terrorismo, previo reconocimiento del Ministerio del Interior o de sentencia judicial firme, tendrán derecho a disfrutar de un periodo de excedencia en las mismas condiciones que las víctimas de violencia de género o de violencia sexual.</li>
+</ol>
+<p>Dicha excedencia será autorizada y mantenida en el tiempo en tanto que resulte necesaria para la protección y asistencia social integral de la persona a la que se concede, ya sea por razón de las secuelas provocadas por la acción terrorista, ya sea por la amenaza a la que se encuentra sometida, en los términos previstos reglamentariamente.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 1.d), 5 y 6 por la disposición final 10.3 de la Ley Orgánica 2/2024, de 1 de agosto. Ref. BOE-A-2024-15936#df-10</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 1 y 5 por la disposición final 16.8 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra d) del apartado 1 y el primer párrafo del apartado 5, con efectos desde el 7 de octubre de 2022, por la disposición final 15.3 de la Ley Orgánica 10/2022, de 6 de septiembre. Ref. BOE-A-2022-14630#df-15</p>
+</blockquote>
+</div><div class="articulo" id="art-90-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 90 TREBEP</h5>
+<p><em>Suspensión de funciones.</em></p>
+<ol>
+<li>
+<p>El funcionario declarado en la situación de suspensión quedará privado durante el tiempo de permanencia en la misma del ejercicio de sus funciones y de todos los derechos inherentes a la condición. La suspensión determinará la pérdida del puesto de trabajo cuando exceda de seis meses.</p>
+</li>
+<li>
+<p>La suspensión firme se impondrá en virtud de sentencia dictada en causa criminal o en virtud de sanción disciplinaria. La suspensión firme por sanción disciplinaria no podrá exceder de seis años.</p>
+</li>
+<li>
+<p>El funcionario declarado en la situación de suspensión de funciones no podrá prestar servicios en ninguna Administración Pública ni en los organismos públicos, agencias, o entidades de derecho público dependientes o vinculadas a ellas durante el tiempo de cumplimiento de la pena o sanción.</p>
+</li>
+<li>
+<p>Podrá acordarse la suspensión de funciones con carácter provisional con ocasión de la tramitación de un procedimiento judicial o expediente disciplinario, en los términos establecidos en este Estatuto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-91-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 91 TREBEP</h5>
+<p><em>Reingreso al servicio activo.</em></p>
+<p>Reglamentariamente se regularán los plazos, procedimientos y condiciones, según las situaciones administrativas de procedencia, para solicitar el reingreso al servicio activo de los funcionarios de carrera, con respeto al derecho a la reserva del puesto de trabajo en los casos en que proceda conforme al presente Estatuto.</p>
+</div><div class="articulo" id="art-92-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 92 TREBEP</h5>
+<p><em>Situaciones del personal laboral.</em></p>
+<p>El personal laboral se regirá por el Estatuto de los Trabajadores y por los Convenios Colectivos que les sean de aplicación.</p>
+<p>Los convenios colectivos podrán determinar la aplicación de este capítulo al personal incluido en su ámbito de aplicación en lo que resulte compatible con el Estatuto de los Trabajadores.</p>
+</div><h4 class="ley-grupo">TREBEP, otros artículos citados (arts. 96 y 98)</h4>
+<div class="articulo" id="art-96-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 96 TREBEP</h5>
+<p><em>Sanciones.</em></p>
+<p><em>Extracto: apartado 1.</em></p>
+<ol>
+<li>Por razón de las faltas cometidas podrán imponerse las siguientes sanciones:</li>
+</ol>
+<p>a) Separación del servicio de los funcionarios, que en el caso de los funcionarios interinos comportará la revocación de su nombramiento, y que sólo podrá sancionar la comisión de faltas muy graves.</p>
+<p>b) Despido disciplinario del personal laboral, que sólo podrá sancionar la comisión de faltas muy graves y comportará la inhabilitación para ser titular de un nuevo contrato de trabajo con funciones similares a las que desempeñaban.</p>
+<p>c) Suspensión firme de funciones, o de empleo y sueldo en el caso del personal laboral, con una duración máxima de 6 años.</p>
+<p>d) Traslado forzoso, con o sin cambio de localidad de residencia, por el período que en cada caso se establezca.</p>
+<p>e) Demérito, que consistirá en la penalización a efectos de carrera, promoción o movilidad voluntaria.</p>
+<p>f) Apercibimiento.</p>
+<p>g) Cualquier otra que se establezca por ley.</p>
+</div><div class="articulo" id="art-98-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 98 TREBEP</h5>
+<p><em>Procedimiento disciplinario y medidas provisionales.</em></p>
+<ol>
+<li>No podrá imponerse sanción por la comisión de faltas muy graves o graves sino mediante el procedimiento previamente establecido.</li>
+</ol>
+<p>La imposición de sanciones por faltas leves se llevará a cabo por procedimiento sumario con audiencia al interesado.</p>
+<ol start="2">
+<li>El procedimiento disciplinario que se establezca en el desarrollo de este Estatuto se estructurará atendiendo a los principios de eficacia, celeridad y economía procesal, con pleno respeto a los derechos y garantías de defensa del presunto responsable.</li>
+</ol>
+<p>En el procedimiento quedará establecida la debida separación entre la fase instructora y la sancionadora, encomendándose a órganos distintos.</p>
+<ol start="3">
+<li>Cuando así esté previsto en las normas que regulen los procedimientos sancionadores, se podrá adoptar mediante resolución motivada medidas de carácter provisional que aseguren la eficacia de la resolución final que pudiera recaer.</li>
+</ol>
+<p>La suspensión provisional como medida cautelar en la tramitación de un expediente disciplinario no podrá exceder de 6 meses, salvo en caso de paralización del procedimiento imputable al interesado. La suspensión provisional podrá acordarse también durante la tramitación de un procedimiento judicial, y se mantendrá por el tiempo a que se extienda la prisión provisional u otras medidas decretadas por el juez que determinen la imposibilidad de desempeñar el puesto de trabajo. En este caso, si la suspensión provisional excediera de seis meses no supondrá pérdida del puesto de trabajo.</p>
+<p>El funcionario suspenso provisional tendrá derecho a percibir durante la suspensión las retribuciones básicas y, en su caso, las prestaciones familiares por hijo a cargo.</p>
+<ol start="4">
+<li>Cuando la suspensión provisional se eleve a definitiva, el funcionario deberá devolver lo percibido durante el tiempo de duración de aquélla. Si la suspensión provisional no llegara a convertirse en sanción definitiva, la Administración deberá restituir al funcionario la diferencia entre los haberes realmente percibidos y los que hubiera debido percibir si se hubiera encontrado con plenitud de derechos.</li>
+</ol>
+<p>El tiempo de permanencia en suspensión provisional será de abono para el cumplimiento de la suspensión firme.</p>
+<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata reincorporación del funcionario a su puesto de trabajo, con reconocimiento de todos los derechos económicos y demás que procedan desde la fecha de suspensión.</p>
+</div><h4 class="ley-grupo">Real Decreto 365/1995, de 10 de marzo, Reglamento de situaciones administrativas de los funcionarios civiles de la AGE (artículos citados)</h4>
+<div class="articulo" id="art-2-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 2 RD 365/1995</h5>
+<p><em>Situaciones administrativas.</em></p>
+<p>Los funcionarios pueden hallarse en alguna de las siguientes situaciones administrativas:</p>
+<p>a) Servicio activo.</p>
+<p>b) Servicios especiales.</p>
+<p>c) Servicio en Comunidades Autónomas.</p>
+<p>d) Expectativa de destino.</p>
+<p>e) Excedencia forzosa.</p>
+<p>f) Excedencia para el cuidado de hijos.</p>
+<p>g) Excedencia voluntaria por servicios en el sector público.</p>
+<p>h) Excedencia voluntaria por interés particular.</p>
+<p>i) Excedencia voluntaria por agrupación familiar.</p>
+<p>j) Excedencia voluntaria incentivada.</p>
+<p>k) Suspensión de funciones.</p>
+</div><div class="articulo" id="art-3-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 3 RD 365/1995</h5>
+<p><em>Servicio activo.</em></p>
+<p>Los funcionarios se hallan en situación de servicio activo:</p>
+<p>a) Cuando desempeñen un puesto que, conforme a la correspondiente relación de puestos de trabajo, esté adscrito a los funcionarios comprendidos en el ámbito de aplicación de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
+<p>b) Cuando desempeñen puestos en las Corporaciones Locales o las Universidades públicas que puedan ser ocupados por los funcionarios comprendidos en el ámbito de aplicación de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
+<p>c) Cuando se encuentren en comisión de servicios.</p>
+<p>d) Cuando presten servicios en puestos de trabajo de niveles incluidos en el intervalo correspondiente a su Cuerpo o Escala en los Gabinetes de la Presidencia del Gobierno, de los Ministros o de los Secretarios de Estado, y opten por permanecer en esta situación, conforme al artículo 29.2.i) de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública. Asimismo, cuando presten servicios en puestos de niveles comprendidos en el intervalo correspondiente al Grupo en el que figure clasificado su Cuerpo o Escala en Gabinetes de Delegados del Gobierno o Gobernadores Civiles.</p>
+<p>e) Cuando presten servicios en las Cortes Generales, de conformidad con lo dispuesto en el Estatuto del Personal de las mismas o en el Tribunal de Cuentas, y no les corresponda quedar en otra situación.</p>
+<p>f) Cuando accedan a la condición de miembros de las Asambleas Legislativas de las Comunidades Autónomas y, no percibiendo retribuciones periódicas por el desempeño de la función, opten por permanecer en esta situación, conforme al artículo 29.2.g) de la Ley 30/1984, de 2 de agosto.</p>
+<p>g) Cuando accedan a la condición de miembros de las Corporaciones Locales, conforme al régimen previsto por el artículo 74 de la Ley 7/1985, de 2 de abril, reguladora de las Bases de Régimen Local, salvo que desempeñen cargo retribuido y de dedicación exclusiva en las mismas.</p>
+<p>h) Cuando queden a disposición del Subsecretario, Director del Organismo autónomo, Delegado del Gobierno o Gobernador Civil, de acuerdo con lo dispuesto en el artículo 21.2.b) de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
+<p>i) Cuando cesen en un puesto de trabajo por haber obtenido otro mediante procedimientos de provisión de puestos de trabajo, durante el plazo posesorio.</p>
+<p>j) Cuando se encuentren en las dos primeras fases de reasignación de efectivos.</p>
+<p>k) Cuando, por razón de su condición de funcionario exigida por disposición legal, presten servicios en Organismos o Entes públicos.</p>
+<p>l) En el supuesto de cesación progresiva de actividades.</p>
+</div><div class="articulo" id="art-4-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 4 RD 365/1995</h5>
+<p><em>Servicios especiales.</em></p>
+<p>Los funcionarios públicos serán declarados en la situación de servicios especiales:</p>
+<p>a) Cuando sean autorizados para realizar una misión por período determinado superior a seis meses en Organismos internacionales, Gobiernos o Entidades públicas extranjeras o en programas de cooperación internacional.</p>
+<p>b) Cuando adquieran la condición de funcionarios al servicio de Organizaciones internacionales o de carácter supranacional.</p>
+<p>c) Cuando sean nombrados miembros del Gobierno o de los órganos de gobierno de las Comunidades Autónomas o altos cargos de las respectivas Administraciones públicas que no deban ser provistos necesariamente por funcionarios públicos.</p>
+<p>d) Cuando sean elegidos por las Cortes Generales para formar parte de los Organos Constitucionales u otros cuya elección corresponda a las Cámaras.</p>
+<p>e) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas, en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, o presten servicios en los Organos técnicos del Consejo General del Poder Judicial, de acuerdo con lo previsto en el artículo 146.3 de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, modificada por la Ley Orgánica 16/1994, de 8 de noviembre.</p>
+<p>f) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales.</p>
+<p>g) Cuando accedan a la condición de miembros de las Asambleas Legislativas de las Comunidades Autónomas, si perciben retribuciones periódicas por el desempeño de la función.</p>
+<p>Cuando no perciban dichas retribuciones podrán optar entre permanecer en la situación de servicio activo o pasar a la de servicios especiales, sin perjuicio de la normativa que dicten las Comunidades Autónomas sobre incompatibilidades de los miembros de las Asambleas Legislativas.</p>
+<p>h) Cuando desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Corporaciones Locales.</p>
+<p>i) Cuando presten servicios en puestos de trabajo de niveles incluidos en el intervalo correspondiente a su Cuerpo y Escala, en los Gabinetes de la Presidencia del Gobierno, de los Ministros o de los Secretarios de Estado, y opten por pasar a esta situación, conforme al artículo 29.2.i) de la Ley 30/1984, de 2 de agosto. Asimismo, cuando presten servicios en puestos de niveles no incluidos en el intervalo correspondiente al Grupo en el que figure clasificado su Cuerpo o Escala en los Gabinetes de la Presidencia del Gobierno, de los Ministros, Secretarios de Estado, Delegados del Gobierno y Gobernadores Civiles.</p>
+<p>j) Cuando sean nombrados para cualquier cargo de carácter político del que se derive incompatibilidad para ejercer la función pública.</p>
+<p>k) Cuando cumplan el servicio militar o prestación social sustitutoria equivalente.</p>
+<p>l) Cuando sean elegidos miembros del Parlamento Europeo.</p>
+<p>m) Cuando ostenten la condición de Comisionados parlamentarios de Comunidad Autónoma o Adjuntos de éstos, según lo dispuesto en la Ley 36/1985, de 6 de noviembre, de prerrogativas y garantías de las figuras similares al Defensor del Pueblo y régimen de colaboración y coordinación de las mismas.</p>
+<p>n) Cuando así se determine en una norma con rango de Ley.</p>
+</div><div class="articulo" id="art-9-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 9 RD 365/1995</h5>
+<p><em>Solicitud de reingreso al servicio activo.</em></p>
+<ol>
+<li>
+<p>Quienes pierdan la condición, en virtud de la cual hubieran sido declarados en la situación de servicios especiales deberán solicitar el reingreso al servicio activo en el plazo de un mes, declarándoseles, de no hacerlo en la situación de excedencia voluntaria por interés particular, con efectos desde el día en que perdieron aquella condición. El reingreso tendrá efectos económicos y administrativos desde la fecha de solicitud del mismo cuando exista derecho a la reserva de puesto.</p>
+</li>
+<li>
+<p>Los Diputados, Senadores, miembros de las Asambleas Legislativas de las Comunidades Autónomas o del Parlamento Europeo que pierdan dicha condición por disolución de las correspondientes Cámaras o terminación del mandato de las mismas podrán permanecer en situación de servicios especiales hasta su nueva constitución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-15-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 15 RD 365/1995</h5>
+<p><em>Excedencia voluntaria por prestación de servicios en el sector público.</em></p>
+<ol>
+<li>Procederá declarar, de oficio o a instancia de parte, en la situación regulada en este artículo a los funcionarios de carrera que se encuentren en servicio activo en otro cuerpo o escala de cualquiera de las Administraciones públicas, salvo que hubieran obtenido la oportuna compatibilidad, y a los que pasen a prestar servicios como personal laboral fijo en organismos o entidades del sector público y no les corresponda quedar en las situaciones de servicio activo o servicios especiales. El desempeño de puestos con carácter de funcionario interino o de personal laboral temporal no habilitará para pasar a esta situación administrativa.</li>
+</ol>
+<p>A efectos de lo previsto en el párrafo anterior, deben considerarse incluidas en el sector público aquellas empresas controladas por las Administraciones públicas por cualquiera de los medios previstos en la legislación mercantil, y en las que la participación directa o indirecta de las citadas Administraciones públicas sea igual o superior al porcentaje legalmente establecido.</p>
+<ol start="2">
+<li>
+<p>La declaración de excedencia voluntaria por prestación de servicios en el sector público procederá también en el caso de los funcionarios del Estado integrados en la función pública de las Comunidades Autónomas que ingresen voluntariamente en Cuerpos o Escalas de funcionarios propios de las mismas distintos a aquellos en que inicialmente se hubieran integrado.</p>
+</li>
+<li>
+<p>Los funcionarios podrán permanecer en esta situación en tanto se mantenga la relación de servicios que dio origen a la misma. Una vez producido el cese como funcionario de carrera o personal laboral fijo deberán solicitar el reingreso al servicio activo en el plazo máximo de un mes, declarándoseles, de no hacerlo, en la situación de excedencia voluntaria por interés particular.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 1 y 3 por el art. 2 del Real Decreto 255/2006, de 3 de marzo. Ref. BOE-A-2006-3875</p>
+</blockquote>
+</div><div class="articulo" id="art-19-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 19 RD 365/1995</h5>
+<p><em>Efectos de la excedencia voluntaria.</em></p>
+<p>Las distintas modalidades de excedencia voluntaria no producen, en ningún caso, reserva de puesto de trabajo y los funcionarios que se encuentren en las mismas no devengarán retribuciones, salvo lo previsto en el apartado 5 del artículo anterior. No será computable el tiempo permanecido en esta situación a efectos de promoción, trienios y derechos pasivos.</p>
+</div><div class="articulo" id="art-20-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 20 RD 365/1995</h5>
+<p><em>Suspensión de funciones.</em></p>
+<ol>
+<li>
+<p>La situación de suspensión de funciones podrá ser provisional o firme.</p>
+</li>
+<li>
+<p>El funcionario declarado en suspensión firme de funciones deberá pasar a dicha situación en todos los Cuerpos o Escalas incluidos en el ámbito de aplicación de este Reglamento a los que pertenezca, a cuyo fin el órgano que acuerde la declaración de esta situación deberá poner ésta en conocimiento de los Departamentos ministeriales a que dichos Cuerpos o Escalas estén adscritos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-21-rd-365-1995" tabindex="-1"><h5 class="art-titulo">Artículo 21 RD 365/1995</h5>
+<p><em>Suspensión provisional.</em></p>
+<ol>
+<li>
+<p>La suspensión provisional podrá acordarse preventivamente durante la tramitación de un procedimiento judicial o disciplinario.</p>
+</li>
+<li>
+<p>Si durante la tramitación de un procedimiento judicial se decreta la prisión provisional de un funcionario u otras medidas que determinen la imposibilidad de desempeñar su puesto de trabajo, se le declarará en suspensión provisional por el tiempo a que se extiendan dichas medidas.</p>
+</li>
+<li>
+<p>La suspensión provisional como medida preventiva durante la tramitación de un expediente disciplinario podrá ser acordada por la autoridad que ordenó la incoación del expediente, no pudiendo exceder esta suspensión de seis meses, salvo en caso de paralización del procedimiento imputable al interesado.</p>
+</li>
+<li>
+<p>El suspenso provisional tendrá derecho a percibir el 75 por 100 de su sueldo, trienios y pagas extraordinarias, así como la totalidad de la prestación económica por hijo a cargo, excepto en caso de paralización del expediente imputable al interesado, que comportará la pérdida de toda retribución mientras se mantenga dicha paralización. Asimismo, no se acreditará haber alguno en caso de incomparecencia en el procedimiento disciplinario o proceso penal.</p>
+</li>
+<li>
+<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata incorporación del funcionario a su puesto de trabajo, con reconocimiento de los derechos económicos y demás que procedan desde la fecha de efectos de la suspensión.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-el-mapa-y-el-servicio-activo">1. El mapa y el servicio activo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el mapa y el servicio activo
 ? ¿En qué título del TREBEP están las situaciones administrativas?
 + Título VI
@@ -1215,7 +1568,7 @@ marcar: C5
 &gt; Art. 92, segundo párrafo: los convenios «podrán determinar la aplicación de este capítulo» al personal de su ámbito en lo que resulte compatible con el Estatuto de los Trabajadores (ET).
 ~ Art. 92: qué pueden hacer los convenios colectivos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-servicios-especiales">2. Servicios especiales</h3>
+<h4 class="n3" id="2-servicios-especiales">2. Servicios especiales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: servicios especiales
 ? Un funcionario es nombrado Ministro. ¿Qué retribuciones cobra?
 + Las del cargo y, además, sus trienios
@@ -1265,7 +1618,7 @@ marcar: C5
 &gt; Art. 87.2, última frase: el cómputo del tiempo a efectos de ascensos, trienios, promoción interna y Seguridad Social «no será de aplicación» a quien entra al servicio de las instituciones europeas y ejerce ese derecho. Sigue en servicios especiales por la letra j) (en la AGE, art. 4.b del RD 365/1995: organizaciones internacionales «o de carácter supranacional»).
 ~ Art. 87.2: la excepción para quien transfiere su estatuto a la UE.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-servicio-en-otras-administraciones">3. Servicio en otras Administraciones</h3>
+<h4 class="n3" id="3-servicio-en-otras-administraciones">3. Servicio en otras Administraciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: otras Administraciones
 ? ¿Por qué dos vías se llega al servicio en otras Administraciones Públicas?
 + Transferencias y provisión de puestos
@@ -1307,7 +1660,7 @@ marcar: C5
 &gt; Art. 87.1.a: ser miembro de los órganos de gobierno de las comunidades autónomas da servicios especiales. Va a otra Administración, pero no por transferencia ni por provisión de un puesto (art. 88), sino por un cargo de gobierno.
 ~ Art. 87.1.a.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-excedencias">4. Excedencias</h3>
+<h4 class="n3" id="4-excedencias">4. Excedencias</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: excedencias
 ? Un funcionario pasa tres años en excedencia voluntaria por interés particular. Al volver, ¿cuántos trienios ha ganado en ese tiempo?
 + Ninguno
@@ -1357,7 +1710,7 @@ marcar: C5
 &gt; Art. 89.4, cuarto párrafo: puede «limitar su ejercicio simultáneo por razones justificadas relacionadas con el funcionamiento de los servicios». No la niega a los dos ni elige por sexo.
 ~ Art. 89.4: qué pasa si dos funcionarios generan el derecho por el mismo sujeto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-suspensión-y-reingreso">5. Suspensión y reingreso</h3>
+<h4 class="n3" id="5-suspensión-y-reingreso">5. Suspensión y reingreso</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: suspensión y reingreso
 ? ¿Cuánto puede durar como máximo una suspensión firme impuesta por sanción disciplinaria?
 + Seis años
@@ -1408,7 +1761,7 @@ marcar: C5
 ~ Art. 15.3 del RD 365/1995.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Cuáles son las cinco situaciones del art. 85.1 y qué pueden añadir las leyes de desarrollo?</li>
@@ -1433,7 +1786,7 @@ marcar: C5
 <li>Si hay reserva; qué puesto protege; el plazo y el procedimiento del reglamento (art. 91). Si no lo pide a tiempo, excedencia por interés particular de oficio (art. 89.2).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Cuántas situaciones administrativas enumera el art. 85.1 del TREBEP?
@@ -1548,33 +1901,7 @@ marcar: C5
 ~ Es de 1995, como el de ingreso y provisión, y le sigue en número.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas servicios especiales y servicio en otras Administraciones</th>
-<td>Pregunta por la causa: ¿un cargo de la lista del art. 87 o un puesto en otra Administración? Para el segundo, regla O-D</td>
-</tr>
-<tr><th scope="row">No sabes si una letra del art. 87.1 se cumple</th>
-<td>Busca la condición escondida: más de seis meses (b), retribuciones periódicas (e), retribuido y con dedicación exclusiva (f), no optar por el activo (i)</td>
-</tr>
-<tr><th scope="row">Confundes las cifras de las excedencias</th>
-<td>Regla 2-3 para el cuidado y regla 6-3-18-2 para la violencia, y vuelve a la imagen de la Sesión 1</td>
-</tr>
-<tr><th scope="row">Dudas si hay reserva de puesto</th>
-<td>Solo el cuidado y las dos de violencia; las dos voluntarias, no</td>
-</tr>
-<tr><th scope="row">Mezclas la provisional y la firme</th>
-<td>Regla del triple seis, con la excepción de la provisional judicial</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 13
 examen: si
@@ -1738,7 +2065,7 @@ examen: si
 &gt; Art. 2.c del RD 365/1995: «Servicio en Comunidades Autónomas», nombre anterior al TREBEP. La expectativa de destino es otra situación de la AGE (art. 2.d); los servicios especiales exigen un cargo del art. 87; y la excedencia del art. 2.g es para quien trabaja en el sector público con otro régimen.
 ~ Art. 2 del RD 365/1995.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1746,296 +2073,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: el Título VI del TREBEP entero (arts. 85 a 92), sus arts. 96 y 98 y los artículos citados del RD 365/1995, el Reglamento de situaciones administrativas de la AGE. Para situarte: en el TREBEP, el Título III (arts. 14 a 54) trata de los derechos y deberes, el V (arts. 69 a 84) de la ordenación de la actividad profesional y el VII (arts. 93 a 98) del régimen disciplinario. Abre cada bloque y busca con Ctrl + F.</p>
-<details class="ley-todo"><summary>Ver los 18 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">TREBEP, Título VI: Situaciones administrativas (arts. 85 a 92)</h3>
-<div class="articulo" id="art-85-trebep" tabindex="-1"><h4>Artículo 85 TREBEP</h4>
-<p><em>Situaciones administrativas de los funcionarios de carrera.</em></p>
-<ol>
-<li>Los funcionarios de carrera se hallarán en alguna de las siguientes situaciones:</li>
-</ol>
-<p>a) Servicio activo.</p>
-<p>b) Servicios especiales.</p>
-<p>c) Servicio en otras Administraciones Públicas.</p>
-<p>d) Excedencia.</p>
-<p>e) Suspensión de funciones.</p>
-<ol start="2">
-<li>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto podrán regular otras situaciones administrativas de los funcionarios de carrera, en los supuestos, en las condiciones y con los efectos que en las mismas se determinen, cuando concurra, entre otras, alguna de las circunstancias siguientes:</li>
-</ol>
-<p>a) Cuando por razones organizativas, de reestructuración interna o exceso de personal, resulte una imposibilidad transitoria de asignar un puesto de trabajo o la conveniencia de incentivar la cesación en el servicio activo.</p>
-<p>b) Cuando los funcionarios accedan, bien por promoción interna o por otros sistemas de acceso, a otros cuerpos o escalas y no les corresponda quedar en alguna de las situaciones previstas en este Estatuto, y cuando pasen a prestar servicios en organismos o entidades del sector público en régimen distinto al de funcionario de carrera.</p>
-<p>Dicha regulación, según la situación administrativa de que se trate, podrá conllevar garantías de índole retributiva o imponer derechos u obligaciones en relación con el reingreso al servicio activo.</p>
-</div><div class="articulo" id="art-86-trebep" tabindex="-1"><h4>Artículo 86 TREBEP</h4>
-<p><em>Servicio activo.</em></p>
-<ol>
-<li>
-<p>Se hallarán en situación de servicio activo quienes, conforme a la normativa de función pública dictada en desarrollo del presente Estatuto, presten servicios en su condición de funcionarios públicos cualquiera que sea la Administración u organismo público o entidad en el que se encuentren destinados y no les corresponda quedar en otra situación.</p>
-</li>
-<li>
-<p>Los funcionarios de carrera en situación de servicio activo gozan de todos los derechos inherentes a su condición de funcionarios y quedan sujetos a los deberes y responsabilidades derivados de la misma. Se regirán por las normas de este Estatuto y por la normativa de función pública de la Administración Pública en que presten servicios.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-87-trebep" tabindex="-1"><h4>Artículo 87 TREBEP</h4>
-<p><em>Servicios especiales.</em></p>
-<ol>
-<li>Los funcionarios de carrera serán declarados en situación de servicios especiales:</li>
-</ol>
-<p>a) Cuando sean designados miembros del Gobierno o de los órganos de gobierno de las comunidades autónomas y ciudades de Ceuta y Melilla, miembros de las Instituciones de la Unión Europea o de las organizaciones internacionales, o sean nombrados altos cargos de las citadas Administraciones Públicas o Instituciones.</p>
-<p>b) Cuando sean autorizados para realizar una misión por periodo determinado superior a seis meses en organismos internacionales, gobiernos o entidades públicas extranjeras o en programas de cooperación internacional.</p>
-<p>c) Cuando sean nombrados para desempeñar puestos o cargos en organismos públicos o entidades, dependientes o vinculados a las Administraciones Públicas que, de conformidad con lo que establezca la respectiva Administración Pública, estén asimilados en su rango administrativo a altos cargos.</p>
-<p>d) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal de Cuentas.</p>
-<p>e) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales o miembros de las asambleas legislativas de las comunidades autónomas si perciben retribuciones periódicas por la realización de la función. Aquellos que pierdan dicha condición por disolución de las correspondientes cámaras o terminación del mandato de las mismas podrán permanecer en la situación de servicios especiales hasta su nueva constitución.</p>
-<p>f) Cuando se desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Asambleas de las ciudades de Ceuta y Melilla y en las entidades locales, cuando se desempeñen responsabilidades de órganos superiores y directivos municipales y cuando se desempeñen responsabilidades de miembros de los órganos locales para el conocimiento y la resolución de las reclamaciones económico-administrativas.</p>
-<p>g) Cuando sean designados para formar parte del Consejo General del Poder Judicial o de los consejos de justicia de las comunidades autónomas.</p>
-<p>h) Cuando sean elegidos o designados para formar parte de los Órganos Constitucionales o de los órganos estatutarios de las comunidades autónomas u otros cuya elección corresponda al Congreso de los Diputados, al Senado o a las asambleas legislativas de las comunidades autónomas.</p>
-<p>i) Cuando sean designados como personal eventual por ocupar puestos de trabajo con funciones expresamente calificadas como de confianza o asesoramiento político y no opten por permanecer en la situación de servicio activo.</p>
-<p>j) Cuando adquieran la condición de funcionarios al servicio de organizaciones internacionales.</p>
-<p>k) Cuando sean designados asesores de los grupos parlamentarios de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas.</p>
-<p>l) Cuando sean activados como reservistas voluntarios para prestar servicios en las Fuerzas Armadas.</p>
-<ol start="2">
-<li>
-<p>Quienes se encuentren en situación de servicios especiales percibirán las retribuciones del puesto o cargo que desempeñen y no las que les correspondan como funcionarios de carrera, sin perjuicio del derecho a percibir los trienios que tengan reconocidos en cada momento. El tiempo que permanezcan en tal situación se les computará a efectos de ascensos, reconocimiento de trienios, promoción interna y derechos en el régimen de Seguridad Social que les sea de aplicación. No será de aplicación a los funcionarios públicos que, habiendo ingresado al servicio de las instituciones comunitarias europeas, o al de entidades y organismos asimilados, ejerciten el derecho de transferencia establecido en el estatuto de los funcionarios de las Comunidades Europeas.</p>
-</li>
-<li>
-<p>Quienes se encuentren en situación de servicios especiales tendrán derecho, al menos, a reingresar al servicio activo en la misma localidad, en las condiciones y con las retribuciones correspondientes a la categoría, nivel o escalón de la carrera consolidados, de acuerdo con el sistema de carrera administrativa vigente en la Administración Pública a la que pertenezcan. Tendrán, asimismo, los derechos que cada Administración Pública pueda establecer en función del cargo que haya originado el pase a la mencionada situación. En este sentido, las Administraciones Públicas velarán para que no haya menoscabo en el derecho a la carrera profesional de los funcionarios públicos que hayan sido nombrados altos cargos, miembros del Poder Judicial o de otros órganos constitucionales o estatutarios o que hayan sido elegidos alcaldes, retribuidos y con dedicación exclusiva, presidentes de diputaciones o de cabildos o consejos insulares, Diputados o Senadores de las Cortes Generales y miembros de las asambleas legislativas de las comunidades autónomas. Como mínimo, estos funcionarios recibirán el mismo tratamiento en la consolidación del grado y conjunto de complementos que el que se establezca para quienes hayan sido directores generales y otros cargos superiores de la correspondiente Administración Pública.</p>
-</li>
-<li>
-<p>La declaración de esta situación procederá en todo caso, en los supuestos que se determinen en el presente Estatuto y en las leyes de Función Pública que se dicten en desarrollo del mismo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-88-trebep" tabindex="-1"><h4>Artículo 88 TREBEP</h4>
-<p><em>Servicio en otras Administraciones Públicas.</em></p>
-<ol>
-<li>
-<p>Los funcionarios de carrera que, en virtud de los procesos de transferencias o por los procedimientos de provisión de puestos de trabajo, obtengan destino en una Administración Pública distinta, serán declarados en la situación de servicio en otras Administraciones Públicas. Se mantendrán en esa situación en el caso de que por disposición legal de la Administración a la que acceden se integren como personal propio de ésta.</p>
-</li>
-<li>
-<p>Los funcionarios transferidos a las comunidades autónomas se integran plenamente en la organización de la Función Pública de las mismas, hallándose en la situación de servicio activo en la Función Pública de la comunidad autónoma en la que se integran.</p>
-</li>
-</ol>
-<p>Las comunidades autónomas al proceder a esta integración de los funcionarios transferidos como funcionarios propios, respetarán el Grupo o Subgrupo del cuerpo o escala de procedencia, así como los derechos económicos inherentes a la posición en la carrera que tuviesen reconocido.</p>
-<p>Los funcionarios transferidos mantienen todos sus derechos en la Administración Pública de origen como si se hallaran en servicio activo de acuerdo con lo establecido en los respectivos Estatutos de Autonomía.</p>
-<p>Se reconoce la igualdad entre todos los funcionarios propios de las comunidades autónomas con independencia de su Administración de procedencia.</p>
-<ol start="3">
-<li>
-<p>Los funcionarios de carrera en la situación de servicio en otras Administraciones Públicas que se encuentren en dicha situación por haber obtenido un puesto de trabajo mediante los sistemas de provisión previstos en este Estatuto, se rigen por la legislación de la Administración en la que estén destinados de forma efectiva y conservan su condición de funcionario de la Administración de origen y el derecho a participar en las convocatorias para la provisión de puestos de trabajo que se efectúen por esta última. El tiempo de servicio en la Administración Pública en la que estén destinados se les computará como de servicio activo en su cuerpo o escala de origen.</p>
-</li>
-<li>
-<p>Los funcionarios que reingresen al servicio activo en la Administración de origen, procedentes de la situación de servicio en otras Administraciones Públicas, obtendrán el reconocimiento profesional de los progresos alcanzados en el sistema de carrera profesional y sus efectos sobre la posición retributiva conforme al procedimiento previsto en los convenios de Conferencia Sectorial y demás instrumentos de colaboración que establecen medidas de movilidad interadministrativa, previstos en el artículo 84 del presente Estatuto. En defecto de tales convenios o instrumentos de colaboración, el reconocimiento se realizará por la Administración Pública en la que se produzca el reingreso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-89-trebep" tabindex="-1"><h4>Artículo 89 TREBEP</h4>
-<p><em>Excedencia.</em></p>
-<ol>
-<li>La excedencia de los funcionarios de carrera podrá adoptar las siguientes modalidades:</li>
-</ol>
-<p>a) Excedencia voluntaria por interés particular.</p>
-<p>b) Excedencia voluntaria por agrupación familiar.</p>
-<p>c) Excedencia por cuidado de familiares.</p>
-<p>d) Excedencia por razón de violencia de género o de violencia sexual.</p>
-<p>e) Excedencia por razón de violencia terrorista.</p>
-<ol start="2">
-<li>Los funcionarios de carrera podrán obtener la excedencia voluntaria por interés particular cuando hayan prestado servicios efectivos en cualquiera de las Administraciones Públicas durante un periodo mínimo de cinco años inmediatamente anteriores.</li>
-</ol>
-<p>No obstante, las leyes de Función Pública que se dicten en desarrollo del presente Estatuto podrán establecer una duración menor del periodo de prestación de servicios exigido para que el funcionario de carrera pueda solicitar la excedencia y se determinarán los periodos mínimos de permanencia en la misma.</p>
-<p>La concesión de excedencia voluntaria por interés particular quedará subordinada a las necesidades del servicio debidamente motivadas. No podrá declararse cuando al funcionario público se le instruya expediente disciplinario.</p>
-<p>Procederá declarar de oficio la excedencia voluntaria por interés particular cuando finalizada la causa que determinó el pase a una situación distinta a la de servicio activo, se incumpla la obligación de solicitar el reingreso al servicio activo en el plazo en que se determine reglamentariamente.</p>
-<p>Quienes se encuentren en situación de excedencia por interés particular no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.</p>
-<ol start="3">
-<li>Podrá concederse la excedencia voluntaria por agrupación familiar sin el requisito de haber prestado servicios efectivos en cualquiera de las Administraciones Públicas durante el periodo establecido a los funcionarios cuyo cónyuge resida en otra localidad por haber obtenido y estar desempeñando un puesto de trabajo de carácter definitivo como funcionario de carrera o como laboral fijo en cualquiera de las Administraciones Públicas, organismos públicos y entidades de derecho público dependientes o vinculados a ellas, en los Órganos Constitucionales o del Poder Judicial y órganos similares de las comunidades autónomas, así como en la Unión Europea o en organizaciones internacionales.</li>
-</ol>
-<p>Quienes se encuentren en situación de excedencia voluntaria por agrupación familiar no devengarán retribuciones, ni les será computable el tiempo que permanezcan en tal situación a efectos de ascensos, trienios y derechos en el régimen de Seguridad Social que les sea de aplicación.</p>
-<ol start="4">
-<li>Los funcionarios de carrera tendrán derecho a un período de excedencia de duración no superior a tres años para atender al cuidado de cada hijo, tanto cuando lo sea por naturaleza como por adopción, o de cada menor sujeto a guarda con fines de adopción o acogimiento permanente, a contar desde la fecha de nacimiento o, en su caso, de la resolución judicial o administrativa.</li>
-</ol>
-<p>También tendrán derecho a un período de excedencia de duración no superior a tres años, para atender al cuidado de un familiar que se encuentre a su cargo, hasta el segundo grado inclusive de consanguinidad o afinidad que por razones de edad, accidente, enfermedad o discapacidad no pueda valerse por sí mismo y no desempeñe actividad retribuida.</p>
-<p>El período de excedencia será único por cada sujeto causante. Cuando un nuevo sujeto causante diera origen a una nueva excedencia, el inicio del período de la misma pondrá fin al que se viniera disfrutando.</p>
-<p>En el caso de que dos funcionarios generasen el derecho a disfrutarla por el mismo sujeto causante, la Administración podrá limitar su ejercicio simultáneo por razones justificadas relacionadas con el funcionamiento de los servicios.</p>
-<p>El tiempo de permanencia en esta situación será computable a efectos de trienios, carrera y derechos en el régimen de Seguridad Social que sea de aplicación. El puesto de trabajo desempeñado se reservará, al menos, durante dos años. Transcurrido este periodo, dicha reserva lo será a un puesto en la misma localidad y de igual retribución.</p>
-<p>Los funcionarios en esta situación podrán participar en los cursos de formación que convoque la Administración.</p>
-<ol start="5">
-<li>Las funcionarias víctimas de violencia de género o de violencia sexual, para hacer efectiva su protección o su derecho a la asistencia social integral, tendrán derecho a solicitar la situación de excedencia sin tener que haber prestado un tiempo mínimo de servicios previos y sin que sea exigible plazo de permanencia en la misma.</li>
-</ol>
-<p>Durante los seis primeros meses tendrán derecho a la reserva del puesto de trabajo que desempeñarán, siendo computable dicho período a efectos de antigüedad, carrera y derechos del régimen de Seguridad Social que sea de aplicación.</p>
-<p>Cuando las actuaciones judiciales lo exigieran se podrá prorrogar este periodo por tres meses, con un máximo de dieciocho, con idénticos efectos a los señalados anteriormente, a fin de garantizar la efectividad del derecho de protección de la víctima.</p>
-<p>Durante los dos primeros meses de esta excedencia la funcionaria tendrá derecho a percibir las retribuciones íntegras y, en su caso, las prestaciones familiares por hijo a cargo.</p>
-<ol start="6">
-<li>Los funcionarios que hayan sufrido daños físicos o psíquicos como consecuencia de la actividad terrorista, así como los amenazados en los términos del artículo 5 de la Ley 29/2011, de 22 de septiembre, de Reconocimiento y Protección Integral a las Víctimas del Terrorismo, previo reconocimiento del Ministerio del Interior o de sentencia judicial firme, tendrán derecho a disfrutar de un periodo de excedencia en las mismas condiciones que las víctimas de violencia de género o de violencia sexual.</li>
-</ol>
-<p>Dicha excedencia será autorizada y mantenida en el tiempo en tanto que resulte necesaria para la protección y asistencia social integral de la persona a la que se concede, ya sea por razón de las secuelas provocadas por la acción terrorista, ya sea por la amenaza a la que se encuentra sometida, en los términos previstos reglamentariamente.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 1.d), 5 y 6 por la disposición final 10.3 de la Ley Orgánica 2/2024, de 1 de agosto. Ref. BOE-A-2024-15936#df-10</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 1 y 5 por la disposición final 16.8 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra d) del apartado 1 y el primer párrafo del apartado 5, con efectos desde el 7 de octubre de 2022, por la disposición final 15.3 de la Ley Orgánica 10/2022, de 6 de septiembre. Ref. BOE-A-2022-14630#df-15</p>
-</blockquote>
-</div><div class="articulo" id="art-90-trebep" tabindex="-1"><h4>Artículo 90 TREBEP</h4>
-<p><em>Suspensión de funciones.</em></p>
-<ol>
-<li>
-<p>El funcionario declarado en la situación de suspensión quedará privado durante el tiempo de permanencia en la misma del ejercicio de sus funciones y de todos los derechos inherentes a la condición. La suspensión determinará la pérdida del puesto de trabajo cuando exceda de seis meses.</p>
-</li>
-<li>
-<p>La suspensión firme se impondrá en virtud de sentencia dictada en causa criminal o en virtud de sanción disciplinaria. La suspensión firme por sanción disciplinaria no podrá exceder de seis años.</p>
-</li>
-<li>
-<p>El funcionario declarado en la situación de suspensión de funciones no podrá prestar servicios en ninguna Administración Pública ni en los organismos públicos, agencias, o entidades de derecho público dependientes o vinculadas a ellas durante el tiempo de cumplimiento de la pena o sanción.</p>
-</li>
-<li>
-<p>Podrá acordarse la suspensión de funciones con carácter provisional con ocasión de la tramitación de un procedimiento judicial o expediente disciplinario, en los términos establecidos en este Estatuto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-91-trebep" tabindex="-1"><h4>Artículo 91 TREBEP</h4>
-<p><em>Reingreso al servicio activo.</em></p>
-<p>Reglamentariamente se regularán los plazos, procedimientos y condiciones, según las situaciones administrativas de procedencia, para solicitar el reingreso al servicio activo de los funcionarios de carrera, con respeto al derecho a la reserva del puesto de trabajo en los casos en que proceda conforme al presente Estatuto.</p>
-</div><div class="articulo" id="art-92-trebep" tabindex="-1"><h4>Artículo 92 TREBEP</h4>
-<p><em>Situaciones del personal laboral.</em></p>
-<p>El personal laboral se regirá por el Estatuto de los Trabajadores y por los Convenios Colectivos que les sean de aplicación.</p>
-<p>Los convenios colectivos podrán determinar la aplicación de este capítulo al personal incluido en su ámbito de aplicación en lo que resulte compatible con el Estatuto de los Trabajadores.</p>
-</div><h3 class="ley-grupo">TREBEP, otros artículos citados (arts. 96 y 98)</h3>
-<div class="articulo" id="art-96-trebep" tabindex="-1"><h4>Artículo 96 TREBEP</h4>
-<p><em>Sanciones.</em></p>
-<p><em>Extracto: apartado 1.</em></p>
-<ol>
-<li>Por razón de las faltas cometidas podrán imponerse las siguientes sanciones:</li>
-</ol>
-<p>a) Separación del servicio de los funcionarios, que en el caso de los funcionarios interinos comportará la revocación de su nombramiento, y que sólo podrá sancionar la comisión de faltas muy graves.</p>
-<p>b) Despido disciplinario del personal laboral, que sólo podrá sancionar la comisión de faltas muy graves y comportará la inhabilitación para ser titular de un nuevo contrato de trabajo con funciones similares a las que desempeñaban.</p>
-<p>c) Suspensión firme de funciones, o de empleo y sueldo en el caso del personal laboral, con una duración máxima de 6 años.</p>
-<p>d) Traslado forzoso, con o sin cambio de localidad de residencia, por el período que en cada caso se establezca.</p>
-<p>e) Demérito, que consistirá en la penalización a efectos de carrera, promoción o movilidad voluntaria.</p>
-<p>f) Apercibimiento.</p>
-<p>g) Cualquier otra que se establezca por ley.</p>
-</div><div class="articulo" id="art-98-trebep" tabindex="-1"><h4>Artículo 98 TREBEP</h4>
-<p><em>Procedimiento disciplinario y medidas provisionales.</em></p>
-<ol>
-<li>No podrá imponerse sanción por la comisión de faltas muy graves o graves sino mediante el procedimiento previamente establecido.</li>
-</ol>
-<p>La imposición de sanciones por faltas leves se llevará a cabo por procedimiento sumario con audiencia al interesado.</p>
-<ol start="2">
-<li>El procedimiento disciplinario que se establezca en el desarrollo de este Estatuto se estructurará atendiendo a los principios de eficacia, celeridad y economía procesal, con pleno respeto a los derechos y garantías de defensa del presunto responsable.</li>
-</ol>
-<p>En el procedimiento quedará establecida la debida separación entre la fase instructora y la sancionadora, encomendándose a órganos distintos.</p>
-<ol start="3">
-<li>Cuando así esté previsto en las normas que regulen los procedimientos sancionadores, se podrá adoptar mediante resolución motivada medidas de carácter provisional que aseguren la eficacia de la resolución final que pudiera recaer.</li>
-</ol>
-<p>La suspensión provisional como medida cautelar en la tramitación de un expediente disciplinario no podrá exceder de 6 meses, salvo en caso de paralización del procedimiento imputable al interesado. La suspensión provisional podrá acordarse también durante la tramitación de un procedimiento judicial, y se mantendrá por el tiempo a que se extienda la prisión provisional u otras medidas decretadas por el juez que determinen la imposibilidad de desempeñar el puesto de trabajo. En este caso, si la suspensión provisional excediera de seis meses no supondrá pérdida del puesto de trabajo.</p>
-<p>El funcionario suspenso provisional tendrá derecho a percibir durante la suspensión las retribuciones básicas y, en su caso, las prestaciones familiares por hijo a cargo.</p>
-<ol start="4">
-<li>Cuando la suspensión provisional se eleve a definitiva, el funcionario deberá devolver lo percibido durante el tiempo de duración de aquélla. Si la suspensión provisional no llegara a convertirse en sanción definitiva, la Administración deberá restituir al funcionario la diferencia entre los haberes realmente percibidos y los que hubiera debido percibir si se hubiera encontrado con plenitud de derechos.</li>
-</ol>
-<p>El tiempo de permanencia en suspensión provisional será de abono para el cumplimiento de la suspensión firme.</p>
-<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata reincorporación del funcionario a su puesto de trabajo, con reconocimiento de todos los derechos económicos y demás que procedan desde la fecha de suspensión.</p>
-</div><h3 class="ley-grupo">Real Decreto 365/1995, de 10 de marzo, Reglamento de situaciones administrativas de los funcionarios civiles de la AGE (artículos citados)</h3>
-<div class="articulo" id="art-2-rd-365-1995" tabindex="-1"><h4>Artículo 2 RD 365/1995</h4>
-<p><em>Situaciones administrativas.</em></p>
-<p>Los funcionarios pueden hallarse en alguna de las siguientes situaciones administrativas:</p>
-<p>a) Servicio activo.</p>
-<p>b) Servicios especiales.</p>
-<p>c) Servicio en Comunidades Autónomas.</p>
-<p>d) Expectativa de destino.</p>
-<p>e) Excedencia forzosa.</p>
-<p>f) Excedencia para el cuidado de hijos.</p>
-<p>g) Excedencia voluntaria por servicios en el sector público.</p>
-<p>h) Excedencia voluntaria por interés particular.</p>
-<p>i) Excedencia voluntaria por agrupación familiar.</p>
-<p>j) Excedencia voluntaria incentivada.</p>
-<p>k) Suspensión de funciones.</p>
-</div><div class="articulo" id="art-3-rd-365-1995" tabindex="-1"><h4>Artículo 3 RD 365/1995</h4>
-<p><em>Servicio activo.</em></p>
-<p>Los funcionarios se hallan en situación de servicio activo:</p>
-<p>a) Cuando desempeñen un puesto que, conforme a la correspondiente relación de puestos de trabajo, esté adscrito a los funcionarios comprendidos en el ámbito de aplicación de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
-<p>b) Cuando desempeñen puestos en las Corporaciones Locales o las Universidades públicas que puedan ser ocupados por los funcionarios comprendidos en el ámbito de aplicación de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
-<p>c) Cuando se encuentren en comisión de servicios.</p>
-<p>d) Cuando presten servicios en puestos de trabajo de niveles incluidos en el intervalo correspondiente a su Cuerpo o Escala en los Gabinetes de la Presidencia del Gobierno, de los Ministros o de los Secretarios de Estado, y opten por permanecer en esta situación, conforme al artículo 29.2.i) de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública. Asimismo, cuando presten servicios en puestos de niveles comprendidos en el intervalo correspondiente al Grupo en el que figure clasificado su Cuerpo o Escala en Gabinetes de Delegados del Gobierno o Gobernadores Civiles.</p>
-<p>e) Cuando presten servicios en las Cortes Generales, de conformidad con lo dispuesto en el Estatuto del Personal de las mismas o en el Tribunal de Cuentas, y no les corresponda quedar en otra situación.</p>
-<p>f) Cuando accedan a la condición de miembros de las Asambleas Legislativas de las Comunidades Autónomas y, no percibiendo retribuciones periódicas por el desempeño de la función, opten por permanecer en esta situación, conforme al artículo 29.2.g) de la Ley 30/1984, de 2 de agosto.</p>
-<p>g) Cuando accedan a la condición de miembros de las Corporaciones Locales, conforme al régimen previsto por el artículo 74 de la Ley 7/1985, de 2 de abril, reguladora de las Bases de Régimen Local, salvo que desempeñen cargo retribuido y de dedicación exclusiva en las mismas.</p>
-<p>h) Cuando queden a disposición del Subsecretario, Director del Organismo autónomo, Delegado del Gobierno o Gobernador Civil, de acuerdo con lo dispuesto en el artículo 21.2.b) de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
-<p>i) Cuando cesen en un puesto de trabajo por haber obtenido otro mediante procedimientos de provisión de puestos de trabajo, durante el plazo posesorio.</p>
-<p>j) Cuando se encuentren en las dos primeras fases de reasignación de efectivos.</p>
-<p>k) Cuando, por razón de su condición de funcionario exigida por disposición legal, presten servicios en Organismos o Entes públicos.</p>
-<p>l) En el supuesto de cesación progresiva de actividades.</p>
-</div><div class="articulo" id="art-4-rd-365-1995" tabindex="-1"><h4>Artículo 4 RD 365/1995</h4>
-<p><em>Servicios especiales.</em></p>
-<p>Los funcionarios públicos serán declarados en la situación de servicios especiales:</p>
-<p>a) Cuando sean autorizados para realizar una misión por período determinado superior a seis meses en Organismos internacionales, Gobiernos o Entidades públicas extranjeras o en programas de cooperación internacional.</p>
-<p>b) Cuando adquieran la condición de funcionarios al servicio de Organizaciones internacionales o de carácter supranacional.</p>
-<p>c) Cuando sean nombrados miembros del Gobierno o de los órganos de gobierno de las Comunidades Autónomas o altos cargos de las respectivas Administraciones públicas que no deban ser provistos necesariamente por funcionarios públicos.</p>
-<p>d) Cuando sean elegidos por las Cortes Generales para formar parte de los Organos Constitucionales u otros cuya elección corresponda a las Cámaras.</p>
-<p>e) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas, en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, o presten servicios en los Organos técnicos del Consejo General del Poder Judicial, de acuerdo con lo previsto en el artículo 146.3 de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, modificada por la Ley Orgánica 16/1994, de 8 de noviembre.</p>
-<p>f) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales.</p>
-<p>g) Cuando accedan a la condición de miembros de las Asambleas Legislativas de las Comunidades Autónomas, si perciben retribuciones periódicas por el desempeño de la función.</p>
-<p>Cuando no perciban dichas retribuciones podrán optar entre permanecer en la situación de servicio activo o pasar a la de servicios especiales, sin perjuicio de la normativa que dicten las Comunidades Autónomas sobre incompatibilidades de los miembros de las Asambleas Legislativas.</p>
-<p>h) Cuando desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Corporaciones Locales.</p>
-<p>i) Cuando presten servicios en puestos de trabajo de niveles incluidos en el intervalo correspondiente a su Cuerpo y Escala, en los Gabinetes de la Presidencia del Gobierno, de los Ministros o de los Secretarios de Estado, y opten por pasar a esta situación, conforme al artículo 29.2.i) de la Ley 30/1984, de 2 de agosto. Asimismo, cuando presten servicios en puestos de niveles no incluidos en el intervalo correspondiente al Grupo en el que figure clasificado su Cuerpo o Escala en los Gabinetes de la Presidencia del Gobierno, de los Ministros, Secretarios de Estado, Delegados del Gobierno y Gobernadores Civiles.</p>
-<p>j) Cuando sean nombrados para cualquier cargo de carácter político del que se derive incompatibilidad para ejercer la función pública.</p>
-<p>k) Cuando cumplan el servicio militar o prestación social sustitutoria equivalente.</p>
-<p>l) Cuando sean elegidos miembros del Parlamento Europeo.</p>
-<p>m) Cuando ostenten la condición de Comisionados parlamentarios de Comunidad Autónoma o Adjuntos de éstos, según lo dispuesto en la Ley 36/1985, de 6 de noviembre, de prerrogativas y garantías de las figuras similares al Defensor del Pueblo y régimen de colaboración y coordinación de las mismas.</p>
-<p>n) Cuando así se determine en una norma con rango de Ley.</p>
-</div><div class="articulo" id="art-9-rd-365-1995" tabindex="-1"><h4>Artículo 9 RD 365/1995</h4>
-<p><em>Solicitud de reingreso al servicio activo.</em></p>
-<ol>
-<li>
-<p>Quienes pierdan la condición, en virtud de la cual hubieran sido declarados en la situación de servicios especiales deberán solicitar el reingreso al servicio activo en el plazo de un mes, declarándoseles, de no hacerlo en la situación de excedencia voluntaria por interés particular, con efectos desde el día en que perdieron aquella condición. El reingreso tendrá efectos económicos y administrativos desde la fecha de solicitud del mismo cuando exista derecho a la reserva de puesto.</p>
-</li>
-<li>
-<p>Los Diputados, Senadores, miembros de las Asambleas Legislativas de las Comunidades Autónomas o del Parlamento Europeo que pierdan dicha condición por disolución de las correspondientes Cámaras o terminación del mandato de las mismas podrán permanecer en situación de servicios especiales hasta su nueva constitución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-15-rd-365-1995" tabindex="-1"><h4>Artículo 15 RD 365/1995</h4>
-<p><em>Excedencia voluntaria por prestación de servicios en el sector público.</em></p>
-<ol>
-<li>Procederá declarar, de oficio o a instancia de parte, en la situación regulada en este artículo a los funcionarios de carrera que se encuentren en servicio activo en otro cuerpo o escala de cualquiera de las Administraciones públicas, salvo que hubieran obtenido la oportuna compatibilidad, y a los que pasen a prestar servicios como personal laboral fijo en organismos o entidades del sector público y no les corresponda quedar en las situaciones de servicio activo o servicios especiales. El desempeño de puestos con carácter de funcionario interino o de personal laboral temporal no habilitará para pasar a esta situación administrativa.</li>
-</ol>
-<p>A efectos de lo previsto en el párrafo anterior, deben considerarse incluidas en el sector público aquellas empresas controladas por las Administraciones públicas por cualquiera de los medios previstos en la legislación mercantil, y en las que la participación directa o indirecta de las citadas Administraciones públicas sea igual o superior al porcentaje legalmente establecido.</p>
-<ol start="2">
-<li>
-<p>La declaración de excedencia voluntaria por prestación de servicios en el sector público procederá también en el caso de los funcionarios del Estado integrados en la función pública de las Comunidades Autónomas que ingresen voluntariamente en Cuerpos o Escalas de funcionarios propios de las mismas distintos a aquellos en que inicialmente se hubieran integrado.</p>
-</li>
-<li>
-<p>Los funcionarios podrán permanecer en esta situación en tanto se mantenga la relación de servicios que dio origen a la misma. Una vez producido el cese como funcionario de carrera o personal laboral fijo deberán solicitar el reingreso al servicio activo en el plazo máximo de un mes, declarándoseles, de no hacerlo, en la situación de excedencia voluntaria por interés particular.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 1 y 3 por el art. 2 del Real Decreto 255/2006, de 3 de marzo. Ref. BOE-A-2006-3875</p>
-</blockquote>
-</div><div class="articulo" id="art-19-rd-365-1995" tabindex="-1"><h4>Artículo 19 RD 365/1995</h4>
-<p><em>Efectos de la excedencia voluntaria.</em></p>
-<p>Las distintas modalidades de excedencia voluntaria no producen, en ningún caso, reserva de puesto de trabajo y los funcionarios que se encuentren en las mismas no devengarán retribuciones, salvo lo previsto en el apartado 5 del artículo anterior. No será computable el tiempo permanecido en esta situación a efectos de promoción, trienios y derechos pasivos.</p>
-</div><div class="articulo" id="art-20-rd-365-1995" tabindex="-1"><h4>Artículo 20 RD 365/1995</h4>
-<p><em>Suspensión de funciones.</em></p>
-<ol>
-<li>
-<p>La situación de suspensión de funciones podrá ser provisional o firme.</p>
-</li>
-<li>
-<p>El funcionario declarado en suspensión firme de funciones deberá pasar a dicha situación en todos los Cuerpos o Escalas incluidos en el ámbito de aplicación de este Reglamento a los que pertenezca, a cuyo fin el órgano que acuerde la declaración de esta situación deberá poner ésta en conocimiento de los Departamentos ministeriales a que dichos Cuerpos o Escalas estén adscritos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-21-rd-365-1995" tabindex="-1"><h4>Artículo 21 RD 365/1995</h4>
-<p><em>Suspensión provisional.</em></p>
-<ol>
-<li>
-<p>La suspensión provisional podrá acordarse preventivamente durante la tramitación de un procedimiento judicial o disciplinario.</p>
-</li>
-<li>
-<p>Si durante la tramitación de un procedimiento judicial se decreta la prisión provisional de un funcionario u otras medidas que determinen la imposibilidad de desempeñar su puesto de trabajo, se le declarará en suspensión provisional por el tiempo a que se extiendan dichas medidas.</p>
-</li>
-<li>
-<p>La suspensión provisional como medida preventiva durante la tramitación de un expediente disciplinario podrá ser acordada por la autoridad que ordenó la incoación del expediente, no pudiendo exceder esta suspensión de seis meses, salvo en caso de paralización del procedimiento imputable al interesado.</p>
-</li>
-<li>
-<p>El suspenso provisional tendrá derecho a percibir el 75 por 100 de su sueldo, trienios y pagas extraordinarias, así como la totalidad de la prestación económica por hijo a cargo, excepto en caso de paralización del expediente imputable al interesado, que comportará la pérdida de toda retribución mientras se mantenga dicha paralización. Asimismo, no se acreditará haber alguno en caso de incomparecencia en el procedimiento disciplinario o proceso penal.</p>
-</li>
-<li>
-<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata incorporación del funcionario a su puesto de trabajo, con reconocimiento de los derechos económicos y demás que procedan desde la fecha de efectos de la suspensión.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-12/index.html"><small>Tema anterior · 12</small><strong>Registro de personal y provisión de puestos</strong></a><a class="siguiente" href="../unidad-14/index.html"><small>Tema siguiente · 14</small><strong>Régimen de incompatibilidades (Ley 53/1984)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2416,7 +2454,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2435,7 +2474,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2451,11 +2490,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

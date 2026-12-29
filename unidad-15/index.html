@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Quién responde y junto a qué (arts. 93 y 94 TREBEP)</span></a></li><li><a href="#los-cinco-principios-art-942-trebep"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los cinco principios (art. 94.2 TREBEP)</span></a></li><li><a href="#las-faltas-art-95-trebep"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las faltas (art. 95 TREBEP)</span></a></li><li><a href="#las-sanciones-art-96-trebep"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las sanciones (art. 96 TREBEP)</span></a></li><li><a href="#la-prescripción-art-97-trebep"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La prescripción (art. 97 TREBEP)</span></a></li><li><a href="#el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y las medidas provisionales (art. 98 TREBEP)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 15</span></p>
 <h1>Régimen disciplinario de los empleados públicos</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Quién responde y junto a qué (arts. 93 y 94 TREBEP)</span></a></li><li><a href="#los-cinco-principios-art-942-trebep"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los cinco principios (art. 94.2 TREBEP)</span></a></li><li><a href="#las-faltas-art-95-trebep"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las faltas (art. 95 TREBEP)</span></a></li><li><a href="#las-sanciones-art-96-trebep"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las sanciones (art. 96 TREBEP)</span></a></li><li><a href="#la-prescripción-art-97-trebep"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La prescripción (art. 97 TREBEP)</span></a></li><li><a href="#el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y las medidas provisionales (art. 98 TREBEP)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Quién responde y junto a qué (arts. 93 y 94 TREBEP)</span></a></li><li><a href="#los-cinco-principios-art-942-trebep"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los cinco principios (art. 94.2 TREBEP)</span></a></li><li><a href="#las-faltas-art-95-trebep"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las faltas (art. 95 TREBEP)</span></a></li><li><a href="#las-sanciones-art-96-trebep"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las sanciones (art. 96 TREBEP)</span></a></li><li><a href="#la-prescripción-art-97-trebep"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La prescripción (art. 97 TREBEP)</span></a></li><li><a href="#el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y las medidas provisionales (art. 98 TREBEP)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> calificas una conducta como falta muy grave, grave o leve, eliges la sanción que cabe y calculas cuándo prescriben la falta y la sanción.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las faltas muy graves del art. 95.2 TREBEP y el requisito que añaden algunas.</li>
 <li>Las siete sanciones del art. 96 TREBEP y a quién se puede imponer cada una.</li>
 <li>Los plazos: prescripción de faltas y sanciones, suspensión provisional y suspensión firme.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Quién responde y junto a qué (arts. 93 y 94 TREBEP)</span></a></li><li><a href="#los-cinco-principios-art-942-trebep"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los cinco principios (art. 94.2 TREBEP)</span></a></li><li><a href="#las-faltas-art-95-trebep"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las faltas (art. 95 TREBEP)</span></a></li><li><a href="#las-sanciones-art-96-trebep"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las sanciones (art. 96 TREBEP)</span></a></li><li><a href="#la-prescripción-art-97-trebep"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La prescripción (art. 97 TREBEP)</span></a></li><li><a href="#el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y las medidas provisionales (art. 98 TREBEP)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><h2 id="quién-responde-y-junto-a-qué-arts-93-y-94-trebep" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Quién responde y junto a qué (arts. 93 y 94 TREBEP)</h2><p>Todo el régimen disciplinario básico cabe en el Título VII del TREBEP: seis artículos, del 93 al 98. Mira qué pregunta resuelve cada uno.</p>
+<section class="seccion apartado" aria-labelledby="quién-responde-y-junto-a-qué-arts-93-y-94-trebep"><h3 id="quién-responde-y-junto-a-qué-arts-93-y-94-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Quién responde y junto a qué (arts. 93 y 94 TREBEP)</h3><p>Todo el régimen disciplinario básico cabe en el Título VII del TREBEP: seis artículos, del 93 al 98. Mira qué pregunta resuelve cada uno.</p>
 <figure class="figura"><a class="ampliar" href="img/15-mapa.png"><img class="ampliable" width="1500" height="782" src="img/15-mapa.png" alt="Mapa del Título VII del TREBEP en seis tarjetas: el artículo 93 del TREBEP responde quién responde, funcionarios y personal laboral como autor, inductor o encubridor; el 94, con qué reglas, cinco principios y la relación con lo penal y lo patrimonial; el 95, qué se castiga, faltas muy graves, graves y leves; el 96, con qué se castiga, siete sanciones y cuatro criterios para graduarlas; el 97, hasta cuándo, la prescripción; y el 98, cómo se tramita, procedimiento, garantías y medidas provisionales; abajo, en verde, el orden para un caso práctico, sujeto, falta, sanción, plazo y procedimiento, y en naranja, no elegir la sanción antes de encontrar la norma que tipifica la falta"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: quién responde
 ? Un jefe de servicio convence a una administrativa para que destruya unos documentos, y ella lo hace. ¿Qué responsabilidad tiene el jefe?
@@ -894,7 +930,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="los-cinco-principios-art-942-trebep"><h2 id="los-cinco-principios-art-942-trebep" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los cinco principios (art. 94.2 TREBEP)</h2><p>Antes de sancionar, la Administración tiene que pasar cinco filtros. Prueba a reconocerlos en cada caso.</p>
+<section class="seccion apartado" aria-labelledby="los-cinco-principios-art-942-trebep"><h3 id="los-cinco-principios-art-942-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los cinco principios (art. 94.2 TREBEP)</h3><p>Antes de sancionar, la Administración tiene que pasar cinco filtros. Prueba a reconocerlos en cada caso.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: los principios
 ? Una norma posterior a los hechos rebaja de grave a leve la falta que cometió un funcionario. ¿Cuál se le aplica?
 + La nueva, porque le favorece
@@ -933,7 +969,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p><strong>Regla IDRP:</strong> la sanción se gradúa con la <strong>I</strong>ntencionalidad, el <strong>D</strong>año al interés público, la <strong>R</strong>eiteración o reincidencia y la <strong>P</strong>articipación (art. 96.3 TREBEP).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la proporcionalidad del art. 94.2.c TREBEP se aplica en dos momentos: al clasificar las faltas y sanciones y al aplicarlas a cada caso.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-faltas-art-95-trebep"><h2 id="las-faltas-art-95-trebep" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las faltas (art. 95 TREBEP)</h2><p>El art. 95.1 TREBEP distingue faltas muy graves, graves y leves. Solo las muy graves vienen descritas en el propio TREBEP. Míralas agrupadas por lo que protegen.</p>
+<section class="seccion apartado" aria-labelledby="las-faltas-art-95-trebep"><h3 id="las-faltas-art-95-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las faltas (art. 95 TREBEP)</h3><p>El art. 95.1 TREBEP distingue faltas muy graves, graves y leves. Solo las muy graves vienen descritas en el propio TREBEP. Míralas agrupadas por lo que protegen.</p>
 <figure class="figura"><a class="ampliar" href="img/15-faltas.png"><img loading="lazy" class="ampliable" width="1500" height="941" src="img/15-faltas.png" alt="Las faltas muy graves del artículo 95.2 del TREBEP en cinco columnas: lealtad institucional, con las letras a respeto a la Constitución y a los Estatutos, h influir en procesos electorales, j prevalerse del cargo y ñ no comparecer ante Comisiones de Investigación; personas, con b discriminación y acoso y o acoso laboral; servicio, con c abandono del servicio, g notorio incumplimiento de funciones esenciales e i desobediencia abierta; información, con e uso indebido de documentación o información y f negligencia con secretos oficiales; y legalidad, sindicatos e incompatibilidades, con d acuerdos manifiestamente ilegales, k obstaculizar libertades y derechos sindicales, l coartar la huelga, m no atender servicios esenciales en huelga y n incompatibilidades; debajo, la letra p como cláusula de remisión a otras normas; en verde, agrupar por lo que protegen, y en naranja, que varias letras piden un requisito más"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las faltas
 ? Un jefe ordena a una funcionaria que certifique unos datos que ella sabe falsos, y ella se niega. ¿Comete la desobediencia abierta del art. 95.2.i TREBEP?
@@ -1040,7 +1076,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>El art. 6 del RD 33/1986 tiene su propia lista de muy graves, más antigua: para las muy graves, usa la del art. 95.2 del TREBEP.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="las-sanciones-art-96-trebep"><h2 id="las-sanciones-art-96-trebep" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las sanciones (art. 96 TREBEP)</h2><p>El art. 96.1 TREBEP da un catálogo de siete sanciones, de la que rompe el vínculo a la que solo avisa. Fíjate en qué cambia para el empleado con cada una.</p>
+<section class="seccion apartado" aria-labelledby="las-sanciones-art-96-trebep"><h3 id="las-sanciones-art-96-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las sanciones (art. 96 TREBEP)</h3><p>El art. 96.1 TREBEP da un catálogo de siete sanciones, de la que rompe el vínculo a la que solo avisa. Fíjate en qué cambia para el empleado con cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/15-sanciones.png"><img loading="lazy" class="ampliable" width="1500" height="1016" src="img/15-sanciones.png" alt="Tabla de las siete sanciones del artículo 96.1 del TREBEP: a separación del servicio, pierde la condición de funcionario, solo funcionarios y solo faltas muy graves; b despido disciplinario, pierde el contrato y no puede tener otro con funciones similares, solo personal laboral y solo faltas muy graves; c suspensión firme de funciones, deja de trabajar un tiempo, en el laboral de empleo y sueldo, como máximo 6 años; d traslado forzoso, sigue trabajando en otro destino, con o sin cambio de localidad; e demérito, sigue en su puesto pero penalizado para carrera, promoción o movilidad voluntaria; f apercibimiento, que el artículo nombra sin definir; y g cualquier otra que fije una ley; en verde, separación para funcionarios y despido para laborales, nunca al revés; en naranja, los 6 años son de la suspensión firme, que ya es una sanción"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las sanciones
 ? Un trabajador laboral fijo es despedido por una falta muy grave y el juez declara improcedente el despido. ¿Qué pasa?
@@ -1087,7 +1123,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-prescripción-art-97-trebep"><h2 id="la-prescripción-art-97-trebep" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La prescripción (art. 97 TREBEP)</h2><p>Prescribir es perder la ocasión de castigar por el paso del tiempo. Hay dos relojes: uno para la falta y otro para la sanción.</p>
+<section class="seccion apartado" aria-labelledby="la-prescripción-art-97-trebep"><h3 id="la-prescripción-art-97-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La prescripción (art. 97 TREBEP)</h3><p>Prescribir es perder la ocasión de castigar por el paso del tiempo. Hay dos relojes: uno para la falta y otro para la sanción.</p>
 <figure class="figura"><a class="ampliar" href="img/15-prescripcion.png"><img loading="lazy" class="ampliable" width="1500" height="767" src="img/15-prescripcion.png" alt="Dos relojes de la prescripción del artículo 97 del TREBEP: a la izquierda, la falta, que empieza a contar desde que se cometió o, si es continuada, desde que cesa, y prescribe a los 3 años si es muy grave, a los 2 si es grave y a los 6 meses si es leve; a la derecha, la sanción, que empieza a contar desde que la resolución sancionadora es firme, y prescribe a los 3 años si se impuso por falta muy grave, a los 2 por falta grave y a 1 año por falta leve; en verde, la regla 3-2-6 para las faltas y 3-2-1 para las sanciones, y en naranja, solo en lo leve no coinciden"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: la prescripción
 ? Un funcionario comete una falta leve el 10 de marzo y nadie abre expediente. ¿Qué día prescribe la falta?
@@ -1125,7 +1161,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p><strong>Regla 3-2-6 / 3-2-1:</strong> faltas, 3 años, 2 años y 6 meses; sanciones, 3 años, 2 años y 1 año. Solo en lo leve la sanción dura más que la falta.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa de fuente:</strong> la regla de los 6 meses de paralización está en el art. 20.2 del RD 33/1986, no en el art. 97 del TREBEP. Y los plazos del propio RD (6 años, 2 años y 1 mes) ya no se usan: mandan los del art. 97 TREBEP.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><h2 id="el-procedimiento-y-las-medidas-provisionales-art-98-trebep" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El procedimiento y las medidas provisionales (art. 98 TREBEP)</h2><p>El art. 98 TREBEP pone el marco básico, y en la AGE el RD 33/1986 lo convierte en un expediente con trámites y plazos. Síguelo paso a paso.</p>
+<section class="seccion apartado" aria-labelledby="el-procedimiento-y-las-medidas-provisionales-art-98-trebep"><h3 id="el-procedimiento-y-las-medidas-provisionales-art-98-trebep" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El procedimiento y las medidas provisionales (art. 98 TREBEP)</h3><p>El art. 98 TREBEP pone el marco básico, y en la AGE el RD 33/1986 lo convierte en un expediente con trámites y plazos. Síguelo paso a paso.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El expediente disciplinario en la AGE, paso a paso
 tabla expediente:
 Paso;Quién;Qué pasa;Plazo
@@ -1199,8 +1235,475 @@ marcar: C10
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-quién-responde-y-con-qué-principios">1. Quién responde y con qué principios</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas los plazos de prescripción</th>
+<td>Regla 3-2-6 para las faltas y 3-2-1 para las sanciones: solo en lo leve no coinciden</td>
+</tr>
+<tr><th scope="row">Confundes las dos suspensiones</th>
+<td>La provisional es cautelar y cuenta meses (6); la firme es sanción y cuenta años (hasta 6)</td>
+</tr>
+<tr><th scope="row">No sabes si una conducta es muy grave</th>
+<td>Busca su letra en el art. 95.2 TREBEP y lee el requisito que añade: abierta, perjuicio grave, situación de incompatibilidad…</td>
+</tr>
+<tr><th scope="row">Dudas entre separación y despido</th>
+<td>Separación para funcionarios, despido para laborales; las dos, solo por faltas muy graves</td>
+</tr>
+<tr><th scope="row">Usas un plazo del RD 33/1986 que no cuadra</th>
+<td>En prescripción manda el art. 97 del TREBEP; del RD solo vale lo que no se le oponga</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="rd-33-1986"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todo lo que usa este tema: el Título VII del TREBEP entero (arts. 93 a 98), su art. 56 y el Reglamento de Régimen Disciplinario de los funcionarios de la Administración del Estado (RD 33/1986), artículos 1 a 51 y disposiciones adicionales. Abre cada bloque y busca con Ctrl + F.</p>
+<p>Ojo con el RD 33/1986: es de 1986 y su texto conserva reglas que el TREBEP desplaza. Los plazos de prescripción de sus arts. 20.1 y 21.1 (6 años, 2 años y 1 mes), la regla de su art. 23 sobre los indicios de delito y la lista de faltas muy graves de su art. 6 ceden ante los arts. 97, 94.3 y 95.2 del TREBEP.</p>
+<details class="ley-todo"><summary>Ver los 58 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">TREBEP, Título VII: Régimen disciplinario (arts. 93 a 98)</h4>
+<div class="articulo" id="art-93-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 93 TREBEP</h5>
+<p><em>Responsabilidad disciplinaria.</em></p>
+<ol>
+<li>
+<p>Los funcionarios públicos y el personal laboral quedan sujetos al régimen disciplinario establecido en el presente título y en las normas que las leyes de Función Pública dicten en desarrollo de este Estatuto.</p>
+</li>
+<li>
+<p>Los funcionarios públicos o el personal laboral que indujeren a otros a la realización de actos o conductas constitutivos de falta disciplinaria incurrirán en la misma responsabilidad que éstos.</p>
+</li>
+<li>
+<p>Igualmente, incurrirán en responsabilidad los funcionarios públicos o personal laboral que encubrieren las faltas consumadas muy graves o graves, cuando de dichos actos se derive daño grave para la Administración o los ciudadanos.</p>
+</li>
+<li>
+<p>El régimen disciplinario del personal laboral se regirá, en lo no previsto en el presente título, por la legislación laboral.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-94-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 94 TREBEP</h5>
+<p><em>Ejercicio de la potestad disciplinaria.</em></p>
+<ol>
+<li>
+<p>Las Administraciones Públicas corregirán disciplinariamente las infracciones del personal a su servicio señalado en el artículo anterior cometidas en el ejercicio de sus funciones y cargos, sin perjuicio de la responsabilidad patrimonial o penal que pudiera derivarse de tales infracciones.</p>
+</li>
+<li>
+<p>La potestad disciplinaria se ejercerá de acuerdo con los siguientes principios:</p>
+</li>
+</ol>
+<p>a) Principio de legalidad y tipicidad de las faltas y sanciones, a través de la predeterminación normativa o, en el caso del personal laboral, de los convenios colectivos.</p>
+<p>b) Principio de irretroactividad de las disposiciones sancionadoras no favorables y de retroactividad de las favorables al presunto infractor.</p>
+<p>c) Principio de proporcionalidad, aplicable tanto a la clasificación de las infracciones y sanciones como a su aplicación.</p>
+<p>d) Principio de culpabilidad.</p>
+<p>e) Principio de presunción de inocencia.</p>
+<ol start="3">
+<li>Cuando de la instrucción de un procedimiento disciplinario resulte la existencia de indicios fundados de criminalidad, se suspenderá su tramitación poniéndolo en conocimiento del Ministerio Fiscal.</li>
+</ol>
+<p>Los hechos declarados probados por resoluciones judiciales firmes vinculan a la Administración.</p>
+</div><div class="articulo" id="art-95-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 95 TREBEP</h5>
+<p><em>Faltas disciplinarias.</em></p>
+<ol>
+<li>
+<p>Las faltas disciplinarias pueden ser muy graves, graves y leves.</p>
+</li>
+<li>
+<p>Son faltas muy graves:</p>
+</li>
+</ol>
+<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las comunidades autónomas y ciudades de Ceuta y Melilla, en el ejercicio de la función pública.</p>
+<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, identidad sexual, características sexuales, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de sexo, origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, expresión de género, características sexuales, y el acoso moral y sexual.</p>
+<p>c) El abandono del servicio, así como no hacerse cargo voluntariamente de las tareas o funciones que tienen encomendadas.</p>
+<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
+<p>e) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
+<p>f) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
+<p>g) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
+<p>h) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
+<p>i) La desobediencia abierta a las órdenes o instrucciones de un superior, salvo que constituyan infracción manifiesta del Ordenamiento jurídico.</p>
+<p>j) La prevalencia de la condición de empleado público para obtener un beneficio indebido para sí o para otro.</p>
+<p>k) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
+<p>l) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
+<p>m) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
+<p>n) El incumplimiento de las normas sobre incompatibilidades cuando ello dé lugar a una situación de incompatibilidad.</p>
+<p>ñ) La incomparecencia injustificada en las Comisiones de Investigación de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
+<p>o) El acoso laboral.</p>
+<p>p) También serán faltas muy graves las que queden tipificadas como tales en ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral.</p>
+<ol start="3">
+<li>Las faltas graves serán establecidas por ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral, atendiendo a las siguientes circunstancias:</li>
+</ol>
+<p>a) El grado en que se haya vulnerado la legalidad.</p>
+<p>b) La gravedad de los daños causados al interés público, patrimonio o bienes de la Administración o de los ciudadanos.</p>
+<p>c) El descrédito para la imagen pública de la Administración.</p>
+<ol start="4">
+<li>Las leyes de Función Pública que se dicten en desarrollo del presente Estatuto determinarán el régimen aplicable a las faltas leves, atendiendo a las anteriores circunstancias.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra b) del apartado 2 por la disposición final 16.9 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
+</blockquote>
+</div><div class="articulo" id="art-96-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 96 TREBEP</h5>
+<p><em>Sanciones.</em></p>
+<ol>
+<li>Por razón de las faltas cometidas podrán imponerse las siguientes sanciones:</li>
+</ol>
+<p>a) Separación del servicio de los funcionarios, que en el caso de los funcionarios interinos comportará la revocación de su nombramiento, y que sólo podrá sancionar la comisión de faltas muy graves.</p>
+<p>b) Despido disciplinario del personal laboral, que sólo podrá sancionar la comisión de faltas muy graves y comportará la inhabilitación para ser titular de un nuevo contrato de trabajo con funciones similares a las que desempeñaban.</p>
+<p>c) Suspensión firme de funciones, o de empleo y sueldo en el caso del personal laboral, con una duración máxima de 6 años.</p>
+<p>d) Traslado forzoso, con o sin cambio de localidad de residencia, por el período que en cada caso se establezca.</p>
+<p>e) Demérito, que consistirá en la penalización a efectos de carrera, promoción o movilidad voluntaria.</p>
+<p>f) Apercibimiento.</p>
+<p>g) Cualquier otra que se establezca por ley.</p>
+<ol start="2">
+<li>
+<p>Procederá la readmisión del personal laboral fijo cuando sea declarado improcedente el despido acordado como consecuencia de la incoación de un expediente disciplinario por la comisión de una falta muy grave.</p>
+</li>
+<li>
+<p>El alcance de cada sanción se establecerá teniendo en cuenta el grado de intencionalidad, descuido o negligencia que se revele en la conducta, el daño al interés público, la reiteración o reincidencia, así como el grado de participación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-97-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 97 TREBEP</h5>
+<p><em>Prescripción de las faltas y sanciones.</em></p>
+<ol>
+<li>
+<p>Las infracciones muy graves prescribirán a los tres años, las graves a los dos años y las leves a los seis meses; las sanciones impuestas por faltas muy graves prescribirán a los tres años, las impuestas por faltas graves a los dos años y las impuestas por faltas leves al año.</p>
+</li>
+<li>
+<p>El plazo de prescripción de las faltas comenzará a contarse desde que se hubieran cometido, y desde el cese de su comisión cuando se trate de faltas continuadas.</p>
+</li>
+</ol>
+<p>El de las sanciones, desde la firmeza de la resolución sancionadora.</p>
+</div><div class="articulo" id="art-98-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 98 TREBEP</h5>
+<p><em>Procedimiento disciplinario y medidas provisionales.</em></p>
+<ol>
+<li>No podrá imponerse sanción por la comisión de faltas muy graves o graves sino mediante el procedimiento previamente establecido.</li>
+</ol>
+<p>La imposición de sanciones por faltas leves se llevará a cabo por procedimiento sumario con audiencia al interesado.</p>
+<ol start="2">
+<li>El procedimiento disciplinario que se establezca en el desarrollo de este Estatuto se estructurará atendiendo a los principios de eficacia, celeridad y economía procesal, con pleno respeto a los derechos y garantías de defensa del presunto responsable.</li>
+</ol>
+<p>En el procedimiento quedará establecida la debida separación entre la fase instructora y la sancionadora, encomendándose a órganos distintos.</p>
+<ol start="3">
+<li>Cuando así esté previsto en las normas que regulen los procedimientos sancionadores, se podrá adoptar mediante resolución motivada medidas de carácter provisional que aseguren la eficacia de la resolución final que pudiera recaer.</li>
+</ol>
+<p>La suspensión provisional como medida cautelar en la tramitación de un expediente disciplinario no podrá exceder de 6 meses, salvo en caso de paralización del procedimiento imputable al interesado. La suspensión provisional podrá acordarse también durante la tramitación de un procedimiento judicial, y se mantendrá por el tiempo a que se extienda la prisión provisional u otras medidas decretadas por el juez que determinen la imposibilidad de desempeñar el puesto de trabajo. En este caso, si la suspensión provisional excediera de seis meses no supondrá pérdida del puesto de trabajo.</p>
+<p>El funcionario suspenso provisional tendrá derecho a percibir durante la suspensión las retribuciones básicas y, en su caso, las prestaciones familiares por hijo a cargo.</p>
+<ol start="4">
+<li>Cuando la suspensión provisional se eleve a definitiva, el funcionario deberá devolver lo percibido durante el tiempo de duración de aquélla. Si la suspensión provisional no llegara a convertirse en sanción definitiva, la Administración deberá restituir al funcionario la diferencia entre los haberes realmente percibidos y los que hubiera debido percibir si se hubiera encontrado con plenitud de derechos.</li>
+</ol>
+<p>El tiempo de permanencia en suspensión provisional será de abono para el cumplimiento de la suspensión firme.</p>
+<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata reincorporación del funcionario a su puesto de trabajo, con reconocimiento de todos los derechos económicos y demás que procedan desde la fecha de suspensión.</p>
+</div><h4 class="ley-grupo">TREBEP, otro artículo citado (art. 56)</h4>
+<div class="articulo" id="art-56-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 56 TREBEP</h5>
+<p><em>Requisitos generales.</em></p>
+<ol>
+<li>Para poder participar en los procesos selectivos será necesario reunir los siguientes requisitos:</li>
+</ol>
+<p>a) Tener la nacionalidad española, sin perjuicio de lo dispuesto en el artículo siguiente.</p>
+<p>b) Poseer la capacidad funcional para el desempeño de las tareas.</p>
+<p>c) Tener cumplidos dieciséis años y no exceder, en su caso, de la edad máxima de jubilación forzosa. Sólo por ley podrá establecerse otra edad máxima, distinta de la edad de jubilación forzosa, para el acceso al empleo público.</p>
+<p>d) No haber sido separado mediante expediente disciplinario del servicio de cualquiera de las Administraciones Públicas o de los órganos constitucionales o estatutarios de las Comunidades Autónomas, ni hallarse en inhabilitación absoluta o especial para empleos o cargos públicos por resolución judicial, para el acceso al cuerpo o escala de funcionario, o para ejercer funciones similares a las que desempeñaban en el caso del personal laboral, en el que hubiese sido separado o inhabilitado. En el caso de ser nacional de otro Estado, no hallarse inhabilitado o en situación equivalente ni haber sido sometido a sanción disciplinaria o equivalente que impida, en su Estado, en los mismos términos el acceso al empleo público.</p>
+<p>e) Poseer la titulación exigida.</p>
+<ol start="2">
+<li>
+<p>Las Administraciones Públicas, en el ámbito de sus competencias, deberán prever la selección de empleados públicos debidamente capacitados para cubrir los puestos de trabajo en las Comunidades Autónomas que gocen de dos lenguas oficiales.</p>
+</li>
+<li>
+<p>Podrá exigirse el cumplimiento de otros requisitos específicos que guarden relación objetiva y proporcionada con las funciones asumidas y las tareas a desempeñar. En todo caso, habrán de establecerse de manera abstracta y general.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">RD 33/1986, Título I: Régimen disciplinario (arts. 1 a 22)</h4>
+<div class="articulo" id="art-1-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 1 RD 33/1986</h5>
+<p>El presente Reglamento será de aplicación al personal funcionario comprendido en el artículo 1, 1, de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
+</div><div class="articulo" id="art-2-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 2 RD 33/1986</h5>
+<p>Los funcionarios en prácticas estarán sometidos a lo dispuesto en el presente Reglamento, en la medida que les sea de aplicación, sin perjuicio de las normas especiales que regulen su procedimiento de selección.</p>
+</div><div class="articulo" id="art-3-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 3 RD 33/1986</h5>
+<p>Las disposiciones del presente Reglamento tendrán carácter supletorio para los demás funcionarios al servicio del Estado y de las Administraciones Públicas no incluidos en su ámbito de aplicación.</p>
+</div><div class="articulo" id="art-4-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 4 RD 33/1986</h5>
+<p>El Régimen Disciplinario establecido en este Reglamento se entiende sin perjuicio de la responsabilidad civil o penal en que puedan incurrir los funcionarios, la cual se hará efectiva en la forma que determine de Ley.</p>
+</div><div class="articulo" id="art-5-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 5 RD 33/1986</h5>
+<p>Las faltas cometidas por los funcionarios en el ejercicio de sus cargos podrán ser muy graves, graves y leves.</p>
+</div><div class="articulo" id="art-6-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 6 RD 33/1986</h5>
+<p>Son faltas muy graves:</p>
+<p>a) El incumplimiento del deber de fidelidad a la Constitución en el ejercicio de la Función Pública.</p>
+<p>b) Toda actuación que suponga discriminación por razón de raza, sexo, religión, lengua, opinión, lugar de nacimiento, vecindad, o cualquier otra condición o circunstancia personal o social.</p>
+<p>c) El abandono de servicio.</p>
+<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
+<p>e) La publicación o utilización indebida de secretos oficiales así declarados por Ley o clasificados como tales.</p>
+<p>f) La notoria falta de rendimiento que comporte inhibición en el cumplimiento de las tareas encomendadas.</p>
+<p>g) La violación de la neutralidad o independencia políticas, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
+<p>h) El incumplimiento de las normas sobre incompatibilidades.</p>
+<p>i) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
+<p>j) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
+<p>k) La participación en huelgas, a los que la tengan expresamente prohibida por la ley.</p>
+<p>l) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
+<p>m) Los actos limitativos de la libre expresión de pensamiento, ideas y opiniones.</p>
+<p>n) Haber sido sancionado por la comisión de tres faltas graves en un período de un año.</p>
+</div><div class="articulo" id="art-7-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 7 RD 33/1986</h5>
+<ol>
+<li>Son faltas graves:</li>
+</ol>
+<p>a) La falta de obediencia debida a los superiores y autoridades.</p>
+<p>b) El abuso de autoridad en el ejercicio del cargo.</p>
+<p>c) Las conductas constitutivas de delito doloso relacionadas con el servicio o que causen daño a la Administración o a los administrados.</p>
+<p>d) La tolerancia de los superiores respecto de la comisión de faltas muy graves o graves de sus subordinados.</p>
+<p>e) La grave desconsideración con los superiores, compañeros o subordinados.</p>
+<p>f) Causar daños graves en los locales, material o documentos de los servicios.</p>
+<p>g) Intervenir en un procedimiento administrativo cuando se dé alguna de las causas de abstención legalmente señaladas.</p>
+<p>h) La emisión de informes y la adopción de acuerdos manifiestamente ilegales cuando causen perjuicio, a la Administración o a los ciudadanos y no constituyan falta muy grave.</p>
+<p>i) La falta de rendimiento que afecte al normal funcionamiento de los servicios y no constituya falta muy grave.</p>
+<p>j) No guardar el debido sigilo respecto a los asuntos que se conozcan por razón del cargo, cuando causen perjuicio a la Administración o se utilice en provecho propio.</p>
+<p>k) El incumplimiento de los plazos u otras disposiciones de procedimiento en materia de incompatibilidades, cuando no suponga mantenimiento de una situación de incompatibilidad.</p>
+<p>l) El incumplimiento injustificado de la jornada de trabajo que acumulado suponga un mínimo de diez horas al mes.</p>
+<p>m) La tercera falta injustificada de asistencia en un período de tres meses, cuando las dos anteriores hubieren sido objeto de sanción por falta leve.</p>
+<p>n) La grave perturbación del servicio.</p>
+<p>ñ) El atentado grave a la dignidad de los funcionarios o de la Administración.</p>
+<p>o) La grave falta de consideración con los administrados.</p>
+<p>p) Las acciones u omisiones dirigidas a evadir los sistemas de control de horarios o a impedir que sean detectados los incumplimientos injustificados de la jornada de trabajo.</p>
+<ol start="2">
+<li>A efectos de lo dispuesto en el presente artículo, se entenderá por mes el período comprendido desde el día primero al último de cada uno de los doce que componen el año.</li>
+</ol>
+</div><div class="articulo" id="art-8-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 8 RD 33/1986</h5>
+<p>Son faltas leves:</p>
+<p>a) El incumplimiento injustificado del horario de trabajo, cuando no suponga falta grave.</p>
+<p>b) La falta de asistencia injustificada de un día.</p>
+<p>c) La incorrección con el público, superiores, compañeros o subordinados.</p>
+<p>d) El descuido o negligencia en el ejercicio de sus funciones.</p>
+<p>e) El incumplimiento de los deberes y obligaciones del funcionario, siempre que no deban ser calificados como falta muy grave o grave.</p>
+</div><div class="articulo" id="art-9-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 9 RD 33/1986</h5>
+<p>Los funcionarios incurrirán en responsabilidad disciplinaria en los supuestos y circunstancias establecidos por este Reglamento.</p>
+</div><div class="articulo" id="art-10-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 10 RD 33/1986</h5>
+<p>Los funcionarios que se encuentren en situación distinta de la de servicio activo, podrán incurrir en responsabilidad disciplinaria por las faltas previstas en este Reglamento que puedan cometer dentro de sus peculiares situaciones administrativas. De no ser posible el cumplimiento de la sanción en el momento en que se dicte la resolución, por hallarse el funcionario en situación administrativa que lo impida, ésta se hará efectiva cuando su cambio de situación lo permita, salvo que haya transcurrido el plazo de prescripción.</p>
+</div><div class="articulo" id="art-11-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 11 RD 33/1986</h5>
+<ol>
+<li>
+<p>No podrá exigirse responsabilidad disciplinaria por actos posteriores a la pérdida de la condición de funcionario.</p>
+</li>
+<li>
+<p>La pérdida de la condición de funcionario no libera de la responsabilidad civil o penal contraída por faltas cometidas durante el tiempo en que se ostentó aquélla.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-12-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 12 RD 33/1986</h5>
+<p>Los funcionarios que indujeren a otros a la realización de actos o conducta constitutivos de falta disciplinaria, incurrirán en la misma responsabilidad que éstos. De no haberse consumado la falta, incurrirán en responsabilidad, de acuerdo con los criterios establecidos en el artículo 89 de la Ley de Funcionarios Civiles del Estado de 7 de febrero de 1964.</p>
+</div><div class="articulo" id="art-13-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 13 RD 33/1986</h5>
+<p>Igualmente incurrirán en responsabilidad los funcionarios que encubrieren las faltas consumadas muy graves y graves cuando de dicho acto se deriven graves daños para la Administración o los ciudadanos y serán sancionados de acuerdo con los criterios previstos en el artículo anterior.</p>
+</div><div class="articulo" id="art-14-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 14 RD 33/1986</h5>
+<p>Por razón de las faltas a que se refiere este Reglamento, podrán imponerse las siguientes sanciones:</p>
+<p>a) Separación del servicio.</p>
+<p>b) Suspensión de funciones.</p>
+<p>c) Traslado con cambio de residencia.</p>
+<p>d) (Derogada)</p>
+<p>e) Apercibimiento.</p>
+<blockquote>
+<p>Nota del BOE: Se deroga la letra d) por el art. 36 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
+</blockquote>
+</div><div class="articulo" id="art-15-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 15 RD 33/1986</h5>
+<p>La sanción de separación de servicio, únicamente podrá imponerse por faltas muy graves.</p>
+</div><div class="articulo" id="art-16-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 16 RD 33/1986</h5>
+<p>Las sanciones de los apartados b) o c) del artículo 14 podrán imponerse por la comisión de faltas graves o muy graves.</p>
+<p>La sanción de suspensión de funciones impuesta por comisión de falta muy grave, no podrá ser superior a seis años ni inferior a tres. Si se impone por falta grave, no excederá de tres años.</p>
+<p>Si la suspensión firme no excede del período en el que el funcionario permaneció en suspensión provisional, la sanción no comportará necesariamente pérdida del puesto de trabajo.</p>
+<p>Los funcionarios sancionados con traslado con cambio de residencia, no podrán obtener nuevo destino por ningún procedimiento en la localidad desde la que fueron trasladados, durante tres años, cuando hubiere sido impuesta por falta muy grave, y durante uno cuando hubiere correspondido a la comisión de una falta grave. Dicho plazo se computará desde el momento en que se efectuó el traslado.</p>
+</div><div class="articulo" id="art-17-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 17 RD 33/1986</h5>
+<p>Las faltas leves solamente podrán ser corregidas con las sanciones que se señalan en los apartados d) o e) del artículo 14.</p>
+<blockquote>
+<p>Nota del BOE: Se deroga el párrafo segundo por el art. 36 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
+</blockquote>
+</div><div class="articulo" id="art-18-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 18 RD 33/1986</h5>
+<ol>
+<li>
+<p>No se podrán imponer sanciones por faltas graves o muy graves, sino en virtud de expediente instruido al efecto, con arreglo al procedimiento regulado en el título II del presente Reglamento.</p>
+</li>
+<li>
+<p>Para la imposición de sanciones por faltas leves no será preceptiva la previa instrucción del expediente al que se refiere el apartado anterior, salvo el trámite de audiencia al inculpado que deberá evacuarse en todo caso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-19-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 19 RD 33/1986</h5>
+<ol>
+<li>
+<p>La responsabilidad disciplinaria se extingue con el cumplimiento de la sanción, muerte, prescripción de la falta o de la sanción, indulto y amnistía.</p>
+</li>
+<li>
+<p>Si durante la sustanciación del procedimiento sancionador se produjere la pérdida de la condición de funcionario del inculpado, se dictará resolución en la que, con invocación de la causa, se declarará extinguido el procedimiento sancionador, sin perjuicio de la responsabilidad civil o penal que le pueda ser exigida y se ordenará el archivo de las actuaciones, salvo que por parte interesada se inste la continuación del expediente. Al mismo tiempo, se dejarán sin efecto cuantas medidas de carácter provisional se hubieren adoptado con respecto al funcionario inculpado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-20-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 20 RD 33/1986</h5>
+<ol>
+<li>
+<p>Las faltas muy graves prescribirán a los seis años, las graves a los dos años y las leves al mes. El plazo de prescripción comenzará a contarse desde que la falta se hubiere cometido.</p>
+</li>
+<li>
+<p>La prescripción se interrumpirá por la iniciación del procedimiento, a cuyo efecto la resolución de incoación del expediente disciplinario deberá ser debidamente registrada, volviendo a correr el plazo si el expediente permaneciere paralizado durante más de seis meses por causa no imputable al funcionario sujeto al procedimiento.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-21-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 21 RD 33/1986</h5>
+<ol>
+<li>
+<p>Las sanciones impuestas por faltas muy graves prescribirán a los seis años, las impuestas por faltas graves, a los dos años, y las impuestas por faltas leves al mes.</p>
+</li>
+<li>
+<p>El plazo de prescripción comenzará a contarse desde el día siguiente a aquel en que adquiera firmeza la resolución por la que se impone la sanción o desde que se quebrantase el cumplimiento de la sanción si hubiere comenzado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-22-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 22 RD 33/1986</h5>
+<p>La amplitud y efectos de los indultos de sanciones disciplinarias se regularán por las disposiciones que los concedan.</p>
+</div><h4 class="ley-grupo">RD 33/1986, Título II: Tramitación (arts. 23 a 51)</h4>
+<div class="articulo" id="art-23-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 23 RD 33/1986</h5>
+<p>En cualquier momento del procedimiento en que el instructor aprecie que la presunta falta puede ser constitutiva de delito o falta penal, lo pondrá en conocimiento de la autoridad que hubiere ordenado la incoación del expediente para su oportuna comunicación al Ministerio Fiscal. Ello no será obstáculo para que continúe la tramitación del expediente disciplinario hasta su resolución e imposición de la sanción si procediera.</p>
+<p>No obstante, cuándo se trate de hechos que pudieran ser constitutivos de algunos de los delitos cometidos por los funcionarios públicos, contra el ejercicio de los derechos de la persona reconocidos por las Leyes y de los delitos de los funcionarios públicos, en el ejercicio de sus cargos, tipificados en los títulos II y VII del Libro segundo del Código Penal, deberá suspenderse la tramitación del expediente disciplinario hasta tanto recaiga resolución judicial.</p>
+</div><div class="articulo" id="art-24-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 24 RD 33/1986</h5>
+<p>El Subsecretario del Departamento podrá acordar como medida preventiva la suspensión provisional de los funcionarios sometidos a procesamiento, cualquiera que sea la causa del mismo, si esta medida no ha sido adoptada por la autoridad judicial que dictó el auto de procesamiento.</p>
+<p>Esta suspensión cuando sea declarada por la autoridad administrativa, se regulará por lo dispuesto en los artículos 47, 48 y 49 de la Ley de Funcionarios Civiles del Estado, y podrá prolongarse durante todo el procesamiento.</p>
+</div><div class="articulo" id="art-25-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 25 RD 33/1986</h5>
+<p>El procedimiento para la sanción de faltas disciplinarias se impulsará de oficio en todos sus trámites.</p>
+</div><div class="articulo" id="art-26-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 26 RD 33/1986</h5>
+<p>La tramitación, comunicaciones y notificaciones se ajustarán en todo a lo dispuesto en el título IV, capítulo II, secciones primera y segunda de la Ley de Procedimiento Administrativo.</p>
+</div><div class="articulo" id="art-27-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 27 RD 33/1986</h5>
+<p>El procedimiento se iniciará siempre de oficio, por acuerdo del órgano competente, bien por propia iniciativa o como consecuencia de orden superior, moción razonada de los subordinados o denuncia.</p>
+<p>De iniciarse el procedimiento como consecuencia de denuncia, deberá comunicarse dicho acuerdo al firmante de la misma.</p>
+</div><div class="articulo" id="art-28-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 28 RD 33/1986</h5>
+<p>El órgano competente para incoar el procedimiento podrá acordar previamente la realización de una información reservada.</p>
+</div><div class="articulo" id="art-29-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 29 RD 33/1986</h5>
+<ol>
+<li>
+<p>Será competente para ordenar la incoación del expediente disciplinario, el Subsecretario del Departamento en que esté destinado el funcionario, en todo caso. Asimismo, podrán acordar dicha incoación los Directores generales respecto del personal dependiente de su Dirección General y los Delegados del Gobierno o Gobernadores Civiles, respecto de los funcionarios destinados en su correspondiente ámbito territorial.</p>
+</li>
+<li>
+<p>La incoación del expediente disciplinario podrá acordarse de oficio o a propuesta del Jefe del centro o dependencia en que preste servicio el funcionario.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-30-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 30 RD 33/1986</h5>
+<p>En la resolución por la que se incoe el procedimiento se nombrará Instructor, que deberá ser un funcionario público perteneciente a un cuerpo o escala de igual o superior grupo al del inculpado, de los establecidos en el artículo 25 de la Ley 30/1984, de 2 de agosto. En el caso de que dependa de otro Departamento, se requerirá la previa autorización del Subsecretario de éste.</p>
+<p>Cuando la complejidad o trascendencia de los hechos a investigar así lo exija, se procederá al nombramiento de Secretario, que en todo caso deberá tener la condición de funcionario.</p>
+</div><div class="articulo" id="art-31-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 31 RD 33/1986</h5>
+<p>La incoación del procedimiento con el nombramiento del Instructor y Secretario, se notificará al funcionario sujeto a expediente, así como a los designados para ostentar dichos cargos.</p>
+</div><div class="articulo" id="art-32-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 32 RD 33/1986</h5>
+<ol>
+<li>
+<p>Serán de aplicación al Instructor y al Secretario las normas relativas a la abstención y recusación establecidas en los artículos 20 y 21 de la Ley de Procedimiento Administrativo.</p>
+</li>
+<li>
+<p>El derecho de recusación podrá ejercitarse desde el momento en que el interesado tenga conocimiento de quiénes son el Instructor y el Secretario.</p>
+</li>
+<li>
+<p>La abstención y la recusación se plantearán ante la Autoridad que acordó el nombramiento, quien deberá resolver en el término de tres días.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-33-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 33 RD 33/1986</h5>
+<ol>
+<li>
+<p>Iniciado el procedimiento, la Autoridad que acordó la incoación podrá adoptar las medidas provisionales que estime oportunas para asegurar la eficacia de la resolución que pudiera recaer.</p>
+</li>
+<li>
+<p>La suspensión provisional podrá acordarse preventivamente en la resolución de incoación del expediente y durante la tramitación del procedimiento disciplinario, en los términos y con los efectos señalados en los artículos 47, 48 y 49 de la Ley de Funcionarios Civiles del Estado.</p>
+</li>
+<li>
+<p>No se podrán dictar medidas provisionales que puedan causar perjuicios irreparables o impliquen violación de derechos amparados por las Leyes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-34-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 34 RD 33/1986</h5>
+<ol>
+<li>
+<p>El Instructor ordenará la práctica de cuantas diligencias sean adecuadas para la determinación y comprobación de los hechos y en particular de cuantas pruebas puedan conducir a su esclarecimiento y a la determinación de las responsabilidades susceptibles de sanción.</p>
+</li>
+<li>
+<p>El Instructor como primeras actuaciones, procederá a recibir declaración al presunto inculpado y a evacuar cuantas diligencias se deduzcan de la comunicación o denuncia que motivó la incoación del expediente y de lo que aquél hubiera alegado en su declaración.</p>
+</li>
+</ol>
+<p>Todos los Organismos y dependencias de la Administración están obligados a facilitar al Instructor los antecedentes e informes necesarios, así como los medios personales y materiales que precise para el desarrollo de sus actuaciones.</p>
+</div><div class="articulo" id="art-35-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 35 RD 33/1986</h5>
+<ol>
+<li>
+<p>A la vista de las actuaciones practicadas y en un plazo no superior a un mes, contados a partir de la incoación del procedimiento, el Instructor formulará el correspondiente pliego de cargos, comprendiendo en el mismo los hechos imputados, con expresión, en su caso, de la falta presuntamente cometida, y de las sanciones que puedan ser de aplicación, de acuerdo con lo previsto en el artículo 14 del presente Reglamento. El Instructor podrá por causas justificadas, solicitar la ampliación del plazo referido en el párrafo anterior.</p>
+</li>
+<li>
+<p>El pliego de cargos deberá redactarse de modo claro y preciso en párrafos separados y numerados por cada uno de los hechos imputados al funcionario.</p>
+</li>
+</ol>
+<p>El Instructor deberá proponer en el momento de elaborar el pliego de cargos, a la vista del resultado de las actuaciones practicadas, el mantenimiento o levantamiento de la medida de suspensión provisional que, en su caso, se hubiera adoptado.</p>
+</div><div class="articulo" id="art-36-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 36 RD 33/1986</h5>
+<p>El pliego de cargos se notificará al inculpado concediéndosele un plazo de diez días para que pueda contestarlo con las alegaciones que considere convenientes a su defensa y con la aportación de cuantos documentos considere de interés. En este trámite deberá solicitar, si lo estima conveniente, la práctica de las pruebas que para su defensa crea necesarias.</p>
+</div><div class="articulo" id="art-37-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 37 RD 33/1986</h5>
+<ol>
+<li>
+<p>Contestado el pliego o transcurrido el plazo sin hacerlo, el Instructor podrá acordar la práctica de las pruebas solicitadas que juzgue oportunas, así como la de todas aquellas que considere pertinentes. Para la práctica de las pruebas se dispondrá del plazo de un mes.</p>
+</li>
+<li>
+<p>El Instructor podrá denegar la admisión y práctica de las pruebas para averiguar cuestiones que considere innecesarias, debiendo motivar la denegación, sin que contra esta resolución queda recurso del inculpado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-38-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 38 RD 33/1986</h5>
+<p>Los hechos relevantes para la decisión del procedimiento podrán acreditarse por cualquier medio de prueba admisible en derecho.</p>
+</div><div class="articulo" id="art-39-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 39 RD 33/1986</h5>
+<p>Para la práctica de las pruebas propuestas, así como para la de las de oficio cuando se estime oportuno, se notificará al funcionario el lugar, fecha y hora en que deberán realizarse, debiendo incorporarse al expediente la constancia de la recepción de la notificación.</p>
+</div><div class="articulo" id="art-40-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 40 RD 33/1986</h5>
+<p>La intervención del Instructor en todas y cada una de las pruebas practicadas es esencial y no puede ser suplida por la del Secretario, sin perjuicio de que el Instructor pueda interesar la práctica de otras diligencias de cualquier órgano de la Administración.</p>
+</div><div class="articulo" id="art-41-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 41 RD 33/1986</h5>
+<p>Cumplimentadas las diligencias previstas en el presente título se dará vista del expediente al inculpado con carácter inmediato para que en el plazo de diez días alegue lo que estime pertinente a su defensa y aporte cuantos documentos considere de interés. Se facilitará copia completa del expediente al inculpado cuando éste así lo solicite.</p>
+</div><div class="articulo" id="art-42-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 42 RD 33/1986</h5>
+<p>El Instructor formulará dentro de los diez días siguientes la propuesta de resolución en la que fijará con precisión los hechos, motivando, en su caso, la denegación de las pruebas propuestas por el inculpado, hará la valoración jurídica de los mismos para determinar la falta que se estime cometida, señalándose la responsabilidad del funcionario así como la sanción a imponer.</p>
+</div><div class="articulo" id="art-43-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 43 RD 33/1986</h5>
+<p>La propuesta de resolución se notificará por el Instructor al interesado para que, en el plazo de diez días, pueda alegar ante el Instructor cuanto considere conveniente en su defensa.</p>
+</div><div class="articulo" id="art-44-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 44 RD 33/1986</h5>
+<p>Oído el inculpado o transcurrido el plazo sin alegación alguna, se remitirá con carácter inmediato el expediente completo al órgano que haya acordado la incoación del procedimiento, el cual lo remitirá al órgano competente para que proceda a dictar la decisión que corresponda o, en su caso, ordenará al Instructor la práctica de las diligencias que considere necesarias.</p>
+</div><div class="articulo" id="art-45-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 45 RD 33/1986</h5>
+<ol>
+<li>
+<p>La resolución, que pone fin al procedimiento disciplinario, deberá adoptarse en el plazo de diez días, salvo en caso de separación del servicio, y resolverá todas las cuestiones planteadas en el expediente.</p>
+</li>
+<li>
+<p>La resolución habrá de ser motivada y en ella no se podrán aceptar hechos distintos de los que sirvieron de base al pliego de cargos y a la propuesta de resolución, sin perjuicio de su distinta valoración jurídica.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-46-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 46 RD 33/1986</h5>
+<p>El órgano competente para imponer la sanción podrá devolver el expediente al Instructor para la práctica de las diligencias que resulten imprescindibles para la resolución. En tal caso antes de remitir de nuevo el expediente al órgano competente para imponer la sanción, se dará vista de lo actuado al funcionario inculpado, a fin de que el plazo de diez días alegue cuanto estime conveniente.</p>
+</div><div class="articulo" id="art-47-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 47 RD 33/1986</h5>
+<p>Serán órganos competentes para la imposición de las sanciones disciplinarias:</p>
+<ol>
+<li>
+<p>El Consejo de Ministros, a propuesta del Ministro de la Presidencia, quien con carácter previo oirá a la Comisión Superior de Personal, para imponer la separación del servicio.</p>
+</li>
+<li>
+<p>Los Ministros y Secretarios de Estado del Departamento en el que esté destinado el funcionario, o los Subsecretarios por delegación de éstos, para imponer las sanciones de los apartados b) y c) del artículo 14.</p>
+</li>
+</ol>
+<p>Si la sanción se impone por la comisión de las faltas en materia de incompatibilidades previstas en el artículo 6, apartado h) y artículo 7, apartado k), en relación con las actividades desarrolladas en diferentes Ministerios la competencia corresponderá al Ministro de la Presidencia.</p>
+<ol start="3">
+<li>El Subsecretario del Departamento, en todo caso, los Directores generales respecto del personal dependiente de su Dirección General y los Delegados del Gobierno y los Gobernadores civiles respecto a los funcionarios destinados en su correspondiente ámbito territorial, para la imposición de las sanciones de los apartados d) y e) del artículo 14.</li>
+</ol>
+</div><div class="articulo" id="art-48-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 48 RD 33/1986</h5>
+<ol>
+<li>
+<p>En la resolución que ponga fin al procedimiento disciplinario deberá determinarse con toda precisión la falta que se estime cometida señalando los preceptos en que aparezca recogida la clase de falta, el funcionario responsable y la sanción que se impone, haciendo expresa declaración en orden a las medidas provisionales adoptadas durante la tramitación del procedimiento.</p>
+</li>
+<li>
+<p>Si la resolución estimare la inexistencia de falta disciplinaria o la de responsabilidad para el funcionario inculpado hará las declaraciones pertinentes en orden a las medidas provisionales.</p>
+</li>
+<li>
+<p>La resolución deberá ser notificada al inculpado, con expresión del recurso o recursos que quepan contra la misma, el órgano ante el que han de presentarse y plazos para interponerlos.</p>
+</li>
+</ol>
+<p>Si el procedimiento se inició como consecuencia de denuncia, la resolución deberá ser notificada al firmante de la misma.</p>
+</div><div class="articulo" id="art-49-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 49 RD 33/1986</h5>
+<p>Las sanciones disciplinarias se ejecutarán según los términos de la resolución en que se imponga, y en el plazo máximo de un mes, salvo que, cuando por causas justificadas, se establezca otro distinto en dicha resolución.</p>
+</div><div class="articulo" id="art-50-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 50 RD 33/1986</h5>
+<p>El Ministro de la Presidencia podrá acordar la inejecución de la sanción, y el órgano competente para resolver podrá acordar su suspensión temporal por tiempo inferior al de su prescripción.</p>
+<p>Si la sanción fuera de separación del servicio, el acuerdo de su inejecución o suspensión corresponderá al Consejo de Ministros.</p>
+<p>Ambos acuerdos deberán adoptarse de oficio, o a instancia del interesado, siempre que mediare causa fundada para ello.</p>
+<blockquote>
+<p>Nota del BOE: Se deroga el párrafo cuarto por la disposición derogatoria.2 del Real Decreto 1085/1990, de 31 de agosto. Ref. BOE-A-1990-22199</p>
+</blockquote>
+</div><div class="articulo" id="art-51-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Artículo 51 RD 33/1986</h5>
+<p>Las sanciones disciplinarías que se impongan a los funcionarios se anotarán en el Registro Central de Personal, con indicación de las faltas que los motivaron.</p>
+<p>La cancelación de estas anotaciones se producirá de oficio o a instancia del interesado en la forma prevista en el número 2 del artículo 93 de la Ley de Funcionarios, de 7 de febrero de 1964. En ningún caso se computarán a efectos de reincidencia las sanciones canceladas o que hubieran podido serlo.</p>
+</div><h4 class="ley-grupo">RD 33/1986, disposiciones adicionales</h4>
+<div class="articulo" id="disposicion-adicional-primera-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Disposición adicional primera RD 33/1986</h5>
+<p>Cuando se incoe un expediente disciplinario a un funcionario que ostente la condición de Delegado sindical, Delegado de personal o cargo electivo a nivel provincial, autonómico o estatal en las Organizaciones Sindicales más representativas, deberá notificarse dicha incoación a la correspondiente Sección Sindical, Junta de Personal o Central Sindical, según proceda, a fin de que puedan ser oídos durante la tramitación del procedimiento.</p>
+<p>Dicha notificación deberá, asimismo, realizarse cuando la incoación del expediente se practique dentro del año siguiente al cese del inculpado en alguna de las condiciones enumeradas en el párrafo anterior. También deberá efectuarse si el inculpado es candidato durante el período electoral.</p>
+</div><div class="articulo" id="disposicion-adicional-segunda-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Disposición adicional segunda RD 33/1986</h5>
+<p>De acuerdo con lo dispuesto en los artículos 44 y 49 de la Ley 11/1984, de 25 de agosto, de Reforma Universitaria, la competencia para la incoación y resolución de expedientes disciplinarios al profesorado y personal de Administración y Servicios de las Universidades corresponderá a los Rectores, con excepción de la separación del servicio, que será acordada por el Consejo de Ministros.</p>
+</div><div class="articulo" id="disposicion-adicional-tercera-rd-33-1986" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera RD 33/1986</h5>
+<p>Los funcionarios de las Fuerzas y Cuerpos de la Seguridad del Estado se regirán en materia disciplinaria por lo dispuesto en la Ley orgánica a que se refiere el artículo 104.2 de la Constitución y las normas que se dicten en su desarrollo.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-quién-responde-y-con-qué-principios">1. Quién responde y con qué principios</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: sujetos y principios
 ? ¿A quién se aplica el régimen disciplinario del Título VII del TREBEP?
 + A funcionarios y personal laboral
@@ -1242,7 +1745,7 @@ marcar: C10
 &gt; Art. 94.1 TREBEP: la corrección disciplinaria se hace «sin perjuicio de la responsabilidad patrimonial o penal que pudiera derivarse». Los tres planos miran cosas distintas.
 ~ Art. 94.1 TREBEP.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-faltas">2. Faltas</h3>
+<h4 class="n3" id="2-faltas">2. Faltas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: las faltas
 ? ¿Cuántas conductas describe directamente el art. 95.2 TREBEP como faltas muy graves?
 + 16, más una remisión a otras normas
@@ -1292,7 +1795,7 @@ marcar: C10
 &gt; Art. 7.1.l del RD 33/1986: el incumplimiento injustificado de la jornada que acumulado suponga un mínimo de diez horas al mes es falta grave. Por debajo, el incumplimiento del horario es leve (art. 8.a).
 ~ Art. 7.1.l del RD 33/1986.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-sanciones">3. Sanciones</h3>
+<h4 class="n3" id="3-sanciones">3. Sanciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: las sanciones
 ? ¿Cuál de estas sanciones NO se le puede imponer a un funcionario?
 + El despido disciplinario
@@ -1334,7 +1837,7 @@ marcar: C10
 &gt; Art. 47.1 del RD 33/1986: la separación la impone el Consejo de Ministros. Los Ministros y Secretarios de Estado imponen la suspensión y el traslado (47.2); el Subsecretario, los Directores generales y los Delegados del Gobierno, el apercibimiento (47.3). El instructor nunca sanciona.
 ~ Art. 47 del RD 33/1986.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-prescripción">4. Prescripción</h3>
+<h4 class="n3" id="4-prescripción">4. Prescripción</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: la prescripción
 ? ¿En cuánto tiempo prescribe una falta grave?
 + 2 años
@@ -1376,7 +1879,7 @@ marcar: C10
 &gt; Art. 20.2 del RD 33/1986: la prescripción se interrumpe al iniciarse el procedimiento, y por eso la incoación tiene que registrarse. Vuelve a correr si el expediente se paraliza más de 6 meses sin culpa del funcionario.
 ~ Art. 20.2 del RD 33/1986.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-procedimiento-y-medidas-provisionales">5. Procedimiento y medidas provisionales</h3>
+<h4 class="n3" id="5-procedimiento-y-medidas-provisionales">5. Procedimiento y medidas provisionales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: procedimiento y medidas
 ? ¿Qué exige el art. 98.1 TREBEP para sancionar una falta leve?
 + Un procedimiento sumario con audiencia
@@ -1427,7 +1930,7 @@ marcar: C10
 ~ Art. 98.4 TREBEP.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué pregunta responde cada artículo del 93 al 98 del TREBEP?</li>
@@ -1454,7 +1957,7 @@ marcar: C10
 <li>Provisional: medida cautelar, 6 meses como regla, con retribuciones básicas y prestación por hijo a cargo; se abona a la firme. Firme: sanción, hasta 6 años (arts. 96.1.c y 98.3–4 TREBEP).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-plazos">2. Cifras y plazos</h3>
+<h4 class="n3" id="2-cifras-y-plazos">2. Cifras y plazos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y plazos del tema
 ? ¿A cuántos años prescriben las faltas muy graves según el TREBEP?
@@ -1543,33 +2046,7 @@ marcar: C10
 ~ Es de 1986.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas los plazos de prescripción</th>
-<td>Regla 3-2-6 para las faltas y 3-2-1 para las sanciones: solo en lo leve no coinciden</td>
-</tr>
-<tr><th scope="row">Confundes las dos suspensiones</th>
-<td>La provisional es cautelar y cuenta meses (6); la firme es sanción y cuenta años (hasta 6)</td>
-</tr>
-<tr><th scope="row">No sabes si una conducta es muy grave</th>
-<td>Busca su letra en el art. 95.2 TREBEP y lee el requisito que añade: abierta, perjuicio grave, situación de incompatibilidad…</td>
-</tr>
-<tr><th scope="row">Dudas entre separación y despido</th>
-<td>Separación para funcionarios, despido para laborales; las dos, solo por faltas muy graves</td>
-</tr>
-<tr><th scope="row">Usas un plazo del RD 33/1986 que no cuadra</th>
-<td>En prescripción manda el art. 97 del TREBEP; del RD solo vale lo que no se le oponga</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 15
 examen: si
@@ -1733,7 +2210,7 @@ examen: si
 &gt; Art. 45.2 del RD 33/1986: no se pueden aceptar hechos distintos de los del pliego de cargos y la propuesta, «sin perjuicio de su distinta valoración jurídica». Puede declarar que no hay falta y debe pronunciarse sobre las medidas provisionales (art. 48).
 ~ Art. 45.2 del RD 33/1986.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1741,446 +2218,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="rd-33-1986"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todo lo que usa este tema: el Título VII del TREBEP entero (arts. 93 a 98), su art. 56 y el Reglamento de Régimen Disciplinario de los funcionarios de la Administración del Estado (RD 33/1986), artículos 1 a 51 y disposiciones adicionales. Abre cada bloque y busca con Ctrl + F.</p>
-<p>Ojo con el RD 33/1986: es de 1986 y su texto conserva reglas que el TREBEP desplaza. Los plazos de prescripción de sus arts. 20.1 y 21.1 (6 años, 2 años y 1 mes), la regla de su art. 23 sobre los indicios de delito y la lista de faltas muy graves de su art. 6 ceden ante los arts. 97, 94.3 y 95.2 del TREBEP.</p>
-<details class="ley-todo"><summary>Ver los 58 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">TREBEP, Título VII: Régimen disciplinario (arts. 93 a 98)</h3>
-<div class="articulo" id="art-93-trebep" tabindex="-1"><h4>Artículo 93 TREBEP</h4>
-<p><em>Responsabilidad disciplinaria.</em></p>
-<ol>
-<li>
-<p>Los funcionarios públicos y el personal laboral quedan sujetos al régimen disciplinario establecido en el presente título y en las normas que las leyes de Función Pública dicten en desarrollo de este Estatuto.</p>
-</li>
-<li>
-<p>Los funcionarios públicos o el personal laboral que indujeren a otros a la realización de actos o conductas constitutivos de falta disciplinaria incurrirán en la misma responsabilidad que éstos.</p>
-</li>
-<li>
-<p>Igualmente, incurrirán en responsabilidad los funcionarios públicos o personal laboral que encubrieren las faltas consumadas muy graves o graves, cuando de dichos actos se derive daño grave para la Administración o los ciudadanos.</p>
-</li>
-<li>
-<p>El régimen disciplinario del personal laboral se regirá, en lo no previsto en el presente título, por la legislación laboral.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-94-trebep" tabindex="-1"><h4>Artículo 94 TREBEP</h4>
-<p><em>Ejercicio de la potestad disciplinaria.</em></p>
-<ol>
-<li>
-<p>Las Administraciones Públicas corregirán disciplinariamente las infracciones del personal a su servicio señalado en el artículo anterior cometidas en el ejercicio de sus funciones y cargos, sin perjuicio de la responsabilidad patrimonial o penal que pudiera derivarse de tales infracciones.</p>
-</li>
-<li>
-<p>La potestad disciplinaria se ejercerá de acuerdo con los siguientes principios:</p>
-</li>
-</ol>
-<p>a) Principio de legalidad y tipicidad de las faltas y sanciones, a través de la predeterminación normativa o, en el caso del personal laboral, de los convenios colectivos.</p>
-<p>b) Principio de irretroactividad de las disposiciones sancionadoras no favorables y de retroactividad de las favorables al presunto infractor.</p>
-<p>c) Principio de proporcionalidad, aplicable tanto a la clasificación de las infracciones y sanciones como a su aplicación.</p>
-<p>d) Principio de culpabilidad.</p>
-<p>e) Principio de presunción de inocencia.</p>
-<ol start="3">
-<li>Cuando de la instrucción de un procedimiento disciplinario resulte la existencia de indicios fundados de criminalidad, se suspenderá su tramitación poniéndolo en conocimiento del Ministerio Fiscal.</li>
-</ol>
-<p>Los hechos declarados probados por resoluciones judiciales firmes vinculan a la Administración.</p>
-</div><div class="articulo" id="art-95-trebep" tabindex="-1"><h4>Artículo 95 TREBEP</h4>
-<p><em>Faltas disciplinarias.</em></p>
-<ol>
-<li>
-<p>Las faltas disciplinarias pueden ser muy graves, graves y leves.</p>
-</li>
-<li>
-<p>Son faltas muy graves:</p>
-</li>
-</ol>
-<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las comunidades autónomas y ciudades de Ceuta y Melilla, en el ejercicio de la función pública.</p>
-<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, identidad sexual, características sexuales, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de sexo, origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, expresión de género, características sexuales, y el acoso moral y sexual.</p>
-<p>c) El abandono del servicio, así como no hacerse cargo voluntariamente de las tareas o funciones que tienen encomendadas.</p>
-<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
-<p>e) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
-<p>f) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
-<p>g) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
-<p>h) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
-<p>i) La desobediencia abierta a las órdenes o instrucciones de un superior, salvo que constituyan infracción manifiesta del Ordenamiento jurídico.</p>
-<p>j) La prevalencia de la condición de empleado público para obtener un beneficio indebido para sí o para otro.</p>
-<p>k) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
-<p>l) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
-<p>m) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
-<p>n) El incumplimiento de las normas sobre incompatibilidades cuando ello dé lugar a una situación de incompatibilidad.</p>
-<p>ñ) La incomparecencia injustificada en las Comisiones de Investigación de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
-<p>o) El acoso laboral.</p>
-<p>p) También serán faltas muy graves las que queden tipificadas como tales en ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral.</p>
-<ol start="3">
-<li>Las faltas graves serán establecidas por ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral, atendiendo a las siguientes circunstancias:</li>
-</ol>
-<p>a) El grado en que se haya vulnerado la legalidad.</p>
-<p>b) La gravedad de los daños causados al interés público, patrimonio o bienes de la Administración o de los ciudadanos.</p>
-<p>c) El descrédito para la imagen pública de la Administración.</p>
-<ol start="4">
-<li>Las leyes de Función Pública que se dicten en desarrollo del presente Estatuto determinarán el régimen aplicable a las faltas leves, atendiendo a las anteriores circunstancias.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra b) del apartado 2 por la disposición final 16.9 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
-</blockquote>
-</div><div class="articulo" id="art-96-trebep" tabindex="-1"><h4>Artículo 96 TREBEP</h4>
-<p><em>Sanciones.</em></p>
-<ol>
-<li>Por razón de las faltas cometidas podrán imponerse las siguientes sanciones:</li>
-</ol>
-<p>a) Separación del servicio de los funcionarios, que en el caso de los funcionarios interinos comportará la revocación de su nombramiento, y que sólo podrá sancionar la comisión de faltas muy graves.</p>
-<p>b) Despido disciplinario del personal laboral, que sólo podrá sancionar la comisión de faltas muy graves y comportará la inhabilitación para ser titular de un nuevo contrato de trabajo con funciones similares a las que desempeñaban.</p>
-<p>c) Suspensión firme de funciones, o de empleo y sueldo en el caso del personal laboral, con una duración máxima de 6 años.</p>
-<p>d) Traslado forzoso, con o sin cambio de localidad de residencia, por el período que en cada caso se establezca.</p>
-<p>e) Demérito, que consistirá en la penalización a efectos de carrera, promoción o movilidad voluntaria.</p>
-<p>f) Apercibimiento.</p>
-<p>g) Cualquier otra que se establezca por ley.</p>
-<ol start="2">
-<li>
-<p>Procederá la readmisión del personal laboral fijo cuando sea declarado improcedente el despido acordado como consecuencia de la incoación de un expediente disciplinario por la comisión de una falta muy grave.</p>
-</li>
-<li>
-<p>El alcance de cada sanción se establecerá teniendo en cuenta el grado de intencionalidad, descuido o negligencia que se revele en la conducta, el daño al interés público, la reiteración o reincidencia, así como el grado de participación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-97-trebep" tabindex="-1"><h4>Artículo 97 TREBEP</h4>
-<p><em>Prescripción de las faltas y sanciones.</em></p>
-<ol>
-<li>
-<p>Las infracciones muy graves prescribirán a los tres años, las graves a los dos años y las leves a los seis meses; las sanciones impuestas por faltas muy graves prescribirán a los tres años, las impuestas por faltas graves a los dos años y las impuestas por faltas leves al año.</p>
-</li>
-<li>
-<p>El plazo de prescripción de las faltas comenzará a contarse desde que se hubieran cometido, y desde el cese de su comisión cuando se trate de faltas continuadas.</p>
-</li>
-</ol>
-<p>El de las sanciones, desde la firmeza de la resolución sancionadora.</p>
-</div><div class="articulo" id="art-98-trebep" tabindex="-1"><h4>Artículo 98 TREBEP</h4>
-<p><em>Procedimiento disciplinario y medidas provisionales.</em></p>
-<ol>
-<li>No podrá imponerse sanción por la comisión de faltas muy graves o graves sino mediante el procedimiento previamente establecido.</li>
-</ol>
-<p>La imposición de sanciones por faltas leves se llevará a cabo por procedimiento sumario con audiencia al interesado.</p>
-<ol start="2">
-<li>El procedimiento disciplinario que se establezca en el desarrollo de este Estatuto se estructurará atendiendo a los principios de eficacia, celeridad y economía procesal, con pleno respeto a los derechos y garantías de defensa del presunto responsable.</li>
-</ol>
-<p>En el procedimiento quedará establecida la debida separación entre la fase instructora y la sancionadora, encomendándose a órganos distintos.</p>
-<ol start="3">
-<li>Cuando así esté previsto en las normas que regulen los procedimientos sancionadores, se podrá adoptar mediante resolución motivada medidas de carácter provisional que aseguren la eficacia de la resolución final que pudiera recaer.</li>
-</ol>
-<p>La suspensión provisional como medida cautelar en la tramitación de un expediente disciplinario no podrá exceder de 6 meses, salvo en caso de paralización del procedimiento imputable al interesado. La suspensión provisional podrá acordarse también durante la tramitación de un procedimiento judicial, y se mantendrá por el tiempo a que se extienda la prisión provisional u otras medidas decretadas por el juez que determinen la imposibilidad de desempeñar el puesto de trabajo. En este caso, si la suspensión provisional excediera de seis meses no supondrá pérdida del puesto de trabajo.</p>
-<p>El funcionario suspenso provisional tendrá derecho a percibir durante la suspensión las retribuciones básicas y, en su caso, las prestaciones familiares por hijo a cargo.</p>
-<ol start="4">
-<li>Cuando la suspensión provisional se eleve a definitiva, el funcionario deberá devolver lo percibido durante el tiempo de duración de aquélla. Si la suspensión provisional no llegara a convertirse en sanción definitiva, la Administración deberá restituir al funcionario la diferencia entre los haberes realmente percibidos y los que hubiera debido percibir si se hubiera encontrado con plenitud de derechos.</li>
-</ol>
-<p>El tiempo de permanencia en suspensión provisional será de abono para el cumplimiento de la suspensión firme.</p>
-<p>Cuando la suspensión no sea declarada firme, el tiempo de duración de la misma se computará como de servicio activo, debiendo acordarse la inmediata reincorporación del funcionario a su puesto de trabajo, con reconocimiento de todos los derechos económicos y demás que procedan desde la fecha de suspensión.</p>
-</div><h3 class="ley-grupo">TREBEP, otro artículo citado (art. 56)</h3>
-<div class="articulo" id="art-56-trebep" tabindex="-1"><h4>Artículo 56 TREBEP</h4>
-<p><em>Requisitos generales.</em></p>
-<ol>
-<li>Para poder participar en los procesos selectivos será necesario reunir los siguientes requisitos:</li>
-</ol>
-<p>a) Tener la nacionalidad española, sin perjuicio de lo dispuesto en el artículo siguiente.</p>
-<p>b) Poseer la capacidad funcional para el desempeño de las tareas.</p>
-<p>c) Tener cumplidos dieciséis años y no exceder, en su caso, de la edad máxima de jubilación forzosa. Sólo por ley podrá establecerse otra edad máxima, distinta de la edad de jubilación forzosa, para el acceso al empleo público.</p>
-<p>d) No haber sido separado mediante expediente disciplinario del servicio de cualquiera de las Administraciones Públicas o de los órganos constitucionales o estatutarios de las Comunidades Autónomas, ni hallarse en inhabilitación absoluta o especial para empleos o cargos públicos por resolución judicial, para el acceso al cuerpo o escala de funcionario, o para ejercer funciones similares a las que desempeñaban en el caso del personal laboral, en el que hubiese sido separado o inhabilitado. En el caso de ser nacional de otro Estado, no hallarse inhabilitado o en situación equivalente ni haber sido sometido a sanción disciplinaria o equivalente que impida, en su Estado, en los mismos términos el acceso al empleo público.</p>
-<p>e) Poseer la titulación exigida.</p>
-<ol start="2">
-<li>
-<p>Las Administraciones Públicas, en el ámbito de sus competencias, deberán prever la selección de empleados públicos debidamente capacitados para cubrir los puestos de trabajo en las Comunidades Autónomas que gocen de dos lenguas oficiales.</p>
-</li>
-<li>
-<p>Podrá exigirse el cumplimiento de otros requisitos específicos que guarden relación objetiva y proporcionada con las funciones asumidas y las tareas a desempeñar. En todo caso, habrán de establecerse de manera abstracta y general.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">RD 33/1986, Título I: Régimen disciplinario (arts. 1 a 22)</h3>
-<div class="articulo" id="art-1-rd-33-1986" tabindex="-1"><h4>Artículo 1 RD 33/1986</h4>
-<p>El presente Reglamento será de aplicación al personal funcionario comprendido en el artículo 1, 1, de la Ley 30/1984, de 2 de agosto, de Medidas para la Reforma de la Función Pública.</p>
-</div><div class="articulo" id="art-2-rd-33-1986" tabindex="-1"><h4>Artículo 2 RD 33/1986</h4>
-<p>Los funcionarios en prácticas estarán sometidos a lo dispuesto en el presente Reglamento, en la medida que les sea de aplicación, sin perjuicio de las normas especiales que regulen su procedimiento de selección.</p>
-</div><div class="articulo" id="art-3-rd-33-1986" tabindex="-1"><h4>Artículo 3 RD 33/1986</h4>
-<p>Las disposiciones del presente Reglamento tendrán carácter supletorio para los demás funcionarios al servicio del Estado y de las Administraciones Públicas no incluidos en su ámbito de aplicación.</p>
-</div><div class="articulo" id="art-4-rd-33-1986" tabindex="-1"><h4>Artículo 4 RD 33/1986</h4>
-<p>El Régimen Disciplinario establecido en este Reglamento se entiende sin perjuicio de la responsabilidad civil o penal en que puedan incurrir los funcionarios, la cual se hará efectiva en la forma que determine de Ley.</p>
-</div><div class="articulo" id="art-5-rd-33-1986" tabindex="-1"><h4>Artículo 5 RD 33/1986</h4>
-<p>Las faltas cometidas por los funcionarios en el ejercicio de sus cargos podrán ser muy graves, graves y leves.</p>
-</div><div class="articulo" id="art-6-rd-33-1986" tabindex="-1"><h4>Artículo 6 RD 33/1986</h4>
-<p>Son faltas muy graves:</p>
-<p>a) El incumplimiento del deber de fidelidad a la Constitución en el ejercicio de la Función Pública.</p>
-<p>b) Toda actuación que suponga discriminación por razón de raza, sexo, religión, lengua, opinión, lugar de nacimiento, vecindad, o cualquier otra condición o circunstancia personal o social.</p>
-<p>c) El abandono de servicio.</p>
-<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
-<p>e) La publicación o utilización indebida de secretos oficiales así declarados por Ley o clasificados como tales.</p>
-<p>f) La notoria falta de rendimiento que comporte inhibición en el cumplimiento de las tareas encomendadas.</p>
-<p>g) La violación de la neutralidad o independencia políticas, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
-<p>h) El incumplimiento de las normas sobre incompatibilidades.</p>
-<p>i) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
-<p>j) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
-<p>k) La participación en huelgas, a los que la tengan expresamente prohibida por la ley.</p>
-<p>l) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
-<p>m) Los actos limitativos de la libre expresión de pensamiento, ideas y opiniones.</p>
-<p>n) Haber sido sancionado por la comisión de tres faltas graves en un período de un año.</p>
-</div><div class="articulo" id="art-7-rd-33-1986" tabindex="-1"><h4>Artículo 7 RD 33/1986</h4>
-<ol>
-<li>Son faltas graves:</li>
-</ol>
-<p>a) La falta de obediencia debida a los superiores y autoridades.</p>
-<p>b) El abuso de autoridad en el ejercicio del cargo.</p>
-<p>c) Las conductas constitutivas de delito doloso relacionadas con el servicio o que causen daño a la Administración o a los administrados.</p>
-<p>d) La tolerancia de los superiores respecto de la comisión de faltas muy graves o graves de sus subordinados.</p>
-<p>e) La grave desconsideración con los superiores, compañeros o subordinados.</p>
-<p>f) Causar daños graves en los locales, material o documentos de los servicios.</p>
-<p>g) Intervenir en un procedimiento administrativo cuando se dé alguna de las causas de abstención legalmente señaladas.</p>
-<p>h) La emisión de informes y la adopción de acuerdos manifiestamente ilegales cuando causen perjuicio, a la Administración o a los ciudadanos y no constituyan falta muy grave.</p>
-<p>i) La falta de rendimiento que afecte al normal funcionamiento de los servicios y no constituya falta muy grave.</p>
-<p>j) No guardar el debido sigilo respecto a los asuntos que se conozcan por razón del cargo, cuando causen perjuicio a la Administración o se utilice en provecho propio.</p>
-<p>k) El incumplimiento de los plazos u otras disposiciones de procedimiento en materia de incompatibilidades, cuando no suponga mantenimiento de una situación de incompatibilidad.</p>
-<p>l) El incumplimiento injustificado de la jornada de trabajo que acumulado suponga un mínimo de diez horas al mes.</p>
-<p>m) La tercera falta injustificada de asistencia en un período de tres meses, cuando las dos anteriores hubieren sido objeto de sanción por falta leve.</p>
-<p>n) La grave perturbación del servicio.</p>
-<p>ñ) El atentado grave a la dignidad de los funcionarios o de la Administración.</p>
-<p>o) La grave falta de consideración con los administrados.</p>
-<p>p) Las acciones u omisiones dirigidas a evadir los sistemas de control de horarios o a impedir que sean detectados los incumplimientos injustificados de la jornada de trabajo.</p>
-<ol start="2">
-<li>A efectos de lo dispuesto en el presente artículo, se entenderá por mes el período comprendido desde el día primero al último de cada uno de los doce que componen el año.</li>
-</ol>
-</div><div class="articulo" id="art-8-rd-33-1986" tabindex="-1"><h4>Artículo 8 RD 33/1986</h4>
-<p>Son faltas leves:</p>
-<p>a) El incumplimiento injustificado del horario de trabajo, cuando no suponga falta grave.</p>
-<p>b) La falta de asistencia injustificada de un día.</p>
-<p>c) La incorrección con el público, superiores, compañeros o subordinados.</p>
-<p>d) El descuido o negligencia en el ejercicio de sus funciones.</p>
-<p>e) El incumplimiento de los deberes y obligaciones del funcionario, siempre que no deban ser calificados como falta muy grave o grave.</p>
-</div><div class="articulo" id="art-9-rd-33-1986" tabindex="-1"><h4>Artículo 9 RD 33/1986</h4>
-<p>Los funcionarios incurrirán en responsabilidad disciplinaria en los supuestos y circunstancias establecidos por este Reglamento.</p>
-</div><div class="articulo" id="art-10-rd-33-1986" tabindex="-1"><h4>Artículo 10 RD 33/1986</h4>
-<p>Los funcionarios que se encuentren en situación distinta de la de servicio activo, podrán incurrir en responsabilidad disciplinaria por las faltas previstas en este Reglamento que puedan cometer dentro de sus peculiares situaciones administrativas. De no ser posible el cumplimiento de la sanción en el momento en que se dicte la resolución, por hallarse el funcionario en situación administrativa que lo impida, ésta se hará efectiva cuando su cambio de situación lo permita, salvo que haya transcurrido el plazo de prescripción.</p>
-</div><div class="articulo" id="art-11-rd-33-1986" tabindex="-1"><h4>Artículo 11 RD 33/1986</h4>
-<ol>
-<li>
-<p>No podrá exigirse responsabilidad disciplinaria por actos posteriores a la pérdida de la condición de funcionario.</p>
-</li>
-<li>
-<p>La pérdida de la condición de funcionario no libera de la responsabilidad civil o penal contraída por faltas cometidas durante el tiempo en que se ostentó aquélla.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-12-rd-33-1986" tabindex="-1"><h4>Artículo 12 RD 33/1986</h4>
-<p>Los funcionarios que indujeren a otros a la realización de actos o conducta constitutivos de falta disciplinaria, incurrirán en la misma responsabilidad que éstos. De no haberse consumado la falta, incurrirán en responsabilidad, de acuerdo con los criterios establecidos en el artículo 89 de la Ley de Funcionarios Civiles del Estado de 7 de febrero de 1964.</p>
-</div><div class="articulo" id="art-13-rd-33-1986" tabindex="-1"><h4>Artículo 13 RD 33/1986</h4>
-<p>Igualmente incurrirán en responsabilidad los funcionarios que encubrieren las faltas consumadas muy graves y graves cuando de dicho acto se deriven graves daños para la Administración o los ciudadanos y serán sancionados de acuerdo con los criterios previstos en el artículo anterior.</p>
-</div><div class="articulo" id="art-14-rd-33-1986" tabindex="-1"><h4>Artículo 14 RD 33/1986</h4>
-<p>Por razón de las faltas a que se refiere este Reglamento, podrán imponerse las siguientes sanciones:</p>
-<p>a) Separación del servicio.</p>
-<p>b) Suspensión de funciones.</p>
-<p>c) Traslado con cambio de residencia.</p>
-<p>d) (Derogada)</p>
-<p>e) Apercibimiento.</p>
-<blockquote>
-<p>Nota del BOE: Se deroga la letra d) por el art. 36 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
-</blockquote>
-</div><div class="articulo" id="art-15-rd-33-1986" tabindex="-1"><h4>Artículo 15 RD 33/1986</h4>
-<p>La sanción de separación de servicio, únicamente podrá imponerse por faltas muy graves.</p>
-</div><div class="articulo" id="art-16-rd-33-1986" tabindex="-1"><h4>Artículo 16 RD 33/1986</h4>
-<p>Las sanciones de los apartados b) o c) del artículo 14 podrán imponerse por la comisión de faltas graves o muy graves.</p>
-<p>La sanción de suspensión de funciones impuesta por comisión de falta muy grave, no podrá ser superior a seis años ni inferior a tres. Si se impone por falta grave, no excederá de tres años.</p>
-<p>Si la suspensión firme no excede del período en el que el funcionario permaneció en suspensión provisional, la sanción no comportará necesariamente pérdida del puesto de trabajo.</p>
-<p>Los funcionarios sancionados con traslado con cambio de residencia, no podrán obtener nuevo destino por ningún procedimiento en la localidad desde la que fueron trasladados, durante tres años, cuando hubiere sido impuesta por falta muy grave, y durante uno cuando hubiere correspondido a la comisión de una falta grave. Dicho plazo se computará desde el momento en que se efectuó el traslado.</p>
-</div><div class="articulo" id="art-17-rd-33-1986" tabindex="-1"><h4>Artículo 17 RD 33/1986</h4>
-<p>Las faltas leves solamente podrán ser corregidas con las sanciones que se señalan en los apartados d) o e) del artículo 14.</p>
-<blockquote>
-<p>Nota del BOE: Se deroga el párrafo segundo por el art. 36 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
-</blockquote>
-</div><div class="articulo" id="art-18-rd-33-1986" tabindex="-1"><h4>Artículo 18 RD 33/1986</h4>
-<ol>
-<li>
-<p>No se podrán imponer sanciones por faltas graves o muy graves, sino en virtud de expediente instruido al efecto, con arreglo al procedimiento regulado en el título II del presente Reglamento.</p>
-</li>
-<li>
-<p>Para la imposición de sanciones por faltas leves no será preceptiva la previa instrucción del expediente al que se refiere el apartado anterior, salvo el trámite de audiencia al inculpado que deberá evacuarse en todo caso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-19-rd-33-1986" tabindex="-1"><h4>Artículo 19 RD 33/1986</h4>
-<ol>
-<li>
-<p>La responsabilidad disciplinaria se extingue con el cumplimiento de la sanción, muerte, prescripción de la falta o de la sanción, indulto y amnistía.</p>
-</li>
-<li>
-<p>Si durante la sustanciación del procedimiento sancionador se produjere la pérdida de la condición de funcionario del inculpado, se dictará resolución en la que, con invocación de la causa, se declarará extinguido el procedimiento sancionador, sin perjuicio de la responsabilidad civil o penal que le pueda ser exigida y se ordenará el archivo de las actuaciones, salvo que por parte interesada se inste la continuación del expediente. Al mismo tiempo, se dejarán sin efecto cuantas medidas de carácter provisional se hubieren adoptado con respecto al funcionario inculpado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-20-rd-33-1986" tabindex="-1"><h4>Artículo 20 RD 33/1986</h4>
-<ol>
-<li>
-<p>Las faltas muy graves prescribirán a los seis años, las graves a los dos años y las leves al mes. El plazo de prescripción comenzará a contarse desde que la falta se hubiere cometido.</p>
-</li>
-<li>
-<p>La prescripción se interrumpirá por la iniciación del procedimiento, a cuyo efecto la resolución de incoación del expediente disciplinario deberá ser debidamente registrada, volviendo a correr el plazo si el expediente permaneciere paralizado durante más de seis meses por causa no imputable al funcionario sujeto al procedimiento.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-21-rd-33-1986" tabindex="-1"><h4>Artículo 21 RD 33/1986</h4>
-<ol>
-<li>
-<p>Las sanciones impuestas por faltas muy graves prescribirán a los seis años, las impuestas por faltas graves, a los dos años, y las impuestas por faltas leves al mes.</p>
-</li>
-<li>
-<p>El plazo de prescripción comenzará a contarse desde el día siguiente a aquel en que adquiera firmeza la resolución por la que se impone la sanción o desde que se quebrantase el cumplimiento de la sanción si hubiere comenzado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-22-rd-33-1986" tabindex="-1"><h4>Artículo 22 RD 33/1986</h4>
-<p>La amplitud y efectos de los indultos de sanciones disciplinarias se regularán por las disposiciones que los concedan.</p>
-</div><h3 class="ley-grupo">RD 33/1986, Título II: Tramitación (arts. 23 a 51)</h3>
-<div class="articulo" id="art-23-rd-33-1986" tabindex="-1"><h4>Artículo 23 RD 33/1986</h4>
-<p>En cualquier momento del procedimiento en que el instructor aprecie que la presunta falta puede ser constitutiva de delito o falta penal, lo pondrá en conocimiento de la autoridad que hubiere ordenado la incoación del expediente para su oportuna comunicación al Ministerio Fiscal. Ello no será obstáculo para que continúe la tramitación del expediente disciplinario hasta su resolución e imposición de la sanción si procediera.</p>
-<p>No obstante, cuándo se trate de hechos que pudieran ser constitutivos de algunos de los delitos cometidos por los funcionarios públicos, contra el ejercicio de los derechos de la persona reconocidos por las Leyes y de los delitos de los funcionarios públicos, en el ejercicio de sus cargos, tipificados en los títulos II y VII del Libro segundo del Código Penal, deberá suspenderse la tramitación del expediente disciplinario hasta tanto recaiga resolución judicial.</p>
-</div><div class="articulo" id="art-24-rd-33-1986" tabindex="-1"><h4>Artículo 24 RD 33/1986</h4>
-<p>El Subsecretario del Departamento podrá acordar como medida preventiva la suspensión provisional de los funcionarios sometidos a procesamiento, cualquiera que sea la causa del mismo, si esta medida no ha sido adoptada por la autoridad judicial que dictó el auto de procesamiento.</p>
-<p>Esta suspensión cuando sea declarada por la autoridad administrativa, se regulará por lo dispuesto en los artículos 47, 48 y 49 de la Ley de Funcionarios Civiles del Estado, y podrá prolongarse durante todo el procesamiento.</p>
-</div><div class="articulo" id="art-25-rd-33-1986" tabindex="-1"><h4>Artículo 25 RD 33/1986</h4>
-<p>El procedimiento para la sanción de faltas disciplinarias se impulsará de oficio en todos sus trámites.</p>
-</div><div class="articulo" id="art-26-rd-33-1986" tabindex="-1"><h4>Artículo 26 RD 33/1986</h4>
-<p>La tramitación, comunicaciones y notificaciones se ajustarán en todo a lo dispuesto en el título IV, capítulo II, secciones primera y segunda de la Ley de Procedimiento Administrativo.</p>
-</div><div class="articulo" id="art-27-rd-33-1986" tabindex="-1"><h4>Artículo 27 RD 33/1986</h4>
-<p>El procedimiento se iniciará siempre de oficio, por acuerdo del órgano competente, bien por propia iniciativa o como consecuencia de orden superior, moción razonada de los subordinados o denuncia.</p>
-<p>De iniciarse el procedimiento como consecuencia de denuncia, deberá comunicarse dicho acuerdo al firmante de la misma.</p>
-</div><div class="articulo" id="art-28-rd-33-1986" tabindex="-1"><h4>Artículo 28 RD 33/1986</h4>
-<p>El órgano competente para incoar el procedimiento podrá acordar previamente la realización de una información reservada.</p>
-</div><div class="articulo" id="art-29-rd-33-1986" tabindex="-1"><h4>Artículo 29 RD 33/1986</h4>
-<ol>
-<li>
-<p>Será competente para ordenar la incoación del expediente disciplinario, el Subsecretario del Departamento en que esté destinado el funcionario, en todo caso. Asimismo, podrán acordar dicha incoación los Directores generales respecto del personal dependiente de su Dirección General y los Delegados del Gobierno o Gobernadores Civiles, respecto de los funcionarios destinados en su correspondiente ámbito territorial.</p>
-</li>
-<li>
-<p>La incoación del expediente disciplinario podrá acordarse de oficio o a propuesta del Jefe del centro o dependencia en que preste servicio el funcionario.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-30-rd-33-1986" tabindex="-1"><h4>Artículo 30 RD 33/1986</h4>
-<p>En la resolución por la que se incoe el procedimiento se nombrará Instructor, que deberá ser un funcionario público perteneciente a un cuerpo o escala de igual o superior grupo al del inculpado, de los establecidos en el artículo 25 de la Ley 30/1984, de 2 de agosto. En el caso de que dependa de otro Departamento, se requerirá la previa autorización del Subsecretario de éste.</p>
-<p>Cuando la complejidad o trascendencia de los hechos a investigar así lo exija, se procederá al nombramiento de Secretario, que en todo caso deberá tener la condición de funcionario.</p>
-</div><div class="articulo" id="art-31-rd-33-1986" tabindex="-1"><h4>Artículo 31 RD 33/1986</h4>
-<p>La incoación del procedimiento con el nombramiento del Instructor y Secretario, se notificará al funcionario sujeto a expediente, así como a los designados para ostentar dichos cargos.</p>
-</div><div class="articulo" id="art-32-rd-33-1986" tabindex="-1"><h4>Artículo 32 RD 33/1986</h4>
-<ol>
-<li>
-<p>Serán de aplicación al Instructor y al Secretario las normas relativas a la abstención y recusación establecidas en los artículos 20 y 21 de la Ley de Procedimiento Administrativo.</p>
-</li>
-<li>
-<p>El derecho de recusación podrá ejercitarse desde el momento en que el interesado tenga conocimiento de quiénes son el Instructor y el Secretario.</p>
-</li>
-<li>
-<p>La abstención y la recusación se plantearán ante la Autoridad que acordó el nombramiento, quien deberá resolver en el término de tres días.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-33-rd-33-1986" tabindex="-1"><h4>Artículo 33 RD 33/1986</h4>
-<ol>
-<li>
-<p>Iniciado el procedimiento, la Autoridad que acordó la incoación podrá adoptar las medidas provisionales que estime oportunas para asegurar la eficacia de la resolución que pudiera recaer.</p>
-</li>
-<li>
-<p>La suspensión provisional podrá acordarse preventivamente en la resolución de incoación del expediente y durante la tramitación del procedimiento disciplinario, en los términos y con los efectos señalados en los artículos 47, 48 y 49 de la Ley de Funcionarios Civiles del Estado.</p>
-</li>
-<li>
-<p>No se podrán dictar medidas provisionales que puedan causar perjuicios irreparables o impliquen violación de derechos amparados por las Leyes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-34-rd-33-1986" tabindex="-1"><h4>Artículo 34 RD 33/1986</h4>
-<ol>
-<li>
-<p>El Instructor ordenará la práctica de cuantas diligencias sean adecuadas para la determinación y comprobación de los hechos y en particular de cuantas pruebas puedan conducir a su esclarecimiento y a la determinación de las responsabilidades susceptibles de sanción.</p>
-</li>
-<li>
-<p>El Instructor como primeras actuaciones, procederá a recibir declaración al presunto inculpado y a evacuar cuantas diligencias se deduzcan de la comunicación o denuncia que motivó la incoación del expediente y de lo que aquél hubiera alegado en su declaración.</p>
-</li>
-</ol>
-<p>Todos los Organismos y dependencias de la Administración están obligados a facilitar al Instructor los antecedentes e informes necesarios, así como los medios personales y materiales que precise para el desarrollo de sus actuaciones.</p>
-</div><div class="articulo" id="art-35-rd-33-1986" tabindex="-1"><h4>Artículo 35 RD 33/1986</h4>
-<ol>
-<li>
-<p>A la vista de las actuaciones practicadas y en un plazo no superior a un mes, contados a partir de la incoación del procedimiento, el Instructor formulará el correspondiente pliego de cargos, comprendiendo en el mismo los hechos imputados, con expresión, en su caso, de la falta presuntamente cometida, y de las sanciones que puedan ser de aplicación, de acuerdo con lo previsto en el artículo 14 del presente Reglamento. El Instructor podrá por causas justificadas, solicitar la ampliación del plazo referido en el párrafo anterior.</p>
-</li>
-<li>
-<p>El pliego de cargos deberá redactarse de modo claro y preciso en párrafos separados y numerados por cada uno de los hechos imputados al funcionario.</p>
-</li>
-</ol>
-<p>El Instructor deberá proponer en el momento de elaborar el pliego de cargos, a la vista del resultado de las actuaciones practicadas, el mantenimiento o levantamiento de la medida de suspensión provisional que, en su caso, se hubiera adoptado.</p>
-</div><div class="articulo" id="art-36-rd-33-1986" tabindex="-1"><h4>Artículo 36 RD 33/1986</h4>
-<p>El pliego de cargos se notificará al inculpado concediéndosele un plazo de diez días para que pueda contestarlo con las alegaciones que considere convenientes a su defensa y con la aportación de cuantos documentos considere de interés. En este trámite deberá solicitar, si lo estima conveniente, la práctica de las pruebas que para su defensa crea necesarias.</p>
-</div><div class="articulo" id="art-37-rd-33-1986" tabindex="-1"><h4>Artículo 37 RD 33/1986</h4>
-<ol>
-<li>
-<p>Contestado el pliego o transcurrido el plazo sin hacerlo, el Instructor podrá acordar la práctica de las pruebas solicitadas que juzgue oportunas, así como la de todas aquellas que considere pertinentes. Para la práctica de las pruebas se dispondrá del plazo de un mes.</p>
-</li>
-<li>
-<p>El Instructor podrá denegar la admisión y práctica de las pruebas para averiguar cuestiones que considere innecesarias, debiendo motivar la denegación, sin que contra esta resolución queda recurso del inculpado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-38-rd-33-1986" tabindex="-1"><h4>Artículo 38 RD 33/1986</h4>
-<p>Los hechos relevantes para la decisión del procedimiento podrán acreditarse por cualquier medio de prueba admisible en derecho.</p>
-</div><div class="articulo" id="art-39-rd-33-1986" tabindex="-1"><h4>Artículo 39 RD 33/1986</h4>
-<p>Para la práctica de las pruebas propuestas, así como para la de las de oficio cuando se estime oportuno, se notificará al funcionario el lugar, fecha y hora en que deberán realizarse, debiendo incorporarse al expediente la constancia de la recepción de la notificación.</p>
-</div><div class="articulo" id="art-40-rd-33-1986" tabindex="-1"><h4>Artículo 40 RD 33/1986</h4>
-<p>La intervención del Instructor en todas y cada una de las pruebas practicadas es esencial y no puede ser suplida por la del Secretario, sin perjuicio de que el Instructor pueda interesar la práctica de otras diligencias de cualquier órgano de la Administración.</p>
-</div><div class="articulo" id="art-41-rd-33-1986" tabindex="-1"><h4>Artículo 41 RD 33/1986</h4>
-<p>Cumplimentadas las diligencias previstas en el presente título se dará vista del expediente al inculpado con carácter inmediato para que en el plazo de diez días alegue lo que estime pertinente a su defensa y aporte cuantos documentos considere de interés. Se facilitará copia completa del expediente al inculpado cuando éste así lo solicite.</p>
-</div><div class="articulo" id="art-42-rd-33-1986" tabindex="-1"><h4>Artículo 42 RD 33/1986</h4>
-<p>El Instructor formulará dentro de los diez días siguientes la propuesta de resolución en la que fijará con precisión los hechos, motivando, en su caso, la denegación de las pruebas propuestas por el inculpado, hará la valoración jurídica de los mismos para determinar la falta que se estime cometida, señalándose la responsabilidad del funcionario así como la sanción a imponer.</p>
-</div><div class="articulo" id="art-43-rd-33-1986" tabindex="-1"><h4>Artículo 43 RD 33/1986</h4>
-<p>La propuesta de resolución se notificará por el Instructor al interesado para que, en el plazo de diez días, pueda alegar ante el Instructor cuanto considere conveniente en su defensa.</p>
-</div><div class="articulo" id="art-44-rd-33-1986" tabindex="-1"><h4>Artículo 44 RD 33/1986</h4>
-<p>Oído el inculpado o transcurrido el plazo sin alegación alguna, se remitirá con carácter inmediato el expediente completo al órgano que haya acordado la incoación del procedimiento, el cual lo remitirá al órgano competente para que proceda a dictar la decisión que corresponda o, en su caso, ordenará al Instructor la práctica de las diligencias que considere necesarias.</p>
-</div><div class="articulo" id="art-45-rd-33-1986" tabindex="-1"><h4>Artículo 45 RD 33/1986</h4>
-<ol>
-<li>
-<p>La resolución, que pone fin al procedimiento disciplinario, deberá adoptarse en el plazo de diez días, salvo en caso de separación del servicio, y resolverá todas las cuestiones planteadas en el expediente.</p>
-</li>
-<li>
-<p>La resolución habrá de ser motivada y en ella no se podrán aceptar hechos distintos de los que sirvieron de base al pliego de cargos y a la propuesta de resolución, sin perjuicio de su distinta valoración jurídica.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-46-rd-33-1986" tabindex="-1"><h4>Artículo 46 RD 33/1986</h4>
-<p>El órgano competente para imponer la sanción podrá devolver el expediente al Instructor para la práctica de las diligencias que resulten imprescindibles para la resolución. En tal caso antes de remitir de nuevo el expediente al órgano competente para imponer la sanción, se dará vista de lo actuado al funcionario inculpado, a fin de que el plazo de diez días alegue cuanto estime conveniente.</p>
-</div><div class="articulo" id="art-47-rd-33-1986" tabindex="-1"><h4>Artículo 47 RD 33/1986</h4>
-<p>Serán órganos competentes para la imposición de las sanciones disciplinarias:</p>
-<ol>
-<li>
-<p>El Consejo de Ministros, a propuesta del Ministro de la Presidencia, quien con carácter previo oirá a la Comisión Superior de Personal, para imponer la separación del servicio.</p>
-</li>
-<li>
-<p>Los Ministros y Secretarios de Estado del Departamento en el que esté destinado el funcionario, o los Subsecretarios por delegación de éstos, para imponer las sanciones de los apartados b) y c) del artículo 14.</p>
-</li>
-</ol>
-<p>Si la sanción se impone por la comisión de las faltas en materia de incompatibilidades previstas en el artículo 6, apartado h) y artículo 7, apartado k), en relación con las actividades desarrolladas en diferentes Ministerios la competencia corresponderá al Ministro de la Presidencia.</p>
-<ol start="3">
-<li>El Subsecretario del Departamento, en todo caso, los Directores generales respecto del personal dependiente de su Dirección General y los Delegados del Gobierno y los Gobernadores civiles respecto a los funcionarios destinados en su correspondiente ámbito territorial, para la imposición de las sanciones de los apartados d) y e) del artículo 14.</li>
-</ol>
-</div><div class="articulo" id="art-48-rd-33-1986" tabindex="-1"><h4>Artículo 48 RD 33/1986</h4>
-<ol>
-<li>
-<p>En la resolución que ponga fin al procedimiento disciplinario deberá determinarse con toda precisión la falta que se estime cometida señalando los preceptos en que aparezca recogida la clase de falta, el funcionario responsable y la sanción que se impone, haciendo expresa declaración en orden a las medidas provisionales adoptadas durante la tramitación del procedimiento.</p>
-</li>
-<li>
-<p>Si la resolución estimare la inexistencia de falta disciplinaria o la de responsabilidad para el funcionario inculpado hará las declaraciones pertinentes en orden a las medidas provisionales.</p>
-</li>
-<li>
-<p>La resolución deberá ser notificada al inculpado, con expresión del recurso o recursos que quepan contra la misma, el órgano ante el que han de presentarse y plazos para interponerlos.</p>
-</li>
-</ol>
-<p>Si el procedimiento se inició como consecuencia de denuncia, la resolución deberá ser notificada al firmante de la misma.</p>
-</div><div class="articulo" id="art-49-rd-33-1986" tabindex="-1"><h4>Artículo 49 RD 33/1986</h4>
-<p>Las sanciones disciplinarias se ejecutarán según los términos de la resolución en que se imponga, y en el plazo máximo de un mes, salvo que, cuando por causas justificadas, se establezca otro distinto en dicha resolución.</p>
-</div><div class="articulo" id="art-50-rd-33-1986" tabindex="-1"><h4>Artículo 50 RD 33/1986</h4>
-<p>El Ministro de la Presidencia podrá acordar la inejecución de la sanción, y el órgano competente para resolver podrá acordar su suspensión temporal por tiempo inferior al de su prescripción.</p>
-<p>Si la sanción fuera de separación del servicio, el acuerdo de su inejecución o suspensión corresponderá al Consejo de Ministros.</p>
-<p>Ambos acuerdos deberán adoptarse de oficio, o a instancia del interesado, siempre que mediare causa fundada para ello.</p>
-<blockquote>
-<p>Nota del BOE: Se deroga el párrafo cuarto por la disposición derogatoria.2 del Real Decreto 1085/1990, de 31 de agosto. Ref. BOE-A-1990-22199</p>
-</blockquote>
-</div><div class="articulo" id="art-51-rd-33-1986" tabindex="-1"><h4>Artículo 51 RD 33/1986</h4>
-<p>Las sanciones disciplinarías que se impongan a los funcionarios se anotarán en el Registro Central de Personal, con indicación de las faltas que los motivaron.</p>
-<p>La cancelación de estas anotaciones se producirá de oficio o a instancia del interesado en la forma prevista en el número 2 del artículo 93 de la Ley de Funcionarios, de 7 de febrero de 1964. En ningún caso se computarán a efectos de reincidencia las sanciones canceladas o que hubieran podido serlo.</p>
-</div><h3 class="ley-grupo">RD 33/1986, disposiciones adicionales</h3>
-<div class="articulo" id="disposicion-adicional-primera-rd-33-1986" tabindex="-1"><h4>Disposición adicional primera RD 33/1986</h4>
-<p>Cuando se incoe un expediente disciplinario a un funcionario que ostente la condición de Delegado sindical, Delegado de personal o cargo electivo a nivel provincial, autonómico o estatal en las Organizaciones Sindicales más representativas, deberá notificarse dicha incoación a la correspondiente Sección Sindical, Junta de Personal o Central Sindical, según proceda, a fin de que puedan ser oídos durante la tramitación del procedimiento.</p>
-<p>Dicha notificación deberá, asimismo, realizarse cuando la incoación del expediente se practique dentro del año siguiente al cese del inculpado en alguna de las condiciones enumeradas en el párrafo anterior. También deberá efectuarse si el inculpado es candidato durante el período electoral.</p>
-</div><div class="articulo" id="disposicion-adicional-segunda-rd-33-1986" tabindex="-1"><h4>Disposición adicional segunda RD 33/1986</h4>
-<p>De acuerdo con lo dispuesto en los artículos 44 y 49 de la Ley 11/1984, de 25 de agosto, de Reforma Universitaria, la competencia para la incoación y resolución de expedientes disciplinarios al profesorado y personal de Administración y Servicios de las Universidades corresponderá a los Rectores, con excepción de la separación del servicio, que será acordada por el Consejo de Ministros.</p>
-</div><div class="articulo" id="disposicion-adicional-tercera-rd-33-1986" tabindex="-1"><h4>Disposición adicional tercera RD 33/1986</h4>
-<p>Los funcionarios de las Fuerzas y Cuerpos de la Seguridad del Estado se regirán en materia disciplinaria por lo dispuesto en la Ley orgánica a que se refiere el artículo 104.2 de la Constitución y las normas que se dicten en su desarrollo.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-14/index.html"><small>Tema anterior · 14</small><strong>Régimen de incompatibilidades (Ley 53/1984)</strong></a><a class="siguiente" href="../unidad-16/index.html"><small>Tema siguiente · 16</small><strong>Transparencia y acceso a la información pública (Ley 19/2013)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2561,7 +2599,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2580,7 +2619,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2596,11 +2635,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#base-de-datos-y-gestor-no-son-lo-mismo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Base de datos y gestor: no son lo mismo</span></a></li><li><a href="#por-dentro-de-la-petición-al-disco"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Por dentro: de la petición al disco</span></a></li><li><a href="#los-relacionales-características-y-productos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los relacionales: características y productos</span></a></li><li><a href="#crecer-escalado-réplicas-y-particiones"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Crecer: escalado, réplicas y particiones</span></a></li><li><a href="#orientados-a-objetos-y-objeto-relacionales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Orientados a objetos y objeto-relacionales</span></a></li><li><a href="#objeto-relacional-y-mapeo-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Objeto-relacional y mapeo (ORM)</span></a></li><li><a href="#nosql-qué-es-y-qué-no-es"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NoSQL: qué es y qué no es</span></a></li><li><a href="#el-teorema-cap"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El teorema CAP</span></a></li><li><a href="#las-cuatro-familias-nosql-de-un-vistazo"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las cuatro familias NoSQL de un vistazo</span></a></li><li><a href="#clave-valor-redis-y-dynamodb"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Clave-valor: Redis y DynamoDB</span></a></li><li><a href="#documentales-json-bson-y-mongodb"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Documentales: JSON, BSON y MongoDB</span></a></li><li><a href="#columna-ancha-cassandra"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Columna ancha: Cassandra</span></a></li><li><a href="#grafos-neo4j-y-cypher"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Grafos: Neo4j y Cypher</span></a></li><li><a href="#elegir-con-criterio"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Elegir con criterio</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes"><span>Bloque II</span><span>Tema oficial II.5</span><span>Tema 45</span></p>
 <h1>Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#base-de-datos-y-gestor-no-son-lo-mismo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Base de datos y gestor: no son lo mismo</span></a></li><li><a href="#por-dentro-de-la-petición-al-disco"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Por dentro: de la petición al disco</span></a></li><li><a href="#los-relacionales-características-y-productos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los relacionales: características y productos</span></a></li><li><a href="#crecer-escalado-réplicas-y-particiones"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Crecer: escalado, réplicas y particiones</span></a></li><li><a href="#orientados-a-objetos-y-objeto-relacionales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Orientados a objetos y objeto-relacionales</span></a></li><li><a href="#objeto-relacional-y-mapeo-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Objeto-relacional y mapeo (ORM)</span></a></li><li><a href="#nosql-qué-es-y-qué-no-es"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NoSQL: qué es y qué no es</span></a></li><li><a href="#el-teorema-cap"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El teorema CAP</span></a></li><li><a href="#las-cuatro-familias-nosql-de-un-vistazo"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las cuatro familias NoSQL de un vistazo</span></a></li><li><a href="#clave-valor-redis-y-dynamodb"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Clave-valor: Redis y DynamoDB</span></a></li><li><a href="#documentales-json-bson-y-mongodb"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Documentales: JSON, BSON y MongoDB</span></a></li><li><a href="#columna-ancha-cassandra"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Columna ancha: Cassandra</span></a></li><li><a href="#grafos-neo4j-y-cypher"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Grafos: Neo4j y Cypher</span></a></li><li><a href="#elegir-con-criterio"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Elegir con criterio</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#base-de-datos-y-gestor-no-son-lo-mismo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Base de datos y gestor: no son lo mismo</span></a></li><li><a href="#por-dentro-de-la-petición-al-disco"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Por dentro: de la petición al disco</span></a></li><li><a href="#los-relacionales-características-y-productos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los relacionales: características y productos</span></a></li><li><a href="#crecer-escalado-réplicas-y-particiones"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Crecer: escalado, réplicas y particiones</span></a></li><li><a href="#orientados-a-objetos-y-objeto-relacionales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Orientados a objetos y objeto-relacionales</span></a></li><li><a href="#objeto-relacional-y-mapeo-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Objeto-relacional y mapeo (ORM)</span></a></li><li><a href="#nosql-qué-es-y-qué-no-es"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NoSQL: qué es y qué no es</span></a></li><li><a href="#el-teorema-cap"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El teorema CAP</span></a></li><li><a href="#las-cuatro-familias-nosql-de-un-vistazo"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las cuatro familias NoSQL de un vistazo</span></a></li><li><a href="#clave-valor-redis-y-dynamodb"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Clave-valor: Redis y DynamoDB</span></a></li><li><a href="#documentales-json-bson-y-mongodb"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Documentales: JSON, BSON y MongoDB</span></a></li><li><a href="#columna-ancha-cassandra"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Columna ancha: Cassandra</span></a></li><li><a href="#grafos-neo4j-y-cypher"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Grafos: Neo4j y Cypher</span></a></li><li><a href="#elegir-con-criterio"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Elegir con criterio</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues una base de datos de su gestor, nombras las piezas internas de un SGBD y eliges entre una familia relacional, de objetos o NoSQL (clave-valor, documental, columna ancha, grafos) según el caso, con el teorema CAP y BASE.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué producto es de qué familia: relacional, orientado a objetos, clave-valor, documental, columna ancha o grafos.</li>
 <li>OID, ODMG y OQL frente a clave primaria y ORM.</li>
 <li>Qué dice CAP, qué es BASE y por qué «NoSQL» no significa «sin ACID» ni «sin esquema».</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#base-de-datos-y-gestor-no-son-lo-mismo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Base de datos y gestor: no son lo mismo</span></a></li><li><a href="#por-dentro-de-la-petición-al-disco"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Por dentro: de la petición al disco</span></a></li><li><a href="#los-relacionales-características-y-productos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los relacionales: características y productos</span></a></li><li><a href="#crecer-escalado-réplicas-y-particiones"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Crecer: escalado, réplicas y particiones</span></a></li><li><a href="#orientados-a-objetos-y-objeto-relacionales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Orientados a objetos y objeto-relacionales</span></a></li><li><a href="#objeto-relacional-y-mapeo-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Objeto-relacional y mapeo (ORM)</span></a></li><li><a href="#nosql-qué-es-y-qué-no-es"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NoSQL: qué es y qué no es</span></a></li><li><a href="#el-teorema-cap"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El teorema CAP</span></a></li><li><a href="#las-cuatro-familias-nosql-de-un-vistazo"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las cuatro familias NoSQL de un vistazo</span></a></li><li><a href="#clave-valor-redis-y-dynamodb"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Clave-valor: Redis y DynamoDB</span></a></li><li><a href="#documentales-json-bson-y-mongodb"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Documentales: JSON, BSON y MongoDB</span></a></li><li><a href="#columna-ancha-cassandra"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Columna ancha: Cassandra</span></a></li><li><a href="#grafos-neo4j-y-cypher"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Grafos: Neo4j y Cypher</span></a></li><li><a href="#elegir-con-criterio"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Elegir con criterio</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="base-de-datos-y-gestor-no-son-lo-mismo"><h2 id="base-de-datos-y-gestor-no-son-lo-mismo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Base de datos y gestor: no son lo mismo</h2><p>Piensa en una biblioteca. Los libros son los datos; el sistema de catálogo y préstamo es el gestor.</p>
+<section class="seccion apartado" aria-labelledby="base-de-datos-y-gestor-no-son-lo-mismo"><h3 id="base-de-datos-y-gestor-no-son-lo-mismo" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Base de datos y gestor: no son lo mismo</h3><p>Piensa en una biblioteca. Los libros son los datos; el sistema de catálogo y préstamo es el gestor.</p>
 <p>Una <strong>base de datos</strong> es el conjunto organizado de datos. Un <strong>sistema de gestión de bases de datos (SGBD)</strong> es el programa que permite definirlos, consultarlos, modificarlos, protegerlos y recuperarlos.</p>
 <div class="tabla"><table>
 <thead>
@@ -912,7 +948,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-bd-vs-sgbd.png"><img class="ampliable" width="1500" height="773" src="img/45-bd-vs-sgbd.png" alt="Un servidor con un SGBD que aloja dos bases de datos, los servicios del SGBD, cinco términos que no son sinónimos (base de datos, SGBD, modelo, esquema e instancia) y los cuatro grupos de sentencias SQL: DDL, DML, DCL y TCL."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="por-dentro-de-la-petición-al-disco"><h2 id="por-dentro-de-la-petición-al-disco" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Por dentro: de la petición al disco</h2><p>Una consulta pasa por varias piezas, como un pedido que cruza una fábrica. Mira la cadena y el viaje paso a paso.</p>
+<section class="seccion apartado" aria-labelledby="por-dentro-de-la-petición-al-disco"><h3 id="por-dentro-de-la-petición-al-disco" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Por dentro: de la petición al disco</h3><p>Una consulta pasa por varias piezas, como un pedido que cruza una fábrica. Mira la cadena y el viaje paso a paso.</p>
 <figure class="figura"><a class="ampliar" href="img/45-cadena-sgbd.png"><img loading="lazy" class="ampliable" width="1500" height="569" src="img/45-cadena-sgbd.png" alt="Cadena interna de un SGBD: la aplicación envía una petición, que atraviesa en orden la interfaz con sesiones, el analizador, el optimizador, el ejecutor, el gestor de almacenamiento con búferes y los ficheros en disco; debajo, el gestor de transacciones y el de recuperación acompañan todo el camino, y el catálogo, la seguridad y la monitorización lo cruzan de arriba abajo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El viaje de una consulta
 paso: La aplicación abre una **sesión** (conexión ya autenticada) y envía la petición.
@@ -987,7 +1023,7 @@ paso: Si la consulta modifica datos, el **gestor de transacciones** y el de **re
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="los-relacionales-características-y-productos"><h2 id="los-relacionales-características-y-productos" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los relacionales: características y productos</h2><p>Un SGBD relacional guarda la información en tablas con columnas tipadas, las une mediante claves ajenas y deja que el optimizador decida cómo llegar a los datos. Las restricciones (clave primaria, clave ajena, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code>) las hace cumplir el servidor, no la aplicación. El detalle del modelo relacional está en el tema 44.</p>
+<section class="seccion apartado" aria-labelledby="los-relacionales-características-y-productos"><h3 id="los-relacionales-características-y-productos" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los relacionales: características y productos</h3><p>Un SGBD relacional guarda la información en tablas con columnas tipadas, las une mediante claves ajenas y deja que el optimizador decida cómo llegar a los datos. Las restricciones (clave primaria, clave ajena, <code>UNIQUE</code>, <code>NOT NULL</code>, <code>CHECK</code>) las hace cumplir el servidor, no la aplicación. El detalle del modelo relacional está en el tema 44.</p>
 <p>SQL tiene una norma, ISO/IEC 9075 (edición de referencia de 2023). «Soportar SQL» no significa implementarla entera: cada producto tiene su dialecto en tipos, funciones y procedimientos.</p>
 <p>Una <strong>vista</strong> ordinaria guarda solo una definición (una consulta con nombre), no una copia. Una <strong>vista materializada</strong> conserva el resultado y necesita refrescarse. Las <strong>rutinas almacenadas</strong> acercan la lógica al dato, pero atan al dialecto del producto.</p>
 <div class="tabla"><table>
@@ -1057,7 +1093,7 @@ paso: Si la consulta modifica datos, el **gestor de transacciones** y el de **re
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-relacionales.png"><img loading="lazy" class="ampliable" width="1500" height="1048" src="img/45-relacionales.png" alt="Gestores relacionales agrupados por licencia: comerciales (Oracle Database, SQL Server, Db2), libres (PostgreSQL, MariaDB, SQLite, Apache Derby), código abierto con ediciones comerciales (MySQL) y servicio en la nube (Amazon Aurora), con la diferencia entre vista y vista materializada."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="crecer-escalado-réplicas-y-particiones"><h2 id="crecer-escalado-réplicas-y-particiones" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Crecer: escalado, réplicas y particiones</h2><p>Escalar es poder atender más datos o más usuarios. El <strong>escalado vertical</strong> compra una máquina más potente; el <strong>horizontal</strong> reparte la carga o los datos entre varias.</p>
+<section class="seccion apartado" aria-labelledby="crecer-escalado-réplicas-y-particiones"><h3 id="crecer-escalado-réplicas-y-particiones" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Crecer: escalado, réplicas y particiones</h3><p>Escalar es poder atender más datos o más usuarios. El <strong>escalado vertical</strong> compra una máquina más potente; el <strong>horizontal</strong> reparte la carga o los datos entre varias.</p>
 <p>Dos técnicas distintas: la <strong>replicación</strong> copia los datos en otros nodos; el <strong>particionado</strong> los reparte. Si las partes siguen bajo una sola instancia, se habla de <strong>particionado local</strong>; si el reparto se hace entre nodos, de <em>sharding</em> (fragmentación). Una réplica asíncrona puede descargar lecturas, pero devolver datos atrasados.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> una réplica copia también un borrado accidental o una corrupción lógica. Mejora la continuidad, pero no es una copia de seguridad (eso es del tema 59).</p>
 <p>Cómo se decide dónde va cada fila depende de la clave de partición. Mira el mismo reparto con dos reglas.</p>
@@ -1088,7 +1124,7 @@ paso: Con rango, la consulta «del 10 al 14» visita solo dos fragmentos, pero s
 ~ Asíncrona significa «no a la vez».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="orientados-a-objetos-y-objeto-relacionales"><h2 id="orientados-a-objetos-y-objeto-relacionales" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Orientados a objetos y objeto-relacionales</h2><p>Un SGBD <strong>orientado a objetos (OODBMS)</strong> guarda objetos persistentes con estado, identidad, tipo y relaciones. Evita trocear un objeto complejo en filas y es natural en CAD/CAM, simulación o multimedia. Ejemplos del temario: ObjectDB y GemStone/S. Matisse es otro, y salió en el examen.</p>
+<section class="seccion apartado" aria-labelledby="orientados-a-objetos-y-objeto-relacionales"><h3 id="orientados-a-objetos-y-objeto-relacionales" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Orientados a objetos y objeto-relacionales</h3><p>Un SGBD <strong>orientado a objetos (OODBMS)</strong> guarda objetos persistentes con estado, identidad, tipo y relaciones. Evita trocear un objeto complejo en filas y es natural en CAD/CAM, simulación o multimedia. Ejemplos del temario: ObjectDB y GemStone/S. Matisse es otro, y salió en el examen.</p>
 <figure class="figura"><a class="ampliar" href="img/45-objetos.png"><img loading="lazy" class="ampliable" width="1500" height="642" src="img/45-objetos.png" alt="Tres formas de guardar los objetos de un programa: una aplicación con un mapeador que los convierte en filas de tablas; una base de objetos que guarda cada objeto con su identificador de objeto y referencias directas entre ellos; y una base objeto-relacional que mantiene tablas y SQL pero con tipos definidos por el usuario"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La pieza central es el <strong>OID</strong> (identificador de objeto): lo genera el sistema y es independiente de los valores del objeto. Dos objetos con los mismos valores siguen siendo dos objetos.</p>
 <p>El estándar histórico es <strong>ODMG 3.0</strong> (<em>The Object Data Standard</em>, año 2000): un modelo de objetos, <strong>ODL</strong> para definir esquemas, <strong>OQL</strong> para consultar y enlaces con lenguajes de programación. OQL se parece a SQL, pero devuelve objetos y puede seguir referencias. No es una versión de ISO SQL ni lo implementan todos los productos.</p>
@@ -1120,7 +1156,7 @@ paso: Con rango, la consulta «del 10 al 14» visita solo dos fragmentos, pero s
 <p>En el modelo de objetos hay cuatro tipos de colección: <strong>conjunto</strong> (<em>set</em>, sin repetidos), <strong>bolsa</strong> (<em>bag</em>, con repetidos y sin orden), <strong>lista</strong> (<em>list</em>, con orden) y <strong>matriz</strong> (<em>array</em>).</p>
 <p>La persistencia puede ser <strong>por alcance</strong> (se guarda todo objeto alcanzable desde una raíz) o <strong>explícita</strong> (hay que guardarlo con una operación). La transparencia simplifica el código, pero puede ocultar accesos a disco. Como contrapartida, las OODBMS tienen menos herramientas y especialistas, menos estandarización práctica y consultas ad hoc menos naturales.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="objeto-relacional-y-mapeo-orm"><h2 id="objeto-relacional-y-mapeo-orm" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Objeto-relacional y mapeo (ORM)</h2><p>El <strong>objeto-relacional (ORDBMS)</strong> ocupa un punto intermedio: conserva tablas, SQL y restricciones, pero amplía los tipos (definidos por el usuario, colecciones, herencia de tipos). ISO/IEC 9075 incorpora tipos estructurados.</p>
+<section class="seccion apartado" aria-labelledby="objeto-relacional-y-mapeo-orm"><h3 id="objeto-relacional-y-mapeo-orm" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Objeto-relacional y mapeo (ORM)</h3><p>El <strong>objeto-relacional (ORDBMS)</strong> ocupa un punto intermedio: conserva tablas, SQL y restricciones, pero amplía los tipos (definidos por el usuario, colecciones, herencia de tipos). ISO/IEC 9075 incorpora tipos estructurados.</p>
 <p>Un <strong>mapeador objeto-relacional (ORM)</strong> es otra cosa: una capa de programa que traduce clases a tablas, una referencia a una clave ajena y una colección a una tabla intermedia. En Java lo estandariza Jakarta Persistence. Reduce código, pero no elimina el SQL ni el coste: el <strong>problema N+1</strong> aparece cuando una consulta provoca otra por cada objeto relacionado, y se corrige planificando la carga conjunta.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa del temario:</strong> «relacional accedido desde objetos» no es «objeto-relacional». Lo primero puede ser solo un ORM externo; lo segundo son capacidades nativas del SGBD.</p>
 <div class="tabla"><table>
@@ -1173,7 +1209,7 @@ paso: Con rango, la consulta «del 10 al 14» visita solo dos fragmentos, pero s
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-orm.png"><img loading="lazy" class="ampliable" width="1500" height="764" src="img/45-orm.png" alt="Esquema del ORM como capa de traducción entre clases, referencias y colecciones del programa y tablas, claves ajenas y tablas intermedias de la base relacional; el problema N+1 y su solución con carga conjunta; y la diferencia entre objeto-relacional nativo y relacional con ORM."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="nosql-qué-es-y-qué-no-es"><h2 id="nosql-qué-es-y-qué-no-es" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>NoSQL: qué es y qué no es</h2><p><strong>NoSQL</strong> no tiene una definición única; suele leerse «no solo SQL». Agrupa modelos no relacionales sin fijar lenguaje, validación, transacciones, índices ni consistencia.</p>
+<section class="seccion apartado" aria-labelledby="nosql-qué-es-y-qué-no-es"><h3 id="nosql-qué-es-y-qué-no-es" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>NoSQL: qué es y qué no es</h3><p><strong>NoSQL</strong> no tiene una definición única; suele leerse «no solo SQL». Agrupa modelos no relacionales sin fijar lenguaje, validación, transacciones, índices ni consistencia.</p>
 <p>Sí hay tendencias comunes: se diseña a partir de las consultas previstas, se guardan juntos los datos que se leen juntos, se admite cierta duplicación (desnormalización) para evitar uniones entre nodos y se reparte por clave para escalar horizontalmente. A cambio, la aplicación asume más responsabilidad sobre duplicados, relaciones y conflictos.</p>
 <p><strong>Esquema flexible</strong> significa que registros distintos pueden tener campos distintos. No quita el contrato que esperan las aplicaciones: pasa a vivir en validadores, API o código, y también necesita migraciones.</p>
 <p>Ahora el contraste clásico. <strong>ACID</strong> (atomicidad, consistencia, aislamiento y durabilidad) es la promesa de las transacciones relacionales, que se explica en el tema 44. <strong>BASE</strong> es el lema contrario: <em>Basically Available</em> (básicamente disponible), <em>Soft state</em> (estado blando: el dato puede cambiar mientras las copias convergen) y <em>Eventually consistent</em> (consistencia eventual).</p>
@@ -1220,7 +1256,7 @@ paso: Con rango, la consulta «del 10 al 14» visita solo dos fragmentos, pero s
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-nosql-acid-base.png"><img loading="lazy" class="ampliable" width="1500" height="856" src="img/45-nosql-acid-base.png" alt="Comparación de ACID (transacciones correctas, copias iguales al confirmar) y BASE (servicio siempre respondiendo, estado blando, consistencia eventual) como dos extremos de una escala, con las ideas de qué es NoSQL, sus tendencias y el esquema flexible."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-teorema-cap"><h2 id="el-teorema-cap" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El teorema CAP</h2><p>CAP habla de tres propiedades de un sistema repartido en varios nodos.</p>
+<section class="seccion apartado" aria-labelledby="el-teorema-cap"><h3 id="el-teorema-cap" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El teorema CAP</h3><p>CAP habla de tres propiedades de un sistema repartido en varios nodos.</p>
 <ul>
 <li><strong>C</strong> (consistencia): todas las lecturas ven la última escritura, como si hubiera una sola copia. Es la consistencia <em>linealizable</em>, no la C de ACID.</li>
 <li><strong>A</strong> (disponibilidad): toda petición que llega a un nodo que no ha fallado recibe respuesta.</li>
@@ -1255,7 +1291,7 @@ paso: R + W &gt; N es una intuición, no una prueba: importan también las versi
 ~ ¿Depende de ti que la red falle?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="las-cuatro-familias-nosql-de-un-vistazo"><h2 id="las-cuatro-familias-nosql-de-un-vistazo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Las cuatro familias NoSQL de un vistazo</h2><p>El mismo expediente guardado de cuatro maneras. Fíjate en cuál es la «unidad» de cada familia.</p>
+<section class="seccion apartado" aria-labelledby="las-cuatro-familias-nosql-de-un-vistazo"><h3 id="las-cuatro-familias-nosql-de-un-vistazo" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Las cuatro familias NoSQL de un vistazo</h3><p>El mismo expediente guardado de cuatro maneras. Fíjate en cuál es la «unidad» de cada familia.</p>
 <figure class="figura"><a class="ampliar" href="img/45-cuatro-familias.png"><img loading="lazy" class="ampliable" width="1500" height="598" src="img/45-cuatro-familias.png" alt="El mismo expediente representado en cuatro familias NoSQL: en clave-valor, una clave y un valor; en documental, un documento con campos anidados; en columna ancha, una fila dentro de una partición con familias de columnas; en grafos, nodos de persona y expediente unidos por relaciones con propiedades"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1317,7 +1353,7 @@ paso: R + W &gt; N es una intuición, no una prueba: importan también las versi
 ~ Mira qué productos se citaron en las familias NoSQL.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="clave-valor-redis-y-dynamodb"><h2 id="clave-valor-redis-y-dynamodb" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Clave-valor: Redis y DynamoDB</h2><p>Un almacén clave-valor es como un diccionario o una taquilla con número: das la clave y te devuelven el valor. Es ideal para cachés, sesiones, contadores y colas. No lo es para preguntar por campos que están dentro del valor sin índices específicos.</p>
+<section class="seccion apartado" aria-labelledby="clave-valor-redis-y-dynamodb"><h3 id="clave-valor-redis-y-dynamodb" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Clave-valor: Redis y DynamoDB</h3><p>Un almacén clave-valor es como un diccionario o una taquilla con número: das la clave y te devuelven el valor. Es ideal para cachés, sesiones, contadores y colas. No lo es para preguntar por campos que están dentro del valor sin índices específicos.</p>
 <p><strong>Redis</strong> es un servidor de estructuras de datos: además de texto guarda listas, conjuntos, conjuntos ordenados, <em>hashes</em> y flujos. Puede funcionar como caché sin persistencia o guardar en disco con <strong>RDB</strong> (instantáneas periódicas) y <strong>AOF</strong> (fichero que registra cada escritura). RDB y AOF son formas de persistir, no tipos de réplica.</p>
 <p><strong>DynamoDB</strong>: la <strong>clave de partición</strong> decide dónde se guarda cada elemento y, si la clave primaria es compuesta, la <strong>clave de ordenación</strong> ordena los que comparten partición y permite consultas por rango. Las lecturas son eventualmente consistentes por defecto; hay lecturas fuertemente consistentes opcionales en tablas e índices secundarios locales, y transacciones ACID. Los índices secundarios globales solo admiten lecturas eventualmente consistentes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Redis y DynamoDB
@@ -1339,7 +1375,7 @@ paso: R + W &gt; N es una intuición, no una prueba: importan también las versi
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-clave-valor.png"><img loading="lazy" class="ampliable" width="1500" height="792" src="img/45-clave-valor.png" alt="Clave-valor como una taquilla con número; Redis con sus estructuras y su persistencia RDB y AOF; y DynamoDB con la clave de partición, la clave de ordenación, tipos de lectura y transacciones ACID."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="documentales-json-bson-y-mongodb"><h2 id="documentales-json-bson-y-mongodb" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Documentales: JSON, BSON y MongoDB</h2><p>Una base <strong>documental</strong> guarda documentos autocontenidos con campos, matrices y objetos anidados. <strong>JSON</strong> es un formato de texto para intercambiar datos (RFC 8259); <strong>MongoDB</strong> guarda <strong>BSON</strong>, una representación binaria con más tipos. Documento no significa «fichero JSON guardado tal cual».</p>
+<section class="seccion apartado" aria-labelledby="documentales-json-bson-y-mongodb"><h3 id="documentales-json-bson-y-mongodb" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Documentales: JSON, BSON y MongoDB</h3><p>Una base <strong>documental</strong> guarda documentos autocontenidos con campos, matrices y objetos anidados. <strong>JSON</strong> es un formato de texto para intercambiar datos (RFC 8259); <strong>MongoDB</strong> guarda <strong>BSON</strong>, una representación binaria con más tipos. Documento no significa «fichero JSON guardado tal cual».</p>
 <p>El diseño parte del <strong>agregado</strong>: lo que se lee junto se guarda junto. <em>Embeber</em> da lecturas atómicas y rápidas; <em>referenciar</em> evita duplicar y crecer sin límite cuando la relación es grande o cambia por separado.</p>
 <p>En MongoDB, un conjunto de réplicas tiene un <strong>primario</strong> que recibe las escrituras y <strong>secundarios</strong> que las reproducen. Un clúster fragmentado añade fragmentos, enrutadores <code>mongos</code> y servidores de configuración, y reparte con la <strong>clave de fragmentación</strong>.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: JSON, BSON y agregados
@@ -1361,7 +1397,7 @@ paso: R + W &gt; N es una intuición, no una prueba: importan también las versi
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-documental.png"><img loading="lazy" class="ampliable" width="1500" height="743" src="img/45-documental.png" alt="Modelado documental: embeber frente a referenciar, MongoDB con primario y secundarios en un conjunto de réplicas, clúster fragmentado con mongos, y la diferencia entre JSON (texto) y BSON (binario)."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="columna-ancha-cassandra"><h2 id="columna-ancha-cassandra" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Columna ancha: Cassandra</h2><p>La <strong>columna ancha</strong> organiza los datos por filas o particiones y por familias de columnas, y admite columnas variables. <strong>No es lo mismo</strong> que el almacenamiento columnar de un almacén analítico: comparten la palabra «columna», no el modelo ni la finalidad.</p>
+<section class="seccion apartado" aria-labelledby="columna-ancha-cassandra"><h3 id="columna-ancha-cassandra" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Columna ancha: Cassandra</h3><p>La <strong>columna ancha</strong> organiza los datos por filas o particiones y por familias de columnas, y admite columnas variables. <strong>No es lo mismo</strong> que el almacenamiento columnar de un almacén analítico: comparten la palabra «columna», no el modelo ni la finalidad.</p>
 <p>En <strong>Apache Cassandra</strong> el diseño parte de la consulta. La <strong>clave de partición</strong> decide qué réplicas guardan los datos y las <strong>columnas de agrupación</strong> ordenan las filas dentro de la partición. Cualquier nodo puede coordinar una petición y el protocolo <em>gossip</em> difunde quién está vivo.</p>
 <p>Su lenguaje, <strong>CQL</strong>, parece SQL pero no es relacional: no tiene uniones arbitrarias ni integridad referencial equivalente. Los niveles <code>ONE</code>, <code>QUORUM</code> y <code>ALL</code> dicen cuántas réplicas deben responder.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El camino de una escritura en Cassandra
@@ -1389,7 +1425,7 @@ paso: Si esa marca se retira antes de propagarse a todas las réplicas, el dato 
 ~ Una clave reparte; la otra ordena.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="grafos-neo4j-y-cypher"><h2 id="grafos-neo4j-y-cypher" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Grafos: Neo4j y Cypher</h2><p>Una base de <strong>grafos</strong> guarda <strong>nodos</strong> (cosas) y <strong>relaciones</strong> o aristas (cómo se conectan) como elementos de primer nivel. En un grafo de propiedades, ambos pueden llevar etiquetas y propiedades. Es natural cuando la pregunta esencial recorre caminos: dependencias entre sistemas, redes sociales, fraude, rutas o autorizaciones.</p>
+<section class="seccion apartado" aria-labelledby="grafos-neo4j-y-cypher"><h3 id="grafos-neo4j-y-cypher" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Grafos: Neo4j y Cypher</h3><p>Una base de <strong>grafos</strong> guarda <strong>nodos</strong> (cosas) y <strong>relaciones</strong> o aristas (cómo se conectan) como elementos de primer nivel. En un grafo de propiedades, ambos pueden llevar etiquetas y propiedades. Es natural cuando la pregunta esencial recorre caminos: dependencias entre sistemas, redes sociales, fraude, rutas o autorizaciones.</p>
 <p><strong>Neo4j</strong> implementa grafos de propiedades: cada relación tiene dirección y exactamente un tipo. Su lenguaje es <strong>Cypher</strong>:</p>
 <figure class="esquema"><figcaption>Esquema</figcaption><pre><code class="language-text">MATCH (a:Persona)-[:AMIGO_DE]-&gt;(b:Persona)
 WHERE a.nombre = 'Ana'
@@ -1415,7 +1451,7 @@ RETURN b.nombre
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-grafos.png"><img loading="lazy" class="ampliable" width="1500" height="831" src="img/45-grafos.png" alt="Ejemplo de grafo de propiedades con nodos Persona y Empresa unidos por relaciones con dirección y tipo, junto a las ideas de nodos, relaciones, Neo4j y Cypher, cuándo encajan los grafos, cómo recorren y las normas GQL y SQL/PGQ."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="elegir-con-criterio"><h2 id="elegir-con-criterio" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Elegir con criterio</h2><p>La elección empieza por <strong>invariantes y consultas</strong>, no por una etiqueta. Si varias entidades deben actualizarse juntas y las consultas cambian, un relacional es una base sólida. La clave-valor simplifica el acceso por clave a gran escala; la documental encaja un agregado autocontenido; la columna ancha, consultas conocidas repartidas por una clave; y el grafo, los caminos.</p>
+<section class="seccion apartado" aria-labelledby="elegir-con-criterio"><h3 id="elegir-con-criterio" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Elegir con criterio</h3><p>La elección empieza por <strong>invariantes y consultas</strong>, no por una etiqueta. Si varias entidades deben actualizarse juntas y las consultas cambian, un relacional es una base sólida. La clave-valor simplifica el acceso por clave a gran escala; la documental encaja un agregado autocontenido; la columna ancha, consultas conocidas repartidas por una clave; y el grafo, los caminos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1479,8 +1515,36 @@ RETURN b.nombre
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/45-elegir.png"><img loading="lazy" class="ampliable" width="1500" height="878" src="img/45-elegir.png" alt="Guía para elegir motor: cuándo encaja cada familia (relacional, clave-valor, documental, columna ancha y grafo), tabla de seis criterios que favorecen al relacional o a un NoSQL, y las ideas de desnormalizar y persistencia políglota."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-gestor-y-componentes">1. Gestor y componentes</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes base de datos y SGBD</th>
+<td>Piensa en la biblioteca: los libros son la base y el sistema de catálogo y préstamo es el gestor</td>
+</tr>
+<tr><th scope="row">Mezclas ORM, ORDBMS y OODBMS</th>
+<td>El ORM es una capa de programa; el ORDBMS es un gestor con tablas ampliadas; la OODBMS guarda objetos con OID</td>
+</tr>
+<tr><th scope="row">No sabes asignar un producto a su familia</th>
+<td>Repite la tabla: relacional, objetos, clave-valor, documental, columna ancha y grafo, con dos productos de cada una</td>
+</tr>
+<tr><th scope="row">Te lías con CAP</th>
+<td>Recuerda «si la red se Parte, o Coherente o Atendiendo»: la P no se elige, es el fallo</td>
+</tr>
+<tr><th scope="row">Dudas si NoSQL significa «sin ACID»</th>
+<td>No: se lee «no solo SQL» y algunos productos ofrecen transacciones ACID</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-gestor-y-componentes">1. Gestor y componentes</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: gestor y componentes
 ? Un administrador concede a un rol el permiso de lectura sobre una tabla. ¿A qué grupo de sentencias SQL corresponde?
 + DCL
@@ -1530,7 +1594,7 @@ RETURN b.nombre
 &gt; Mantiene conexiones abiertas para reutilizarlas y limitar la concurrencia hacia el servidor; se coloca fuera del SGBD y no sustituye a una transacción. No es una pieza del optimizador, del catálogo ni de la recuperación.
 ~ Es una pieza del lado de la aplicación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-relacionales-escalado-y-réplicas">2. Relacionales, escalado y réplicas</h3>
+<h4 class="n3" id="2-relacionales-escalado-y-réplicas">2. Relacionales, escalado y réplicas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: relacionales y escalado
 ? Un proyecto dice que migrar de Oracle Database a PostgreSQL será trivial porque ambos «soportan SQL». ¿Qué advertencia es correcta?
 + Soportar SQL no es implementar toda la norma: cada dialecto difiere
@@ -1572,7 +1636,7 @@ RETURN b.nombre
 &gt; El protocolo asegura la atomicidad entre recursos a costa de mensajes, bloqueos y gestión de fallos; por eso se procura mantener las operaciones frecuentes dentro de una partición. NewSQL, por ejemplo, conserva SQL con transacciones fuertes.
 ~ Coordinar participantes tiene un coste.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-objetos-objeto-relacional-y-orm">3. Objetos, objeto-relacional y ORM</h3>
+<h4 class="n3" id="3-objetos-objeto-relacional-y-orm">3. Objetos, objeto-relacional y ORM</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: objetos y objeto-relacional
 ? ¿Qué diferencia hay entre un OID y una clave primaria?
 + El OID es independiente de los valores y la clave primaria es del esquema
@@ -1614,7 +1678,7 @@ RETURN b.nombre
 &gt; El ORM traduce entidades a tablas, identidad a clave, referencia a clave ajena y colección a una relación o tabla intermedia. El OID, BSON y las vistas materializadas pertenecen a otros mundos.
 ~ El ORM habla el idioma de las tablas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-nosql-base-y-cap">4. NoSQL, BASE y CAP</h3>
+<h4 class="n3" id="4-nosql-base-y-cap">4. NoSQL, BASE y CAP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: NoSQL, BASE y CAP
 ? ¿Qué promete la consistencia eventual?
 + Que las copias convergen al cesar las escrituras, sin plazo fijo
@@ -1664,7 +1728,7 @@ RETURN b.nombre
 &gt; Debe ser estrictamente mayor. Con 3 + 2 = 5 una lectura podría consultar justo las réplicas que no recibieron la escritura. Y es solo una intuición de cuórum.
 ~ Estrictamente mayor.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-familias-y-productos">5. Familias y productos</h3>
+<h4 class="n3" id="5-familias-y-productos">5. Familias y productos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: familias y productos
 ? ¿Qué pareja producto-familia es correcta?
 + Cassandra, columna ancha
@@ -1714,7 +1778,7 @@ RETURN b.nombre
 &gt; Los `mongos` enrutan a los fragmentos según la clave de fragmentación. Los datos están en los fragmentos, el oplog lo reproducen los secundarios y el clúster añade además servidores de configuración.
 ~ Piensa en tráfico de peticiones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-elegir-y-migrar">6. Elegir y migrar</h3>
+<h4 class="n3" id="6-elegir-y-migrar">6. Elegir y migrar</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: elegir con criterio
 ? Un equipo elige una base muy especializada y descubre que nadie sabe restaurarla. ¿Qué criterio de elección olvidó?
 + La operación: quién lo restaurará y con qué destrezas
@@ -1741,7 +1805,7 @@ RETURN b.nombre
 ~ No hay que cambiar todo por una parte.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿En qué se diferencian una base de datos y un SGBD? Di la cadena de piezas por la que pasa una consulta.</li>
@@ -1766,7 +1830,7 @@ RETURN b.nombre
 <li>Estructura, consultas, integridad, escala, consistencia y operación, y se valida con carga real. Es usar dos motores a la vez, y obliga a decidir cuál es la fuente de verdad.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o el nombre que falta.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿En qué año se publicó ODMG 3.0, *The Object Data Standard*?
@@ -1835,7 +1899,7 @@ RETURN b.nombre
 &gt; MongoDB almacena BSON, una representación binaria con tipos adicionales.
 ~ No es el formato de texto de intercambio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Cuál de los siguientes sistemas de bases de datos es orientado a objetos? (TAI 2015, libre)
@@ -1943,33 +2007,7 @@ RETURN b.nombre
 ~ Repasa los productos de cada familia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes base de datos y SGBD</th>
-<td>Piensa en la biblioteca: los libros son la base y el sistema de catálogo y préstamo es el gestor</td>
-</tr>
-<tr><th scope="row">Mezclas ORM, ORDBMS y OODBMS</th>
-<td>El ORM es una capa de programa; el ORDBMS es un gestor con tablas ampliadas; la OODBMS guarda objetos con OID</td>
-</tr>
-<tr><th scope="row">No sabes asignar un producto a su familia</th>
-<td>Repite la tabla: relacional, objetos, clave-valor, documental, columna ancha y grafo, con dos productos de cada una</td>
-</tr>
-<tr><th scope="row">Te lías con CAP</th>
-<td>Recuerda «si la red se Parte, o Coherente o Atendiendo»: la P no se elige, es el fallo</td>
-</tr>
-<tr><th scope="row">Dudas si NoSQL significa «sin ACID»</th>
-<td>No: se lee «no solo SQL» y algunos productos ofrecen transacciones ACID</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 45
 examen: si
@@ -2133,7 +2171,7 @@ examen: si
 &gt; El clave-valor da acceso predecible por clave, pero no consultas arbitrarias sobre los campos internos. Las otras opciones atribuyen limitaciones inexistentes.
 ~ La clave no es el nombre del interesado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2141,7 +2179,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-44/index.html"><small>Tema anterior · 44</small><strong>Bases de datos relacionales</strong></a><a class="siguiente" href="../unidad-46/index.html"><small>Tema siguiente · 46</small><strong>Fundamentos de IA, inteligencia de negocio y cuadros de mando, OLTP y OLAP</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2522,7 +2560,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2541,7 +2580,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2557,11 +2596,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

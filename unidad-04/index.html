@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-rey-en-una-monarquía-parlamentaria-art-56"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El Rey en una monarquía parlamentaria (art. 56)</span></a></li><li><a href="#la-sucesión-art-57"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La sucesión (art. 57)</span></a></li><li><a href="#consorte-regencia-y-tutela-arts-5861"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Consorte, Regencia y Tutela (arts. 58–61)</span></a></li><li><a href="#lo-que-hace-el-rey-art-62-frente-a-art-63"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Lo que hace el Rey: art. 62 frente a art. 63</span></a></li><li><a href="#el-refrendo-y-la-casa-del-rey-arts-64-y-65"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El refrendo y la Casa del Rey (arts. 64 y 65)</span></a></li><li><a href="#reformar-el-título-ii-art-168"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reformar el Título II: art. 168</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La Constitución Española de 1978"><span>Bloque I</span><span>Tema oficial I.1</span><span>Tema 4</span></p>
 <h1>La Corona (arts. 56–65)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-rey-en-una-monarquía-parlamentaria-art-56"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El Rey en una monarquía parlamentaria (art. 56)</span></a></li><li><a href="#la-sucesión-art-57"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La sucesión (art. 57)</span></a></li><li><a href="#consorte-regencia-y-tutela-arts-5861"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Consorte, Regencia y Tutela (arts. 58–61)</span></a></li><li><a href="#lo-que-hace-el-rey-art-62-frente-a-art-63"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Lo que hace el Rey: art. 62 frente a art. 63</span></a></li><li><a href="#el-refrendo-y-la-casa-del-rey-arts-64-y-65"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El refrendo y la Casa del Rey (arts. 64 y 65)</span></a></li><li><a href="#reformar-el-título-ii-art-168"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reformar el Título II: art. 168</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-rey-en-una-monarquía-parlamentaria-art-56"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El Rey en una monarquía parlamentaria (art. 56)</span></a></li><li><a href="#la-sucesión-art-57"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La sucesión (art. 57)</span></a></li><li><a href="#consorte-regencia-y-tutela-arts-5861"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Consorte, Regencia y Tutela (arts. 58–61)</span></a></li><li><a href="#lo-que-hace-el-rey-art-62-frente-a-art-63"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Lo que hace el Rey: art. 62 frente a art. 63</span></a></li><li><a href="#el-refrendo-y-la-casa-del-rey-arts-64-y-65"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El refrendo y la Casa del Rey (arts. 64 y 65)</span></a></li><li><a href="#reformar-el-título-ii-art-168"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reformar el Título II: art. 168</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> aplicas el orden de sucesión a un caso y sabes quién refrenda cada acto del Rey.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las funciones del Rey del art. 62, con su letra pequeña, y cuáles son del art. 63.</li>
 <li>El orden de sucesión aplicado a una familia, y la Regencia frente a la Tutela.</li>
 <li>Quién refrenda cada acto y la única excepción expresa, la del art. 65.2.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-rey-en-una-monarquía-parlamentaria-art-56"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El Rey en una monarquía parlamentaria (art. 56)</span></a></li><li><a href="#la-sucesión-art-57"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La sucesión (art. 57)</span></a></li><li><a href="#consorte-regencia-y-tutela-arts-5861"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Consorte, Regencia y Tutela (arts. 58–61)</span></a></li><li><a href="#lo-que-hace-el-rey-art-62-frente-a-art-63"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Lo que hace el Rey: art. 62 frente a art. 63</span></a></li><li><a href="#el-refrendo-y-la-casa-del-rey-arts-64-y-65"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El refrendo y la Casa del Rey (arts. 64 y 65)</span></a></li><li><a href="#reformar-el-título-ii-art-168"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reformar el Título II: art. 168</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-rey-en-una-monarquía-parlamentaria-art-56"><h2 id="el-rey-en-una-monarquía-parlamentaria-art-56" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El Rey en una monarquía parlamentaria (art. 56)</h2><p>El art. 56 dice qué es el Rey y qué límites tiene. Contesta antes de leer la explicación.</p>
+<section class="seccion apartado" aria-labelledby="el-rey-en-una-monarquía-parlamentaria-art-56"><h3 id="el-rey-en-una-monarquía-parlamentaria-art-56" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El Rey en una monarquía parlamentaria (art. 56)</h3><p>El art. 56 dice qué es el Rey y qué límites tiene. Contesta antes de leer la explicación.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el art. 56
 ? El art. 56.1 dice que el Rey «arbitra y modera el funcionamiento regular de las instituciones». ¿Qué puede hacer con eso?
 + Solo lo que le atribuyen la CE y las leyes
@@ -885,7 +921,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-sucesión-art-57"><h2 id="la-sucesión-art-57" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>La sucesión (art. 57)</h2><p>Mira el árbol y las cinco reglas. Para recordar el orden: <strong>LIGRASE</strong> (LÍnea, GRAdo, Sexo, Edad), siempre después de la representación.</p>
+<section class="seccion apartado" aria-labelledby="la-sucesión-art-57"><h3 id="la-sucesión-art-57" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>La sucesión (art. 57)</h3><p>Mira el árbol y las cinco reglas. Para recordar el orden: <strong>LIGRASE</strong> (LÍnea, GRAdo, Sexo, Edad), siempre después de la representación.</p>
 <figure class="figura"><a class="ampliar" href="img/04-sucesion.png"><img loading="lazy" class="ampliable" width="1500" height="917" src="img/04-sucesion.png" alt="Árbol de una familia real con el Rey arriba, tres hijos A, B y C en el grado 1 y sus nietos A1, A2, B1 y C1 en el grado 2; cada hijo abre una línea con sus descendientes, el orden entre A, B y C lo deciden el sexo y la edad, y los hermanos del Rey van detrás. A la derecha, las cinco reglas del art. 57.1 en orden: primogenitura y representación, línea, grado, sexo y edad. Abajo, un aviso: la preferencia del varón solo decide en el mismo grado y después de mirar la línea"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Ahora aplícalas a una familia inventada. Muere el Rey. Tuvo tres hijos: Ana, que murió antes que él y dejó un hijo, Luis; Bruno, que tiene una hija, Elena; y Carla.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Aplica el orden de sucesión a un caso
@@ -960,7 +996,7 @@ marcar: A3
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="consorte-regencia-y-tutela-arts-5861"><h2 id="consorte-regencia-y-tutela-arts-5861" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Consorte, Regencia y Tutela (arts. 58–61)</h2><p>Si el Rey es menor de edad o no puede reinar, entran en juego dos figuras distintas. Mira qué hace cada una.</p>
+<section class="seccion apartado" aria-labelledby="consorte-regencia-y-tutela-arts-5861"><h3 id="consorte-regencia-y-tutela-arts-5861" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Consorte, Regencia y Tutela (arts. 58–61)</h3><p>Si el Rey es menor de edad o no puede reinar, entran en juego dos figuras distintas. Mira qué hace cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/04-regencia-tutela.png"><img loading="lazy" class="ampliable" width="1500" height="983" src="img/04-regencia-tutela.png" alt="Tabla de dos columnas: la Regencia, del art. 59, ejerce las funciones constitucionales del Rey siempre en su nombre, con un Rey menor de edad o inhabilitado si lo reconocen las Cortes, y la ejercen por orden el padre o la madre, el pariente mayor de edad más próximo a suceder y, si no hay nadie, quien nombren las Cortes; con el Rey inhabilitado, el Príncipe heredero si es mayor de edad. La Tutela, del art. 60, protege a la persona del Rey menor, solo con un Rey menor de edad, y la ejercen por orden quien nombró el Rey difunto en su testamento, el padre o la madre mientras sigan viudos y, si no, quien nombren las Cortes. Abajo: con un Rey menor, los dos cargos coinciden en el tiempo y el Rey sigue siendo Rey"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Lo que la tabla no dice
 ? ¿Qué requisitos pone la Constitución para ejercer la Regencia?
@@ -1033,7 +1069,7 @@ marcar: A3
 <p>La Tutela solo existe con un Rey menor. Con un Rey inhabilitado hay Regencia, pero no tutela.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="lo-que-hace-el-rey-art-62-frente-a-art-63"><h2 id="lo-que-hace-el-rey-art-62-frente-a-art-63" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Lo que hace el Rey: art. 62 frente a art. 63</h2><p>Es el punto que cita el temario oficial: «La Corona: funciones constitucionales del Rey». Primero, los dos cajones.</p>
+<section class="seccion apartado" aria-labelledby="lo-que-hace-el-rey-art-62-frente-a-art-63"><h3 id="lo-que-hace-el-rey-art-62-frente-a-art-63" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Lo que hace el Rey: art. 62 frente a art. 63</h3><p>Es el punto que cita el temario oficial: «La Corona: funciones constitucionales del Rey». Primero, los dos cajones.</p>
 <figure class="figura"><a class="ampliar" href="img/04-funciones-62-63.png"><img loading="lazy" class="ampliable" width="1500" height="896" src="img/04-funciones-62-63.png" alt="Dos cajones con las funciones del Rey. El del art. 62, dentro de España, con diez letras: a, sancionar y promulgar las leyes; b, convocar y disolver las Cortes y convocar elecciones; c, convocar referéndum; d, Presidente del Gobierno; e, Ministros; f, decretos, empleos y honores; g, Consejo de Ministros; h, Fuerzas Armadas; i, derecho de gracia; j, Reales Academias. El del art. 63, hacia fuera, con tres apartados: embajadores, tratados y guerra y paz. Abajo, un aviso: casi todas llevan una condición en la letra pequeña"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: La letra pequeña de cada función
 ? Las Cortes aprueban una ley que al Rey no le gusta. ¿Qué puede hacer?
@@ -1091,7 +1127,7 @@ marcar: A3
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-refrendo-y-la-casa-del-rey-arts-64-y-65"><h2 id="el-refrendo-y-la-casa-del-rey-arts-64-y-65" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El refrendo y la Casa del Rey (arts. 64 y 65)</h2><p>Mira quién firma con el Rey en cada caso.</p>
+<section class="seccion apartado" aria-labelledby="el-refrendo-y-la-casa-del-rey-arts-64-y-65"><h3 id="el-refrendo-y-la-casa-del-rey-arts-64-y-65" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El refrendo y la Casa del Rey (arts. 64 y 65)</h3><p>Mira quién firma con el Rey en cada caso.</p>
 <figure class="figura"><a class="ampliar" href="img/04-refrendo.png"><img loading="lazy" class="ampliable" width="1500" height="722" src="img/04-refrendo.png" alt="Esquema de un acto del Rey con tres ramas. Regla general: casi todos los actos, como leyes, decretos, Ministros, embajadores o tratados, los refrenda el Presidente del Gobierno o el Ministro competente, según la primera frase del art. 64.1. Dos excepciones: proponer y nombrar al Presidente del Gobierno y la disolución prevista en el art. 99 los refrenda el Presidente del Congreso, según la segunda frase del art. 64.1. En naranja, sin refrendo: nombrar y relevar a los miembros civiles y militares de su Casa, que el Rey hace libremente, por el art. 65.2 citado en el 56.3"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿Quién firma con el Rey?
 ? El Presidente del Gobierno decide disolver las Cortes antes de tiempo (art. 115). ¿Quién refrenda el decreto de disolución?
@@ -1130,7 +1166,7 @@ marcar: A3
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el art. 56.3 solo exceptúa del refrendo el <strong>65.2</strong> (nombrar y relevar a los miembros civiles y militares de su Casa). El 65.1 también dice «libremente», pero el 56.3 no lo cita: la excepción expresa es una sola.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el Rey no tiene «muchos actos libres». Su libertad se queda dentro de su Casa.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="reformar-el-título-ii-art-168"><h2 id="reformar-el-título-ii-art-168" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Reformar el Título II: art. 168</h2><p>Cambiar cualquier artículo de la Corona, por ejemplo para quitar la preferencia del varón, exige el procedimiento agravado. Sigue sus fases.</p>
+<section class="seccion apartado" aria-labelledby="reformar-el-título-ii-art-168"><h3 id="reformar-el-título-ii-art-168" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Reformar el Título II: art. 168</h3><p>Cambiar cualquier artículo de la Corona, por ejemplo para quitar la preferencia del varón, exige el procedimiento agravado. Sigue sus fases.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo se reforma el Título II
 tabla reforma:
 Fase;Qué pasa;Qué hace falta
@@ -1179,8 +1215,447 @@ marcar: C6
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el 168 se aplica por la <strong>materia</strong>, no por la importancia política. Una reforma muy relevante del Título VIII va por el 167; un cambio pequeño en el Título II, por el 168.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> en el 168 no hay plan B. Si una Cámara no llega a los 2/3, la reforma se para; y no se puede <strong>iniciar</strong> en guerra ni durante los estados de alarma, excepción o sitio (art. 169).</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-el-rey-y-la-sucesión-arts-56-y-57">1. El Rey y la sucesión (arts. 56 y 57)</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Te lías con el orden de sucesión</th>
+<td>Dibuja el árbol y aplica LIGRASE: primero la representación, luego línea, grado, sexo y edad, sin saltarte ninguna</td>
+</tr>
+<tr><th scope="row">Mezclas Regencia y Tutela</th>
+<td>Pregúntate si se trata de las funciones del Rey (Regencia, art. 59) o de su persona (Tutela, art. 60)</td>
+</tr>
+<tr><th scope="row">No sabes si una función es del 62 o del 63</th>
+<td>Si cruza la frontera (embajadores, tratados, guerra y paz), es el 63</td>
+</tr>
+<tr><th scope="row">Dudas sobre quién refrenda</th>
+<td>Si es la propuesta o el nombramiento del Presidente del Gobierno, o la disolución del art. 99, el Presidente del Congreso; si es nombrar o relevar a los miembros de su Casa (art. 65.2), nadie; todo lo demás, el Presidente del Gobierno o un Ministro</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de los artículos de la Constitución que salen en este tema, copiado literal del texto consolidado del BOE (con la reforma de 2026 incorporada). Primero el Título II entero; después, los demás artículos que el tema cita. Si dudas de un artículo, búscalo aquí con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la LOPJ (art. 55 bis) y la Ley Orgánica 3/2014, de abdicación, entera.</p>
+<details class="ley-todo"><summary>Ver los 37 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Título II. De la Corona (arts. 56 a 65)</h4>
+<div class="articulo" id="art-56" tabindex="-1"><h5 class="art-titulo">Artículo 56</h5>
+<ol>
+<li>
+<p>El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes.</p>
+</li>
+<li>
+<p>Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.</p>
+</li>
+<li>
+<p>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-57" tabindex="-1"><h5 class="art-titulo">Artículo 57</h5>
+<ol>
+<li>
+<p>La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.</p>
+</li>
+<li>
+<p>El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España.</p>
+</li>
+<li>
+<p>Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.</p>
+</li>
+<li>
+<p>Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.</p>
+</li>
+<li>
+<p>Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-58" tabindex="-1"><h5 class="art-titulo">Artículo 58</h5>
+<p>La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.</p>
+</div><div class="articulo" id="art-59" tabindex="-1"><h5 class="art-titulo">Artículo 59</h5>
+<ol>
+<li>
+<p>Cuando el Rey fuere menor de edad, el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona, según el orden establecido en la Constitución, entrará a ejercer inmediatamente la Regencia y la ejercerá durante el tiempo de la minoría de edad del Rey.</p>
+</li>
+<li>
+<p>Si el Rey se inhabilitare para el ejercicio de su autoridad y la imposibilidad fuere reconocida por las Cortes Generales, entrará a ejercer inmediatamente la Regencia el Príncipe heredero de la Corona, si fuere mayor de edad. Si no lo fuere, se procederá de la manera prevista en el apartado anterior, hasta que el Príncipe heredero alcance la mayoría de edad.</p>
+</li>
+<li>
+<p>Si no hubiere ninguna persona a quien corresponda la Regencia, ésta será nombrada por las Cortes Generales, y se compondrá de una, tres o cinco personas.</p>
+</li>
+<li>
+<p>Para ejercer la Regencia es preciso ser español y mayor de edad.</p>
+</li>
+<li>
+<p>La Regencia se ejercerá por mandato constitucional y siempre en nombre del Rey.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-60" tabindex="-1"><h5 class="art-titulo">Artículo 60</h5>
+<ol>
+<li>
+<p>Será tutor del Rey menor la persona que en su testamento hubiese nombrado el Rey difunto, siempre que sea mayor de edad y español de nacimiento; si no lo hubiese nombrado, será tutor el padre o la madre mientras permanezcan viudos. En su defecto, lo nombrarán las Cortes Generales, pero no podrán acumularse los cargos de Regente y de tutor sino en el padre, madre o ascendientes directos del Rey.</p>
+</li>
+<li>
+<p>El ejercicio de la tutela es también incompatible con el de todo cargo o representación política.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-61" tabindex="-1"><h5 class="art-titulo">Artículo 61</h5>
+<ol>
+<li>
+<p>El Rey, al ser proclamado ante las Cortes Generales, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las Comunidades Autónomas.</p>
+</li>
+<li>
+<p>El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o Regentes al hacerse cargo de sus funciones, prestarán el mismo juramento, así como el de fidelidad al Rey.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-62" tabindex="-1"><h5 class="art-titulo">Artículo 62</h5>
+<p>Corresponde al Rey:</p>
+<p>a) Sancionar y promulgar las leyes.</p>
+<p>b) Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.</p>
+<p>c) Convocar a referéndum en los casos previstos en la Constitución.</p>
+<p>d) Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.</p>
+<p>e) Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente.</p>
+<p>f) Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes.</p>
+<p>g) Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.</p>
+<p>h) El mando supremo de las Fuerzas Armadas.</p>
+<p>i) Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.</p>
+<p>j) El Alto Patronazgo de las Reales Academias.</p>
+</div><div class="articulo" id="art-63" tabindex="-1"><h5 class="art-titulo">Artículo 63</h5>
+<ol>
+<li>
+<p>El Rey acredita a los embajadores y otros representantes diplomáticos. Los representantes extranjeros en España están acreditados ante él.</p>
+</li>
+<li>
+<p>Al Rey corresponde manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes.</p>
+</li>
+<li>
+<p>Al Rey corresponde, previa autorización de las Cortes Generales, declarar la guerra y hacer la paz.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-64" tabindex="-1"><h5 class="art-titulo">Artículo 64</h5>
+<ol>
+<li>
+<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
+</li>
+<li>
+<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-65" tabindex="-1"><h5 class="art-titulo">Artículo 65</h5>
+<ol>
+<li>
+<p>El Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa, y distribuye libremente la misma.</p>
+</li>
+<li>
+<p>El Rey nombra y releva libremente a los miembros civiles y militares de su Casa.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título Preliminar (arts. 1, 2 y 8)</h4>
+<div class="articulo" id="art-1" tabindex="-1"><h5 class="art-titulo">Artículo 1</h5>
+<ol>
+<li>
+<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
+</li>
+<li>
+<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
+</li>
+<li>
+<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2" tabindex="-1"><h5 class="art-titulo">Artículo 2</h5>
+<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
+</div><div class="articulo" id="art-8" tabindex="-1"><h5 class="art-titulo">Artículo 8</h5>
+<ol>
+<li>
+<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título I, Capítulo I. De los españoles y los extranjeros (art. 12)</h4>
+<div class="articulo" id="art-12" tabindex="-1"><h5 class="art-titulo">Artículo 12</h5>
+<p>Los españoles son mayores de edad a los dieciocho años.</p>
+</div><h4 class="ley-grupo">Título III. De las Cortes Generales (arts. 66, 71, 74, 86, 87, 91, 92 y 94)</h4>
+<div class="articulo" id="art-66" tabindex="-1"><h5 class="art-titulo">Artículo 66</h5>
+<ol>
+<li>
+<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
+</li>
+<li>
+<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
+</li>
+<li>
+<p>Las Cortes Generales son inviolables.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-71" tabindex="-1"><h5 class="art-titulo">Artículo 71</h5>
+<ol>
+<li>
+<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
+</li>
+<li>
+<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
+</li>
+<li>
+<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
+</li>
+<li>
+<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-74" tabindex="-1"><h5 class="art-titulo">Artículo 74</h5>
+<ol>
+<li>
+<p>Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales.</p>
+</li>
+<li>
+<p>Las decisiones de las Cortes Generales previstas en los artículos 94, 1, 145, 2 y 158, 2, se adoptarán por mayoría de cada una de las Cámaras. En el primer caso, el procedimiento se iniciará por el Congreso, y en los otros dos, por el Senado. En ambos casos, si no hubiera acuerdo entre Senado y Congreso, se intentará obtener por una Comisión Mixta compuesta de igual número de Diputados y Senadores. La Comisión presentará un texto que será votado por ambas Cámaras. Si no se aprueba en la forma establecida, decidirá el Congreso por mayoría absoluta.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-86" tabindex="-1"><h5 class="art-titulo">Artículo 86</h5>
+<ol>
+<li>
+<p>En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades de los ciudadanos regulados en el Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general.</p>
+</li>
+<li>
+<p>Los Decretos-leyes deberán ser inmediatamente sometidos a debate y votación de totalidad al Congreso de los Diputados, convocado al efecto si no estuviere reunido, en el plazo de los treinta días siguientes a su promulgación. El Congreso habrá de pronunciarse expresamente dentro de dicho plazo sobre su convalidación o derogación, para lo cual el Reglamento establecerá un procedimiento especial y sumario.</p>
+</li>
+<li>
+<p>Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-87" tabindex="-1"><h5 class="art-titulo">Artículo 87</h5>
+<ol>
+<li>
+<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
+</li>
+<li>
+<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-91" tabindex="-1"><h5 class="art-titulo">Artículo 91</h5>
+<p>El Rey sancionará en el plazo de quince días las leyes aprobadas por las Cortes Generales, y las promulgará y ordenará su inmediata publicación.</p>
+</div><div class="articulo" id="art-92" tabindex="-1"><h5 class="art-titulo">Artículo 92</h5>
+<ol>
+<li>
+<p>Las decisiones políticas de especial trascendencia podrán ser sometidas a referéndum consultivo de todos los ciudadanos.</p>
+</li>
+<li>
+<p>El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-94" tabindex="-1"><h5 class="art-titulo">Artículo 94</h5>
+<ol>
+<li>La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:</li>
+</ol>
+<p>a) Tratados de carácter político.</p>
+<p>b) Tratados o convenios de carácter militar.</p>
+<p>c) Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I.</p>
+<p>d) Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública.</p>
+<p>e) Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución.</p>
+<ol start="2">
+<li>El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios.</li>
+</ol>
+</div><h4 class="ley-grupo">Título IV. Del Gobierno y de la Administración (arts. 97, 98, 99 y 101)</h4>
+<div class="articulo" id="art-97" tabindex="-1"><h5 class="art-titulo">Artículo 97</h5>
+<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+</div><div class="articulo" id="art-98" tabindex="-1"><h5 class="art-titulo">Artículo 98</h5>
+<ol>
+<li>
+<p>El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.</p>
+</li>
+<li>
+<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión.</p>
+</li>
+<li>
+<p>Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-99" tabindex="-1"><h5 class="art-titulo">Artículo 99</h5>
+<ol>
+<li>
+<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
+</li>
+<li>
+<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
+</li>
+<li>
+<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
+</li>
+<li>
+<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-101" tabindex="-1"><h5 class="art-titulo">Artículo 101</h5>
+<ol>
+<li>
+<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
+</li>
+<li>
+<p>El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título V. De las relaciones entre el Gobierno y las Cortes Generales (arts. 112, 115 y 116)</h4>
+<div class="articulo" id="art-112" tabindex="-1"><h5 class="art-titulo">Artículo 112</h5>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
+</div><div class="articulo" id="art-115" tabindex="-1"><h5 class="art-titulo">Artículo 115</h5>
+<ol>
+<li>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
+</li>
+<li>
+<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
+</li>
+<li>
+<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-116" tabindex="-1"><h5 class="art-titulo">Artículo 116</h5>
+<ol>
+<li>
+<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
+</li>
+<li>
+<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
+</li>
+<li>
+<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
+</li>
+<li>
+<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
+</li>
+<li>
+<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
+</li>
+</ol>
+<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
+<ol start="6">
+<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+</ol>
+</div><h4 class="ley-grupo">Título VIII. De la Organización Territorial del Estado (art. 149)</h4>
+<div class="articulo" id="art-149" tabindex="-1"><h5 class="art-titulo">Artículo 149</h5>
+<p><em>Extracto: párrafo inicial y materias 3.ª y 4.ª del apartado 1.</em></p>
+<ol>
+<li>El Estado tiene competencia exclusiva sobre las siguientes materias:</li>
+</ol>
+<p>3.ª Relaciones internacionales.</p>
+<p>4.ª Defensa y Fuerzas Armadas.</p>
+</div><h4 class="ley-grupo">Título X. De la reforma constitucional (arts. 166 a 169)</h4>
+<div class="articulo" id="art-166" tabindex="-1"><h5 class="art-titulo">Artículo 166</h5>
+<p>La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados 1 y 2 del artículo 87.</p>
+</div><div class="articulo" id="art-167" tabindex="-1"><h5 class="art-titulo">Artículo 167</h5>
+<ol>
+<li>
+<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
+</li>
+<li>
+<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-168" tabindex="-1"><h5 class="art-titulo">Artículo 168</h5>
+<ol>
+<li>
+<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
+</li>
+<li>
+<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-169" tabindex="-1"><h5 class="art-titulo">Artículo 169</h5>
+<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-55-bis-lopj" tabindex="-1"><h5 class="art-titulo">Artículo 55 bis LOPJ</h5>
+<p>Además de las competencias atribuidas a las Salas de lo Civil y de lo Penal del Tribunal Supremo en los artículos 56 y 57, dichas Salas conocerán de la tramitación y enjuiciamiento de las acciones civiles y penales, respectivamente, dirigidas contra la Reina consorte o el consorte de la Reina, la Princesa o Príncipe de Asturias y su consorte, así como contra el Rey o Reina que hubiere abdicado y su consorte.</p>
+<blockquote>
+<p>Nota del BOE: Se añade por el art. único.1 de la Ley Orgánica 4/2014, de 11 de julio. Ref. BOE-A-2014-7368.</p>
+</blockquote>
+</div><div class="articulo" id="preambulo-lo-3-2014" tabindex="-1"><h5 class="art-titulo">Preámbulo LO 3/2014</h5>
+<p>El 2 de junio de 2014, Su Majestad el Rey Don Juan Carlos I comunicó al Sr. Presidente del Gobierno su voluntad de abdicar mediante entrega de un escrito, firmado en su presencia, con el siguiente tenor literal:</p>
+<p>«En mi proclamación como Rey, hace ya cerca de cuatro décadas, asumí el firme compromiso de servir a los intereses generales de España, con el afán de que llegaran a ser los ciudadanos los protagonistas de su propio destino y nuestra Nación una democracia moderna, plenamente integrada en Europa.</p>
+<p>Me propuse encabezar entonces la ilusionante tarea nacional que permitió a los ciudadanos elegir a sus legítimos representantes y llevar a cabo esa gran y positiva transformación de España que tanto necesitábamos.</p>
+<p>Hoy, cuando vuelvo atrás la mirada, no puedo sino sentir orgullo y gratitud hacia el pueblo español.</p>
+<p>Orgullo, por lo mucho y bueno que entre todos hemos conseguido en estos años.</p>
+<p>Y gratitud, por el apoyo que me han dado los españoles para hacer de mi reinado, iniciado en plena juventud y en momentos de grandes incertidumbres y dificultades, un largo periodo de paz, libertad, estabilidad y progreso.</p>
+<p>Fiel al anhelo político de mi padre, el Conde de Barcelona, de quien heredé el legado histórico de la monarquía española, he querido ser Rey de todos los españoles. Me he sentido identificado y comprometido con sus aspiraciones, he gozado con sus éxitos y he sufrido cuando el dolor o la frustración les han embargado.</p>
+<p>La larga y profunda crisis económica que padecemos ha dejado serias cicatrices en el tejido social pero también nos está señalando un camino de futuro de grandes esperanzas.</p>
+<p>Estos difíciles años nos han permitido hacer un balance autocrítico de nuestros errores y de nuestras limitaciones como sociedad.</p>
+<p>Y, como contrapeso, también han reavivado la conciencia orgullosa de lo que hemos sabido y sabemos hacer y de lo que hemos sido y somos: una gran nación.</p>
+<p>Todo ello ha despertado en nosotros un impulso de renovación, de superación, de corregir errores y abrir camino a un futuro decididamente mejor.</p>
+<p>En la forja de ese futuro, una nueva generación reclama con justa causa el papel protagonista, el mismo que correspondió en una coyuntura crucial de nuestra historia a la generación a la que yo pertenezco.</p>
+<p>Hoy merece pasar a la primera línea una generación más joven, con nuevas energías, decidida a emprender con determinación las transformaciones y reformas que la coyuntura actual está demandando y a afrontar con renovada intensidad y dedicación los desafíos del mañana.</p>
+<p>Mi única ambición ha sido y seguirá siendo siempre contribuir a lograr el bienestar y el progreso en libertad de todos los españoles.</p>
+<p>Quiero lo mejor para España, a la que he dedicado mi vida entera y a cuyo servicio he puesto todas mis capacidades, mi ilusión y mi trabajo.</p>
+<p>Mi hijo, Felipe, heredero de la Corona, encarna la estabilidad, que es seña de identidad de la institución monárquica.</p>
+<p>Cuando el pasado enero cumplí setenta y seis años consideré llegado el momento de preparar en unos meses el relevo para dejar paso a quien se encuentra en inmejorables condiciones de asegurar esa estabilidad.</p>
+<p>El Príncipe de Asturias tiene la madurez, la preparación y el sentido de la responsabilidad necesarios para asumir con plenas garantías la Jefatura del Estado y abrir una nueva etapa de esperanza en la que se combinen la experiencia adquirida y el impulso de una nueva generación. Contará para ello, estoy seguro, con el apoyo que siempre tendrá de la Princesa Letizia.</p>
+<p>Por todo ello, guiado por el convencimiento de prestar el mejor servicio a los españoles y una vez recuperado tanto físicamente como en mi actividad institucional, he decidido poner fin a mi reinado y abdicar la Corona de España, deponiendo en manos del Gobierno y de las Cortes Generales mi magistratura y autoridad para que provean a la efectividad de la sucesión en la Corona conforme a las previsiones constitucionales.</p>
+<p>Deseo expresar mi gratitud al pueblo español, a todas las personas que han encarnado los poderes y las instituciones del Estado durante mi reinado y a cuantos me han ayudado con generosidad y lealtad a cumplir mis funciones.</p>
+<p>Y mi gratitud a la Reina, cuya colaboración y generoso apoyo no me han faltado nunca.</p>
+<p>Guardo y guardaré siempre a España en lo más hondo de mi corazón.»</p>
+<p>Su Majestad el Rey lo puso en conocimiento de los Presidentes del Congreso de los Diputados y del Senado y el Presidente del Gobierno dio traslado del escrito al Consejo de Ministros.</p>
+<p>El artículo 57.5 de la Constitución Española dispone que «las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica». Este precepto sigue los precedentes históricos del constitucionalismo español, que en los textos fundamentales de 1845, 1869 y 1876 y, con variaciones, en otros precedentes, ya reservaban al poder legislativo la solución de las cuestiones a que diera lugar la sucesión así como la autorización de la abdicación, incluso mediante una ley especial para cada caso. Si bien la Constitución en vigor no utiliza este último término, los citados antecedentes y el mandato del artículo 57 de que el acto regio sea resuelto por una ley orgánica hacen que sea éste el instrumento legal idóneo para regular la efectividad de la decisión.</p>
+<p>La entrada en vigor de la presente ley orgánica determinará, en consecuencia, que la abdicación despliegue sus efectos y que se produzca la sucesión en la Corona de España de forma automática, siguiendo el orden previsto en la Constitución.</p>
+</div><div class="articulo" id="art-unico-lo-3-2014" tabindex="-1"><h5 class="art-titulo">Artículo único LO 3/2014</h5>
+<p><em>Abdicación de Su Majestad el Rey Don Juan Carlos I de Borbón.</em></p>
+<ol>
+<li>
+<p>Su Majestad el Rey Don Juan Carlos I de Borbón abdica la Corona de España.</p>
+</li>
+<li>
+<p>La abdicación será efectiva en el momento de entrada en vigor de la presente ley orgánica.</p>
+</li>
+</ol>
+</div><div class="articulo" id="disposicion-final-unica-lo-3-2014" tabindex="-1"><h5 class="art-titulo">Disposición final única LO 3/2014</h5>
+<p><em>Entrada en vigor.</em></p>
+<p>La presente ley orgánica entrará en vigor en el momento de su publicación en el «Boletín Oficial del Estado».</p>
+</div><div class="articulo" id="art-2-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 50/1997</h5>
+<p><em>Del Presidente del Gobierno.</em></p>
+<ol>
+<li>
+<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de los Ministros en su gestión.</p>
+</li>
+<li>
+<p>En todo caso, corresponde al Presidente del Gobierno:</p>
+</li>
+</ol>
+<p>a) Representar al Gobierno.</p>
+<p>b) Establecer el programa político del Gobierno y determinar las directrices de la política interior y exterior y velar por su cumplimiento.</p>
+<p>c) Proponer al Rey, previa deliberación del Consejo de Ministros, la disolución del Congreso, del Senado o de las Cortes Generales.</p>
+<p>d) Plantear ante el Congreso de los Diputados, previa deliberación del Consejo de Ministros, la cuestión de confianza.</p>
+<p>e) Proponer al Rey la convocatoria de un referéndum consultivo, previa autorización del Congreso de los Diputados.</p>
+<p>f) Dirigir la política de defensa y ejercer respecto de las Fuerzas Armadas las funciones previstas en la legislación reguladora de la defensa nacional y de la organización militar.</p>
+<p>g) Convocar, presidir y fijar el orden del día de las reuniones del Consejo de Ministros, sin perjuicio de lo previsto en el artículo 62.g) de la Constitución.</p>
+<p>h) Refrendar, en su caso, los actos del Rey y someterle, para su sanción, las leyes y demás normas con rango de ley, de acuerdo con lo establecido en los artículos 64 y 91 de la Constitución.</p>
+<p>i) Interponer el recurso de inconstitucionalidad.</p>
+<p>j) Crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales, así como las Secretarías de Estado, Asimismo, le corresponde la aprobación de la estructura orgánica de la Presidencia del Gobierno.</p>
+<p>k) Proponer al Rey el nombramiento y separación de los Vicepresidentes y de los Ministros.</p>
+<p>l) Resolver los conflictos de atribuciones que puedan surgir entre los diferentes Ministerios.</p>
+<p>m) Impartir instrucciones a los demás miembros del Gobierno.</p>
+<p>n) Ejercer cuantas otras atribuciones le confieran la Constitución y las leyes.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-el-rey-y-la-sucesión-arts-56-y-57">1. El Rey y la sucesión (arts. 56 y 57)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el Rey y la sucesión
 ? ¿Qué artículo dice que la forma política del Estado español es la monarquía parlamentaria?
 + Art. 1.3
@@ -1230,7 +1705,7 @@ marcar: C6
 &gt; Art. 57.3. Si muere el Rey, sucede el heredero sin elección; si es menor, hay Regencia (art. 59); y las dudas se resuelven por ley orgánica (art. 57.5).
 ~ Art. 57.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-regencia-tutela-y-juramentos-arts-5861">2. Regencia, Tutela y juramentos (arts. 58–61)</h3>
+<h4 class="n3" id="2-regencia-tutela-y-juramentos-arts-5861">2. Regencia, Tutela y juramentos (arts. 58–61)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: Regencia, Tutela y juramentos
 ? Una enfermedad impide reinar al Rey. ¿Quién tiene que reconocer que está inhabilitado?
 + Las Cortes Generales
@@ -1280,7 +1755,7 @@ marcar: C6
 &gt; Art. 61.1: el Rey jura «al ser proclamado ante las Cortes Generales», en sesión conjunta de Congreso y Senado (art. 74.1), no solo ante el Congreso.
 ~ Art. 61.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-las-funciones-del-rey-arts-62-y-63">3. Las funciones del Rey (arts. 62 y 63)</h3>
+<h4 class="n3" id="3-las-funciones-del-rey-arts-62-y-63">3. Las funciones del Rey (arts. 62 y 63)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: art. 62 o art. 63
 ? El Rey acredita al nuevo embajador de España en Francia. ¿Qué artículo aplica?
 + Art. 63.1
@@ -1338,7 +1813,7 @@ marcar: C6
 &gt; Art. 97: el Gobierno dirige la política interior y exterior. Representar (art. 56.1) no es dirigir.
 ~ Art. 97.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-refrendo-casa-del-rey-y-reforma-arts-64-65-y-168">4. Refrendo, Casa del Rey y reforma (arts. 64, 65 y 168)</h3>
+<h4 class="n3" id="4-refrendo-casa-del-rey-y-reforma-arts-64-65-y-168">4. Refrendo, Casa del Rey y reforma (arts. 64, 65 y 168)</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: refrendo, Casa y reforma
 ? ¿Qué apartado exceptúa expresamente del refrendo el art. 56.3?
 + El 65.2
@@ -1389,7 +1864,7 @@ marcar: C6
 ~ Art. 168.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las cinco reglas del art. 57.1 en su orden.</li>
@@ -1416,7 +1891,7 @@ marcar: C6
 <li>Principio por 2/3 de cada Cámara, disolución inmediata, Cortes nuevas que ratifican y aprueban el texto por 2/3 de cada Cámara, y referéndum obligatorio (art. 168).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra, la fecha o el artículo. Las fechas valen como «19 de junio de 2014» o como «19/06/2014».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y fechas del tema
 ? ¿Cuántas funciones (letras) tiene el art. 62?
@@ -1516,7 +1991,7 @@ marcar: C6
 &gt; El Título II va del art. 56 al 65.
 ~ Es el de la Casa del Rey.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Según la Constitución Española, la función que le corresponde al Rey es: (TAI 2017, libre)
@@ -1568,30 +2043,7 @@ marcar: C6
 ~ Mira el orden de preferencias del art. 57.1 CE.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Te lías con el orden de sucesión</th>
-<td>Dibuja el árbol y aplica LIGRASE: primero la representación, luego línea, grado, sexo y edad, sin saltarte ninguna</td>
-</tr>
-<tr><th scope="row">Mezclas Regencia y Tutela</th>
-<td>Pregúntate si se trata de las funciones del Rey (Regencia, art. 59) o de su persona (Tutela, art. 60)</td>
-</tr>
-<tr><th scope="row">No sabes si una función es del 62 o del 63</th>
-<td>Si cruza la frontera (embajadores, tratados, guerra y paz), es el 63</td>
-</tr>
-<tr><th scope="row">Dudas sobre quién refrenda</th>
-<td>Si es la propuesta o el nombramiento del Presidente del Gobierno, o la disolución del art. 99, el Presidente del Congreso; si es nombrar o relevar a los miembros de su Casa (art. 65.2), nadie; todo lo demás, el Presidente del Gobierno o un Ministro</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 4
 examen: si
@@ -1755,7 +2207,7 @@ examen: si
 &gt; Art. 168.1: aprobación del principio y «disolución inmediata de las Cortes». El referéndum llega al final (168.3), el veto es del procedimiento legislativo y los 15 días para pedir referéndum son del art. 167.3.
 ~ Art. 168.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1763,421 +2215,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de los artículos de la Constitución que salen en este tema, copiado literal del texto consolidado del BOE (con la reforma de 2026 incorporada). Primero el Título II entero; después, los demás artículos que el tema cita. Si dudas de un artículo, búscalo aquí con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la LOPJ (art. 55 bis) y la Ley Orgánica 3/2014, de abdicación, entera.</p>
-<details class="ley-todo"><summary>Ver los 37 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Título II. De la Corona (arts. 56 a 65)</h3>
-<div class="articulo" id="art-56" tabindex="-1"><h4>Artículo 56</h4>
-<ol>
-<li>
-<p>El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes.</p>
-</li>
-<li>
-<p>Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.</p>
-</li>
-<li>
-<p>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-57" tabindex="-1"><h4>Artículo 57</h4>
-<ol>
-<li>
-<p>La Corona de España es hereditaria en los sucesores de S. M. Don Juan Carlos I de Borbón, legítimo heredero de la dinastía histórica. La sucesión en el trono seguirá el orden regular de primogenitura y representación, siendo preferida siempre la línea anterior a las posteriores; en la misma línea, el grado más próximo al más remoto; en el mismo grado, el varón a la mujer, y en el mismo sexo, la persona de más edad a la de menos.</p>
-</li>
-<li>
-<p>El Príncipe heredero, desde su nacimiento o desde que se produzca el hecho que origine el llamamiento, tendrá la dignidad de Príncipe de Asturias y los demás títulos vinculados tradicionalmente al sucesor de la Corona de España.</p>
-</li>
-<li>
-<p>Extinguidas todas las líneas llamadas en Derecho, las Cortes Generales proveerán a la sucesión en la Corona en la forma que más convenga a los intereses de España.</p>
-</li>
-<li>
-<p>Aquellas personas que teniendo derecho a la sucesión en el trono contrajeren matrimonio contra la expresa prohibición del Rey y de las Cortes Generales, quedarán excluidas en la sucesión a la Corona por sí y sus descendientes.</p>
-</li>
-<li>
-<p>Las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-58" tabindex="-1"><h4>Artículo 58</h4>
-<p>La Reina consorte o el consorte de la Reina no podrán asumir funciones constitucionales, salvo lo dispuesto para la Regencia.</p>
-</div><div class="articulo" id="art-59" tabindex="-1"><h4>Artículo 59</h4>
-<ol>
-<li>
-<p>Cuando el Rey fuere menor de edad, el padre o la madre del Rey y, en su defecto, el pariente mayor de edad más próximo a suceder en la Corona, según el orden establecido en la Constitución, entrará a ejercer inmediatamente la Regencia y la ejercerá durante el tiempo de la minoría de edad del Rey.</p>
-</li>
-<li>
-<p>Si el Rey se inhabilitare para el ejercicio de su autoridad y la imposibilidad fuere reconocida por las Cortes Generales, entrará a ejercer inmediatamente la Regencia el Príncipe heredero de la Corona, si fuere mayor de edad. Si no lo fuere, se procederá de la manera prevista en el apartado anterior, hasta que el Príncipe heredero alcance la mayoría de edad.</p>
-</li>
-<li>
-<p>Si no hubiere ninguna persona a quien corresponda la Regencia, ésta será nombrada por las Cortes Generales, y se compondrá de una, tres o cinco personas.</p>
-</li>
-<li>
-<p>Para ejercer la Regencia es preciso ser español y mayor de edad.</p>
-</li>
-<li>
-<p>La Regencia se ejercerá por mandato constitucional y siempre en nombre del Rey.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-60" tabindex="-1"><h4>Artículo 60</h4>
-<ol>
-<li>
-<p>Será tutor del Rey menor la persona que en su testamento hubiese nombrado el Rey difunto, siempre que sea mayor de edad y español de nacimiento; si no lo hubiese nombrado, será tutor el padre o la madre mientras permanezcan viudos. En su defecto, lo nombrarán las Cortes Generales, pero no podrán acumularse los cargos de Regente y de tutor sino en el padre, madre o ascendientes directos del Rey.</p>
-</li>
-<li>
-<p>El ejercicio de la tutela es también incompatible con el de todo cargo o representación política.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-61" tabindex="-1"><h4>Artículo 61</h4>
-<ol>
-<li>
-<p>El Rey, al ser proclamado ante las Cortes Generales, prestará juramento de desempeñar fielmente sus funciones, guardar y hacer guardar la Constitución y las leyes y respetar los derechos de los ciudadanos y de las Comunidades Autónomas.</p>
-</li>
-<li>
-<p>El Príncipe heredero, al alcanzar la mayoría de edad, y el Regente o Regentes al hacerse cargo de sus funciones, prestarán el mismo juramento, así como el de fidelidad al Rey.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-62" tabindex="-1"><h4>Artículo 62</h4>
-<p>Corresponde al Rey:</p>
-<p>a) Sancionar y promulgar las leyes.</p>
-<p>b) Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.</p>
-<p>c) Convocar a referéndum en los casos previstos en la Constitución.</p>
-<p>d) Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.</p>
-<p>e) Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente.</p>
-<p>f) Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes.</p>
-<p>g) Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.</p>
-<p>h) El mando supremo de las Fuerzas Armadas.</p>
-<p>i) Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.</p>
-<p>j) El Alto Patronazgo de las Reales Academias.</p>
-</div><div class="articulo" id="art-63" tabindex="-1"><h4>Artículo 63</h4>
-<ol>
-<li>
-<p>El Rey acredita a los embajadores y otros representantes diplomáticos. Los representantes extranjeros en España están acreditados ante él.</p>
-</li>
-<li>
-<p>Al Rey corresponde manifestar el consentimiento del Estado para obligarse internacionalmente por medio de tratados, de conformidad con la Constitución y las leyes.</p>
-</li>
-<li>
-<p>Al Rey corresponde, previa autorización de las Cortes Generales, declarar la guerra y hacer la paz.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-64" tabindex="-1"><h4>Artículo 64</h4>
-<ol>
-<li>
-<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
-</li>
-<li>
-<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-65" tabindex="-1"><h4>Artículo 65</h4>
-<ol>
-<li>
-<p>El Rey recibe de los Presupuestos del Estado una cantidad global para el sostenimiento de su Familia y Casa, y distribuye libremente la misma.</p>
-</li>
-<li>
-<p>El Rey nombra y releva libremente a los miembros civiles y militares de su Casa.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título Preliminar (arts. 1, 2 y 8)</h3>
-<div class="articulo" id="art-1" tabindex="-1"><h4>Artículo 1</h4>
-<ol>
-<li>
-<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
-</li>
-<li>
-<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
-</li>
-<li>
-<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2" tabindex="-1"><h4>Artículo 2</h4>
-<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
-</div><div class="articulo" id="art-8" tabindex="-1"><h4>Artículo 8</h4>
-<ol>
-<li>
-<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título I, Capítulo I. De los españoles y los extranjeros (art. 12)</h3>
-<div class="articulo" id="art-12" tabindex="-1"><h4>Artículo 12</h4>
-<p>Los españoles son mayores de edad a los dieciocho años.</p>
-</div><h3 class="ley-grupo">Título III. De las Cortes Generales (arts. 66, 71, 74, 86, 87, 91, 92 y 94)</h3>
-<div class="articulo" id="art-66" tabindex="-1"><h4>Artículo 66</h4>
-<ol>
-<li>
-<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
-</li>
-<li>
-<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
-</li>
-<li>
-<p>Las Cortes Generales son inviolables.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-71" tabindex="-1"><h4>Artículo 71</h4>
-<ol>
-<li>
-<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
-</li>
-<li>
-<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
-</li>
-<li>
-<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
-</li>
-<li>
-<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-74" tabindex="-1"><h4>Artículo 74</h4>
-<ol>
-<li>
-<p>Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales.</p>
-</li>
-<li>
-<p>Las decisiones de las Cortes Generales previstas en los artículos 94, 1, 145, 2 y 158, 2, se adoptarán por mayoría de cada una de las Cámaras. En el primer caso, el procedimiento se iniciará por el Congreso, y en los otros dos, por el Senado. En ambos casos, si no hubiera acuerdo entre Senado y Congreso, se intentará obtener por una Comisión Mixta compuesta de igual número de Diputados y Senadores. La Comisión presentará un texto que será votado por ambas Cámaras. Si no se aprueba en la forma establecida, decidirá el Congreso por mayoría absoluta.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-86" tabindex="-1"><h4>Artículo 86</h4>
-<ol>
-<li>
-<p>En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades de los ciudadanos regulados en el Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general.</p>
-</li>
-<li>
-<p>Los Decretos-leyes deberán ser inmediatamente sometidos a debate y votación de totalidad al Congreso de los Diputados, convocado al efecto si no estuviere reunido, en el plazo de los treinta días siguientes a su promulgación. El Congreso habrá de pronunciarse expresamente dentro de dicho plazo sobre su convalidación o derogación, para lo cual el Reglamento establecerá un procedimiento especial y sumario.</p>
-</li>
-<li>
-<p>Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-87" tabindex="-1"><h4>Artículo 87</h4>
-<ol>
-<li>
-<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
-</li>
-<li>
-<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-91" tabindex="-1"><h4>Artículo 91</h4>
-<p>El Rey sancionará en el plazo de quince días las leyes aprobadas por las Cortes Generales, y las promulgará y ordenará su inmediata publicación.</p>
-</div><div class="articulo" id="art-92" tabindex="-1"><h4>Artículo 92</h4>
-<ol>
-<li>
-<p>Las decisiones políticas de especial trascendencia podrán ser sometidas a referéndum consultivo de todos los ciudadanos.</p>
-</li>
-<li>
-<p>El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-94" tabindex="-1"><h4>Artículo 94</h4>
-<ol>
-<li>La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:</li>
-</ol>
-<p>a) Tratados de carácter político.</p>
-<p>b) Tratados o convenios de carácter militar.</p>
-<p>c) Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I.</p>
-<p>d) Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública.</p>
-<p>e) Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución.</p>
-<ol start="2">
-<li>El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios.</li>
-</ol>
-</div><h3 class="ley-grupo">Título IV. Del Gobierno y de la Administración (arts. 97, 98, 99 y 101)</h3>
-<div class="articulo" id="art-97" tabindex="-1"><h4>Artículo 97</h4>
-<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
-</div><div class="articulo" id="art-98" tabindex="-1"><h4>Artículo 98</h4>
-<ol>
-<li>
-<p>El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.</p>
-</li>
-<li>
-<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión.</p>
-</li>
-<li>
-<p>Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-99" tabindex="-1"><h4>Artículo 99</h4>
-<ol>
-<li>
-<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
-</li>
-<li>
-<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
-</li>
-<li>
-<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
-</li>
-<li>
-<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-101" tabindex="-1"><h4>Artículo 101</h4>
-<ol>
-<li>
-<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
-</li>
-<li>
-<p>El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título V. De las relaciones entre el Gobierno y las Cortes Generales (arts. 112, 115 y 116)</h3>
-<div class="articulo" id="art-112" tabindex="-1"><h4>Artículo 112</h4>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
-</div><div class="articulo" id="art-115" tabindex="-1"><h4>Artículo 115</h4>
-<ol>
-<li>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
-</li>
-<li>
-<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
-</li>
-<li>
-<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-116" tabindex="-1"><h4>Artículo 116</h4>
-<ol>
-<li>
-<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
-</li>
-<li>
-<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
-</li>
-<li>
-<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
-</li>
-<li>
-<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
-</li>
-<li>
-<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
-</li>
-</ol>
-<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
-<ol start="6">
-<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
-</ol>
-</div><h3 class="ley-grupo">Título VIII. De la Organización Territorial del Estado (art. 149)</h3>
-<div class="articulo" id="art-149" tabindex="-1"><h4>Artículo 149</h4>
-<p><em>Extracto: párrafo inicial y materias 3.ª y 4.ª del apartado 1.</em></p>
-<ol>
-<li>El Estado tiene competencia exclusiva sobre las siguientes materias:</li>
-</ol>
-<p>3.ª Relaciones internacionales.</p>
-<p>4.ª Defensa y Fuerzas Armadas.</p>
-</div><h3 class="ley-grupo">Título X. De la reforma constitucional (arts. 166 a 169)</h3>
-<div class="articulo" id="art-166" tabindex="-1"><h4>Artículo 166</h4>
-<p>La iniciativa de reforma constitucional se ejercerá en los términos previstos en los apartados 1 y 2 del artículo 87.</p>
-</div><div class="articulo" id="art-167" tabindex="-1"><h4>Artículo 167</h4>
-<ol>
-<li>
-<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
-</li>
-<li>
-<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-168" tabindex="-1"><h4>Artículo 168</h4>
-<ol>
-<li>
-<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
-</li>
-<li>
-<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-169" tabindex="-1"><h4>Artículo 169</h4>
-<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-55-bis-lopj" tabindex="-1"><h4>Artículo 55 bis LOPJ</h4>
-<p>Además de las competencias atribuidas a las Salas de lo Civil y de lo Penal del Tribunal Supremo en los artículos 56 y 57, dichas Salas conocerán de la tramitación y enjuiciamiento de las acciones civiles y penales, respectivamente, dirigidas contra la Reina consorte o el consorte de la Reina, la Princesa o Príncipe de Asturias y su consorte, así como contra el Rey o Reina que hubiere abdicado y su consorte.</p>
-<blockquote>
-<p>Nota del BOE: Se añade por el art. único.1 de la Ley Orgánica 4/2014, de 11 de julio. Ref. BOE-A-2014-7368.</p>
-</blockquote>
-</div><div class="articulo" id="preambulo-lo-3-2014" tabindex="-1"><h4>Preámbulo LO 3/2014</h4>
-<p>El 2 de junio de 2014, Su Majestad el Rey Don Juan Carlos I comunicó al Sr. Presidente del Gobierno su voluntad de abdicar mediante entrega de un escrito, firmado en su presencia, con el siguiente tenor literal:</p>
-<p>«En mi proclamación como Rey, hace ya cerca de cuatro décadas, asumí el firme compromiso de servir a los intereses generales de España, con el afán de que llegaran a ser los ciudadanos los protagonistas de su propio destino y nuestra Nación una democracia moderna, plenamente integrada en Europa.</p>
-<p>Me propuse encabezar entonces la ilusionante tarea nacional que permitió a los ciudadanos elegir a sus legítimos representantes y llevar a cabo esa gran y positiva transformación de España que tanto necesitábamos.</p>
-<p>Hoy, cuando vuelvo atrás la mirada, no puedo sino sentir orgullo y gratitud hacia el pueblo español.</p>
-<p>Orgullo, por lo mucho y bueno que entre todos hemos conseguido en estos años.</p>
-<p>Y gratitud, por el apoyo que me han dado los españoles para hacer de mi reinado, iniciado en plena juventud y en momentos de grandes incertidumbres y dificultades, un largo periodo de paz, libertad, estabilidad y progreso.</p>
-<p>Fiel al anhelo político de mi padre, el Conde de Barcelona, de quien heredé el legado histórico de la monarquía española, he querido ser Rey de todos los españoles. Me he sentido identificado y comprometido con sus aspiraciones, he gozado con sus éxitos y he sufrido cuando el dolor o la frustración les han embargado.</p>
-<p>La larga y profunda crisis económica que padecemos ha dejado serias cicatrices en el tejido social pero también nos está señalando un camino de futuro de grandes esperanzas.</p>
-<p>Estos difíciles años nos han permitido hacer un balance autocrítico de nuestros errores y de nuestras limitaciones como sociedad.</p>
-<p>Y, como contrapeso, también han reavivado la conciencia orgullosa de lo que hemos sabido y sabemos hacer y de lo que hemos sido y somos: una gran nación.</p>
-<p>Todo ello ha despertado en nosotros un impulso de renovación, de superación, de corregir errores y abrir camino a un futuro decididamente mejor.</p>
-<p>En la forja de ese futuro, una nueva generación reclama con justa causa el papel protagonista, el mismo que correspondió en una coyuntura crucial de nuestra historia a la generación a la que yo pertenezco.</p>
-<p>Hoy merece pasar a la primera línea una generación más joven, con nuevas energías, decidida a emprender con determinación las transformaciones y reformas que la coyuntura actual está demandando y a afrontar con renovada intensidad y dedicación los desafíos del mañana.</p>
-<p>Mi única ambición ha sido y seguirá siendo siempre contribuir a lograr el bienestar y el progreso en libertad de todos los españoles.</p>
-<p>Quiero lo mejor para España, a la que he dedicado mi vida entera y a cuyo servicio he puesto todas mis capacidades, mi ilusión y mi trabajo.</p>
-<p>Mi hijo, Felipe, heredero de la Corona, encarna la estabilidad, que es seña de identidad de la institución monárquica.</p>
-<p>Cuando el pasado enero cumplí setenta y seis años consideré llegado el momento de preparar en unos meses el relevo para dejar paso a quien se encuentra en inmejorables condiciones de asegurar esa estabilidad.</p>
-<p>El Príncipe de Asturias tiene la madurez, la preparación y el sentido de la responsabilidad necesarios para asumir con plenas garantías la Jefatura del Estado y abrir una nueva etapa de esperanza en la que se combinen la experiencia adquirida y el impulso de una nueva generación. Contará para ello, estoy seguro, con el apoyo que siempre tendrá de la Princesa Letizia.</p>
-<p>Por todo ello, guiado por el convencimiento de prestar el mejor servicio a los españoles y una vez recuperado tanto físicamente como en mi actividad institucional, he decidido poner fin a mi reinado y abdicar la Corona de España, deponiendo en manos del Gobierno y de las Cortes Generales mi magistratura y autoridad para que provean a la efectividad de la sucesión en la Corona conforme a las previsiones constitucionales.</p>
-<p>Deseo expresar mi gratitud al pueblo español, a todas las personas que han encarnado los poderes y las instituciones del Estado durante mi reinado y a cuantos me han ayudado con generosidad y lealtad a cumplir mis funciones.</p>
-<p>Y mi gratitud a la Reina, cuya colaboración y generoso apoyo no me han faltado nunca.</p>
-<p>Guardo y guardaré siempre a España en lo más hondo de mi corazón.»</p>
-<p>Su Majestad el Rey lo puso en conocimiento de los Presidentes del Congreso de los Diputados y del Senado y el Presidente del Gobierno dio traslado del escrito al Consejo de Ministros.</p>
-<p>El artículo 57.5 de la Constitución Española dispone que «las abdicaciones y renuncias y cualquier duda de hecho o de derecho que ocurra en el orden de sucesión a la Corona se resolverán por una ley orgánica». Este precepto sigue los precedentes históricos del constitucionalismo español, que en los textos fundamentales de 1845, 1869 y 1876 y, con variaciones, en otros precedentes, ya reservaban al poder legislativo la solución de las cuestiones a que diera lugar la sucesión así como la autorización de la abdicación, incluso mediante una ley especial para cada caso. Si bien la Constitución en vigor no utiliza este último término, los citados antecedentes y el mandato del artículo 57 de que el acto regio sea resuelto por una ley orgánica hacen que sea éste el instrumento legal idóneo para regular la efectividad de la decisión.</p>
-<p>La entrada en vigor de la presente ley orgánica determinará, en consecuencia, que la abdicación despliegue sus efectos y que se produzca la sucesión en la Corona de España de forma automática, siguiendo el orden previsto en la Constitución.</p>
-</div><div class="articulo" id="art-unico-lo-3-2014" tabindex="-1"><h4>Artículo único LO 3/2014</h4>
-<p><em>Abdicación de Su Majestad el Rey Don Juan Carlos I de Borbón.</em></p>
-<ol>
-<li>
-<p>Su Majestad el Rey Don Juan Carlos I de Borbón abdica la Corona de España.</p>
-</li>
-<li>
-<p>La abdicación será efectiva en el momento de entrada en vigor de la presente ley orgánica.</p>
-</li>
-</ol>
-</div><div class="articulo" id="disposicion-final-unica-lo-3-2014" tabindex="-1"><h4>Disposición final única LO 3/2014</h4>
-<p><em>Entrada en vigor.</em></p>
-<p>La presente ley orgánica entrará en vigor en el momento de su publicación en el «Boletín Oficial del Estado».</p>
-</div><div class="articulo" id="art-2-ley-50-1997" tabindex="-1"><h4>Artículo 2 Ley 50/1997</h4>
-<p><em>Del Presidente del Gobierno.</em></p>
-<ol>
-<li>
-<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de los Ministros en su gestión.</p>
-</li>
-<li>
-<p>En todo caso, corresponde al Presidente del Gobierno:</p>
-</li>
-</ol>
-<p>a) Representar al Gobierno.</p>
-<p>b) Establecer el programa político del Gobierno y determinar las directrices de la política interior y exterior y velar por su cumplimiento.</p>
-<p>c) Proponer al Rey, previa deliberación del Consejo de Ministros, la disolución del Congreso, del Senado o de las Cortes Generales.</p>
-<p>d) Plantear ante el Congreso de los Diputados, previa deliberación del Consejo de Ministros, la cuestión de confianza.</p>
-<p>e) Proponer al Rey la convocatoria de un referéndum consultivo, previa autorización del Congreso de los Diputados.</p>
-<p>f) Dirigir la política de defensa y ejercer respecto de las Fuerzas Armadas las funciones previstas en la legislación reguladora de la defensa nacional y de la organización militar.</p>
-<p>g) Convocar, presidir y fijar el orden del día de las reuniones del Consejo de Ministros, sin perjuicio de lo previsto en el artículo 62.g) de la Constitución.</p>
-<p>h) Refrendar, en su caso, los actos del Rey y someterle, para su sanción, las leyes y demás normas con rango de ley, de acuerdo con lo establecido en los artículos 64 y 91 de la Constitución.</p>
-<p>i) Interponer el recurso de inconstitucionalidad.</p>
-<p>j) Crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales, así como las Secretarías de Estado, Asimismo, le corresponde la aprobación de la estructura orgánica de la Presidencia del Gobierno.</p>
-<p>k) Proponer al Rey el nombramiento y separación de los Vicepresidentes y de los Ministros.</p>
-<p>l) Resolver los conflictos de atribuciones que puedan surgir entre los diferentes Ministerios.</p>
-<p>m) Impartir instrucciones a los demás miembros del Gobierno.</p>
-<p>n) Ejercer cuantas otras atribuciones le confieran la Constitución y las leyes.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-03/index.html"><small>Tema anterior · 3</small><strong>Derechos y deberes (arts. 10–55)</strong></a><a class="siguiente" href="../unidad-05/index.html"><small>Tema siguiente · 5</small><strong>Cortes Generales (arts. 66–96)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2558,7 +2596,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2577,7 +2616,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2593,11 +2632,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

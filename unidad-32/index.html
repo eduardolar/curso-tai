@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-el-ens-y-de-dónde-sale"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el ENS y de dónde sale</span></a></li><li><a href="#a-quién-se-aplica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">A quién se aplica</span></a></li><li><a href="#los-siete-principios-básicos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los siete principios básicos</span></a></li><li><a href="#los-cuatro-responsables"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Los cuatro responsables</span></a></li><li><a href="#la-política-de-seguridad"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La política de seguridad</span></a></li><li><a href="#los-requisitos-mínimos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los requisitos mínimos</span></a></li><li><a href="#las-dimensiones-y-los-niveles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las dimensiones y los niveles</span></a></li><li><a href="#la-categoría-del-sistema-y-quién-la-fija"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">La categoría del sistema y quién la fija</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo"><span>Bloque I</span><span>Tema oficial I.8</span><span>Tema 32</span></p>
 <h1>Esquema Nacional de Seguridad (I): marco, principios y categorización</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-el-ens-y-de-dónde-sale"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el ENS y de dónde sale</span></a></li><li><a href="#a-quién-se-aplica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">A quién se aplica</span></a></li><li><a href="#los-siete-principios-básicos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los siete principios básicos</span></a></li><li><a href="#los-cuatro-responsables"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Los cuatro responsables</span></a></li><li><a href="#la-política-de-seguridad"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La política de seguridad</span></a></li><li><a href="#los-requisitos-mínimos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los requisitos mínimos</span></a></li><li><a href="#las-dimensiones-y-los-niveles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las dimensiones y los niveles</span></a></li><li><a href="#la-categoría-del-sistema-y-quién-la-fija"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">La categoría del sistema y quién la fija</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-el-ens-y-de-dónde-sale"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el ENS y de dónde sale</span></a></li><li><a href="#a-quién-se-aplica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">A quién se aplica</span></a></li><li><a href="#los-siete-principios-básicos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los siete principios básicos</span></a></li><li><a href="#los-cuatro-responsables"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Los cuatro responsables</span></a></li><li><a href="#la-política-de-seguridad"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La política de seguridad</span></a></li><li><a href="#los-requisitos-mínimos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los requisitos mínimos</span></a></li><li><a href="#las-dimensiones-y-los-niveles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las dimensiones y los niveles</span></a></li><li><a href="#la-categoría-del-sistema-y-quién-la-fija"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">La categoría del sistema y quién la fija</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sabes a quién obliga el Esquema Nacional de Seguridad, reconoces sus siete principios básicos y sus requisitos mínimos, sabes quién decide qué entre los cuatro responsables y categorizas un sistema a partir de sus dimensiones de seguridad.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>La norma vigente (RD 311/2022, que derogó el RD 3/2010), su base en el art. 156.2 Ley 40/2015 y su alcance a las empresas que dan servicio al sector público.</li>
 <li>Los siete principios básicos frente a los quince requisitos mínimos: la profesionalidad y el mínimo privilegio son requisitos, no principios.</li>
 <li>Quién valora, quién categoriza y quién opera el sistema, y la regla del máximo para pasar de los niveles BAJO, MEDIO y ALTO a la categoría BÁSICA, MEDIA o ALTA.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>El ENS tiene artículos con el mismo número que la LPAC y la Ley 40/2015. Por eso las citas llevan siempre la sigla: «art. 13 ENS» no es el «art. 13 LPAC».</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-el-ens-y-de-dónde-sale"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el ENS y de dónde sale</span></a></li><li><a href="#a-quién-se-aplica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">A quién se aplica</span></a></li><li><a href="#los-siete-principios-básicos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los siete principios básicos</span></a></li><li><a href="#los-cuatro-responsables"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Los cuatro responsables</span></a></li><li><a href="#la-política-de-seguridad"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La política de seguridad</span></a></li><li><a href="#los-requisitos-mínimos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los requisitos mínimos</span></a></li><li><a href="#las-dimensiones-y-los-niveles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Las dimensiones y los niveles</span></a></li><li><a href="#la-categoría-del-sistema-y-quién-la-fija"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">La categoría del sistema y quién la fija</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-el-ens-y-de-dónde-sale"><h2 id="qué-es-el-ens-y-de-dónde-sale" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el ENS y de dónde sale</h2><p>El ENS es el conjunto de reglas de seguridad que sigue el sector público cuando trabaja con medios electrónicos. No es una guía voluntaria ni un sello: es una norma, el <strong>Real Decreto 311/2022, de 3 de mayo</strong>, que se apoya en una ley.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-el-ens-y-de-dónde-sale"><h3 id="qué-es-el-ens-y-de-dónde-sale" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el ENS y de dónde sale</h3><p>El ENS es el conjunto de reglas de seguridad que sigue el sector público cuando trabaja con medios electrónicos. No es una guía voluntaria ni un sello: es una norma, el <strong>Real Decreto 311/2022, de 3 de mayo</strong>, que se apoya en una ley.</p>
 <figure class="figura"><a class="ampliar" href="img/32-mapa-ens.png"><img class="ampliable" width="1500" height="933" src="img/32-mapa-ens.png" alt="Mapa del Esquema Nacional de Seguridad: arriba, la base legal, el art. 156 de la Ley 40 de 2015, con el apartado 1 para el Esquema Nacional de Interoperabilidad y el apartado 2 para el de Seguridad; debajo, el Real Decreto 311 de 2022 con sus siete capítulos: I disposiciones generales, arts. 1 a 4 ENS; II principios básicos, arts. 5 a 11 ENS; III política de seguridad y requisitos mínimos, que en este tema llega hasta el art. 27 ENS; IV auditoría, informe e incidentes; V normas de conformidad; VI actualización; VII categorización, arts. 40 y 41 ENS; y sus cuatro anexos: I categorías, II medidas, III auditoría y IV glosario; en verde lo que entra en este tema, los capítulos I y II, el III hasta el art. 27 ENS, el VII y el anexo I, y en gris lo que es del tema 33"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las piezas del marco:</p>
 <div class="tabla"><table>
@@ -921,7 +957,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el ENS lo forman <strong>principios básicos y requisitos mínimos</strong>. Lo dicen el art. 156.2 Ley 40/2015 y el art. 1.2 ENS. Las medidas concretas del anexo II los desarrollan.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el RD 3/2010 fue el primer ENS, pero está derogado (disposición derogatoria única ENS). Si preguntan por la norma vigente, es el RD 311/2022.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="a-quién-se-aplica"><h2 id="a-quién-se-aplica" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>A quién se aplica</h2><p>El art. 2 ENS mira <strong>quién</strong> trata la información y <strong>para qué</strong>:</p>
+<section class="seccion apartado" aria-labelledby="a-quién-se-aplica"><h3 id="a-quién-se-aplica" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>A quién se aplica</h3><p>El art. 2 ENS mira <strong>quién</strong> trata la información y <strong>para qué</strong>:</p>
 <ul>
 <li><strong>Todo el sector público</strong> del art. 2 Ley 40/2015: la Administración General del Estado, las comunidades autónomas, las entidades locales y el sector público institucional, que incluye las universidades públicas (art. 2.1 ENS).</li>
 <li><strong>Los sistemas con información clasificada</strong>, sin perjuicio de la Ley de Secretos Oficiales; pueden necesitar medidas complementarias por compromisos internacionales (art. 2.2 ENS).</li>
@@ -967,7 +1003,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> contratar con la Administración no mete a toda la empresa en el ENS. Entra el sistema con el que presta el servicio o da la solución, y por contrato.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> externalizar no traslada la responsabilidad. La empresa cumple el ENS en su sistema, pero la responsabilidad última sigue en la entidad pública (art. 13.5 ENS, que verás en el apartado 4).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-siete-principios-básicos"><h2 id="los-siete-principios-básicos" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los siete principios básicos</h2><p>El art. 5 ENS pone el fin de todo: que la organización pueda cumplir sus objetivos y ejercer sus competencias usando sistemas de información. Para eso enumera siete principios, que desarrollan los arts. 6 a 11 ENS.</p>
+<section class="seccion apartado" aria-labelledby="los-siete-principios-básicos"><h3 id="los-siete-principios-básicos" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los siete principios básicos</h3><p>El art. 5 ENS pone el fin de todo: que la organización pueda cumplir sus objetivos y ejercer sus competencias usando sistemas de información. Para eso enumera siete principios, que desarrollan los arts. 6 a 11 ENS.</p>
 <figure class="figura"><a class="ampliar" href="img/32-siete-principios.png"><img loading="lazy" class="ampliable" width="1500" height="892" src="img/32-siete-principios.png" alt="Los siete principios básicos del art. 5 del Esquema Nacional de Seguridad, cada uno con su letra, su artículo y su idea: a) seguridad como proceso integral, art. 6, personas, medios materiales, técnica, derecho y organización, nada puntual; b) gestión de la seguridad basada en los riesgos, art. 7, medidas proporcionadas al riesgo; c) prevención, detección, respuesta y conservación, art. 8, todo el ciclo de un incidente; d) existencia de líneas de defensa, art. 9, varias capas; e) vigilancia continua, art. 10, ver lo anómalo y reaccionar; f) reevaluación periódica, también en el art. 10, revisar y actualizar las medidas; g) diferenciación de responsabilidades, art. 11, cuatro responsables separados; abajo, en naranja, que los siete principios caben en seis artículos porque el art. 10 recoge dos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El art. 6.2 ENS pide la máxima atención a la concienciación de las personas y de los responsables jerárquicos, para que la ignorancia o la falta de instrucciones no sean una fuente de riesgo.</p>
 <p>Para recordarlos en orden, el temario usa la frase <strong>«Integral, Riesgos, PDRC, Líneas, Vigila, Reevalúa, Responsables»</strong>, donde PDRC son prevención, detección, respuesta y conservación.</p>
@@ -1069,7 +1105,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> vigilancia continua y reevaluación periódica son <strong>dos principios</strong> (letras e y f del art. 5 ENS), aunque los desarrolle un solo artículo, el 10. Si te preguntan cuántos principios hay, son siete.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la profesionalidad, el mínimo privilegio o la mejora continua no son principios básicos. Son requisitos mínimos (apartado 6).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-cuatro-responsables"><h2 id="los-cuatro-responsables" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Los cuatro responsables</h2><p>La diferenciación de responsabilidades (art. 11 ENS) separa a quien decide qué se protege de quien lo pone en práctica. Hay cuatro figuras, y la responsabilidad de la seguridad va separada de la explotación del sistema.</p>
+<section class="seccion apartado" aria-labelledby="los-cuatro-responsables"><h3 id="los-cuatro-responsables" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Los cuatro responsables</h3><p>La diferenciación de responsabilidades (art. 11 ENS) separa a quien decide qué se protege de quien lo pone en práctica. Hay cuatro figuras, y la responsabilidad de la seguridad va separada de la explotación del sistema.</p>
 <figure class="figura"><a class="ampliar" href="img/32-cuatro-responsables.png"><img loading="lazy" class="ampliable" width="1500" height="663" src="img/32-cuatro-responsables.png" alt="Cuatro tarjetas con los responsables del art. 13.2 del Esquema Nacional de Seguridad: el responsable de la información determina los requisitos de la información tratada; el responsable del servicio determina los requisitos de los servicios prestados; el responsable de la seguridad determina las decisiones para satisfacer esos requisitos, supervisa que se implanten las medidas y reporta; el responsable del sistema desarrolla la forma concreta de implementar la seguridad y supervisa la operación del sistema, y puede delegar en administradores u operadores; abajo, en naranja, que el responsable de la seguridad y el del sistema son personas distintas y sin dependencia jerárquica entre ellas, salvo falta justificada de recursos y con medidas compensatorias"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Tres reglas más:</p>
 <ul>
@@ -1104,7 +1140,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la separación que más se pregunta es la de <strong>seguridad y sistema</strong>: distintos y sin dependencia jerárquica (art. 13.3 ENS). El tamaño pequeño, por sí solo, no basta para juntarlos: hace falta una falta justificada de recursos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-política-de-seguridad"><h2 id="la-política-de-seguridad" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La política de seguridad</h2><p>La política de seguridad es el conjunto de directrices que rigen cómo una organización gestiona y protege la información que trata y los servicios que presta (art. 12.1 ENS). Como mínimo recoge:</p>
+<section class="seccion apartado" aria-labelledby="la-política-de-seguridad"><h3 id="la-política-de-seguridad" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La política de seguridad</h3><p>La política de seguridad es el conjunto de directrices que rigen cómo una organización gestiona y protege la información que trata y los servicios que presta (art. 12.1 ENS). Como mínimo recoge:</p>
 <ul>
 <li>a) los objetivos o misión de la organización;</li>
 <li>b) el marco regulatorio;</li>
@@ -1155,7 +1191,7 @@ resaltar: A8:C8
 ~ Art. 12.3 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="los-requisitos-mínimos"><h2 id="los-requisitos-mínimos" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los requisitos mínimos</h2><p>La política se establece con los principios básicos y se desarrolla con <strong>quince requisitos mínimos</strong>, las letras a) a ñ) del art. 12.6 ENS. Cada uno tiene su artículo, del 13 al 27 ENS:</p>
+<section class="seccion apartado" aria-labelledby="los-requisitos-mínimos"><h3 id="los-requisitos-mínimos" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los requisitos mínimos</h3><p>La política se establece con los principios básicos y se desarrolla con <strong>quince requisitos mínimos</strong>, las letras a) a ñ) del art. 12.6 ENS. Cada uno tiene su artículo, del 13 al 27 ENS:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1264,7 +1300,7 @@ resaltar: A8:C8
 <figure class="figura"><a class="ampliar" href="img/32-quince-requisitos.png"><img loading="lazy" class="ampliable" width="1500" height="1010" src="img/32-quince-requisitos.png" alt="Cuadrícula con los quince requisitos mínimos del art. 12.6 ENS, de la letra a a la ñ, cada uno con su artículo del 13 al 27: organización e implantación del proceso de seguridad, análisis y gestión de los riesgos, gestión de personal, profesionalidad, autorización y control de los accesos, protección de las instalaciones, adquisición de productos y contratación de servicios, mínimo privilegio, integridad y actualización del sistema, protección de la información almacenada y en tránsito, prevención ante otros sistemas interconectados, registro de la actividad y detección de código dañino, incidentes de seguridad, continuidad de la actividad y mejora continua; profesionalidad y mínimo privilegio resaltados en naranja; abajo, en verde, que se exigen en proporción a los riesgos, art. 12.7, y en naranja, que parecen principios pero son requisitos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «profesionalidad» parece un principio, pero es el requisito d) del art. 12.6 ENS, desarrollado en el art. 16 ENS. Lo mismo pasa con el mínimo privilegio, letra h).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-dimensiones-y-los-niveles"><h2 id="las-dimensiones-y-los-niveles" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las dimensiones y los niveles</h2><p>Para saber cuánta seguridad necesita un sistema, se mide el daño que causaría un incidente. Ese daño se mira en cinco <strong>dimensiones</strong>, que el anexo I.2 ENS enumera con sus iniciales: confidencialidad [C], integridad [I], trazabilidad [T], autenticidad [A] y disponibilidad [D]. El temario las recuerda en otro orden, <strong>DAICT</strong>.</p>
+<section class="seccion apartado" aria-labelledby="las-dimensiones-y-los-niveles"><h3 id="las-dimensiones-y-los-niveles" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Las dimensiones y los niveles</h3><p>Para saber cuánta seguridad necesita un sistema, se mide el daño que causaría un incidente. Ese daño se mira en cinco <strong>dimensiones</strong>, que el anexo I.2 ENS enumera con sus iniciales: confidencialidad [C], integridad [I], trazabilidad [T], autenticidad [A] y disponibilidad [D]. El temario las recuerda en otro orden, <strong>DAICT</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1355,7 +1391,7 @@ resaltar: A2:C4
 ~ Anexo I.3 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="la-categoría-del-sistema-y-quién-la-fija"><h2 id="la-categoría-del-sistema-y-quién-la-fija" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>La categoría del sistema y quién la fija</h2><p>Con los niveles de las dimensiones se saca la <strong>categoría</strong> del sistema: BÁSICA, MEDIA o ALTA. La categoría modula el equilibrio entre lo que vale la información y los servicios y el esfuerzo de seguridad, según el principio de proporcionalidad (art. 40 ENS).</p>
+<section class="seccion apartado" aria-labelledby="la-categoría-del-sistema-y-quién-la-fija"><h3 id="la-categoría-del-sistema-y-quién-la-fija" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>La categoría del sistema y quién la fija</h3><p>Con los niveles de las dimensiones se saca la <strong>categoría</strong> del sistema: BÁSICA, MEDIA o ALTA. La categoría modula el equilibrio entre lo que vale la información y los servicios y el esfuerzo de seguridad, según el principio de proporcionalidad (art. 40 ENS).</p>
 <figure class="figura"><a class="ampliar" href="img/32-regla-maximo.png"><img loading="lazy" class="ampliable" width="1500" height="781" src="img/32-regla-maximo.png" alt="Ejemplo de la regla del máximo con la sede electrónica de una mancomunidad: confidencialidad BAJO, integridad MEDIO, trazabilidad BAJO, autenticidad MEDIO y disponibilidad sin nivel porque no se ve afectada; el nivel más alto es MEDIO, así que la categoría del sistema es MEDIA; a la derecha, la regla del anexo I.4: ALTA si alguna dimensión alcanza el nivel ALTO, MEDIA si alguna alcanza el MEDIO y ninguna supera ese nivel, BÁSICA si alguna alcanza el BAJO y ninguna lo supera; abajo, en verde, que no se hace la media ni se cuenta cuántas dimensiones hay de cada nivel, y en naranja, que los niveles son de las dimensiones y la categoría es del sistema"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Quién hace cada cosa (art. 41 ENS):</p>
 <ul>
@@ -1399,8 +1435,519 @@ resaltar: A2:C4
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-marco-y-ámbito-de-aplicación">1. Marco y ámbito de aplicación</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes si una empresa entra en el ENS</th>
+<td>Mira si presta un servicio o da una solución al sector público por contrato, y para sus competencias y potestades: entra ese sistema, no toda la empresa (art. 2.3 ENS)</td>
+</tr>
+<tr><th scope="row">Confundes principios y requisitos</th>
+<td>Principios: siete, art. 5 ENS. Requisitos: quince, art. 12.6 ENS, del 13 al 27 ENS. Profesionalidad y mínimo privilegio son requisitos</td>
+</tr>
+<tr><th scope="row">Mezclas vigilancia y reevaluación</th>
+<td>Vigilancia: ver lo anómalo mientras funciona. Reevaluación: revisar si las medidas siguen valiendo. Dos principios en un solo artículo, el 10 ENS</td>
+</tr>
+<tr><th scope="row">No sabes qué responsable es</th>
+<td>Información y servicio fijan requisitos, seguridad decide cómo cumplirlos y categoriza, sistema implementa y opera (arts. 13.2 y 41 ENS)</td>
+</tr>
+<tr><th scope="row">Mezclas niveles y categorías</th>
+<td>Niveles BAJO, MEDIO y ALTO para cada dimensión afectada. Categoría BÁSICA, MEDIA o ALTA para el sistema, por la dimensión más alta (anexo I ENS)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de todo lo que cita el tema, copiado del BOE consolidado: del Esquema Nacional de Seguridad (Real Decreto 311/2022, de 3 de mayo), los arts. 1 a 27 ENS, los arts. 40 y 41 ENS, el anexo I entero, las definiciones del anexo IV que usa el tema y tres disposiciones; de la Ley 40/2015, los arts. 2 y 156; y de la LPAC (Ley 39/2015), el art. 13.</p>
+<details class="ley-todo"><summary>Ver los 32 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">ENS: disposiciones generales (arts. 1 a 4)</h4>
+<div class="articulo" id="art-1-ens" tabindex="-1"><h5 class="art-titulo">Artículo 1 ENS</h5>
+<p><em>Objeto.</em></p>
+<ol>
+<li>
+<p>Este real decreto tiene por objeto regular el Esquema Nacional de Seguridad (en adelante, ENS), establecido en el artículo 156.2 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.</p>
+</li>
+<li>
+<p>El ENS está constituido por los principios básicos y requisitos mínimos necesarios para una protección adecuada de la información tratada y los servicios prestados por las entidades de su ámbito de aplicación, con objeto de asegurar el acceso, la confidencialidad, la integridad, la trazabilidad, la autenticidad, la disponibilidad y la conservación de los datos, la información y los servicios utilizados por medios electrónicos que gestionen en el ejercicio de sus competencias.</p>
+</li>
+<li>
+<p>Lo dispuesto en este real decreto, por cuanto afecta a los sistemas de información utilizados para la prestación de los servicios públicos, deberá considerarse comprendido en los recursos y procedimientos integrantes del Sistema de Seguridad Nacional recogidos en la Ley 36/2015, de 28 de septiembre, de Seguridad Nacional.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2-ens" tabindex="-1"><h5 class="art-titulo">Artículo 2 ENS</h5>
+<p><em>Ámbito de aplicación.</em></p>
+<ol>
+<li>
+<p>El presente real decreto es de aplicación a todo el sector público, en los términos en que este se define por el artículo 2 de la Ley 40/2015, de 1 de octubre, y de acuerdo con lo previsto en el artículo 156.2 de la misma.</p>
+</li>
+<li>
+<p>Asimismo, sin perjuicio de la aplicación de la Ley 9/1968, de 5 de abril, de Secretos Oficiales y otra normativa especial, este real decreto será de aplicación a los sistemas que tratan información clasificada, pudiendo resultar necesario adoptar medidas complementarias de seguridad, específicas para dichos sistemas, derivadas de los compromisos internacionales contraídos por España o de su pertenencia a organismos o foros internacionales.</p>
+</li>
+<li>
+<p>Este real decreto también se aplica a los sistemas de información de las entidades del sector privado, incluida la obligación de contar con la política de seguridad a que se refiere el artículo 12, cuando, de acuerdo con la normativa aplicable y en virtud de una relación contractual, presten servicios o provean soluciones a las entidades del sector público para el ejercicio por estas de sus competencias y potestades administrativas.</p>
+</li>
+</ol>
+<p>La política de seguridad a que se refiere el artículo 12 será aprobada en el caso de estas entidades por el órgano que ostente las máximas competencias ejecutivas.</p>
+<p>Los pliegos de prescripciones administrativas o técnicas de los contratos que celebren las entidades del sector público incluidas en el ámbito de aplicación de este real decreto contemplarán todos aquellos requisitos necesarios para asegurar la conformidad con el ENS de los sistemas de información en los que se sustenten los servicios prestados por los contratistas, tales como la presentación de las correspondientes Declaraciones o Certificaciones de Conformidad con el ENS.</p>
+<p>Esta cautela se extenderá también a la cadena de suministro de dichos contratistas, en la medida que sea necesario y de acuerdo con los resultados del correspondiente análisis de riesgos.</p>
+<ol start="4">
+<li>Cuando las entidades del sector público lleven a cabo la instalación, despliegue y explotación de redes 5G o la prestación de servicios 5G, además de las previsiones de este real decreto será de aplicación lo establecido en el Real Decreto-ley 7/2022, de 29 de marzo, sobre requisitos para garantizar la seguridad de las redes y servicios de comunicaciones electrónicas de quinta generación, en particular, lo dispuesto en su artículo 17 relativo a la gestión de seguridad por las administraciones públicas, así como su normativa de desarrollo.</li>
+</ol>
+</div><div class="articulo" id="art-3-ens" tabindex="-1"><h5 class="art-titulo">Artículo 3 ENS</h5>
+<p><em>Sistemas de información que traten datos personales.</em></p>
+<ol>
+<li>
+<p>Cuando un sistema de información trate datos personales le será de aplicación lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento General de Protección de Datos) y en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, o, en su caso, la Ley Orgánica 7/2021, de 26 de mayo, de protección de datos personales tratados para fines de prevención, detección, investigación y enjuiciamiento de infracciones penales y de ejecución de sanciones penales, el resto de normativa de aplicación, así como los criterios que se establezcan por la Agencia Española de Protección de Datos o en su ámbito competencial, por las autoridades autonómicas de protección de datos, sin perjuicio de los requisitos establecidos en el presente real decreto.</p>
+</li>
+<li>
+<p>En estos supuestos, el responsable o el encargado del tratamiento, asesorado por el delegado de protección de datos, realizarán un análisis de riesgos conforme al artículo 24 del Reglamento General de Protección de Datos y, en los supuestos de su artículo 35, una evaluación de impacto en la protección de datos.</p>
+</li>
+<li>
+<p>En todo caso, prevalecerán las medidas a implantar como consecuencia del análisis de riesgos y, en su caso, de la evaluación de impacto a los que se refiere el apartado anterior, en caso de resultar agravadas respecto de las previstas en el presente real decreto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-4-ens" tabindex="-1"><h5 class="art-titulo">Artículo 4 ENS</h5>
+<p><em>Definiciones.</em></p>
+<p>A los efectos previstos en este real decreto, las definiciones, palabras, expresiones y términos han de ser entendidos en el sentido indicado en el Glosario de términos incluido en el anexo IV.</p>
+</div><h4 class="ley-grupo">ENS: principios básicos (arts. 5 a 11)</h4>
+<div class="articulo" id="art-5-ens" tabindex="-1"><h5 class="art-titulo">Artículo 5 ENS</h5>
+<p><em>Principios básicos del Esquema Nacional de Seguridad.</em></p>
+<p>El objeto último de la seguridad de la información es garantizar que una organización podrá cumplir sus objetivos, desarrollar sus funciones y ejercer sus competencias utilizando sistemas de información. Por ello, en materia de seguridad de la información deberán tenerse en cuenta los siguientes principios básicos:</p>
+<p>a) Seguridad como proceso integral.</p>
+<p>b) Gestión de la seguridad basada en los riesgos.</p>
+<p>c) Prevención, detección, respuesta y conservación.</p>
+<p>d) Existencia de líneas de defensa.</p>
+<p>e) Vigilancia continua.</p>
+<p>f) Reevaluación periódica.</p>
+<p>g) Diferenciación de responsabilidades.</p>
+</div><div class="articulo" id="art-6-ens" tabindex="-1"><h5 class="art-titulo">Artículo 6 ENS</h5>
+<p><em>La seguridad como un proceso integral.</em></p>
+<ol>
+<li>
+<p>La seguridad se entiende como un proceso integral constituido por todos los elementos humanos, materiales, técnicos, jurídicos y organizativos relacionados con el sistema de información. La aplicación del ENS estará presidida por este principio, que excluye cualquier actuación puntual o tratamiento coyuntural.</p>
+</li>
+<li>
+<p>Se prestará la máxima atención a la concienciación de las personas que intervienen en el proceso y la de los responsables jerárquicos, para evitar que, la ignorancia, la falta de organización y de coordinación o de instrucciones adecuadas, constituyan fuentes de riesgo para la seguridad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-7-ens" tabindex="-1"><h5 class="art-titulo">Artículo 7 ENS</h5>
+<p><em>Gestión de la seguridad basada en los riesgos.</em></p>
+<ol>
+<li>
+<p>El análisis y la gestión de los riesgos es parte esencial del proceso de seguridad, debiendo constituir una actividad continua y permanentemente actualizada.</p>
+</li>
+<li>
+<p>La gestión de los riesgos permitirá el mantenimiento de un entorno controlado, minimizando los riesgos a niveles aceptables. La reducción a estos niveles se realizará mediante una apropiada aplicación de medidas de seguridad, de manera equilibrada y proporcionada a la naturaleza de la información tratada, de los servicios a prestar y de los riesgos a los que estén expuestos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-8-ens" tabindex="-1"><h5 class="art-titulo">Artículo 8 ENS</h5>
+<p><em>Prevención, detección, respuesta y conservación.</em></p>
+<ol>
+<li>
+<p>La seguridad del sistema debe contemplar las acciones relativas a los aspectos de prevención, detección y respuesta, al objeto de minimizar sus vulnerabilidades y lograr que las amenazas sobre el mismo no se materialicen o que, en el caso de hacerlo, no afecten gravemente a la información que maneja o a los servicios que presta.</p>
+</li>
+<li>
+<p>Las medidas de prevención, que podrán incorporar componentes orientados a la disuasión o a la reducción de la superficie de exposición, deben eliminar o reducir la posibilidad de que las amenazas lleguen a materializarse.</p>
+</li>
+<li>
+<p>Las medidas de detección irán dirigidas a descubrir la presencia de un ciberincidente.</p>
+</li>
+<li>
+<p>Las medidas de respuesta, que se gestionarán en tiempo oportuno, estarán orientadas a la restauración de la información y los servicios que pudieran haberse visto afectados por un incidente de seguridad.</p>
+</li>
+<li>
+<p>Sin merma de los restantes principios básicos y requisitos mínimos establecidos, el sistema de información garantizará la conservación de los datos e información en soporte electrónico.</p>
+</li>
+</ol>
+<p>De igual modo, el sistema mantendrá disponibles los servicios durante todo el ciclo vital de la información digital, a través de una concepción y procedimientos que sean la base para la preservación del patrimonio digital.</p>
+</div><div class="articulo" id="art-9-ens" tabindex="-1"><h5 class="art-titulo">Artículo 9 ENS</h5>
+<p><em>Existencia de líneas de defensa.</em></p>
+<ol>
+<li>El sistema de información ha de disponer de una estrategia de protección constituida por múltiples capas de seguridad, dispuesta de forma que, cuando una de las capas sea comprometida, permita:</li>
+</ol>
+<p>a) Desarrollar una reacción adecuada frente a los incidentes que no han podido evitarse, reduciendo la probabilidad de que el sistema sea comprometido en su conjunto.</p>
+<p>b) Minimizar el impacto final sobre el mismo.</p>
+<ol start="2">
+<li>Las líneas de defensa han de estar constituidas por medidas de naturaleza organizativa, física y lógica.</li>
+</ol>
+</div><div class="articulo" id="art-10-ens" tabindex="-1"><h5 class="art-titulo">Artículo 10 ENS</h5>
+<p><em>Vigilancia continua y reevaluación periódica.</em></p>
+<ol>
+<li>
+<p>La vigilancia continua permitirá la detección de actividades o comportamientos anómalos y su oportuna respuesta.</p>
+</li>
+<li>
+<p>La evaluación permanente del estado de la seguridad de los activos permitirá medir su evolución, detectando vulnerabilidades e identificando deficiencias de configuración.</p>
+</li>
+<li>
+<p>Las medidas de seguridad se reevaluarán y actualizarán periódicamente, adecuando su eficacia a la evolución de los riesgos y los sistemas de protección, pudiendo llegar a un replanteamiento de la seguridad, si fuese necesario.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-11-ens" tabindex="-1"><h5 class="art-titulo">Artículo 11 ENS</h5>
+<p><em>Diferenciación de responsabilidades.</em></p>
+<ol>
+<li>
+<p>En los sistemas de información se diferenciará el responsable de la información, el responsable del servicio, el responsable de la seguridad y el responsable del sistema.</p>
+</li>
+<li>
+<p>La responsabilidad de la seguridad de los sistemas de información estará diferenciada de la responsabilidad sobre la explotación de los sistemas de información concernidos.</p>
+</li>
+<li>
+<p>La política de seguridad de la organización detallará las atribuciones de cada responsable y los mecanismos de coordinación y resolución de conflictos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: política de seguridad y requisitos mínimos (arts. 12 a 27)</h4>
+<div class="articulo" id="art-12-ens" tabindex="-1"><h5 class="art-titulo">Artículo 12 ENS</h5>
+<p><em>Política de seguridad y requisitos mínimos de seguridad.</em></p>
+<ol>
+<li>La política de seguridad de la información es el conjunto de directrices que rigen la forma en que una organización gestiona y protege la información que trata y los servicios que presta. A tal efecto, el instrumento que apruebe dicha política de seguridad deberá incluir, como mínimo, los siguientes extremos:</li>
+</ol>
+<p>a) Los objetivos o misión de la organización.</p>
+<p>b) El marco regulatorio en el que se desarrollarán las actividades.</p>
+<p>c) Los roles o funciones de seguridad, definiendo para cada uno, sus deberes y responsabilidades, así como el procedimiento para su designación y renovación.</p>
+<p>d) La estructura y composición del comité o los comités para la gestión y coordinación de la seguridad, detallando su ámbito de responsabilidad y la relación con otros elementos de la organización.</p>
+<p>e) Las directrices para la estructuración de la documentación de seguridad del sistema, su gestión y acceso.</p>
+<p>f) Los riesgos que se derivan del tratamiento de los datos personales.</p>
+<ol start="2">
+<li>Cada administración pública contará con una política de seguridad formalmente aprobada por el órgano competente. Asimismo, cada órgano o entidad con personalidad jurídica propia comprendido en el ámbito subjetivo del artículo 2 deberá contar con una política de seguridad formalmente aprobada por el órgano competente.</li>
+</ol>
+<p>No obstante, la totalidad o una parte de los sujetos de un sector público institucional podrán quedar incluidos en el ámbito subjetivo de la política de seguridad aprobada por la Administración con la que guarden relación de vinculación, dependencia o adscripción, cuando así lo determinen los órganos competentes en el ejercicio de las potestades de organización.</p>
+<ol start="3">
+<li>
+<p>En la Administración General del Estado, cada ministerio contará con su política de seguridad, que aprobará la persona titular del Departamento. Los organismos públicos y entidades pertenecientes al sector público institucional estatal podrán contar con su propia política de seguridad, aprobada por el órgano competente, que será coherente con la del Departamento con el que mantenga la relación de vinculación, dependencia o adscripción, o bien quedar comprendidos en el ámbito subjetivo de la política de seguridad de este. También podrán contar con su propia política de seguridad, aprobada por el órgano competente, coherente con la del Departamento del que dependan o al que estén adscritos, los centros directivos de la propia Administración General del Estado que gestionen servicios bajo la declaración de servicios compartidos.</p>
+</li>
+<li>
+<p>La Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital dispondrá de su propia política de seguridad, que será aprobada por la persona titular de la misma.</p>
+</li>
+<li>
+<p>Los municipios podrán disponer de una política de seguridad común elaborada por la entidad local comarcal o provincial que asuma la responsabilidad de la seguridad de la información de los sistemas municipales.</p>
+</li>
+<li>
+<p>La política de seguridad se establecerá de acuerdo con los principios básicos señalados en el capítulo II y se desarrollará aplicando los siguientes requisitos mínimos:</p>
+</li>
+</ol>
+<p>a) Organización e implantación del proceso de seguridad.</p>
+<p>b) Análisis y gestión de los riesgos.</p>
+<p>c) Gestión de personal.</p>
+<p>d) Profesionalidad.</p>
+<p>e) Autorización y control de los accesos.</p>
+<p>f) Protección de las instalaciones.</p>
+<p>g) Adquisición de productos de seguridad y contratación de servicios de seguridad.</p>
+<p>h) Mínimo privilegio.</p>
+<p>i) Integridad y actualización del sistema.</p>
+<p>j) Protección de la información almacenada y en tránsito.</p>
+<p>k) Prevención ante otros sistemas de información interconectados.</p>
+<p>l) Registro de la actividad y detección de código dañino.</p>
+<p>m) Incidentes de seguridad.</p>
+<p>n) Continuidad de la actividad.</p>
+<p>ñ) Mejora continua del proceso de seguridad.</p>
+<ol start="7">
+<li>Los requisitos mínimos se exigirán en proporción a los riesgos identificados en cada sistema, de conformidad con lo dispuesto en el artículo 28, alguno de los cuales podrá obviarse en sistemas sin riesgos significativos.</li>
+</ol>
+</div><div class="articulo" id="art-13-ens" tabindex="-1"><h5 class="art-titulo">Artículo 13 ENS</h5>
+<p><em>Organización e implantación del proceso de seguridad.</em></p>
+<ol>
+<li>
+<p>La seguridad de los sistemas de información deberá comprometer a todos los miembros de la organización.</p>
+</li>
+<li>
+<p>La política de seguridad, en aplicación del principio de diferenciación de responsabilidades a que se refiere el artículo 11 y según se detalla en la sección 3.1 del anexo II, deberá ser conocida por todas las personas que formen parte de la organización e identificar de forma inequívoca a los responsables de velar por su cumplimiento, los cuales tendrán las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) El responsable de la información determinará los requisitos de la información tratada</p>
+<p>b) El responsable del servicio determinará los requisitos de los servicios prestados.</p>
+<p>c) El responsable de la seguridad determinará las decisiones para satisfacer los requisitos de seguridad de la información y de los servicios, supervisará la implantación de las medidas necesarias para garantizar que se satisfacen los requisitos y reportará sobre estas cuestiones.</p>
+<p>d) El responsable del sistema, por sí o a través de recursos propios o contratados, se encargará de desarrollar la forma concreta de implementar la seguridad en el sistema y de la supervisión de la operación diaria del mismo, pudiendo delegar en administradores u operadores bajo su responsabilidad.</p>
+<ol start="3">
+<li>
+<p>El responsable de la seguridad será distinto del responsable del sistema, no debiendo existir dependencia jerárquica entre ambos. En aquellas situaciones excepcionales en las que la ausencia justificada de recursos haga necesario que ambas funciones recaigan en la misma persona o en distintas personas entre las que exista relación jerárquica, deberán aplicarse medidas compensatorias para garantizar la finalidad del principio de diferenciación de responsabilidades previsto en el artículo 11.</p>
+</li>
+<li>
+<p>Una Instrucción Técnica de Seguridad regulará el Esquema de Certificación de Responsables de la Seguridad, que recogerá las condiciones y requisitos exigibles a esta figura.</p>
+</li>
+<li>
+<p>En el caso de servicios externalizados, salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado, que cuente con el apoyo de los órganos de dirección, y que canalice y supervise, tanto el cumplimiento de los requisitos de seguridad del servicio que presta o solución que provea, como las comunicaciones relativas a la seguridad de la información y la gestión de los incidentes para el ámbito de dicho servicio.</p>
+</li>
+</ol>
+<p>Dicho POC de seguridad será el propio Responsable de Seguridad de la organización contratada, formará parte de su área o tendrá comunicación directa con la misma. Todo ello sin perjuicio de que la responsabilidad última resida en la entidad del sector público destinataria de los citados servicios.</p>
+</div><div class="articulo" id="art-14-ens" tabindex="-1"><h5 class="art-titulo">Artículo 14 ENS</h5>
+<p><em>Análisis y gestión de los riesgos.</em></p>
+<ol>
+<li>
+<p>Cada organización que desarrolle e implante sistemas para el tratamiento de la información o la prestación de servicios realizará su propia gestión de riesgos.</p>
+</li>
+<li>
+<p>Esta gestión se realizará por medio del análisis y tratamiento de los riesgos a los que está expuesto el sistema. Sin perjuicio de lo dispuesto en el anexo II, se empleará alguna metodología reconocida internacionalmente.</p>
+</li>
+<li>
+<p>Las medidas adoptadas para mitigar o suprimir los riesgos deberán estar justificadas y, en todo caso, existirá una proporcionalidad entre ellas y los riesgos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-15-ens" tabindex="-1"><h5 class="art-titulo">Artículo 15 ENS</h5>
+<p><em>Gestión de personal.</em></p>
+<ol>
+<li>
+<p>El personal, propio o ajeno, relacionado con los sistemas de información sujetos a lo dispuesto en este real decreto, deberá ser formado e informado de sus deberes, obligaciones y responsabilidades en materia de seguridad. Su actuación, que deberá ser supervisada para verificar que se siguen los procedimientos establecidos, aplicará las normas y procedimientos operativos de seguridad aprobados en el desempeño de sus cometidos.</p>
+</li>
+<li>
+<p>El significado y alcance del uso seguro del sistema se concretará y plasmará en unas normas de seguridad que serán aprobadas por la dirección o el órgano superior correspondiente.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-16-ens" tabindex="-1"><h5 class="art-titulo">Artículo 16 ENS</h5>
+<p><em>Profesionalidad.</em></p>
+<ol>
+<li>
+<p>La seguridad de los sistemas de información estará atendida y será revisada y auditada por personal cualificado, dedicado e instruido en todas las fases de su ciclo de vida: planificación, diseño, adquisición, construcción, despliegue, explotación, mantenimiento, gestión de incidencias y desmantelamiento.</p>
+</li>
+<li>
+<p>Las entidades del ámbito de aplicación de este real decreto exigirán, de manera objetiva y no discriminatoria, que las organizaciones que les presten servicios de seguridad cuenten con profesionales cualificados y con unos niveles idóneos de gestión y madurez en los servicios prestados.</p>
+</li>
+<li>
+<p>Las organizaciones determinarán los requisitos de formación y experiencia necesaria del personal para el desarrollo de su puesto de trabajo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-17-ens" tabindex="-1"><h5 class="art-titulo">Artículo 17 ENS</h5>
+<p><em>Autorización y control de los accesos.</em></p>
+<p>El acceso controlado a los sistemas de información comprendidos en el ámbito de aplicación de este real decreto deberá estar limitado a los usuarios, procesos, dispositivos u otros sistemas de información, debidamente autorizados, y exclusivamente a las funciones permitidas.</p>
+</div><div class="articulo" id="art-18-ens" tabindex="-1"><h5 class="art-titulo">Artículo 18 ENS</h5>
+<p><em>Protección de las instalaciones.</em></p>
+<p>Los sistemas de información y su infraestructura de comunicaciones asociada deberán permanecer en áreas controladas y disponer de los mecanismos de acceso adecuados y proporcionales en función del análisis de riesgos, sin perjuicio de lo establecido en la Ley 8/2011, de 28 de abril, por la que se establecen medidas para la protección de las infraestructuras críticas y en el Real Decreto 704/2011, de 20 de mayo, por el que se aprueba el Reglamento de protección de las infraestructuras críticas.</p>
+</div><div class="articulo" id="art-19-ens" tabindex="-1"><h5 class="art-titulo">Artículo 19 ENS</h5>
+<p><em>Adquisición de productos de seguridad y contratación de servicios de seguridad.</em></p>
+<ol>
+<li>
+<p>En la adquisición de productos de seguridad o contratación de servicios de seguridad de las tecnologías de la información y la comunicación que vayan a ser empleados en los sistemas de información del ámbito de aplicación de este real decreto, se utilizarán, de forma proporcionada a la categoría del sistema y el nivel de seguridad determinados, aquellos que tengan certificada la funcionalidad de seguridad relacionada con el objeto de su adquisición.</p>
+</li>
+<li>
+<p>El Organismo de Certificación del Esquema Nacional de Evaluación y Certificación de Seguridad de las Tecnologías de la Información del Centro Criptológico Nacional (en adelante, CCN), constituido al amparo de lo dispuesto en el artículo 2.2.c) del Real Decreto 421/2004, de 12 de marzo, por el que se regula el Centro Criptológico Nacional, teniendo en cuenta los criterios y metodologías de evaluación nacionales e internacionales reconocidas por este organismo y en función del uso previsto del producto o servicio concreto dentro de sus competencias, determinará los siguientes aspectos:</p>
+</li>
+</ol>
+<p>a) Los requisitos funcionales de seguridad y de aseguramiento de la certificación.</p>
+<p>b) Otras certificaciones de seguridad adicionales que se requieran normativamente.</p>
+<p>c) Excepcionalmente, el criterio a seguir en los casos en que no existan productos o servicios certificados.</p>
+<ol start="3">
+<li>Para la contratación de servicios de seguridad se estará a lo señalado en los apartados anteriores y a lo dispuesto en el artículo 16.</li>
+</ol>
+</div><div class="articulo" id="art-20-ens" tabindex="-1"><h5 class="art-titulo">Artículo 20 ENS</h5>
+<p><em>Mínimo privilegio.</em></p>
+<p>Los sistemas de información deben diseñarse y configurarse otorgando los mínimos privilegios necesarios para su correcto desempeño, lo que implica incorporar los siguientes aspectos:</p>
+<p>a) El sistema proporcionará la funcionalidad imprescindible para que la organización alcance sus objetivos competenciales o contractuales.</p>
+<p>b) Las funciones de operación, administración y registro de actividad serán las mínimas necesarias, y se asegurará que sólo son desarrolladas por las personas autorizadas, desde emplazamientos o equipos asimismo autorizados; pudiendo exigirse, en su caso, restricciones de horario y puntos de acceso facultados.</p>
+<p>c) Se eliminarán o desactivarán, mediante el control de la configuración, las funciones que sean innecesarias o inadecuadas al fin que se persigue. El uso ordinario del sistema ha de ser sencillo y seguro, de forma que una utilización insegura requiera de un acto consciente por parte del usuario.</p>
+<p>d) Se aplicarán guías de configuración de seguridad para las diferentes tecnologías, adaptadas a la categorización del sistema, al efecto de eliminar o desactivar las funciones que sean innecesarias o inadecuadas.</p>
+</div><div class="articulo" id="art-21-ens" tabindex="-1"><h5 class="art-titulo">Artículo 21 ENS</h5>
+<p><em>Integridad y actualización del sistema.</em></p>
+<ol>
+<li>
+<p>La inclusión de cualquier elemento físico o lógico en el catálogo actualizado de activos del sistema, o su modificación, requerirá autorización formal previa.</p>
+</li>
+<li>
+<p>La evaluación y monitorización permanentes permitirán adecuar el estado de seguridad de los sistemas atendiendo a las deficiencias de configuración, las vulnerabilidades identificadas y las actualizaciones que les afecten, así como la detección temprana de cualquier incidente que tenga lugar sobre los mismos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-22-ens" tabindex="-1"><h5 class="art-titulo">Artículo 22 ENS</h5>
+<p><em>Protección de información almacenada y en tránsito.</em></p>
+<ol>
+<li>
+<p>En la organización e implantación de la seguridad se prestará especial atención a la información almacenada o en tránsito a través de los equipos o dispositivos portátiles o móviles, los dispositivos periféricos, los soportes de información y las comunicaciones sobre redes abiertas, que deberán analizarse especialmente para lograr una adecuada protección.</p>
+</li>
+<li>
+<p>Se aplicarán procedimientos que garanticen la recuperación y conservación a largo plazo de los documentos electrónicos producidos por los sistemas de información comprendidos en el ámbito de aplicación de este real decreto, cuando ello sea exigible.</p>
+</li>
+<li>
+<p>Toda información en soporte no electrónico que haya sido causa o consecuencia directa de la información electrónica a la que se refiere este real decreto, deberá estar protegida con el mismo grado de seguridad que ésta. Para ello, se aplicarán las medidas que correspondan a la naturaleza del soporte, de conformidad con las normas que resulten de aplicación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-23-ens" tabindex="-1"><h5 class="art-titulo">Artículo 23 ENS</h5>
+<p><em>Prevención ante otros sistemas de información interconectados.</em></p>
+<p>Se protegerá el perímetro del sistema de información, especialmente, si se conecta a redes públicas, tal y como se definen en la Ley 9/2014, de 9 de mayo, General de Telecomunicaciones, reforzándose las tareas de prevención, detección y respuesta a incidentes de seguridad.</p>
+<p>En todo caso, se analizarán los riesgos derivados de la interconexión del sistema con otros sistemas y se controlará su punto de unión. Para la adecuada interconexión entre sistemas se estará a lo dispuesto en la Instrucción Técnica de Seguridad correspondiente.</p>
+</div><div class="articulo" id="art-24-ens" tabindex="-1"><h5 class="art-titulo">Artículo 24 ENS</h5>
+<p><em>Registro de actividad y detección de código dañino.</em></p>
+<ol>
+<li>
+<p>Con el propósito de satisfacer el objeto de este real decreto, con plenas garantías del derecho al honor, a la intimidad personal y familiar y a la propia imagen de los afectados, y de acuerdo con la normativa sobre protección de datos personales, de función pública o laboral, y demás disposiciones que resulten de aplicación, se registrarán las actividades de los usuarios, reteniendo la información estrictamente necesaria para monitorizar, analizar, investigar y documentar actividades indebidas o no autorizadas, permitiendo identificar en cada momento a la persona que actúa.</p>
+</li>
+<li>
+<p>Al objeto de preservar la seguridad de los sistemas de información, garantizando la rigurosa observancia de los principios de actuación de las Administraciones públicas, y de conformidad con lo dispuesto en el Reglamento General de Protección de Datos y el respeto a los principios de limitación de la finalidad, minimización de los datos y limitación del plazo de conservación allí enunciados, los sujetos comprendidos en el artículo 2 podrán, en la medida estrictamente necesaria y proporcionada, analizar las comunicaciones entrantes o salientes, y únicamente para los fines de seguridad de la información, de forma que sea posible impedir el acceso no autorizado a las redes y sistemas de información, detener los ataques de denegación de servicio, evitar la distribución malintencionada de código dañino así como otros daños a las antedichas redes y sistemas de información.</p>
+</li>
+<li>
+<p>Para corregir o, en su caso, exigir responsabilidades, cada usuario que acceda al sistema de información deberá estar identificado de forma única, de modo que se sepa, en todo momento, quién recibe derechos de acceso, de qué tipo son éstos, y quién ha realizado una determinada actividad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-25-ens" tabindex="-1"><h5 class="art-titulo">Artículo 25 ENS</h5>
+<p><em>Incidentes de seguridad.</em></p>
+<ol>
+<li>
+<p>La entidad titular de los sistemas de información del ámbito de este real decreto dispondrá de procedimientos de gestión de incidentes de seguridad de acuerdo con lo previsto en el artículo 33, la Instrucción Técnica de Seguridad correspondiente y, en caso de tratarse de un operador de servicios esenciales o de un proveedor de servicios digitales, de acuerdo con lo previsto en el anexo del Real Decreto 43/2021, de 26 de enero, por el que se desarrolla el Real Decreto-ley 12/2018, de 7 de septiembre, de seguridad de las redes y sistemas de información.</p>
+</li>
+<li>
+<p>Asimismo, se dispondrá de mecanismos de detección, criterios de clasificación, procedimientos de análisis y resolución, así como de los cauces de comunicación a las partes interesadas y el registro de las actuaciones. Este registro se empleará para la mejora continua de la seguridad del sistema.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-26-ens" tabindex="-1"><h5 class="art-titulo">Artículo 26 ENS</h5>
+<p><em>Continuidad de la actividad.</em></p>
+<p>Los sistemas dispondrán de copias de seguridad y se establecerán los mecanismos necesarios para garantizar la continuidad de las operaciones en caso de pérdida de los medios habituales.</p>
+</div><div class="articulo" id="art-27-ens" tabindex="-1"><h5 class="art-titulo">Artículo 27 ENS</h5>
+<p><em>Mejora continua del proceso de seguridad.</em></p>
+<p>El proceso integral de seguridad implantado deberá ser actualizado y mejorado de forma continua. Para ello, se aplicarán los criterios y métodos reconocidos en la práctica nacional e internacional relativos a la gestión de la seguridad de las tecnologías de la información.</p>
+</div><h4 class="ley-grupo">ENS: categorización (arts. 40 y 41)</h4>
+<div class="articulo" id="art-40-ens" tabindex="-1"><h5 class="art-titulo">Artículo 40 ENS</h5>
+<p><em>Categorías de seguridad.</em></p>
+<ol>
+<li>
+<p>La categoría de seguridad de un sistema de información modulará el equilibrio entre la importancia de la información que maneja y los servicios que presta y el esfuerzo de seguridad requerido, en función de los riesgos a los que está expuesto, bajo el principio de proporcionalidad.</p>
+</li>
+<li>
+<p>La determinación de la categoría de seguridad se efectuará en función de la valoración del impacto que tendría un incidente que afectase a la seguridad de la información o de los servicios con perjuicio para la disponibilidad, autenticidad, integridad, confidencialidad o trazabilidad, siguiendo el procedimiento descrito en el anexo I.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-41-ens" tabindex="-1"><h5 class="art-titulo">Artículo 41 ENS</h5>
+<p><em>Facultades.</em></p>
+<ol>
+<li>
+<p>La facultad para efectuar las valoraciones a las que se refiere el artículo 40, así como, en su caso, su posterior modificación, corresponderá al responsable o responsables de la información o servicios afectados.</p>
+</li>
+<li>
+<p>Con base en las valoraciones señaladas en el apartado anterior, la determinación de la categoría de seguridad del sistema corresponderá al responsable o responsables de la seguridad.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: disposiciones transitoria, derogatoria y final tercera</h4>
+<div class="articulo" id="disposicion-transitoria-unica-ens" tabindex="-1"><h5 class="art-titulo">Disposición transitoria única ENS</h5>
+<p><em>Adecuación de sistemas.</em></p>
+<ol>
+<li>
+<p>Los sistemas de información del ámbito de aplicación de este real decreto, preexistentes a su entrada en vigor, incluidos aquellos de los que sean titulares los contratistas del sector privado en los términos señalados en el artículo 2, dispondrán de veinticuatro meses para alcanzar su plena adecuación al ENS, circunstancia que se manifestará con la exhibición del correspondiente distintivo de conformidad, atendiendo lo dispuesto en el artículo 38.</p>
+</li>
+<li>
+<p>Durante los antedichos veinticuatro meses, los sistemas de información preexistentes a la entrada en vigor de este real decreto que dispusieren de los correspondientes Distintivos de Conformidad, derivados de Declaraciones o Certificaciones de conformidad con el ENS, podrán mantener su vigencia procediendo a su renovación de conformidad y en los términos señalados por el Real Decreto 3/2010, de 8 de enero, del que trajeron causa.</p>
+</li>
+<li>
+<p>Los nuevos sistemas de información aplicarán lo establecido en este real decreto desde su concepción.</p>
+</li>
+</ol>
+</div><div class="articulo" id="disposicion-derogatoria-unica-ens" tabindex="-1"><h5 class="art-titulo">Disposición derogatoria única ENS</h5>
+<p><em>Derogación normativa.</em></p>
+<p>Queda derogado el Real Decreto 3/2010, de 8 de enero, por el que se regula el Esquema Nacional de Seguridad en el ámbito de la Administración Electrónica, así como cuantas disposiciones de igual o inferior rango que se opongan a lo dispuesto en este real decreto.</p>
+</div><div class="articulo" id="disposicion-final-tercera-ens" tabindex="-1"><h5 class="art-titulo">Disposición final tercera ENS</h5>
+<p><em>Entrada en vigor.</em></p>
+<p>Este real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».</p>
+</div><h4 class="ley-grupo">ENS: anexo I y definiciones del anexo IV</h4>
+<div class="articulo" id="anexo-i-ens" tabindex="-1"><h5 class="art-titulo">Anexo I ENS</h5>
+<p><em>Categorías de seguridad de los sistemas de información</em></p>
+<p><strong>1. Fundamentos para la determinación de la categoría de seguridad de un sistema de información</strong></p>
+<p>La determinación de la categoría de seguridad de un sistema de información se basará en la valoración del impacto que tendría sobre la organización un incidente que afectase a la seguridad de la información tratada o de los servicios prestados para:</p>
+<p>a) Alcanzar sus objetivos.</p>
+<p>b) Proteger los activos a su cargo.</p>
+<p>c) Garantizar la conformidad con el ordenamiento jurídico.</p>
+<p>Anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación, deberá re-evaluarse la categoría de seguridad de los sistemas de información concernidos.</p>
+<p><strong>2. Dimensiones de la seguridad</strong></p>
+<p>A fin de determinar el impacto que tendría sobre la organización un incidente que afectara a la seguridad de la información tratada o de los servicios prestados y, en su consecuencia, establecer la categoría de seguridad del sistema de información en cuestión, se tendrán en cuenta las siguientes dimensiones de la seguridad, que se identificarán por sus correspondientes iniciales en mayúsculas:</p>
+<p>a) Confidencialidad [C].</p>
+<p>b) Integridad [I].</p>
+<p>c) Trazabilidad [T].</p>
+<p>d) Autenticidad [A].</p>
+<p>e) Disponibilidad [D].</p>
+<p><strong>3. Determinación del nivel de seguridad requerido en una dimensión de seguridad</strong></p>
+<p>Una información o un servicio pueden verse afectados en una o más de sus dimensiones de seguridad. Cada dimensión de seguridad afectada se adscribirá a uno de los siguientes niveles de seguridad: BAJO, MEDIO o ALTO. Si una dimensión de seguridad no se ve afectada, no se adscribirá a ningún nivel.</p>
+<p>a) Nivel BAJO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio limitado sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
+<p>Se entenderá por perjuicio limitado:</p>
+<p>1.º La reducción de forma apreciable de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias, aunque estas sigan desempeñándose.</p>
+<p>2.º Causar un daño menor en los activos de la organización.</p>
+<p>3.º El incumplimiento formal de alguna ley o regulación, que tenga carácter de subsanable.</p>
+<p>4.º Causar un perjuicio menor a algún individuo, que pese a resultar molesto, pueda ser fácilmente reparable.</p>
+<p>5.º Otros de naturaleza análoga.</p>
+<p>b) Nivel MEDIO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio grave sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
+<p>Se entenderá por perjuicio grave:</p>
+<p>1.º La reducción significativa de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias, aunque estas sigan desempeñándose.</p>
+<p>2.º Causar un daño significativo en los activos de la organización.</p>
+<p>3.º El incumplimiento material de alguna ley o regulación, o el incumplimiento formal que no tenga carácter de subsanable.</p>
+<p>4.º Causar un perjuicio significativo a algún individuo, de difícil reparación.</p>
+<p>5.º Otros de naturaleza análoga.</p>
+<p>c) Nivel ALTO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio muy grave sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
+<p>Se entenderá por perjuicio muy grave:</p>
+<p>1.º La anulación efectiva de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias.</p>
+<p>2.º Causar un daño muy grave, e incluso irreparable, de los activos de la organización.</p>
+<p>3.º El incumplimiento grave de alguna ley o regulación.</p>
+<p>4.º Causar un perjuicio grave a algún individuo, de difícil o imposible reparación.</p>
+<p>5.º Otros de naturaleza análoga.</p>
+<p>Cuando un sistema de información trate diferentes informaciones y preste diferentes servicios, el nivel de seguridad del sistema en cada dimensión será el mayor de los establecidos para cada información y cada servicio.</p>
+<p><strong>4. Determinación de la categoría de seguridad de un sistema de información</strong></p>
+<ol>
+<li>Se definen tres categorías de seguridad: BÁSICA, MEDIA y ALTA.</li>
+</ol>
+<p>a) Un sistema de información será de categoría ALTA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad ALTO.</p>
+<p>b) Un sistema de información será de categoría MEDIA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad MEDIO, y ninguna alcanza un nivel de seguridad superior.</p>
+<p>c) Un sistema de información será de categoría BÁSICA si alguna de sus dimensiones de seguridad alcanza el nivel BAJO, y ninguna alcanza un nivel superior.</p>
+<ol start="2">
+<li>La determinación de la categoría de seguridad de un sistema de información sobre la base de lo indicado en el apartado anterior, no implicará que se altere, por este hecho, el nivel de seguridad de las dimensiones de seguridad que no han influido en la determinación de la categoría de seguridad del mismo.</li>
+</ol>
+<p><strong>5. Secuencia de actuaciones para determinar la categoría de seguridad de un sistema</strong></p>
+<ol>
+<li>
+<p>Identificación del nivel de seguridad correspondiente a cada información y servicio, en función de las dimensiones de seguridad, teniendo en cuenta lo establecido en el apartado 3 anterior.</p>
+</li>
+<li>
+<p>Determinación de la categoría de seguridad del sistema, según lo establecido en el apartado 4 anterior.</p>
+</li>
+</ol>
+<p>Las guías CCN-STIC, del CCN, precisarán los criterios necesarios para una adecuada categorización de seguridad de los sistemas de información.</p>
+</div><div class="articulo" id="anexo-iv-ens" tabindex="-1"><h5 class="art-titulo">Anexo IV ENS</h5>
+<p><em>Glosario (solo las definiciones que usa el tema)</em></p>
+<p>– Autenticidad: propiedad o característica consistente en que una entidad es quien dice ser o bien que garantiza la fuente de la que proceden los datos.</p>
+<p>– Categoría de seguridad de un sistema: es un grado, dentro de la escala Básica-Media-Alta, con el que se adjetiva un sistema de información a fin de seleccionar las medidas de seguridad necesarias para el mismo. La categoría de seguridad del sistema recoge la visión holística del conjunto de activos como un todo armónico, orientado a la prestación de unos servicios.</p>
+<p>– Confidencialidad: propiedad o característica consistente en que la información ni se pone a disposición, ni se revela a individuos, entidades o procesos no autorizados.</p>
+<p>– Disponibilidad: propiedad o característica de los activos consistente en que las entidades o procesos autorizados tienen acceso a los mismos cuando lo requieren.</p>
+<p>– Integridad: propiedad o característica consistente en que el activo de información no ha sido alterado de manera no autorizada.</p>
+<p>– Trazabilidad: propiedad o característica consistente en que las actuaciones de una entidad (persona o proceso) pueden ser trazadas de forma indiscutible hasta dicha entidad.</p>
+</div><h4 class="ley-grupo">Ley 40/2015 y LPAC</h4>
+<div class="articulo" id="art-2-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 40/2015</h5>
+<p><em>Ámbito Subjetivo.</em></p>
+<ol>
+<li>La presente Ley se aplica al sector público que comprende:</li>
+</ol>
+<p>a) La Administración General del Estado.</p>
+<p>b) Las Administraciones de las Comunidades Autónomas.</p>
+<p>c) Las Entidades que integran la Administración Local.</p>
+<p>d) El sector público institucional.</p>
+<ol start="2">
+<li>El sector público institucional se integra por:</li>
+</ol>
+<p>a) Cualesquiera organismos públicos y entidades de derecho público vinculados o dependientes de las Administraciones Públicas.</p>
+<p>b) Las entidades de derecho privado vinculadas o dependientes de las Administraciones Públicas que quedarán sujetas a lo dispuesto en las normas de esta Ley que específicamente se refieran a las mismas, en particular a los principios previstos en el artículo 3, y en todo caso, cuando ejerzan potestades administrativas.</p>
+<p>c) Las Universidades públicas que se regirán por su normativa específica y supletoriamente por las previsiones de la presente Ley.</p>
+<ol start="3">
+<li>Tienen la consideración de Administraciones Públicas la Administración General del Estado, las Administraciones de las Comunidades Autónomas, las Entidades que integran la Administración Local, así como los organismos públicos y entidades de derecho público previstos en la letra a) del apartado 2.</li>
+</ol>
+</div><div class="articulo" id="art-156-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 156 Ley 40/2015</h5>
+<p><em>Esquema Nacional de Interoperabilidad y Esquema Nacional de Seguridad.</em></p>
+<ol>
+<li>
+<p>El Esquema Nacional de Interoperabilidad comprende el conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que deberán ser tenidos en cuenta por las Administraciones Públicas para la toma de decisiones tecnológicas que garanticen la interoperabilidad.</p>
+</li>
+<li>
+<p>El Esquema Nacional de Seguridad tiene por objeto establecer la política de seguridad en la utilización de medios electrónicos en el ámbito de la presente Ley, y está constituido por los principios básicos y requisitos mínimos que garanticen adecuadamente la seguridad de la información tratada.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-13-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 13 LPAC</h5>
+<p><em>Derechos de las personas en sus relaciones con las Administraciones Públicas.</em></p>
+<p>Quienes de conformidad con el artículo 3, tienen capacidad de obrar ante las Administraciones Públicas, son titulares, en sus relaciones con ellas, de los siguientes derechos:</p>
+<p>a) A comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración.</p>
+<p>b) A ser asistidos en el uso de medios electrónicos en sus relaciones con las Administraciones Públicas.</p>
+<p>c) A utilizar las lenguas oficiales en el territorio de su Comunidad Autónoma, de acuerdo con lo previsto en esta Ley y en el resto del ordenamiento jurídico.</p>
+<p>d) Al acceso a la información pública, archivos y registros, de acuerdo con lo previsto en la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno y el resto del Ordenamiento Jurídico.</p>
+<p>e) A ser tratados con respeto y deferencia por las autoridades y empleados públicos, que habrán de facilitarles el ejercicio de sus derechos y el cumplimiento de sus obligaciones.</p>
+<p>f) A exigir las responsabilidades de las Administraciones Públicas y autoridades, cuando así corresponda legalmente.</p>
+<p>g) A la obtención y utilización de los medios de identificación y firma electrónica contemplados en esta Ley.</p>
+<p>h) A la protección de datos de carácter personal, y en particular a la seguridad y confidencialidad de los datos que figuren en los ficheros, sistemas y aplicaciones de las Administraciones Públicas.</p>
+<p>i) Cualesquiera otros que les reconozcan la Constitución y las leyes.</p>
+<p>Estos derechos se entienden sin perjuicio de los reconocidos en el artículo 53 referidos a los interesados en el procedimiento administrativo.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-marco-y-ámbito-de-aplicación">1. Marco y ámbito de aplicación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: marco y ámbito
 ? ¿Qué norma regula el Esquema Nacional de Seguridad vigente?
 + El Real Decreto 311/2022, de 3 de mayo
@@ -1442,7 +1989,7 @@ resaltar: A2:C4
 &gt; Art. 4 ENS: las definiciones han de entenderse en el sentido indicado en el «Glosario de términos incluido en el anexo IV». El art. 4 solo remite, el anexo I es el de las categorías y las guías CCN-STIC desarrollan el ENS, pero no lo definen.
 ~ Art. 4 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-principios-básicos">2. Principios básicos</h3>
+<h4 class="n3" id="2-principios-básicos">2. Principios básicos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: principios básicos
 ? ¿Cuál de estos NO es un principio básico del art. 5 ENS?
 + Profesionalidad
@@ -1484,7 +2031,7 @@ resaltar: A2:C4
 &gt; Art. 10.3 ENS: las medidas se reevalúan y actualizan periódicamente, «pudiendo llegar a un replanteamiento de la seguridad, si fuese necesario». No hace falta autorización del CCN ni cambiar de categoría.
 ~ Art. 10.3 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-responsables-política-y-requisitos">3. Responsables, política y requisitos</h3>
+<h4 class="n3" id="3-responsables-política-y-requisitos">3. Responsables, política y requisitos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: responsables, política y requisitos
 ? Según el art. 11.2 ENS, la responsabilidad de la seguridad de los sistemas de información estará diferenciada de…
 + la responsabilidad sobre su explotación
@@ -1534,7 +2081,7 @@ resaltar: A2:C4
 &gt; Art. 23 ENS: se protege el perímetro y, en todo caso, «se analizarán los riesgos derivados de la interconexión del sistema con otros sistemas y se controlará su punto de unión». No obliga a desconectarse, a igualar categorías ni a firmar con el CCN.
 ~ Art. 23 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-categorización">4. Categorización</h3>
+<h4 class="n3" id="4-categorización">4. Categorización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: categorización
 ? Un sistema tiene integridad MEDIO, autenticidad BAJO, y su confidencialidad, trazabilidad y disponibilidad no se ven afectadas. ¿Qué nivel tienen esas tres dimensiones?
 + Ninguno
@@ -1577,7 +2124,7 @@ resaltar: A2:C4
 ~ Anexo I.2 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué norma regula el ENS, en qué ley se apoya y qué norma derogó?</li>
@@ -1602,7 +2149,7 @@ resaltar: A2:C4
 <li>C, I, T, A y D. Cada dimensión afectada tiene nivel BAJO, MEDIO o ALTO, y la no afectada, ninguno. La categoría es ALTA si alguna llega a ALTO, MEDIA si alguna llega a MEDIO y ninguna la supera, y BÁSICA si alguna llega a BAJO y ninguna la supera. Valoran los responsables de la información o del servicio y categoriza el de la seguridad (anexo I y art. 41 ENS).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Cuántos requisitos mínimos enumera el art. 12.6 ENS?
@@ -1667,7 +2214,7 @@ resaltar: A2:C4
 &gt; Art. 41 ENS: valoran los responsables de la información o servicios; categorizan los de la seguridad.
 ~ Mira el capítulo VII del ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Ojo con la de 2015:</strong> cita el «artículo 10» del Esquema Nacional de Seguridad de entonces, el RD 3/2010, ya derogado. Con el RD 311/2022 esa regla está en el art. 13.2.b ENS (el art. 10 ENS vigente es otro: vigilancia continua y reevaluación periódica). La respuesta no cambia.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
@@ -1696,33 +2243,7 @@ resaltar: A2:C4
 ~ Art. 20 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes si una empresa entra en el ENS</th>
-<td>Mira si presta un servicio o da una solución al sector público por contrato, y para sus competencias y potestades: entra ese sistema, no toda la empresa (art. 2.3 ENS)</td>
-</tr>
-<tr><th scope="row">Confundes principios y requisitos</th>
-<td>Principios: siete, art. 5 ENS. Requisitos: quince, art. 12.6 ENS, del 13 al 27 ENS. Profesionalidad y mínimo privilegio son requisitos</td>
-</tr>
-<tr><th scope="row">Mezclas vigilancia y reevaluación</th>
-<td>Vigilancia: ver lo anómalo mientras funciona. Reevaluación: revisar si las medidas siguen valiendo. Dos principios en un solo artículo, el 10 ENS</td>
-</tr>
-<tr><th scope="row">No sabes qué responsable es</th>
-<td>Información y servicio fijan requisitos, seguridad decide cómo cumplirlos y categoriza, sistema implementa y opera (arts. 13.2 y 41 ENS)</td>
-</tr>
-<tr><th scope="row">Mezclas niveles y categorías</th>
-<td>Niveles BAJO, MEDIO y ALTO para cada dimensión afectada. Categoría BÁSICA, MEDIA o ALTA para el sistema, por la dimensión más alta (anexo I ENS)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 32
 examen: si
@@ -1886,7 +2407,7 @@ examen: si
 &gt; Anexo I.3.c ENS: el perjuicio muy grave, nivel ALTO, incluye «la anulación efectiva de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias». Una reducción significativa sería MEDIO y una apreciable, BAJO; el nivel no depende de que haya datos personales.
 ~ Anexo I.3 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1894,490 +2415,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de todo lo que cita el tema, copiado del BOE consolidado: del Esquema Nacional de Seguridad (Real Decreto 311/2022, de 3 de mayo), los arts. 1 a 27 ENS, los arts. 40 y 41 ENS, el anexo I entero, las definiciones del anexo IV que usa el tema y tres disposiciones; de la Ley 40/2015, los arts. 2 y 156; y de la LPAC (Ley 39/2015), el art. 13.</p>
-<details class="ley-todo"><summary>Ver los 32 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">ENS: disposiciones generales (arts. 1 a 4)</h3>
-<div class="articulo" id="art-1-ens" tabindex="-1"><h4>Artículo 1 ENS</h4>
-<p><em>Objeto.</em></p>
-<ol>
-<li>
-<p>Este real decreto tiene por objeto regular el Esquema Nacional de Seguridad (en adelante, ENS), establecido en el artículo 156.2 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.</p>
-</li>
-<li>
-<p>El ENS está constituido por los principios básicos y requisitos mínimos necesarios para una protección adecuada de la información tratada y los servicios prestados por las entidades de su ámbito de aplicación, con objeto de asegurar el acceso, la confidencialidad, la integridad, la trazabilidad, la autenticidad, la disponibilidad y la conservación de los datos, la información y los servicios utilizados por medios electrónicos que gestionen en el ejercicio de sus competencias.</p>
-</li>
-<li>
-<p>Lo dispuesto en este real decreto, por cuanto afecta a los sistemas de información utilizados para la prestación de los servicios públicos, deberá considerarse comprendido en los recursos y procedimientos integrantes del Sistema de Seguridad Nacional recogidos en la Ley 36/2015, de 28 de septiembre, de Seguridad Nacional.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2-ens" tabindex="-1"><h4>Artículo 2 ENS</h4>
-<p><em>Ámbito de aplicación.</em></p>
-<ol>
-<li>
-<p>El presente real decreto es de aplicación a todo el sector público, en los términos en que este se define por el artículo 2 de la Ley 40/2015, de 1 de octubre, y de acuerdo con lo previsto en el artículo 156.2 de la misma.</p>
-</li>
-<li>
-<p>Asimismo, sin perjuicio de la aplicación de la Ley 9/1968, de 5 de abril, de Secretos Oficiales y otra normativa especial, este real decreto será de aplicación a los sistemas que tratan información clasificada, pudiendo resultar necesario adoptar medidas complementarias de seguridad, específicas para dichos sistemas, derivadas de los compromisos internacionales contraídos por España o de su pertenencia a organismos o foros internacionales.</p>
-</li>
-<li>
-<p>Este real decreto también se aplica a los sistemas de información de las entidades del sector privado, incluida la obligación de contar con la política de seguridad a que se refiere el artículo 12, cuando, de acuerdo con la normativa aplicable y en virtud de una relación contractual, presten servicios o provean soluciones a las entidades del sector público para el ejercicio por estas de sus competencias y potestades administrativas.</p>
-</li>
-</ol>
-<p>La política de seguridad a que se refiere el artículo 12 será aprobada en el caso de estas entidades por el órgano que ostente las máximas competencias ejecutivas.</p>
-<p>Los pliegos de prescripciones administrativas o técnicas de los contratos que celebren las entidades del sector público incluidas en el ámbito de aplicación de este real decreto contemplarán todos aquellos requisitos necesarios para asegurar la conformidad con el ENS de los sistemas de información en los que se sustenten los servicios prestados por los contratistas, tales como la presentación de las correspondientes Declaraciones o Certificaciones de Conformidad con el ENS.</p>
-<p>Esta cautela se extenderá también a la cadena de suministro de dichos contratistas, en la medida que sea necesario y de acuerdo con los resultados del correspondiente análisis de riesgos.</p>
-<ol start="4">
-<li>Cuando las entidades del sector público lleven a cabo la instalación, despliegue y explotación de redes 5G o la prestación de servicios 5G, además de las previsiones de este real decreto será de aplicación lo establecido en el Real Decreto-ley 7/2022, de 29 de marzo, sobre requisitos para garantizar la seguridad de las redes y servicios de comunicaciones electrónicas de quinta generación, en particular, lo dispuesto en su artículo 17 relativo a la gestión de seguridad por las administraciones públicas, así como su normativa de desarrollo.</li>
-</ol>
-</div><div class="articulo" id="art-3-ens" tabindex="-1"><h4>Artículo 3 ENS</h4>
-<p><em>Sistemas de información que traten datos personales.</em></p>
-<ol>
-<li>
-<p>Cuando un sistema de información trate datos personales le será de aplicación lo dispuesto en el Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos y por el que se deroga la Directiva 95/46/CE (Reglamento General de Protección de Datos) y en la Ley Orgánica 3/2018, de 5 de diciembre, de Protección de Datos Personales y garantía de los derechos digitales, o, en su caso, la Ley Orgánica 7/2021, de 26 de mayo, de protección de datos personales tratados para fines de prevención, detección, investigación y enjuiciamiento de infracciones penales y de ejecución de sanciones penales, el resto de normativa de aplicación, así como los criterios que se establezcan por la Agencia Española de Protección de Datos o en su ámbito competencial, por las autoridades autonómicas de protección de datos, sin perjuicio de los requisitos establecidos en el presente real decreto.</p>
-</li>
-<li>
-<p>En estos supuestos, el responsable o el encargado del tratamiento, asesorado por el delegado de protección de datos, realizarán un análisis de riesgos conforme al artículo 24 del Reglamento General de Protección de Datos y, en los supuestos de su artículo 35, una evaluación de impacto en la protección de datos.</p>
-</li>
-<li>
-<p>En todo caso, prevalecerán las medidas a implantar como consecuencia del análisis de riesgos y, en su caso, de la evaluación de impacto a los que se refiere el apartado anterior, en caso de resultar agravadas respecto de las previstas en el presente real decreto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-4-ens" tabindex="-1"><h4>Artículo 4 ENS</h4>
-<p><em>Definiciones.</em></p>
-<p>A los efectos previstos en este real decreto, las definiciones, palabras, expresiones y términos han de ser entendidos en el sentido indicado en el Glosario de términos incluido en el anexo IV.</p>
-</div><h3 class="ley-grupo">ENS: principios básicos (arts. 5 a 11)</h3>
-<div class="articulo" id="art-5-ens" tabindex="-1"><h4>Artículo 5 ENS</h4>
-<p><em>Principios básicos del Esquema Nacional de Seguridad.</em></p>
-<p>El objeto último de la seguridad de la información es garantizar que una organización podrá cumplir sus objetivos, desarrollar sus funciones y ejercer sus competencias utilizando sistemas de información. Por ello, en materia de seguridad de la información deberán tenerse en cuenta los siguientes principios básicos:</p>
-<p>a) Seguridad como proceso integral.</p>
-<p>b) Gestión de la seguridad basada en los riesgos.</p>
-<p>c) Prevención, detección, respuesta y conservación.</p>
-<p>d) Existencia de líneas de defensa.</p>
-<p>e) Vigilancia continua.</p>
-<p>f) Reevaluación periódica.</p>
-<p>g) Diferenciación de responsabilidades.</p>
-</div><div class="articulo" id="art-6-ens" tabindex="-1"><h4>Artículo 6 ENS</h4>
-<p><em>La seguridad como un proceso integral.</em></p>
-<ol>
-<li>
-<p>La seguridad se entiende como un proceso integral constituido por todos los elementos humanos, materiales, técnicos, jurídicos y organizativos relacionados con el sistema de información. La aplicación del ENS estará presidida por este principio, que excluye cualquier actuación puntual o tratamiento coyuntural.</p>
-</li>
-<li>
-<p>Se prestará la máxima atención a la concienciación de las personas que intervienen en el proceso y la de los responsables jerárquicos, para evitar que, la ignorancia, la falta de organización y de coordinación o de instrucciones adecuadas, constituyan fuentes de riesgo para la seguridad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-7-ens" tabindex="-1"><h4>Artículo 7 ENS</h4>
-<p><em>Gestión de la seguridad basada en los riesgos.</em></p>
-<ol>
-<li>
-<p>El análisis y la gestión de los riesgos es parte esencial del proceso de seguridad, debiendo constituir una actividad continua y permanentemente actualizada.</p>
-</li>
-<li>
-<p>La gestión de los riesgos permitirá el mantenimiento de un entorno controlado, minimizando los riesgos a niveles aceptables. La reducción a estos niveles se realizará mediante una apropiada aplicación de medidas de seguridad, de manera equilibrada y proporcionada a la naturaleza de la información tratada, de los servicios a prestar y de los riesgos a los que estén expuestos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-8-ens" tabindex="-1"><h4>Artículo 8 ENS</h4>
-<p><em>Prevención, detección, respuesta y conservación.</em></p>
-<ol>
-<li>
-<p>La seguridad del sistema debe contemplar las acciones relativas a los aspectos de prevención, detección y respuesta, al objeto de minimizar sus vulnerabilidades y lograr que las amenazas sobre el mismo no se materialicen o que, en el caso de hacerlo, no afecten gravemente a la información que maneja o a los servicios que presta.</p>
-</li>
-<li>
-<p>Las medidas de prevención, que podrán incorporar componentes orientados a la disuasión o a la reducción de la superficie de exposición, deben eliminar o reducir la posibilidad de que las amenazas lleguen a materializarse.</p>
-</li>
-<li>
-<p>Las medidas de detección irán dirigidas a descubrir la presencia de un ciberincidente.</p>
-</li>
-<li>
-<p>Las medidas de respuesta, que se gestionarán en tiempo oportuno, estarán orientadas a la restauración de la información y los servicios que pudieran haberse visto afectados por un incidente de seguridad.</p>
-</li>
-<li>
-<p>Sin merma de los restantes principios básicos y requisitos mínimos establecidos, el sistema de información garantizará la conservación de los datos e información en soporte electrónico.</p>
-</li>
-</ol>
-<p>De igual modo, el sistema mantendrá disponibles los servicios durante todo el ciclo vital de la información digital, a través de una concepción y procedimientos que sean la base para la preservación del patrimonio digital.</p>
-</div><div class="articulo" id="art-9-ens" tabindex="-1"><h4>Artículo 9 ENS</h4>
-<p><em>Existencia de líneas de defensa.</em></p>
-<ol>
-<li>El sistema de información ha de disponer de una estrategia de protección constituida por múltiples capas de seguridad, dispuesta de forma que, cuando una de las capas sea comprometida, permita:</li>
-</ol>
-<p>a) Desarrollar una reacción adecuada frente a los incidentes que no han podido evitarse, reduciendo la probabilidad de que el sistema sea comprometido en su conjunto.</p>
-<p>b) Minimizar el impacto final sobre el mismo.</p>
-<ol start="2">
-<li>Las líneas de defensa han de estar constituidas por medidas de naturaleza organizativa, física y lógica.</li>
-</ol>
-</div><div class="articulo" id="art-10-ens" tabindex="-1"><h4>Artículo 10 ENS</h4>
-<p><em>Vigilancia continua y reevaluación periódica.</em></p>
-<ol>
-<li>
-<p>La vigilancia continua permitirá la detección de actividades o comportamientos anómalos y su oportuna respuesta.</p>
-</li>
-<li>
-<p>La evaluación permanente del estado de la seguridad de los activos permitirá medir su evolución, detectando vulnerabilidades e identificando deficiencias de configuración.</p>
-</li>
-<li>
-<p>Las medidas de seguridad se reevaluarán y actualizarán periódicamente, adecuando su eficacia a la evolución de los riesgos y los sistemas de protección, pudiendo llegar a un replanteamiento de la seguridad, si fuese necesario.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-11-ens" tabindex="-1"><h4>Artículo 11 ENS</h4>
-<p><em>Diferenciación de responsabilidades.</em></p>
-<ol>
-<li>
-<p>En los sistemas de información se diferenciará el responsable de la información, el responsable del servicio, el responsable de la seguridad y el responsable del sistema.</p>
-</li>
-<li>
-<p>La responsabilidad de la seguridad de los sistemas de información estará diferenciada de la responsabilidad sobre la explotación de los sistemas de información concernidos.</p>
-</li>
-<li>
-<p>La política de seguridad de la organización detallará las atribuciones de cada responsable y los mecanismos de coordinación y resolución de conflictos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: política de seguridad y requisitos mínimos (arts. 12 a 27)</h3>
-<div class="articulo" id="art-12-ens" tabindex="-1"><h4>Artículo 12 ENS</h4>
-<p><em>Política de seguridad y requisitos mínimos de seguridad.</em></p>
-<ol>
-<li>La política de seguridad de la información es el conjunto de directrices que rigen la forma en que una organización gestiona y protege la información que trata y los servicios que presta. A tal efecto, el instrumento que apruebe dicha política de seguridad deberá incluir, como mínimo, los siguientes extremos:</li>
-</ol>
-<p>a) Los objetivos o misión de la organización.</p>
-<p>b) El marco regulatorio en el que se desarrollarán las actividades.</p>
-<p>c) Los roles o funciones de seguridad, definiendo para cada uno, sus deberes y responsabilidades, así como el procedimiento para su designación y renovación.</p>
-<p>d) La estructura y composición del comité o los comités para la gestión y coordinación de la seguridad, detallando su ámbito de responsabilidad y la relación con otros elementos de la organización.</p>
-<p>e) Las directrices para la estructuración de la documentación de seguridad del sistema, su gestión y acceso.</p>
-<p>f) Los riesgos que se derivan del tratamiento de los datos personales.</p>
-<ol start="2">
-<li>Cada administración pública contará con una política de seguridad formalmente aprobada por el órgano competente. Asimismo, cada órgano o entidad con personalidad jurídica propia comprendido en el ámbito subjetivo del artículo 2 deberá contar con una política de seguridad formalmente aprobada por el órgano competente.</li>
-</ol>
-<p>No obstante, la totalidad o una parte de los sujetos de un sector público institucional podrán quedar incluidos en el ámbito subjetivo de la política de seguridad aprobada por la Administración con la que guarden relación de vinculación, dependencia o adscripción, cuando así lo determinen los órganos competentes en el ejercicio de las potestades de organización.</p>
-<ol start="3">
-<li>
-<p>En la Administración General del Estado, cada ministerio contará con su política de seguridad, que aprobará la persona titular del Departamento. Los organismos públicos y entidades pertenecientes al sector público institucional estatal podrán contar con su propia política de seguridad, aprobada por el órgano competente, que será coherente con la del Departamento con el que mantenga la relación de vinculación, dependencia o adscripción, o bien quedar comprendidos en el ámbito subjetivo de la política de seguridad de este. También podrán contar con su propia política de seguridad, aprobada por el órgano competente, coherente con la del Departamento del que dependan o al que estén adscritos, los centros directivos de la propia Administración General del Estado que gestionen servicios bajo la declaración de servicios compartidos.</p>
-</li>
-<li>
-<p>La Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital dispondrá de su propia política de seguridad, que será aprobada por la persona titular de la misma.</p>
-</li>
-<li>
-<p>Los municipios podrán disponer de una política de seguridad común elaborada por la entidad local comarcal o provincial que asuma la responsabilidad de la seguridad de la información de los sistemas municipales.</p>
-</li>
-<li>
-<p>La política de seguridad se establecerá de acuerdo con los principios básicos señalados en el capítulo II y se desarrollará aplicando los siguientes requisitos mínimos:</p>
-</li>
-</ol>
-<p>a) Organización e implantación del proceso de seguridad.</p>
-<p>b) Análisis y gestión de los riesgos.</p>
-<p>c) Gestión de personal.</p>
-<p>d) Profesionalidad.</p>
-<p>e) Autorización y control de los accesos.</p>
-<p>f) Protección de las instalaciones.</p>
-<p>g) Adquisición de productos de seguridad y contratación de servicios de seguridad.</p>
-<p>h) Mínimo privilegio.</p>
-<p>i) Integridad y actualización del sistema.</p>
-<p>j) Protección de la información almacenada y en tránsito.</p>
-<p>k) Prevención ante otros sistemas de información interconectados.</p>
-<p>l) Registro de la actividad y detección de código dañino.</p>
-<p>m) Incidentes de seguridad.</p>
-<p>n) Continuidad de la actividad.</p>
-<p>ñ) Mejora continua del proceso de seguridad.</p>
-<ol start="7">
-<li>Los requisitos mínimos se exigirán en proporción a los riesgos identificados en cada sistema, de conformidad con lo dispuesto en el artículo 28, alguno de los cuales podrá obviarse en sistemas sin riesgos significativos.</li>
-</ol>
-</div><div class="articulo" id="art-13-ens" tabindex="-1"><h4>Artículo 13 ENS</h4>
-<p><em>Organización e implantación del proceso de seguridad.</em></p>
-<ol>
-<li>
-<p>La seguridad de los sistemas de información deberá comprometer a todos los miembros de la organización.</p>
-</li>
-<li>
-<p>La política de seguridad, en aplicación del principio de diferenciación de responsabilidades a que se refiere el artículo 11 y según se detalla en la sección 3.1 del anexo II, deberá ser conocida por todas las personas que formen parte de la organización e identificar de forma inequívoca a los responsables de velar por su cumplimiento, los cuales tendrán las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) El responsable de la información determinará los requisitos de la información tratada</p>
-<p>b) El responsable del servicio determinará los requisitos de los servicios prestados.</p>
-<p>c) El responsable de la seguridad determinará las decisiones para satisfacer los requisitos de seguridad de la información y de los servicios, supervisará la implantación de las medidas necesarias para garantizar que se satisfacen los requisitos y reportará sobre estas cuestiones.</p>
-<p>d) El responsable del sistema, por sí o a través de recursos propios o contratados, se encargará de desarrollar la forma concreta de implementar la seguridad en el sistema y de la supervisión de la operación diaria del mismo, pudiendo delegar en administradores u operadores bajo su responsabilidad.</p>
-<ol start="3">
-<li>
-<p>El responsable de la seguridad será distinto del responsable del sistema, no debiendo existir dependencia jerárquica entre ambos. En aquellas situaciones excepcionales en las que la ausencia justificada de recursos haga necesario que ambas funciones recaigan en la misma persona o en distintas personas entre las que exista relación jerárquica, deberán aplicarse medidas compensatorias para garantizar la finalidad del principio de diferenciación de responsabilidades previsto en el artículo 11.</p>
-</li>
-<li>
-<p>Una Instrucción Técnica de Seguridad regulará el Esquema de Certificación de Responsables de la Seguridad, que recogerá las condiciones y requisitos exigibles a esta figura.</p>
-</li>
-<li>
-<p>En el caso de servicios externalizados, salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado, que cuente con el apoyo de los órganos de dirección, y que canalice y supervise, tanto el cumplimiento de los requisitos de seguridad del servicio que presta o solución que provea, como las comunicaciones relativas a la seguridad de la información y la gestión de los incidentes para el ámbito de dicho servicio.</p>
-</li>
-</ol>
-<p>Dicho POC de seguridad será el propio Responsable de Seguridad de la organización contratada, formará parte de su área o tendrá comunicación directa con la misma. Todo ello sin perjuicio de que la responsabilidad última resida en la entidad del sector público destinataria de los citados servicios.</p>
-</div><div class="articulo" id="art-14-ens" tabindex="-1"><h4>Artículo 14 ENS</h4>
-<p><em>Análisis y gestión de los riesgos.</em></p>
-<ol>
-<li>
-<p>Cada organización que desarrolle e implante sistemas para el tratamiento de la información o la prestación de servicios realizará su propia gestión de riesgos.</p>
-</li>
-<li>
-<p>Esta gestión se realizará por medio del análisis y tratamiento de los riesgos a los que está expuesto el sistema. Sin perjuicio de lo dispuesto en el anexo II, se empleará alguna metodología reconocida internacionalmente.</p>
-</li>
-<li>
-<p>Las medidas adoptadas para mitigar o suprimir los riesgos deberán estar justificadas y, en todo caso, existirá una proporcionalidad entre ellas y los riesgos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-15-ens" tabindex="-1"><h4>Artículo 15 ENS</h4>
-<p><em>Gestión de personal.</em></p>
-<ol>
-<li>
-<p>El personal, propio o ajeno, relacionado con los sistemas de información sujetos a lo dispuesto en este real decreto, deberá ser formado e informado de sus deberes, obligaciones y responsabilidades en materia de seguridad. Su actuación, que deberá ser supervisada para verificar que se siguen los procedimientos establecidos, aplicará las normas y procedimientos operativos de seguridad aprobados en el desempeño de sus cometidos.</p>
-</li>
-<li>
-<p>El significado y alcance del uso seguro del sistema se concretará y plasmará en unas normas de seguridad que serán aprobadas por la dirección o el órgano superior correspondiente.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-16-ens" tabindex="-1"><h4>Artículo 16 ENS</h4>
-<p><em>Profesionalidad.</em></p>
-<ol>
-<li>
-<p>La seguridad de los sistemas de información estará atendida y será revisada y auditada por personal cualificado, dedicado e instruido en todas las fases de su ciclo de vida: planificación, diseño, adquisición, construcción, despliegue, explotación, mantenimiento, gestión de incidencias y desmantelamiento.</p>
-</li>
-<li>
-<p>Las entidades del ámbito de aplicación de este real decreto exigirán, de manera objetiva y no discriminatoria, que las organizaciones que les presten servicios de seguridad cuenten con profesionales cualificados y con unos niveles idóneos de gestión y madurez en los servicios prestados.</p>
-</li>
-<li>
-<p>Las organizaciones determinarán los requisitos de formación y experiencia necesaria del personal para el desarrollo de su puesto de trabajo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-17-ens" tabindex="-1"><h4>Artículo 17 ENS</h4>
-<p><em>Autorización y control de los accesos.</em></p>
-<p>El acceso controlado a los sistemas de información comprendidos en el ámbito de aplicación de este real decreto deberá estar limitado a los usuarios, procesos, dispositivos u otros sistemas de información, debidamente autorizados, y exclusivamente a las funciones permitidas.</p>
-</div><div class="articulo" id="art-18-ens" tabindex="-1"><h4>Artículo 18 ENS</h4>
-<p><em>Protección de las instalaciones.</em></p>
-<p>Los sistemas de información y su infraestructura de comunicaciones asociada deberán permanecer en áreas controladas y disponer de los mecanismos de acceso adecuados y proporcionales en función del análisis de riesgos, sin perjuicio de lo establecido en la Ley 8/2011, de 28 de abril, por la que se establecen medidas para la protección de las infraestructuras críticas y en el Real Decreto 704/2011, de 20 de mayo, por el que se aprueba el Reglamento de protección de las infraestructuras críticas.</p>
-</div><div class="articulo" id="art-19-ens" tabindex="-1"><h4>Artículo 19 ENS</h4>
-<p><em>Adquisición de productos de seguridad y contratación de servicios de seguridad.</em></p>
-<ol>
-<li>
-<p>En la adquisición de productos de seguridad o contratación de servicios de seguridad de las tecnologías de la información y la comunicación que vayan a ser empleados en los sistemas de información del ámbito de aplicación de este real decreto, se utilizarán, de forma proporcionada a la categoría del sistema y el nivel de seguridad determinados, aquellos que tengan certificada la funcionalidad de seguridad relacionada con el objeto de su adquisición.</p>
-</li>
-<li>
-<p>El Organismo de Certificación del Esquema Nacional de Evaluación y Certificación de Seguridad de las Tecnologías de la Información del Centro Criptológico Nacional (en adelante, CCN), constituido al amparo de lo dispuesto en el artículo 2.2.c) del Real Decreto 421/2004, de 12 de marzo, por el que se regula el Centro Criptológico Nacional, teniendo en cuenta los criterios y metodologías de evaluación nacionales e internacionales reconocidas por este organismo y en función del uso previsto del producto o servicio concreto dentro de sus competencias, determinará los siguientes aspectos:</p>
-</li>
-</ol>
-<p>a) Los requisitos funcionales de seguridad y de aseguramiento de la certificación.</p>
-<p>b) Otras certificaciones de seguridad adicionales que se requieran normativamente.</p>
-<p>c) Excepcionalmente, el criterio a seguir en los casos en que no existan productos o servicios certificados.</p>
-<ol start="3">
-<li>Para la contratación de servicios de seguridad se estará a lo señalado en los apartados anteriores y a lo dispuesto en el artículo 16.</li>
-</ol>
-</div><div class="articulo" id="art-20-ens" tabindex="-1"><h4>Artículo 20 ENS</h4>
-<p><em>Mínimo privilegio.</em></p>
-<p>Los sistemas de información deben diseñarse y configurarse otorgando los mínimos privilegios necesarios para su correcto desempeño, lo que implica incorporar los siguientes aspectos:</p>
-<p>a) El sistema proporcionará la funcionalidad imprescindible para que la organización alcance sus objetivos competenciales o contractuales.</p>
-<p>b) Las funciones de operación, administración y registro de actividad serán las mínimas necesarias, y se asegurará que sólo son desarrolladas por las personas autorizadas, desde emplazamientos o equipos asimismo autorizados; pudiendo exigirse, en su caso, restricciones de horario y puntos de acceso facultados.</p>
-<p>c) Se eliminarán o desactivarán, mediante el control de la configuración, las funciones que sean innecesarias o inadecuadas al fin que se persigue. El uso ordinario del sistema ha de ser sencillo y seguro, de forma que una utilización insegura requiera de un acto consciente por parte del usuario.</p>
-<p>d) Se aplicarán guías de configuración de seguridad para las diferentes tecnologías, adaptadas a la categorización del sistema, al efecto de eliminar o desactivar las funciones que sean innecesarias o inadecuadas.</p>
-</div><div class="articulo" id="art-21-ens" tabindex="-1"><h4>Artículo 21 ENS</h4>
-<p><em>Integridad y actualización del sistema.</em></p>
-<ol>
-<li>
-<p>La inclusión de cualquier elemento físico o lógico en el catálogo actualizado de activos del sistema, o su modificación, requerirá autorización formal previa.</p>
-</li>
-<li>
-<p>La evaluación y monitorización permanentes permitirán adecuar el estado de seguridad de los sistemas atendiendo a las deficiencias de configuración, las vulnerabilidades identificadas y las actualizaciones que les afecten, así como la detección temprana de cualquier incidente que tenga lugar sobre los mismos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-22-ens" tabindex="-1"><h4>Artículo 22 ENS</h4>
-<p><em>Protección de información almacenada y en tránsito.</em></p>
-<ol>
-<li>
-<p>En la organización e implantación de la seguridad se prestará especial atención a la información almacenada o en tránsito a través de los equipos o dispositivos portátiles o móviles, los dispositivos periféricos, los soportes de información y las comunicaciones sobre redes abiertas, que deberán analizarse especialmente para lograr una adecuada protección.</p>
-</li>
-<li>
-<p>Se aplicarán procedimientos que garanticen la recuperación y conservación a largo plazo de los documentos electrónicos producidos por los sistemas de información comprendidos en el ámbito de aplicación de este real decreto, cuando ello sea exigible.</p>
-</li>
-<li>
-<p>Toda información en soporte no electrónico que haya sido causa o consecuencia directa de la información electrónica a la que se refiere este real decreto, deberá estar protegida con el mismo grado de seguridad que ésta. Para ello, se aplicarán las medidas que correspondan a la naturaleza del soporte, de conformidad con las normas que resulten de aplicación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-23-ens" tabindex="-1"><h4>Artículo 23 ENS</h4>
-<p><em>Prevención ante otros sistemas de información interconectados.</em></p>
-<p>Se protegerá el perímetro del sistema de información, especialmente, si se conecta a redes públicas, tal y como se definen en la Ley 9/2014, de 9 de mayo, General de Telecomunicaciones, reforzándose las tareas de prevención, detección y respuesta a incidentes de seguridad.</p>
-<p>En todo caso, se analizarán los riesgos derivados de la interconexión del sistema con otros sistemas y se controlará su punto de unión. Para la adecuada interconexión entre sistemas se estará a lo dispuesto en la Instrucción Técnica de Seguridad correspondiente.</p>
-</div><div class="articulo" id="art-24-ens" tabindex="-1"><h4>Artículo 24 ENS</h4>
-<p><em>Registro de actividad y detección de código dañino.</em></p>
-<ol>
-<li>
-<p>Con el propósito de satisfacer el objeto de este real decreto, con plenas garantías del derecho al honor, a la intimidad personal y familiar y a la propia imagen de los afectados, y de acuerdo con la normativa sobre protección de datos personales, de función pública o laboral, y demás disposiciones que resulten de aplicación, se registrarán las actividades de los usuarios, reteniendo la información estrictamente necesaria para monitorizar, analizar, investigar y documentar actividades indebidas o no autorizadas, permitiendo identificar en cada momento a la persona que actúa.</p>
-</li>
-<li>
-<p>Al objeto de preservar la seguridad de los sistemas de información, garantizando la rigurosa observancia de los principios de actuación de las Administraciones públicas, y de conformidad con lo dispuesto en el Reglamento General de Protección de Datos y el respeto a los principios de limitación de la finalidad, minimización de los datos y limitación del plazo de conservación allí enunciados, los sujetos comprendidos en el artículo 2 podrán, en la medida estrictamente necesaria y proporcionada, analizar las comunicaciones entrantes o salientes, y únicamente para los fines de seguridad de la información, de forma que sea posible impedir el acceso no autorizado a las redes y sistemas de información, detener los ataques de denegación de servicio, evitar la distribución malintencionada de código dañino así como otros daños a las antedichas redes y sistemas de información.</p>
-</li>
-<li>
-<p>Para corregir o, en su caso, exigir responsabilidades, cada usuario que acceda al sistema de información deberá estar identificado de forma única, de modo que se sepa, en todo momento, quién recibe derechos de acceso, de qué tipo son éstos, y quién ha realizado una determinada actividad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-25-ens" tabindex="-1"><h4>Artículo 25 ENS</h4>
-<p><em>Incidentes de seguridad.</em></p>
-<ol>
-<li>
-<p>La entidad titular de los sistemas de información del ámbito de este real decreto dispondrá de procedimientos de gestión de incidentes de seguridad de acuerdo con lo previsto en el artículo 33, la Instrucción Técnica de Seguridad correspondiente y, en caso de tratarse de un operador de servicios esenciales o de un proveedor de servicios digitales, de acuerdo con lo previsto en el anexo del Real Decreto 43/2021, de 26 de enero, por el que se desarrolla el Real Decreto-ley 12/2018, de 7 de septiembre, de seguridad de las redes y sistemas de información.</p>
-</li>
-<li>
-<p>Asimismo, se dispondrá de mecanismos de detección, criterios de clasificación, procedimientos de análisis y resolución, así como de los cauces de comunicación a las partes interesadas y el registro de las actuaciones. Este registro se empleará para la mejora continua de la seguridad del sistema.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-26-ens" tabindex="-1"><h4>Artículo 26 ENS</h4>
-<p><em>Continuidad de la actividad.</em></p>
-<p>Los sistemas dispondrán de copias de seguridad y se establecerán los mecanismos necesarios para garantizar la continuidad de las operaciones en caso de pérdida de los medios habituales.</p>
-</div><div class="articulo" id="art-27-ens" tabindex="-1"><h4>Artículo 27 ENS</h4>
-<p><em>Mejora continua del proceso de seguridad.</em></p>
-<p>El proceso integral de seguridad implantado deberá ser actualizado y mejorado de forma continua. Para ello, se aplicarán los criterios y métodos reconocidos en la práctica nacional e internacional relativos a la gestión de la seguridad de las tecnologías de la información.</p>
-</div><h3 class="ley-grupo">ENS: categorización (arts. 40 y 41)</h3>
-<div class="articulo" id="art-40-ens" tabindex="-1"><h4>Artículo 40 ENS</h4>
-<p><em>Categorías de seguridad.</em></p>
-<ol>
-<li>
-<p>La categoría de seguridad de un sistema de información modulará el equilibrio entre la importancia de la información que maneja y los servicios que presta y el esfuerzo de seguridad requerido, en función de los riesgos a los que está expuesto, bajo el principio de proporcionalidad.</p>
-</li>
-<li>
-<p>La determinación de la categoría de seguridad se efectuará en función de la valoración del impacto que tendría un incidente que afectase a la seguridad de la información o de los servicios con perjuicio para la disponibilidad, autenticidad, integridad, confidencialidad o trazabilidad, siguiendo el procedimiento descrito en el anexo I.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-41-ens" tabindex="-1"><h4>Artículo 41 ENS</h4>
-<p><em>Facultades.</em></p>
-<ol>
-<li>
-<p>La facultad para efectuar las valoraciones a las que se refiere el artículo 40, así como, en su caso, su posterior modificación, corresponderá al responsable o responsables de la información o servicios afectados.</p>
-</li>
-<li>
-<p>Con base en las valoraciones señaladas en el apartado anterior, la determinación de la categoría de seguridad del sistema corresponderá al responsable o responsables de la seguridad.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: disposiciones transitoria, derogatoria y final tercera</h3>
-<div class="articulo" id="disposicion-transitoria-unica-ens" tabindex="-1"><h4>Disposición transitoria única ENS</h4>
-<p><em>Adecuación de sistemas.</em></p>
-<ol>
-<li>
-<p>Los sistemas de información del ámbito de aplicación de este real decreto, preexistentes a su entrada en vigor, incluidos aquellos de los que sean titulares los contratistas del sector privado en los términos señalados en el artículo 2, dispondrán de veinticuatro meses para alcanzar su plena adecuación al ENS, circunstancia que se manifestará con la exhibición del correspondiente distintivo de conformidad, atendiendo lo dispuesto en el artículo 38.</p>
-</li>
-<li>
-<p>Durante los antedichos veinticuatro meses, los sistemas de información preexistentes a la entrada en vigor de este real decreto que dispusieren de los correspondientes Distintivos de Conformidad, derivados de Declaraciones o Certificaciones de conformidad con el ENS, podrán mantener su vigencia procediendo a su renovación de conformidad y en los términos señalados por el Real Decreto 3/2010, de 8 de enero, del que trajeron causa.</p>
-</li>
-<li>
-<p>Los nuevos sistemas de información aplicarán lo establecido en este real decreto desde su concepción.</p>
-</li>
-</ol>
-</div><div class="articulo" id="disposicion-derogatoria-unica-ens" tabindex="-1"><h4>Disposición derogatoria única ENS</h4>
-<p><em>Derogación normativa.</em></p>
-<p>Queda derogado el Real Decreto 3/2010, de 8 de enero, por el que se regula el Esquema Nacional de Seguridad en el ámbito de la Administración Electrónica, así como cuantas disposiciones de igual o inferior rango que se opongan a lo dispuesto en este real decreto.</p>
-</div><div class="articulo" id="disposicion-final-tercera-ens" tabindex="-1"><h4>Disposición final tercera ENS</h4>
-<p><em>Entrada en vigor.</em></p>
-<p>Este real decreto entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».</p>
-</div><h3 class="ley-grupo">ENS: anexo I y definiciones del anexo IV</h3>
-<div class="articulo" id="anexo-i-ens" tabindex="-1"><h4>Anexo I ENS</h4>
-<p><em>Categorías de seguridad de los sistemas de información</em></p>
-<p><strong>1. Fundamentos para la determinación de la categoría de seguridad de un sistema de información</strong></p>
-<p>La determinación de la categoría de seguridad de un sistema de información se basará en la valoración del impacto que tendría sobre la organización un incidente que afectase a la seguridad de la información tratada o de los servicios prestados para:</p>
-<p>a) Alcanzar sus objetivos.</p>
-<p>b) Proteger los activos a su cargo.</p>
-<p>c) Garantizar la conformidad con el ordenamiento jurídico.</p>
-<p>Anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación, deberá re-evaluarse la categoría de seguridad de los sistemas de información concernidos.</p>
-<p><strong>2. Dimensiones de la seguridad</strong></p>
-<p>A fin de determinar el impacto que tendría sobre la organización un incidente que afectara a la seguridad de la información tratada o de los servicios prestados y, en su consecuencia, establecer la categoría de seguridad del sistema de información en cuestión, se tendrán en cuenta las siguientes dimensiones de la seguridad, que se identificarán por sus correspondientes iniciales en mayúsculas:</p>
-<p>a) Confidencialidad [C].</p>
-<p>b) Integridad [I].</p>
-<p>c) Trazabilidad [T].</p>
-<p>d) Autenticidad [A].</p>
-<p>e) Disponibilidad [D].</p>
-<p><strong>3. Determinación del nivel de seguridad requerido en una dimensión de seguridad</strong></p>
-<p>Una información o un servicio pueden verse afectados en una o más de sus dimensiones de seguridad. Cada dimensión de seguridad afectada se adscribirá a uno de los siguientes niveles de seguridad: BAJO, MEDIO o ALTO. Si una dimensión de seguridad no se ve afectada, no se adscribirá a ningún nivel.</p>
-<p>a) Nivel BAJO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio limitado sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
-<p>Se entenderá por perjuicio limitado:</p>
-<p>1.º La reducción de forma apreciable de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias, aunque estas sigan desempeñándose.</p>
-<p>2.º Causar un daño menor en los activos de la organización.</p>
-<p>3.º El incumplimiento formal de alguna ley o regulación, que tenga carácter de subsanable.</p>
-<p>4.º Causar un perjuicio menor a algún individuo, que pese a resultar molesto, pueda ser fácilmente reparable.</p>
-<p>5.º Otros de naturaleza análoga.</p>
-<p>b) Nivel MEDIO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio grave sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
-<p>Se entenderá por perjuicio grave:</p>
-<p>1.º La reducción significativa de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias, aunque estas sigan desempeñándose.</p>
-<p>2.º Causar un daño significativo en los activos de la organización.</p>
-<p>3.º El incumplimiento material de alguna ley o regulación, o el incumplimiento formal que no tenga carácter de subsanable.</p>
-<p>4.º Causar un perjuicio significativo a algún individuo, de difícil reparación.</p>
-<p>5.º Otros de naturaleza análoga.</p>
-<p>c) Nivel ALTO. Se aplicará cuando las consecuencias de un incidente de seguridad que afecte a alguna de las dimensiones de seguridad supongan un perjuicio muy grave sobre las funciones de la organización, sobre sus activos o sobre los individuos afectados.</p>
-<p>Se entenderá por perjuicio muy grave:</p>
-<p>1.º La anulación efectiva de la capacidad de la organización para desarrollar eficazmente sus funciones y competencias.</p>
-<p>2.º Causar un daño muy grave, e incluso irreparable, de los activos de la organización.</p>
-<p>3.º El incumplimiento grave de alguna ley o regulación.</p>
-<p>4.º Causar un perjuicio grave a algún individuo, de difícil o imposible reparación.</p>
-<p>5.º Otros de naturaleza análoga.</p>
-<p>Cuando un sistema de información trate diferentes informaciones y preste diferentes servicios, el nivel de seguridad del sistema en cada dimensión será el mayor de los establecidos para cada información y cada servicio.</p>
-<p><strong>4. Determinación de la categoría de seguridad de un sistema de información</strong></p>
-<ol>
-<li>Se definen tres categorías de seguridad: BÁSICA, MEDIA y ALTA.</li>
-</ol>
-<p>a) Un sistema de información será de categoría ALTA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad ALTO.</p>
-<p>b) Un sistema de información será de categoría MEDIA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad MEDIO, y ninguna alcanza un nivel de seguridad superior.</p>
-<p>c) Un sistema de información será de categoría BÁSICA si alguna de sus dimensiones de seguridad alcanza el nivel BAJO, y ninguna alcanza un nivel superior.</p>
-<ol start="2">
-<li>La determinación de la categoría de seguridad de un sistema de información sobre la base de lo indicado en el apartado anterior, no implicará que se altere, por este hecho, el nivel de seguridad de las dimensiones de seguridad que no han influido en la determinación de la categoría de seguridad del mismo.</li>
-</ol>
-<p><strong>5. Secuencia de actuaciones para determinar la categoría de seguridad de un sistema</strong></p>
-<ol>
-<li>
-<p>Identificación del nivel de seguridad correspondiente a cada información y servicio, en función de las dimensiones de seguridad, teniendo en cuenta lo establecido en el apartado 3 anterior.</p>
-</li>
-<li>
-<p>Determinación de la categoría de seguridad del sistema, según lo establecido en el apartado 4 anterior.</p>
-</li>
-</ol>
-<p>Las guías CCN-STIC, del CCN, precisarán los criterios necesarios para una adecuada categorización de seguridad de los sistemas de información.</p>
-</div><div class="articulo" id="anexo-iv-ens" tabindex="-1"><h4>Anexo IV ENS</h4>
-<p><em>Glosario (solo las definiciones que usa el tema)</em></p>
-<p>– Autenticidad: propiedad o característica consistente en que una entidad es quien dice ser o bien que garantiza la fuente de la que proceden los datos.</p>
-<p>– Categoría de seguridad de un sistema: es un grado, dentro de la escala Básica-Media-Alta, con el que se adjetiva un sistema de información a fin de seleccionar las medidas de seguridad necesarias para el mismo. La categoría de seguridad del sistema recoge la visión holística del conjunto de activos como un todo armónico, orientado a la prestación de unos servicios.</p>
-<p>– Confidencialidad: propiedad o característica consistente en que la información ni se pone a disposición, ni se revela a individuos, entidades o procesos no autorizados.</p>
-<p>– Disponibilidad: propiedad o característica de los activos consistente en que las entidades o procesos autorizados tienen acceso a los mismos cuando lo requieren.</p>
-<p>– Integridad: propiedad o característica consistente en que el activo de información no ha sido alterado de manera no autorizada.</p>
-<p>– Trazabilidad: propiedad o característica consistente en que las actuaciones de una entidad (persona o proceso) pueden ser trazadas de forma indiscutible hasta dicha entidad.</p>
-</div><h3 class="ley-grupo">Ley 40/2015 y LPAC</h3>
-<div class="articulo" id="art-2-ley-40-2015" tabindex="-1"><h4>Artículo 2 Ley 40/2015</h4>
-<p><em>Ámbito Subjetivo.</em></p>
-<ol>
-<li>La presente Ley se aplica al sector público que comprende:</li>
-</ol>
-<p>a) La Administración General del Estado.</p>
-<p>b) Las Administraciones de las Comunidades Autónomas.</p>
-<p>c) Las Entidades que integran la Administración Local.</p>
-<p>d) El sector público institucional.</p>
-<ol start="2">
-<li>El sector público institucional se integra por:</li>
-</ol>
-<p>a) Cualesquiera organismos públicos y entidades de derecho público vinculados o dependientes de las Administraciones Públicas.</p>
-<p>b) Las entidades de derecho privado vinculadas o dependientes de las Administraciones Públicas que quedarán sujetas a lo dispuesto en las normas de esta Ley que específicamente se refieran a las mismas, en particular a los principios previstos en el artículo 3, y en todo caso, cuando ejerzan potestades administrativas.</p>
-<p>c) Las Universidades públicas que se regirán por su normativa específica y supletoriamente por las previsiones de la presente Ley.</p>
-<ol start="3">
-<li>Tienen la consideración de Administraciones Públicas la Administración General del Estado, las Administraciones de las Comunidades Autónomas, las Entidades que integran la Administración Local, así como los organismos públicos y entidades de derecho público previstos en la letra a) del apartado 2.</li>
-</ol>
-</div><div class="articulo" id="art-156-ley-40-2015" tabindex="-1"><h4>Artículo 156 Ley 40/2015</h4>
-<p><em>Esquema Nacional de Interoperabilidad y Esquema Nacional de Seguridad.</em></p>
-<ol>
-<li>
-<p>El Esquema Nacional de Interoperabilidad comprende el conjunto de criterios y recomendaciones en materia de seguridad, conservación y normalización de la información, de los formatos y de las aplicaciones que deberán ser tenidos en cuenta por las Administraciones Públicas para la toma de decisiones tecnológicas que garanticen la interoperabilidad.</p>
-</li>
-<li>
-<p>El Esquema Nacional de Seguridad tiene por objeto establecer la política de seguridad en la utilización de medios electrónicos en el ámbito de la presente Ley, y está constituido por los principios básicos y requisitos mínimos que garanticen adecuadamente la seguridad de la información tratada.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-13-lpac" tabindex="-1"><h4>Artículo 13 LPAC</h4>
-<p><em>Derechos de las personas en sus relaciones con las Administraciones Públicas.</em></p>
-<p>Quienes de conformidad con el artículo 3, tienen capacidad de obrar ante las Administraciones Públicas, son titulares, en sus relaciones con ellas, de los siguientes derechos:</p>
-<p>a) A comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración.</p>
-<p>b) A ser asistidos en el uso de medios electrónicos en sus relaciones con las Administraciones Públicas.</p>
-<p>c) A utilizar las lenguas oficiales en el territorio de su Comunidad Autónoma, de acuerdo con lo previsto en esta Ley y en el resto del ordenamiento jurídico.</p>
-<p>d) Al acceso a la información pública, archivos y registros, de acuerdo con lo previsto en la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno y el resto del Ordenamiento Jurídico.</p>
-<p>e) A ser tratados con respeto y deferencia por las autoridades y empleados públicos, que habrán de facilitarles el ejercicio de sus derechos y el cumplimiento de sus obligaciones.</p>
-<p>f) A exigir las responsabilidades de las Administraciones Públicas y autoridades, cuando así corresponda legalmente.</p>
-<p>g) A la obtención y utilización de los medios de identificación y firma electrónica contemplados en esta Ley.</p>
-<p>h) A la protección de datos de carácter personal, y en particular a la seguridad y confidencialidad de los datos que figuren en los ficheros, sistemas y aplicaciones de las Administraciones Públicas.</p>
-<p>i) Cualesquiera otros que les reconozcan la Constitución y las leyes.</p>
-<p>Estos derechos se entienden sin perjuicio de los reconocidos en el artículo 53 referidos a los interesados en el procedimiento administrativo.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-31/index.html"><small>Tema anterior · 31</small><strong>La notificación administrativa: requisitos y estructura</strong></a><a class="siguiente" href="../unidad-33/index.html"><small>Tema siguiente · 33</small><strong>Esquema Nacional de Seguridad (II): medidas, conformidad, incidentes y auditoría</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2758,7 +2796,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2777,7 +2816,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2793,11 +2832,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

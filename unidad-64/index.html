@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#por-qué-hay-capas-servicio-protocolo-e-interfaz"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué hay capas: servicio, protocolo e interfaz</span></a></li><li><a href="#las-siete-capas-de-osi"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las siete capas de OSI</span></a></li><li><a href="#tcpip-cuatro-capas-y-una-correspondencia-aproximada"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">TCP/IP: cuatro capas y una correspondencia aproximada</span></a></li><li><a href="#encapsulación-y-pdu"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Encapsulación y PDU</span></a></li><li><a href="#un-viaje-a-otra-red-qué-cambia-y-qué-no"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Un viaje a otra red: qué cambia y qué no</span></a></li><li><a href="#ip-ttl-mtu-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IP, TTL, MTU y fragmentación</span></a></li><li><a href="#icmp-arp-y-neighbor-discovery"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">ICMP, ARP y Neighbor Discovery</span></a></li><li><a href="#puertos-tcp-y-udp"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Puertos, TCP y UDP</span></a></li><li><a href="#puertos-bien-conocidos-y-protocolos-de-aplicación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Puertos bien conocidos y protocolos de aplicación</span></a></li><li><a href="#lo-que-se-confunde-trampas-del-tema"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Lo que se confunde: trampas del tema</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO"><span>Bloque IV</span><span>Tema oficial IV.7</span><span>Tema 64</span></p>
 <h1>Modelos OSI y TCP/IP: capas, encapsulación y protocolos</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#por-qué-hay-capas-servicio-protocolo-e-interfaz"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué hay capas: servicio, protocolo e interfaz</span></a></li><li><a href="#las-siete-capas-de-osi"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las siete capas de OSI</span></a></li><li><a href="#tcpip-cuatro-capas-y-una-correspondencia-aproximada"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">TCP/IP: cuatro capas y una correspondencia aproximada</span></a></li><li><a href="#encapsulación-y-pdu"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Encapsulación y PDU</span></a></li><li><a href="#un-viaje-a-otra-red-qué-cambia-y-qué-no"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Un viaje a otra red: qué cambia y qué no</span></a></li><li><a href="#ip-ttl-mtu-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IP, TTL, MTU y fragmentación</span></a></li><li><a href="#icmp-arp-y-neighbor-discovery"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">ICMP, ARP y Neighbor Discovery</span></a></li><li><a href="#puertos-tcp-y-udp"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Puertos, TCP y UDP</span></a></li><li><a href="#puertos-bien-conocidos-y-protocolos-de-aplicación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Puertos bien conocidos y protocolos de aplicación</span></a></li><li><a href="#lo-que-se-confunde-trampas-del-tema"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Lo que se confunde: trampas del tema</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#por-qué-hay-capas-servicio-protocolo-e-interfaz"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué hay capas: servicio, protocolo e interfaz</span></a></li><li><a href="#las-siete-capas-de-osi"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las siete capas de OSI</span></a></li><li><a href="#tcpip-cuatro-capas-y-una-correspondencia-aproximada"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">TCP/IP: cuatro capas y una correspondencia aproximada</span></a></li><li><a href="#encapsulación-y-pdu"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Encapsulación y PDU</span></a></li><li><a href="#un-viaje-a-otra-red-qué-cambia-y-qué-no"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Un viaje a otra red: qué cambia y qué no</span></a></li><li><a href="#ip-ttl-mtu-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IP, TTL, MTU y fragmentación</span></a></li><li><a href="#icmp-arp-y-neighbor-discovery"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">ICMP, ARP y Neighbor Discovery</span></a></li><li><a href="#puertos-tcp-y-udp"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Puertos, TCP y UDP</span></a></li><li><a href="#puertos-bien-conocidos-y-protocolos-de-aplicación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Puertos bien conocidos y protocolos de aplicación</span></a></li><li><a href="#lo-que-se-confunde-trampas-del-tema"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Lo que se confunde: trampas del tema</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> colocas cada función y cada protocolo en su capa OSI y TCP/IP, sigues una petición desde la aplicación hasta el cable y dices qué cambia y qué no en cada salto, y distingues TCP de UDP, ARP de DNS y los puertos bien conocidos.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Capas de OSI y de TCP/IP, su correspondencia y el nombre de la PDU de cada capa.</li>
 <li>Qué protocolo usa qué puerto y qué transporte (la pregunta de los puertos es la más repetida del INAP).</li>
 <li>TCP frente a UDP, el saludo de tres pasos, el TTL, la fragmentación y qué resuelven ARP e ICMP.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#por-qué-hay-capas-servicio-protocolo-e-interfaz"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué hay capas: servicio, protocolo e interfaz</span></a></li><li><a href="#las-siete-capas-de-osi"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las siete capas de OSI</span></a></li><li><a href="#tcpip-cuatro-capas-y-una-correspondencia-aproximada"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">TCP/IP: cuatro capas y una correspondencia aproximada</span></a></li><li><a href="#encapsulación-y-pdu"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Encapsulación y PDU</span></a></li><li><a href="#un-viaje-a-otra-red-qué-cambia-y-qué-no"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Un viaje a otra red: qué cambia y qué no</span></a></li><li><a href="#ip-ttl-mtu-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">IP, TTL, MTU y fragmentación</span></a></li><li><a href="#icmp-arp-y-neighbor-discovery"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">ICMP, ARP y Neighbor Discovery</span></a></li><li><a href="#puertos-tcp-y-udp"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Puertos, TCP y UDP</span></a></li><li><a href="#puertos-bien-conocidos-y-protocolos-de-aplicación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Puertos bien conocidos y protocolos de aplicación</span></a></li><li><a href="#lo-que-se-confunde-trampas-del-tema"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Lo que se confunde: trampas del tema</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="por-qué-hay-capas-servicio-protocolo-e-interfaz"><h2 id="por-qué-hay-capas-servicio-protocolo-e-interfaz" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Por qué hay capas: servicio, protocolo e interfaz</h2><p>Para que dos equipos se entiendan hace falta dividir el problema. Es como mandar una carta: tú escribes, el buzón la recoge, el reparto la lleva y el cartero la entrega, y cada uno solo conoce su trabajo.</p>
+<section class="seccion apartado" aria-labelledby="por-qué-hay-capas-servicio-protocolo-e-interfaz"><h3 id="por-qué-hay-capas-servicio-protocolo-e-interfaz" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Por qué hay capas: servicio, protocolo e interfaz</h3><p>Para que dos equipos se entiendan hace falta dividir el problema. Es como mandar una carta: tú escribes, el buzón la recoge, el reparto la lleva y el cartero la entrega, y cada uno solo conoce su trabajo.</p>
 <p>En las redes eso se llama <strong>comunicación por capas</strong>. Una capa usa lo que le ofrece la de debajo y ofrece algo a la de arriba. Tres palabras que se confunden:</p>
 <ul>
 <li><strong>Servicio:</strong> lo que una capa ofrece a la superior (por ejemplo, entregar datagramas IP).</li>
@@ -882,7 +918,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/64-capas-servicio.png"><img class="ampliable" width="1500" height="863" src="img/64-capas-servicio.png" alt="Dos equipos con tres capas cada uno, N más 1, N y N menos 1, con una línea de puntos entre las capas N que representa el protocolo; debajo, tres tarjetas que distinguen servicio hacia arriba, interfaz dentro del mismo equipo y protocolo entre los dos extremos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> OSI no es un protocolo. Ethernet, IP, TCP o HTTP se pueden <strong>asociar</strong> a una capa, pero no «pertenecen a ISO» por aparecer en una tabla OSI.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-siete-capas-de-osi"><h2 id="las-siete-capas-de-osi" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las siete capas de OSI</h2><p>OSI se estudia de abajo arriba. La <strong>física</strong> mueve las señales por el medio. El <strong>enlace</strong> entrega tramas dentro de un mismo enlace, con direcciones MAC. La <strong>red</strong> elige el camino entre redes con direcciones IP. El <strong>transporte</strong> conecta procesos de un extremo con los del otro y los distingue por puertos. La <strong>sesión</strong> controla el diálogo, la <strong>presentación</strong> da forma a los datos (codificación, compresión, cifrado) y la <strong>aplicación</strong> ofrece el servicio a los programas.</p>
+<section class="seccion apartado" aria-labelledby="las-siete-capas-de-osi"><h3 id="las-siete-capas-de-osi" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las siete capas de OSI</h3><p>OSI se estudia de abajo arriba. La <strong>física</strong> mueve las señales por el medio. El <strong>enlace</strong> entrega tramas dentro de un mismo enlace, con direcciones MAC. La <strong>red</strong> elige el camino entre redes con direcciones IP. El <strong>transporte</strong> conecta procesos de un extremo con los del otro y los distingue por puertos. La <strong>sesión</strong> controla el diálogo, la <strong>presentación</strong> da forma a los datos (codificación, compresión, cifrado) y la <strong>aplicación</strong> ofrece el servicio a los programas.</p>
 <p>Para recordar el orden de abajo arriba: «Por Favor Recuerda Tomar Sopa, Por Amor» (Física, Enlace, Red, Transporte, Sesión, Presentación, Aplicación).</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué capa trabaja?
 ? Un conmutador (switch) decide por qué puerto saca una trama leyendo su MAC de destino. ¿En qué capa OSI actúa?
@@ -966,7 +1002,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="tcpip-cuatro-capas-y-una-correspondencia-aproximada"><h2 id="tcpip-cuatro-capas-y-una-correspondencia-aproximada" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>TCP/IP: cuatro capas y una correspondencia aproximada</h2><p>Internet no se construyó con OSI sino con <strong>TCP/IP</strong>, que es a la vez una arquitectura y la suite real de protocolos. Su documento de requisitos de host es la RFC 1122 y usa cuatro capas: <strong>enlace, Internet, transporte y aplicación</strong>. Algunos manuales separan la física y cuentan cinco: es una simplificación pedagógica válida si se declara.</p>
+<section class="seccion apartado" aria-labelledby="tcpip-cuatro-capas-y-una-correspondencia-aproximada"><h3 id="tcpip-cuatro-capas-y-una-correspondencia-aproximada" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>TCP/IP: cuatro capas y una correspondencia aproximada</h3><p>Internet no se construyó con OSI sino con <strong>TCP/IP</strong>, que es a la vez una arquitectura y la suite real de protocolos. Su documento de requisitos de host es la RFC 1122 y usa cuatro capas: <strong>enlace, Internet, transporte y aplicación</strong>. Algunos manuales separan la física y cuentan cinco: es una simplificación pedagógica válida si se declara.</p>
 <figure class="figura"><a class="ampliar" href="img/01-pilas-osi-tcpip.png"><img loading="lazy" class="ampliable" width="1500" height="942" src="img/01-pilas-osi-tcpip.png" alt="Dos columnas: a la izquierda las siete capas OSI numeradas del 7 al 1 y a la derecha las cuatro capas de TCP/IP, con la capa de aplicación alta, transporte e Internet, y enlace; debajo, un recuadro verde que dice que la correspondencia es funcional y otro naranja que avisa de que no es una equivalencia exacta"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: la correspondencia con prudencia
 ? Un compañero dice: «TLS es la capa de presentación de TCP/IP». ¿Qué se le corrige?
@@ -995,7 +1031,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="encapsulación-y-pdu"><h2 id="encapsulación-y-pdu" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Encapsulación y PDU</h2><p>Al <strong>enviar</strong>, cada capa añade su cabecera a lo que recibe de arriba: es la <strong>encapsulación</strong>. Al <strong>recibir</strong>, cada capa lee su cabecera, la quita y sube el resto: es la <strong>desencapsulación</strong>.</p>
+<section class="seccion apartado" aria-labelledby="encapsulación-y-pdu"><h3 id="encapsulación-y-pdu" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Encapsulación y PDU</h3><p>Al <strong>enviar</strong>, cada capa añade su cabecera a lo que recibe de arriba: es la <strong>encapsulación</strong>. Al <strong>recibir</strong>, cada capa lee su cabecera, la quita y sube el resto: es la <strong>desencapsulación</strong>.</p>
 <figure class="figura"><a class="ampliar" href="img/02-encapsulacion.png"><img loading="lazy" class="ampliable" width="1500" height="1063" src="img/02-encapsulacion.png" alt="Cinco filas que van de la aplicación a la física: los datos solos; con una cabecera de transporte que añade puertos; con otra cabecera de red que añade direcciones IP y TTL; con una de enlace al principio y una cola al final que añaden MAC y comprobación de errores; y, por último, una tira de bits"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Cada paso tiene nombre: <strong>datos</strong> (aplicación) → <strong>segmento TCP</strong> o <strong>datagrama UDP</strong> (transporte) → <strong>paquete o datagrama IP</strong> (Internet) → <strong>trama</strong> (enlace) → <strong>bits</strong> (física). Cuando el protocolo se conoce, es mejor nombrarlo: «segmento TCP», «datagrama UDP» o «datagrama IP».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el nombre de cada PDU
@@ -1033,7 +1069,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="un-viaje-a-otra-red-qué-cambia-y-qué-no"><h2 id="un-viaje-a-otra-red-qué-cambia-y-qué-no" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Un viaje a otra red: qué cambia y qué no</h2><p>Una petición web a un servidor de otra red recorre estos pasos. Sigue la tabla.</p>
+<section class="seccion apartado" aria-labelledby="un-viaje-a-otra-red-qué-cambia-y-qué-no"><h3 id="un-viaje-a-otra-red-qué-cambia-y-qué-no" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Un viaje a otra red: qué cambia y qué no</h3><p>Una petición web a un servidor de otra red recorre estos pasos. Sigue la tabla.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: una petición web hacia otra red
 tabla viaje:
 Tramo;MAC destino;IP destino;TTL
@@ -1088,7 +1124,7 @@ marcar: B3
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ip-ttl-mtu-y-fragmentación"><h2 id="ip-ttl-mtu-y-fragmentación" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>IP, TTL, MTU y fragmentación</h2><p><strong>IP</strong> direcciona interfaces y permite que los routers reenvíen datagramas entre redes. Su servicio es <strong>sin conexión y de mejor esfuerzo</strong>: intenta entregar cada datagrama, pero por sí solo no garantiza que llegue, ni el orden, ni que no haya duplicados. La fiabilidad la puede aportar TCP o la propia aplicación.</p>
+<section class="seccion apartado" aria-labelledby="ip-ttl-mtu-y-fragmentación"><h3 id="ip-ttl-mtu-y-fragmentación" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>IP, TTL, MTU y fragmentación</h3><p><strong>IP</strong> direcciona interfaces y permite que los routers reenvíen datagramas entre redes. Su servicio es <strong>sin conexión y de mejor esfuerzo</strong>: intenta entregar cada datagrama, pero por sí solo no garantiza que llegue, ni el orden, ni que no haya duplicados. La fiabilidad la puede aportar TCP o la propia aplicación.</p>
 <p>La cabecera IPv4 mide <strong>20 bytes como mínimo</strong> y lleva longitud, identificación, campos de fragmentación, TTL, protocolo superior, checksum solo de la cabecera y las dos direcciones.</p>
 <p>La <strong>MTU</strong> es el tamaño máximo que cabe en un enlace. Si un datagrama IPv4 es mayor, un router puede <strong>fragmentarlo</strong> (si el bit DF no se lo impide) y el destino final <strong>reensambla</strong>. Ejemplo resuelto: un datagrama de 4000 bytes (20 de cabecera y 3980 de datos) por un enlace de MTU 1500.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: fragmentar 4000 bytes con MTU 1500
@@ -1125,7 +1161,7 @@ marcar: E4
 ~ Solo el destino tiene todos los fragmentos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="icmp-arp-y-neighbor-discovery"><h2 id="icmp-arp-y-neighbor-discovery" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>ICMP, ARP y Neighbor Discovery</h2><p><strong>ICMP</strong> (e <strong>ICMPv6</strong>) lleva errores e información de control. Viaja dentro de IP y <strong>no usa puertos</strong>. Mensajes: <em>Echo Request/Reply</em> (el <code>ping</code>), <em>destino inalcanzable</em>, <em>tiempo excedido</em> (sobre eso se apoya <code>traceroute</code>, que envía paquetes con TTL creciente) y, en IPv6, <em>paquete demasiado grande</em>.</p>
+<section class="seccion apartado" aria-labelledby="icmp-arp-y-neighbor-discovery"><h3 id="icmp-arp-y-neighbor-discovery" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>ICMP, ARP y Neighbor Discovery</h3><p><strong>ICMP</strong> (e <strong>ICMPv6</strong>) lleva errores e información de control. Viaja dentro de IP y <strong>no usa puertos</strong>. Mensajes: <em>Echo Request/Reply</em> (el <code>ping</code>), <em>destino inalcanzable</em>, <em>tiempo excedido</em> (sobre eso se apoya <code>traceroute</code>, que envía paquetes con TTL creciente) y, en IPv6, <em>paquete demasiado grande</em>.</p>
 <p><strong>ARP</strong> (IPv4) resuelve la MAC del siguiente salto a partir de su IP: pregunta por <strong>broadcast</strong> en la red local («¿quién tiene esta IP?»), responde el titular por unicast y la respuesta se guarda un tiempo en una caché. No atraviesa routers y carece de autenticación criptográfica propia. En IPv6 lo sustituye <strong>Neighbor Discovery</strong>, que usa ICMPv6 y multicast.</p>
 <div class="tabla"><table>
 <thead>
@@ -1182,7 +1218,7 @@ marcar: E4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/64-arp-icmp.png"><img loading="lazy" class="ampliable" width="1500" height="768" src="img/64-arp-icmp.png" alt="Funcionamiento de ARP en tres pasos: pregunta por broadcast quién tiene una IP, respuesta por unicast del titular y guardado en caché; debajo, cuatro tarjetas que comparan ARP, DNS, ICMP y Neighbor Discovery según lo que resuelve cada uno"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="puertos-tcp-y-udp"><h2 id="puertos-tcp-y-udp" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Puertos, TCP y UDP</h2><p>La IP lleva el paquete al equipo; el <strong>puerto</strong> lleva los datos al proceso. Un puerto es un número de 16 bits (0 a 65535). Un <strong>socket</strong> es un extremo de comunicación en software, no un conector físico. Un flujo se identifica por protocolo de transporte, IP origen y destino y puertos de origen y destino (la <strong>5-tupla</strong>).</p>
+<section class="seccion apartado" aria-labelledby="puertos-tcp-y-udp"><h3 id="puertos-tcp-y-udp" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Puertos, TCP y UDP</h3><p>La IP lleva el paquete al equipo; el <strong>puerto</strong> lleva los datos al proceso. Un puerto es un número de 16 bits (0 a 65535). Un <strong>socket</strong> es un extremo de comunicación en software, no un conector físico. Un flujo se identifica por protocolo de transporte, IP origen y destino y puertos de origen y destino (la <strong>5-tupla</strong>).</p>
 <p>Rangos habituales: <strong>0–1023</strong> puertos bien conocidos (servicios estándar), <strong>1024–49151</strong> registrados y <strong>49152–65535</strong> dinámicos, que el sistema elige para el lado cliente.</p>
 <p><strong>TCP</strong> es orientado a conexión y entrega un flujo de bytes fiable y ordenado. Abre con el <strong>saludo de tres pasos</strong> (SYN, SYN-ACK, ACK). <strong>UDP</strong> no abre nada: envía datagramas sueltos, conserva sus límites y no garantiza entrega, orden ni duplicados.</p>
 <figure class="figura"><a class="ampliar" href="img/04-handshake-tcp.png"><img loading="lazy" class="ampliable" width="1500" height="669" src="img/04-handshake-tcp.png" alt="A la izquierda, un diagrama entre cliente y servidor con tres mensajes: SYN con secuencia 1000, SYN más ACK con secuencia 5000 y confirmación 1001, y ACK con secuencia 1001 y confirmación 5001; a la derecha, un recuadro naranja sobre UDP, sin saludo previo ni garantías"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
@@ -1265,7 +1301,7 @@ marcar: E4
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «TCP es fiable» no significa «IP es fiable», y «UDP no ofrece garantías» no significa que la aplicación sea poco fiable: cada propiedad se atribuye a la capa que la implementa.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="puertos-bien-conocidos-y-protocolos-de-aplicación"><h2 id="puertos-bien-conocidos-y-protocolos-de-aplicación" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Puertos bien conocidos y protocolos de aplicación</h2><p>Los protocolos de aplicación se aprenden por <strong>qué problema resuelven</strong>, qué transporte usan y qué puerto tienen por convención. Estos puertos los pregunta el INAP una y otra vez; aprende la tabla.</p>
+<section class="seccion apartado" aria-labelledby="puertos-bien-conocidos-y-protocolos-de-aplicación"><h3 id="puertos-bien-conocidos-y-protocolos-de-aplicación" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Puertos bien conocidos y protocolos de aplicación</h3><p>Los protocolos de aplicación se aprenden por <strong>qué problema resuelven</strong>, qué transporte usan y qué puerto tienen por convención. Estos puertos los pregunta el INAP una y otra vez; aprende la tabla.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1371,7 +1407,7 @@ marcar: E4
 <figure class="figura"><a class="ampliar" href="img/64-puertos-conocidos.png"><img loading="lazy" class="ampliable" width="1500" height="982" src="img/64-puertos-conocidos.png" alt="Puertos bien conocidos agrupados en cuatro familias: web con 80 y 443; correo con 25, 110 y 143; acceso y ficheros con 20 y 21, 22, 23 y 3389; y nombres y gestión con 53, 67 y 68, 123, 161 y 162 y 389, con el transporte TCP en azul y UDP en naranja"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> un puerto convencional <strong>orienta</strong> sobre el servicio, pero no prueba qué aplicación circula por él ni que el tráfico sea legítimo: un servicio puede configurarse en otro puerto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="lo-que-se-confunde-trampas-del-tema"><h2 id="lo-que-se-confunde-trampas-del-tema" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Lo que se confunde: trampas del tema</h2><p>Estas son las ideas que más fallan en el examen. Léelas antes de seguir.</p>
+<section class="seccion apartado" aria-labelledby="lo-que-se-confunde-trampas-del-tema"><h3 id="lo-que-se-confunde-trampas-del-tema" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Lo que se confunde: trampas del tema</h3><p>Estas son las ideas que más fallan en el examen. Léelas antes de seguir.</p>
 <figure class="figura"><a class="ampliar" href="img/64-trampas-tema.png"><img loading="lazy" class="ampliable" width="1500" height="742" src="img/64-trampas-tema.png" alt="Nueve tarjetas con una creencia errónea en naranja y la realidad en verde: NAT no es routing ni cortafuegos, el router IPv6 no fragmenta, filtrar todo ICMP rompe el descubrimiento de la MTU, TCP no conserva los límites de los mensajes, SFTP no es FTP con TLS, HTTP/3 usa QUIC sobre UDP, el checksum de TCP no autentica, DNSSEC no da confidencialidad y el broadcast de DHCP necesita un relay para cruzar routers"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>Un switch cambia la trama por enlace;</strong> un router no sustituye normalmente las IP extremo a extremo, salvo NAT.</li>
@@ -1394,8 +1430,36 @@ marcar: E4
 </ul>
 <p>Esto es lo que verás en los tests: lo que conviene es <strong>asociar cada propiedad a la capa que la implementa</strong>.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-comunicación-por-capas-y-modelo-osi">1. Comunicación por capas y modelo OSI</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes segmento, paquete y trama</th>
+<td>Recita datos → segmento → paquete → trama → bits y di qué dirección añade cada capa: puerto, IP, MAC</td>
+</tr>
+<tr><th scope="row">No sabes qué cambia en un router</th>
+<td>Cambian las MAC y el TTL; no cambian las IP (sin NAT) ni los puertos</td>
+</tr>
+<tr><th scope="row">Dudas entre TCP y UDP</th>
+<td>Pregunta si la aplicación necesita conexión, orden y reenvíos; si no, UDP</td>
+</tr>
+<tr><th scope="row">Mezclas ARP y DNS</th>
+<td>DNS: nombre → IP, capa de aplicación. ARP: IP del siguiente salto → MAC, solo en la red local</td>
+</tr>
+<tr><th scope="row">No recuerdas un puerto</th>
+<td>Repasa la tabla de la Sesión 1, apartado 9, de dos en dos: 20 y 21, 22 y 23, 25, 53, 67 y 68, 80, 110, 123, 143, 161 y 162, 389, 443, 3389</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-comunicación-por-capas-y-modelo-osi">1. Comunicación por capas y modelo OSI</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: capas y OSI
 ? ¿Entre qué entidades regula las reglas un protocolo de capa?
 + Entre entidades pares: la misma capa en ambos extremos
@@ -1429,7 +1493,7 @@ marcar: E4
 &gt; La detección de errores de la trama (FCS) es de la capa de enlace. El checksum de IP solo protege su cabecera y el de TCP, el segmento.
 ~ La cola pertenece a la unidad de esa capa.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-modelo-y-suite-tcpip">2. Modelo y suite TCP/IP</h3>
+<h4 class="n3" id="2-modelo-y-suite-tcpip">2. Modelo y suite TCP/IP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: TCP/IP
 ? ¿Qué RFC organiza los requisitos de host de Internet en capas de enlace, Internet, transporte y aplicación?
 + RFC 1122
@@ -1463,7 +1527,7 @@ marcar: E4
 &gt; TCP/IP es la suite, no un solo protocolo. UDP sirve a DNS o DHCP, e ICMP es un protocolo de la capa Internet que no usa puertos.
 ~ El nombre cita dos protocolos, pero hay más.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-correspondencia-ositcpip">3. Correspondencia OSI–TCP/IP</h3>
+<h4 class="n3" id="3-correspondencia-ositcpip">3. Correspondencia OSI–TCP/IP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: la correspondencia
 ? ¿Qué capa de TCP/IP agrupa las capas de enlace y física de OSI?
 + Enlace
@@ -1497,7 +1561,7 @@ marcar: E4
 &gt; Primero la función; el transporte o la encapsulación se añade si aporta. Por eso BGP es de encaminamiento aunque use TCP, y ARP presta apoyo a IPv4 desde el enlace.
 ~ Lo que lo lleva no decide por sí solo qué es.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-encapsulación-pdu-puertos-y-mtu">4. Encapsulación, PDU, puertos y MTU</h3>
+<h4 class="n3" id="4-encapsulación-pdu-puertos-y-mtu">4. Encapsulación, PDU, puertos y MTU</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: puertos, MTU y MSS
 ? ¿Qué es un socket?
 + Un extremo de comunicación en software
@@ -1539,7 +1603,7 @@ marcar: E4
 &gt; La trama envuelve el paquete IP, que envuelve el segmento TCP, que lleva los datos. La cabecera más externa es la última que se añadió, la de enlace.
 ~ Lo último en añadirse queda fuera.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-capa-de-internet-ip-ipv6-icmp-arp-dhcp-y-encaminamiento">5. Capa de Internet: IP, IPv6, ICMP, ARP, DHCP y encaminamiento</h3>
+<h4 class="n3" id="5-capa-de-internet-ip-ipv6-icmp-arp-dhcp-y-encaminamiento">5. Capa de Internet: IP, IPv6, ICMP, ARP, DHCP y encaminamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: IP y protocolos de apoyo
 ? ¿Cuánto mide como mínimo la cabecera IPv4?
 + 20 bytes
@@ -1605,7 +1669,7 @@ marcar: E4
 &gt; RIP cuenta saltos y 15 es el máximo alcanzable (16 significa inalcanzable). Los otros valores no son el límite de RIP.
 ~ Es un número pequeño: RIP es poco escalable.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-capa-de-transporte-tcp-y-udp">6. Capa de transporte: TCP y UDP</h3>
+<h4 class="n3" id="6-capa-de-transporte-tcp-y-udp">6. Capa de transporte: TCP y UDP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: TCP y UDP
 ? ¿Qué ocurre si un lado de TCP envía FIN?
 + Cierra su dirección del flujo; el otro puede seguir enviando
@@ -1647,7 +1711,7 @@ marcar: E4
 &gt; UDP lleva puertos, longitud y checksum: 8 bytes. 20 es el mínimo de TCP (y de IPv4) y 40 la cabecera base de IPv6.
 ~ Cuatro campos de 16 bits.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-protocolos-de-aplicación-de-la-suite-tcpip">7. Protocolos de aplicación de la suite TCP/IP</h3>
+<h4 class="n3" id="7-protocolos-de-aplicación-de-la-suite-tcpip">7. Protocolos de aplicación de la suite TCP/IP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: aplicaciones
 ? ¿Cuándo usa DNS el transporte TCP?
 + En las transferencias de zona o si la respuesta no cabe
@@ -1689,7 +1753,7 @@ marcar: E4
 &gt; LDAP trabaja con directorios (usuarios, grupos) y no es una base de datos relacional. Los nombres son de DNS, el tiempo es de NTP y las direcciones, de DHCP.
 ~ Piensa en usuarios y grupos, no en filas y columnas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-casos-breves-y-errores-frecuentes">8. Casos breves y errores frecuentes</h3>
+<h4 class="n3" id="8-casos-breves-y-errores-frecuentes">8. Casos breves y errores frecuentes</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: casos
 ? Dos equipos de la misma subred se comunican. ¿Interviene la puerta de enlace?
 + No: el origen resuelve la MAC del destino y le envía la trama
@@ -1724,7 +1788,7 @@ marcar: E4
 ~ Él maneja direcciones de enlace.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las siete capas de OSI de abajo arriba y las cuatro de TCP/IP, y cómo se corresponden.</li>
@@ -1749,7 +1813,7 @@ marcar: E4
 <li>DNS 53, SSH 22, Telnet 23, SMTP 25, HTTP 80, HTTPS 443, POP3 110, IMAP 143, SNMP 161 y 162, NTP 123, RDP 3389.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o el dato.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Qué puerto usa FTP para las órdenes (el de control)?
@@ -1850,7 +1914,7 @@ marcar: E4
 &gt; Transporte es la capa 4.
 ~ Entre la de red y la de sesión.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. Primero, modelos y capas.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: modelos y capas
 ? En la arquitectura TCP/IP, los protocolos Telnet, HTTP y FTP funcionan en la capa de: (TAI 2016, libre)
@@ -2098,33 +2162,7 @@ marcar: E4
 ~ Una conexión TCP completa necesita saludo y puerto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes segmento, paquete y trama</th>
-<td>Recita datos → segmento → paquete → trama → bits y di qué dirección añade cada capa: puerto, IP, MAC</td>
-</tr>
-<tr><th scope="row">No sabes qué cambia en un router</th>
-<td>Cambian las MAC y el TTL; no cambian las IP (sin NAT) ni los puertos</td>
-</tr>
-<tr><th scope="row">Dudas entre TCP y UDP</th>
-<td>Pregunta si la aplicación necesita conexión, orden y reenvíos; si no, UDP</td>
-</tr>
-<tr><th scope="row">Mezclas ARP y DNS</th>
-<td>DNS: nombre → IP, capa de aplicación. ARP: IP del siguiente salto → MAC, solo en la red local</td>
-</tr>
-<tr><th scope="row">No recuerdas un puerto</th>
-<td>Repasa la tabla de la Sesión 1, apartado 9, de dos en dos: 20 y 21, 22 y 23, 25, 53, 67 y 68, 80, 110, 123, 143, 161 y 162, 389, 443, 3389</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 64
 examen: si
@@ -2288,7 +2326,7 @@ examen: si
 &gt; ARP no autentica a quien responde, así que un equipo malicioso puede contestar en lugar del titular. Sí usa caché temporal, solo vale en la red local (no atraviesa routers) y no cifra nada.
 ~ Cualquiera puede contestar como si fuera otro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2296,7 +2334,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-63/index.html"><small>Tema anterior · 63</small><strong>Comunicaciones: medios de transmisión, modos, equipos, redes y móviles</strong></a><a class="siguiente" href="../unidad-65/index.html"><small>Tema siguiente · 65</small><strong>Direccionamiento IP (IPv4 e IPv6), subredes, NAT, DHCP, DNS y enrutamiento</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2677,7 +2715,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2696,7 +2735,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2712,11 +2751,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

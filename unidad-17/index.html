@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-el-buen-gobierno-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el buen gobierno y a quién se aplica</span></a></li><li><a href="#los-principios-de-buen-gobierno-art-26-ley-192013"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los principios de buen gobierno (art. 26 Ley 19/2013)</span></a></li><li><a href="#las-infracciones-tres-bloques"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las infracciones: tres bloques</span></a></li><li><a href="#sanciones-y-prescripción-arts-30-y-32"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sanciones y prescripción (arts. 30 y 32)</span></a></li><li><a href="#quién-incoa-quién-instruye-y-quién-sanciona-art-31"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Quién incoa, quién instruye y quién sanciona (art. 31)</span></a></li><li><a href="#el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</span></a></li><li><a href="#gobierno-abierto"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Gobierno abierto</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 17</span></p>
 <h1>Buen gobierno y gobierno abierto</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-el-buen-gobierno-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el buen gobierno y a quién se aplica</span></a></li><li><a href="#los-principios-de-buen-gobierno-art-26-ley-192013"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los principios de buen gobierno (art. 26 Ley 19/2013)</span></a></li><li><a href="#las-infracciones-tres-bloques"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las infracciones: tres bloques</span></a></li><li><a href="#sanciones-y-prescripción-arts-30-y-32"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sanciones y prescripción (arts. 30 y 32)</span></a></li><li><a href="#quién-incoa-quién-instruye-y-quién-sanciona-art-31"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Quién incoa, quién instruye y quién sanciona (art. 31)</span></a></li><li><a href="#el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</span></a></li><li><a href="#gobierno-abierto"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Gobierno abierto</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-el-buen-gobierno-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el buen gobierno y a quién se aplica</span></a></li><li><a href="#los-principios-de-buen-gobierno-art-26-ley-192013"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los principios de buen gobierno (art. 26 Ley 19/2013)</span></a></li><li><a href="#las-infracciones-tres-bloques"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las infracciones: tres bloques</span></a></li><li><a href="#sanciones-y-prescripción-arts-30-y-32"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sanciones y prescripción (arts. 30 y 32)</span></a></li><li><a href="#quién-incoa-quién-instruye-y-quién-sanciona-art-31"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Quién incoa, quién instruye y quién sanciona (art. 31)</span></a></li><li><a href="#el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</span></a></li><li><a href="#gobierno-abierto"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Gobierno abierto</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sabes a quién se aplica el buen gobierno de la Ley 19/2013, calificas la conducta de un alto cargo, eliges su sanción, su plazo de prescripción y quién la impone, y conoces el Consejo de Transparencia y los pilares del gobierno abierto.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Quién forma la Comisión de Transparencia y Buen Gobierno y qué funciones son de su Presidente: es la pregunta que más repite el INAP.</li>
 <li>Los grados de las infracciones (arts. 28 y 29 Ley 19/2013), la escalera de sanciones y la prescripción 5-3-1.</li>
 <li>Los pilares del gobierno abierto y los Planes de Gobierno Abierto de España.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-el-buen-gobierno-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el buen gobierno y a quién se aplica</span></a></li><li><a href="#los-principios-de-buen-gobierno-art-26-ley-192013"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los principios de buen gobierno (art. 26 Ley 19/2013)</span></a></li><li><a href="#las-infracciones-tres-bloques"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las infracciones: tres bloques</span></a></li><li><a href="#sanciones-y-prescripción-arts-30-y-32"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sanciones y prescripción (arts. 30 y 32)</span></a></li><li><a href="#quién-incoa-quién-instruye-y-quién-sanciona-art-31"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Quién incoa, quién instruye y quién sanciona (art. 31)</span></a></li><li><a href="#el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</span></a></li><li><a href="#gobierno-abierto"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Gobierno abierto</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-el-buen-gobierno-y-a-quién-se-aplica"><h2 id="qué-es-el-buen-gobierno-y-a-quién-se-aplica" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el buen gobierno y a quién se aplica</h2><p>La transparencia permite conocer lo que hace la Administración. El buen gobierno va más allá: impone conductas a quienes la dirigen y castiga a quien las incumple. Por eso solo se aplica a los cargos de arriba.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-el-buen-gobierno-y-a-quién-se-aplica"><h3 id="qué-es-el-buen-gobierno-y-a-quién-se-aplica" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el buen gobierno y a quién se aplica</h3><p>La transparencia permite conocer lo que hace la Administración. El buen gobierno va más allá: impone conductas a quienes la dirigen y castiga a quien las incumple. Por eso solo se aplica a los cargos de arriba.</p>
 <figure class="figura"><a class="ampliar" href="img/17-quien-entra.png"><img class="ampliable" width="1500" height="695" src="img/17-quien-entra.png" alt="Tres preguntas en cadena para saber si a una persona le alcanza el Título II de la Ley 19/2013: primera, si es miembro del Gobierno o Secretario de Estado, art. 25.1 Ley 19/2013; segunda, si es alto cargo de la Administración General del Estado o del sector público estatal según la normativa de conflictos de intereses, la lista del art. 1 de la Ley 3/2015; tercera, si es alto cargo o asimilado de una comunidad autónoma o de una entidad local según su propia normativa, art. 25.2 Ley 19/2013; si alguna respuesta es sí, está dentro; en verde, que si es cargo electo lo sigue siendo, art. 25.3 Ley 19/2013; en naranja, que con tres noes queda fuera y, si es empleado público, responde por su régimen disciplinario"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Para la segunda pregunta tienes que saber quién es alto cargo en la AGE. La Ley 3/2015 da una lista en su art. 1.2: arriba, el Gobierno y los Secretarios de Estado; después, los órganos directivos con rango de Director General o superior; y en el sector público estatal, sus máximos responsables y los nombrados por el Consejo de Ministros.</p>
 <div class="tabla"><table>
@@ -922,7 +958,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="los-principios-de-buen-gobierno-art-26-ley-192013"><h2 id="los-principios-de-buen-gobierno-art-26-ley-192013" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los principios de buen gobierno (art. 26 Ley 19/2013)</h2><p>El art. 26 Ley 19/2013 empieza por una base: cumplir la Constitución y el resto del ordenamiento y promover el respeto a los derechos fundamentales (art. 26.1 Ley 19/2013). Encima pone dos listas. Los <strong>principios generales</strong> marcan el rumbo; los <strong>principios de actuación</strong> dicen qué hacer en cada situación. Unos y otros informan la interpretación y aplicación del régimen sancionador del Título II (art. 26.3 Ley 19/2013).</p>
+<section class="seccion apartado" aria-labelledby="los-principios-de-buen-gobierno-art-26-ley-192013"><h3 id="los-principios-de-buen-gobierno-art-26-ley-192013" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los principios de buen gobierno (art. 26 Ley 19/2013)</h3><p>El art. 26 Ley 19/2013 empieza por una base: cumplir la Constitución y el resto del ordenamiento y promover el respeto a los derechos fundamentales (art. 26.1 Ley 19/2013). Encima pone dos listas. Los <strong>principios generales</strong> marcan el rumbo; los <strong>principios de actuación</strong> dicen qué hacer en cada situación. Unos y otros informan la interpretación y aplicación del régimen sancionador del Título II (art. 26.3 Ley 19/2013).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -997,7 +1033,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/17-principios-buen-gobierno.png"><img loading="lazy" class="ampliable" width="1500" height="900" src="img/17-principios-buen-gobierno.png" alt="Dos columnas comparan los 7 principios generales del art. 26.2.a Ley 19/2013 (regla TDIIDC-R: transparencia, dedicación, imparcialidad, igualdad, diligencia, conducta digna y responsabilidad) con los 9 principios de actuación del art. 26.2.b Ley 19/2013, numerados del 1 al 9; abajo, un aviso en naranja de que la transparencia sale dos veces y de que la abstención y los regalos son de actuación"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «generales» son 7 y «de actuación» son 9. Si una opción mete la abstención o los regalos entre los generales, está mal: son de actuación.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-infracciones-tres-bloques"><h2 id="las-infracciones-tres-bloques" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las infracciones: tres bloques</h2><p>Las infracciones del Título II no son una sola lista. Se ordenan por materia, y cada materia tiene su regla para el grado.</p>
+<section class="seccion apartado" aria-labelledby="las-infracciones-tres-bloques"><h3 id="las-infracciones-tres-bloques" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las infracciones: tres bloques</h3><p>Las infracciones del Título II no son una sola lista. Se ordenan por materia, y cada materia tiene su regla para el grado.</p>
 <figure class="figura"><a class="ampliar" href="img/17-tres-bloques.png"><img loading="lazy" class="ampliable" width="1500" height="803" src="img/17-tres-bloques.png" alt="Tres columnas de infracciones: art. 27 Ley 19/2013, conflicto de intereses, incumplir las incompatibilidades o las declaraciones que tiene que presentar el cargo, que el art. 27 Ley 19/2013 no gradúa y manda a la normativa de conflictos de intereses, en la AGE la Ley 3/2015; art. 28 Ley 19/2013, gestión económico-presupuestaria, fondos, ingresos, crédito, intervención previa, deuda, estabilidad presupuestaria, información económica y rendición de cuentas, letras a) a p), con el grado fijado por el propio art. 28 Ley 19/2013; art. 29 Ley 19/2013, disciplinarias, sobre la conducta en el cargo, con muy graves en el 29.1, letras a) a l), graves en el 29.2, letras a) a f), y leves en el 29.3, letras a) y b); en verde, que los principios del art. 26 Ley 19/2013 informan cómo se interpreta todo el régimen, art. 26.3 Ley 19/2013, y que incumplir los de actuación puede ser leve, art. 29.3.b Ley 19/2013; en naranja, que un pago irregular no se busca en el art. 29 Ley 19/2013 sino en el 28"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El bloque más preguntado es el disciplinario. Muchas conductas aparecen en dos grados: lo que las separa es el perjuicio, el resultado o la reincidencia.</p>
 <div class="tabla"><table>
@@ -1133,7 +1169,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="sanciones-y-prescripción-arts-30-y-32"><h2 id="sanciones-y-prescripción-arts-30-y-32" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Sanciones y prescripción (arts. 30 y 32)</h2><p>Cada grado tiene su sanción. Sube la escalera de abajo arriba.</p>
+<section class="seccion apartado" aria-labelledby="sanciones-y-prescripción-arts-30-y-32"><h3 id="sanciones-y-prescripción-arts-30-y-32" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Sanciones y prescripción (arts. 30 y 32)</h3><p>Cada grado tiene su sanción. Sube la escalera de abajo arriba.</p>
 <figure class="figura"><a class="ampliar" href="img/17-escalera-sanciones.png"><img loading="lazy" class="ampliable" width="1500" height="890" src="img/17-escalera-sanciones.png" alt="Escalera de sanciones del art. 30: leve, amonestación, art. 30.1; grave, art. 30.2, algunas de las siguientes: declaración del incumplimiento y su publicación en el BOE o en el boletín oficial que corresponda, y no cobrar la indemnización por cese si el cargo la tenía; muy grave, arts. 30.3 y 30.4: las dos de la grave en todo caso, destitución del cargo salvo que ya hubiera cesado y no poder ser nombrado alto cargo o asimilado durante 5 a 10 años; en verde, que la publicación en el BOE también cabe por una grave; en naranja, que la amonestación es solo de la leve"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La <strong>prescripción</strong> usa una sola escala para infracciones y para sanciones: <strong>5 años</strong> las muy graves, <strong>3</strong> las graves y <strong>1</strong> las leves (art. 32). El temario la resume como <strong>5-3-1</strong>.</p>
 <p>Si los hechos pueden ser <strong>delito</strong>, la Administración los pone en conocimiento del Fiscal General del Estado y no sigue con el procedimiento hasta que el juez ponga fin al proceso penal (art. 30.6). Si hay una norma administrativa especial que los tipifica, se avisa a esa Administración y se suspende el procedimiento hasta que termine el suyo (art. 30.7).</p>
@@ -1174,7 +1210,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> 5-3-1 vale igual para infracciones (art. 32.1) y para sanciones (art. 32.2). No confundas con el TREBEP, donde las faltas de los empleados prescriben a los 3 años, 2 años y 6 meses (art. 97 TREBEP).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la sanción de una grave es «algunas de las siguientes» (art. 30.2): no hace falta imponer las dos. En la muy grave van las dos «en todo caso» (art. 30.3).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="quién-incoa-quién-instruye-y-quién-sanciona-art-31"><h2 id="quién-incoa-quién-instruye-y-quién-sanciona-art-31" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Quién incoa, quién instruye y quién sanciona (art. 31)</h2><p>El procedimiento empieza siempre <strong>de oficio</strong>, por acuerdo del órgano competente: por propia iniciativa, por orden superior, por petición razonada de otros órganos o por denuncia de los ciudadanos (art. 31.1). Quién actúa en cada fase depende del cargo del presunto responsable.</p>
+<section class="seccion apartado" aria-labelledby="quién-incoa-quién-instruye-y-quién-sanciona-art-31"><h3 id="quién-incoa-quién-instruye-y-quién-sanciona-art-31" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Quién incoa, quién instruye y quién sanciona (art. 31)</h3><p>El procedimiento empieza siempre <strong>de oficio</strong>, por acuerdo del órgano competente: por propia iniciativa, por orden superior, por petición razonada de otros órganos o por denuncia de los ciudadanos (art. 31.1). Quién actúa en cada fase depende del cargo del presunto responsable.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El expediente sancionador del Título II, paso a paso
 tabla expediente:
 Fase;Gobierno o Secretario de Estado;Otro alto cargo de la AGE;Cargo autonómico o local
@@ -1223,7 +1259,7 @@ marcar: B6:D6
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la Oficina de Conflictos de Intereses <strong>instruye</strong> los expedientes estatales, pero no sanciona. Y el Presidente del Consejo de Transparencia puede <strong>instar</strong> el inicio; si el órgano competente decide no incoar, tiene que motivarlo (art. 38.2.e).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><h2 id="el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h2><p>El Título III crea el Consejo de Transparencia y Buen Gobierno (CTBG). Vigila la transparencia y el buen gobierno, y resuelve las reclamaciones contra las denegaciones de acceso a la información (art. 24).</p>
+<section class="seccion apartado" aria-labelledby="el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><h3 id="el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h3><p>El Título III crea el Consejo de Transparencia y Buen Gobierno (CTBG). Vigila la transparencia y el buen gobierno, y resuelve las reclamaciones contra las denegaciones de acceso a la información (art. 24).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1299,7 +1335,7 @@ marcar: B6:D6
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="gobierno-abierto"><h2 id="gobierno-abierto" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Gobierno abierto</h2><p>El gobierno abierto no es una ley: es un modelo de relación entre instituciones y ciudadanía. Parte de la transparencia, pero suma otros tres pilares. El temario los resume en <strong>TPCR</strong>: Transparencia, Participación, Colaboración y Rendición de cuentas.</p>
+<section class="seccion apartado" aria-labelledby="gobierno-abierto"><h3 id="gobierno-abierto" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Gobierno abierto</h3><p>El gobierno abierto no es una ley: es un modelo de relación entre instituciones y ciudadanía. Parte de la transparencia, pero suma otros tres pilares. El temario los resume en <strong>TPCR</strong>: Transparencia, Participación, Colaboración y Rendición de cuentas.</p>
 <figure class="figura"><a class="ampliar" href="img/17-gobierno-abierto.png"><img loading="lazy" class="ampliable" width="1500" height="723" src="img/17-gobierno-abierto.png" alt="Los cuatro pilares del gobierno abierto en cadena con el caso de un ayuntamiento que rediseña una línea de autobús: 1, transparencia, da a conocer la información, publica en datos que se entienden los recorridos, la demanda, los retrasos y los costes; 2, participación, recoge la voz de la ciudadanía, pregunta a quienes usan el autobús qué necesidades no tienen cubiertas; 3, colaboración, construye la solución con otros, técnicos, vecinos y colectivos trabajan juntos sobre las alternativas; 4, rendición de cuentas, explica y responde, dice qué opción elige, por qué descarta las otras y con qué indicadores medirá el resultado; en verde, que la rendición de cuentas cierra el ciclo comparando lo prometido con lo conseguido; en naranja, que publicar datos es solo el primer pilar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Según el temario, la participación es real cuando las aportaciones pueden cambiar la decisión y se explica qué se hizo con ellas: una consulta puramente formal no lo es.</p>
 <p>Todo lo que sigue es del temario, no de una ley:</p>
@@ -1371,8 +1407,544 @@ marcar: B6:D6
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-ámbito-y-principios">1. Ámbito y principios</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes si a alguien se le aplica el Título II</th>
+<td>Haz las tres preguntas de la Sesión 1: Gobierno o Secretario de Estado, alto cargo de la Ley 3/2015, o alto cargo o asimilado autonómico o local (art. 25 Ley 19/2013)</td>
+</tr>
+<tr><th scope="row">Confundes principios generales y de actuación</th>
+<td>Generales: 7, el rumbo (TDIIDC-R). De actuación: 9, lo concreto (reserva, abstención, regalos, recursos)</td>
+</tr>
+<tr><th scope="row">No sabes el grado de una conducta</th>
+<td>Primero la materia: ¿cuál de los arts. 27, 28 y 29 Ley 19/2013? En el 28, todas muy graves si son culpables. En el 29, mira el perjuicio, el resultado y la reincidencia</td>
+</tr>
+<tr><th scope="row">Mezclas las sanciones</th>
+<td>Leve: amonestación. Grave: publicación o sin indemnización. Muy grave: las dos, más destitución y 5 a 10 años (art. 30)</td>
+</tr>
+<tr><th scope="row">Dudas con quién sanciona</th>
+<td>Gobierno y Secretarios de Estado: Consejo de Ministros. Otros de la AGE: Ministro de Hacienda y AAPP. La Oficina de Conflictos solo instruye (art. 31)</td>
+</tr>
+<tr><th scope="row">Fallas la Comisión del Consejo</th>
+<td>PRE-DI-SE-TRI-DE-AE-SE-AI (art. 36.2). Ojo con «Subsecretaría» en vez de «Secretaría de Estado»</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: de la Ley 19/2013, el art. 24, los Títulos II y III enteros (arts. 25 a 40) y la disposición adicional cuarta; de la Ley 3/2015, los arts. 1, 19 y 25 a 28; el art. 55 de la Ley 40/2015 y el art. 97 del TREBEP. Bajo algunos artículos va la nota del BOE que explica sus cambios. La ley conserva los nombres de ministerios de cuando se aprobó. Las remisiones del texto a la Ley 30/1992 y a la Ley 6/1997, ya derogadas, se entienden hechas ahora a las Leyes 39/2015 y 40/2015.</p>
+<details class="ley-todo"><summary>Ver los 25 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Ley 19/2013: reclamación ante el Consejo (art. 24)</h4>
+<div class="articulo" id="art-24-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 24 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Frente a toda resolución expresa o presunta en materia de acceso podrá interponerse una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.</p>
+</li>
+<li>
+<p>La reclamación se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo.</p>
+</li>
+<li>
+<p>La tramitación de la reclamación se ajustará a lo dispuesto en materia de recursos en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+</li>
+</ol>
+<p>Cuando la denegación del acceso a la información se fundamente en la protección de derechos o intereses de terceros se otorgará, previamente a la resolución de la reclamación, trámite de audiencia a las personas que pudieran resultar afectadas para que aleguen lo que a su derecho convenga.</p>
+<ol start="4">
+<li>
+<p>El plazo máximo para resolver y notificar la resolución será de tres meses, transcurrido el cual, la reclamación se entenderá desestimada.</p>
+</li>
+<li>
+<p>Las resoluciones del Consejo de Transparencia y Buen Gobierno se publicarán, previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos en que se establezca reglamentariamente, una vez se hayan notificado a los interesados.</p>
+</li>
+</ol>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno comunicará al Defensor del Pueblo las resoluciones que dicte en aplicación de este artículo.</p>
+<ol start="6">
+<li>La competencia para conocer de dichas reclamaciones corresponderá al Consejo de Transparencia y Buen Gobierno, salvo en aquellos supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico, de acuerdo con lo establecido en la disposición adicional cuarta de esta Ley.</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 19/2013, Título II: buen gobierno (arts. 25 a 32)</h4>
+<div class="articulo" id="art-25-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 25 Ley 19/2013</h5>
+<ol>
+<li>En el ámbito de la Administración General del Estado las disposiciones de este título se aplicarán a los miembros del Gobierno, a los Secretarios de Estado y al resto de los altos cargos de la Administración General del Estado y de las entidades del sector público estatal, de Derecho público o privado, vinculadas o dependientes de aquella.</li>
+</ol>
+<p>A estos efectos, se considerarán altos cargos los que tengan tal consideración en aplicación de la normativa en materia de conflictos de intereses.</p>
+<ol start="2">
+<li>
+<p>Este título será de aplicación a los altos cargos o asimilados que, de acuerdo con la normativa autonómica o local que sea de aplicación, tengan tal consideración, incluidos los miembros de las Juntas de Gobierno de las Entidades Locales.</p>
+</li>
+<li>
+<p>La aplicación a los sujetos mencionados en los apartados anteriores de las disposiciones contenidas en este título no afectará, en ningún caso, a la condición de cargo electo que pudieran ostentar.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-26-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 26 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Las personas comprendidas en el ámbito de aplicación de este título observarán en el ejercicio de sus funciones lo dispuesto en la Constitución Española y en el resto del ordenamiento jurídico y promoverán el respeto a los derechos fundamentales y a las libertades públicas.</p>
+</li>
+<li>
+<p>Asimismo, adecuarán su actividad a los siguientes:</p>
+</li>
+</ol>
+<p>a) Principios generales:</p>
+<p>1.º Actuarán con transparencia en la gestión de los asuntos públicos, de acuerdo con los principios de eficacia, economía y eficiencia y con el objetivo de satisfacer el interés general.</p>
+<p>2.º Ejercerán sus funciones con dedicación al servicio público, absteniéndose de cualquier conducta que sea contraria a estos principios.</p>
+<p>3.º Respetarán el principio de imparcialidad, de modo que mantengan un criterio independiente y ajeno a todo interés particular.</p>
+<p>4.º Asegurarán un trato igual y sin discriminaciones de ningún tipo en el ejercicio de sus funciones.</p>
+<p>5.º Actuarán con la diligencia debida en el cumplimiento de sus obligaciones y fomentarán la calidad en la prestación de servicios públicos.</p>
+<p>6.º Mantendrán una conducta digna y tratarán a los ciudadanos con esmerada corrección.</p>
+<p>7.º Asumirán la responsabilidad de las decisiones y actuaciones propias y de los organismos que dirigen, sin perjuicio de otras que fueran exigibles legalmente.</p>
+<p>b) Principios de actuación:</p>
+<p>1.º Desempeñarán su actividad con plena dedicación y con pleno respeto a la normativa reguladora de las incompatibilidades y los conflictos de intereses.</p>
+<p>2.º Guardarán la debida reserva respecto a los hechos o informaciones conocidos con motivo u ocasión del ejercicio de sus competencias.</p>
+<p>3.º Pondrán en conocimiento de los órganos competentes cualquier actuación irregular de la cual tengan conocimiento.</p>
+<p>4.º Ejercerán los poderes que les atribuye la normativa vigente con la finalidad exclusiva para la que fueron otorgados y evitarán toda acción que pueda poner en riesgo el interés público o el patrimonio de las Administraciones.</p>
+<p>5.º No se implicarán en situaciones, actividades o intereses incompatibles con sus funciones y se abstendrán de intervenir en los asuntos en que concurra alguna causa que pueda afectar a su objetividad.</p>
+<p>6.º No aceptarán para sí regalos que superen los usos habituales, sociales o de cortesía, ni favores o servicios en condiciones ventajosas que puedan condicionar el desarrollo de sus funciones. En el caso de obsequios de una mayor relevancia institucional se procederá a su incorporación al patrimonio de la Administración Pública correspondiente.</p>
+<p>7.º Desempeñarán sus funciones con transparencia.</p>
+<p>8.º Gestionarán, protegerán y conservarán adecuadamente los recursos públicos, que no podrán ser utilizados para actividades que no sean las permitidas por la normativa que sea de aplicación.</p>
+<p>9.º No se valdrán de su posición en la Administración para obtener ventajas personales o materiales.</p>
+<ol start="3">
+<li>Los principios establecidos en este artículo informarán la interpretación y aplicación del régimen sancionador regulado en este título.</li>
+</ol>
+</div><div class="articulo" id="art-27-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 27 Ley 19/2013</h5>
+<p>El incumplimiento de las normas de incompatibilidades o de las que regulan las declaraciones que han de realizar las personas comprendidas en el ámbito de este título será sancionado de conformidad con lo dispuesto en la normativa en materia de conflictos de intereses de la Administración General del Estado y para el resto de Administraciones de acuerdo con su propia normativa que resulte de aplicación.</p>
+</div><div class="articulo" id="art-28-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 28 Ley 19/2013</h5>
+<p>Constituyen infracciones muy graves las siguientes conductas cuando sean culpables:</p>
+<p>a) La incursión en alcance en la administración de los fondos públicos cuando la conducta no sea subsumible en ninguno de los tipos que se contemplan en las letras siguientes.</p>
+<p>b) La administración de los recursos y demás derechos de la Hacienda Pública sin sujeción a las disposiciones que regulan su liquidación, recaudación o ingreso en el Tesoro.</p>
+<p>c) Los compromisos de gastos, reconocimiento de obligaciones y ordenación de pagos sin crédito suficiente para realizarlos o con infracción de lo dispuesto en la Ley 47/2003, de 26 de noviembre, General Presupuestaria, o en la de Presupuestos u otra normativa presupuestaria que sea aplicable.</p>
+<p>d) La omisión del trámite de intervención previa de los gastos, obligaciones o pagos, cuando ésta resulte preceptiva o del procedimiento de resolución de discrepancias frente a los reparos suspensivos de la intervención, regulado en la normativa presupuestaria.</p>
+<p>e) La ausencia de justificación de la inversión de los fondos a los que se refieren los artículos 78 y 79 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, o, en su caso, la normativa presupuestaria equivalente de las administraciones distintas de la General del Estado.</p>
+<p>f) El incumplimiento de la obligación de destinar íntegramente los ingresos obtenidos por encima de los previstos en el presupuesto a la reducción del nivel de deuda pública de conformidad con lo previsto en el artículo 12.5 de la Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera y el incumplimiento de la obligación del destino del superávit presupuestario a la reducción del nivel de endeudamiento neto en los términos previstos en el artículo 32 y la disposición adicional sexta de la citada Ley.</p>
+<p>g) La realización de operaciones de crédito y emisiones de deudas que no cuenten con la preceptiva autorización o, habiéndola obtenido, no se cumpla con lo en ella previsto o se superen los límites previstos en la Ley Orgánica 2/2012, de 27 de abril, la Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas, y en el Texto Refundido de la Ley Reguladora de las Haciendas Locales, aprobado por el Real Decreto Legislativo 2/2004, de 5 de marzo.</p>
+<p>h) La no adopción en plazo de las medidas necesarias para evitar el riesgo de incumplimiento, cuando se haya formulado la advertencia prevista en el artículo 19 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>i) La suscripción de un Convenio de colaboración o concesión de una subvención a una Administración Pública que no cuente con el informe favorable del Ministerio de Hacienda y Administraciones Públicas previsto en el artículo 20.3 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>j) La no presentación o la falta de puesta en marcha en plazo del plan económico-financiero o del plan de reequilibrio de conformidad con el artículo 23 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>k) El incumplimiento de las obligaciones de publicación o de suministro de información previstas en la normativa presupuestaria y económico-financiera, siempre que en este último caso se hubiera formulado requerimiento.</p>
+<p>l) La falta de justificación de la desviación, o cuando así se le haya requerido la falta de inclusión de nuevas medidas en el plan económico-financiero o en el plan de reequilibrio de acuerdo con el artículo 24.3 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>m) La no adopción de las medidas previstas en los planes económico-financieros y de reequilibrio, según corresponda, previstos en los artículos 21 y 22 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>n) La no adopción en el plazo previsto del acuerdo de no disponibilidad al que se refieren los artículos 20.5.a) y 25 de la Ley Orgánica 2/2012, de 27 de abril, así como la no constitución del depósito previsto en el citado artículo 25 de la misma Ley, cuando así se haya solicitado.</p>
+<p>ñ) La no adopción de un acuerdo de no disponibilidad, la no constitución del depósito que se hubiere solicitado o la falta de ejecución de las medidas propuestas por la Comisión de Expertos cuando se hubiere formulado el requerimiento del Gobierno previsto en el artículo 26.1 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>o) El incumplimiento de las instrucciones dadas por el Gobierno para ejecutar las medidas previstas en el artículo 26.1 de la Ley Orgánica 2/2012, de 27 de abril.</p>
+<p>p) El incumplimiento de la obligación de rendir cuentas regulada en el artículo 137 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria u otra normativa presupuestaria que sea aplicable.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados f) y n) por la disposición final 3 de la Ley Orgánica 9/2013, de 20 de diciembre. Ref. BOE-A-2013-13425.</p>
+</blockquote>
+</div><div class="articulo" id="art-29-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 29 Ley 19/2013</h5>
+<ol>
+<li>Son infracciones muy graves:</li>
+</ol>
+<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las Comunidades Autónomas y Ciudades de Ceuta y Melilla, en el ejercicio de sus funciones.</p>
+<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad u orientación sexual, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de origen racial o étnico, religión o convicciones, discapacidad, edad u orientación sexual y el acoso moral, sexual y por razón de sexo.</p>
+<p>c) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
+<p>d) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
+<p>e) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
+<p>f) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
+<p>g) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
+<p>h) La prevalencia de la condición de alto cargo para obtener un beneficio indebido para sí o para otro.</p>
+<p>i) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
+<p>j) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
+<p>k) El acoso laboral.</p>
+<p>l) La comisión de una infracción grave cuando el autor hubiera sido sancionado por dos infracciones graves a lo largo del año anterior contra las que no quepa recurso en la vía administrativa.</p>
+<ol start="2">
+<li>Son infracciones graves:</li>
+</ol>
+<p>a) El abuso de autoridad en el ejercicio del cargo.</p>
+<p>b) La intervención en un procedimiento administrativo cuando se dé alguna de las causas de abstención legalmente señaladas.</p>
+<p>c) La emisión de informes y la adopción de acuerdos manifiestamente ilegales cuando causen perjuicio a la Administración o a los ciudadanos y no constituyan infracción muy grave.</p>
+<p>d) No guardar el debido sigilo respecto a los asuntos que se conozcan por razón del cargo, cuando causen perjuicio a la Administración o se utilice en provecho propio.</p>
+<p>e) El incumplimiento de los plazos u otras disposiciones de procedimiento en materia de incompatibilidades, cuando no suponga el mantenimiento de una situación de incompatibilidad.</p>
+<p>f) La comisión de una infracción leve cuando el autor hubiera sido sancionado por dos infracciones leves a lo largo del año anterior contra las que no quepa recurso en la vía administrativa.</p>
+<ol start="3">
+<li>Son infracciones leves:</li>
+</ol>
+<p>a) La incorrección con los superiores, compañeros o subordinados.</p>
+<p>b) El descuido o negligencia en el ejercicio de sus funciones y el incumplimiento de los principios de actuación del artículo 26.2.b) cuando ello no constituya infracción grave o muy grave o la conducta no se encuentre tipificada en otra norma.</p>
+</div><div class="articulo" id="art-30-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 30 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Las infracciones leves serán sancionadas con una amonestación.</p>
+</li>
+<li>
+<p>Por la comisión de una infracción grave se impondrán al infractor algunas de las siguientes sanciones:</p>
+</li>
+</ol>
+<p>a) La declaración del incumplimiento y su publicación en el «Boletín Oficial del Estado» o diario oficial que corresponda.</p>
+<p>b) La no percepción, en el caso de que la llevara aparejada, de la correspondiente indemnización para el caso de cese en el cargo.</p>
+<ol start="3">
+<li>
+<p>En el caso de las infracciones muy graves, se impondrán en todo caso las sanciones previstas en el apartado anterior.</p>
+</li>
+<li>
+<p>Los sancionados por la comisión de una infracción muy grave serán destituidos del cargo que ocupen salvo que ya hubiesen cesado y no podrán ser nombrados para ocupar ningún puesto de alto cargo o asimilado durante un periodo de entre cinco y diez años con arreglo a los criterios previstos en el apartado siguiente.</p>
+</li>
+<li>
+<p>La comisión de infracciones muy graves, graves o leves se sancionará de acuerdo con los criterios recogidos en el artículo 131.3 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y los siguientes:</p>
+</li>
+</ol>
+<p>a) La naturaleza y entidad de la infracción.</p>
+<p>b) La gravedad del peligro ocasionado o del perjuicio causado.</p>
+<p>c) Las ganancias obtenidas, en su caso, como consecuencia de los actos u omisiones constitutivos de la infracción.</p>
+<p>d) Las consecuencias desfavorables de los hechos para la Hacienda Pública respectiva.</p>
+<p>e) La circunstancia de haber procedido a la subsanación de la infracción por propia iniciativa.</p>
+<p>f) La reparación de los daños o perjuicios causados.</p>
+<p>En la graduación de las sanciones se valorará la existencia de perjuicios para el interés público, la repercusión de la conducta en los ciudadanos, y, en su caso, la percepción indebida de cantidades por el desempeño de actividades públicas incompatibles.</p>
+<ol start="6">
+<li>
+<p>Cuando las infracciones pudieran ser constitutivas de delito, la Administración pondrá los hechos en conocimiento del Fiscal General del Estado y se abstendrá de seguir el procedimiento mientras la autoridad judicial no dicte una resolución que ponga fin al proceso penal.</p>
+</li>
+<li>
+<p>Cuando los hechos estén tipificados como infracción en una norma administrativa especial, se dará cuenta de los mismos a la Administración competente para la instrucción del correspondiente procedimiento sancionador, suspendiéndose las actuaciones hasta la terminación de aquel. No se considerará normativa especial la Ley 47/2003, de 26 de noviembre, General Presupuestaria, respecto de las infracciones previstas en el artículo 28, pudiéndose tramitar el procedimiento de responsabilidad patrimonial simultáneamente al procedimiento sancionador.</p>
+</li>
+<li>
+<p>En todo caso la comisión de las infracciones previstas en el artículo 28 conllevará las siguientes consecuencias:</p>
+</li>
+</ol>
+<p>a) La obligación de restituir, en su caso, las cantidades percibidas o satisfechas indebidamente.</p>
+<p>b) La obligación de indemnizar a la Hacienda Pública en los términos del artículo 176 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria.</p>
+</div><div class="articulo" id="art-31-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 31 Ley 19/2013</h5>
+<ol>
+<li>El procedimiento sancionador se iniciará de oficio, por acuerdo del órgano competente, bien por propia iniciativa o como consecuencia de orden superior, petición razonada de otros órganos o denuncia de los ciudadanos.</li>
+</ol>
+<p>La responsabilidad será exigida en procedimiento administrativo instruido al efecto, sin perjuicio de dar conocimiento de los hechos al Tribunal de Cuentas por si procediese, en su caso, la incoación del oportuno procedimiento de responsabilidad contable.</p>
+<ol start="2">
+<li>El órgano competente para ordenar la incoación será:</li>
+</ol>
+<p>a) Cuando el alto cargo tenga la condición de miembro del Gobierno o de Secretario de Estado, el Consejo de Ministros a propuesta del Ministro de Hacienda y Administraciones Públicas.</p>
+<p>b) Cuando los presuntos responsables sean personas al servicio de la Administración General del Estado distintas de los anteriores, el Ministro de Hacienda y Administraciones Públicas.</p>
+<p>c) Cuando los presuntos responsables sean personas al servicio de la Administración autonómica o local, la orden de incoación del procedimiento se dará por los órganos que tengan atribuidas estas funciones en aplicación del régimen disciplinario propio de las Comunidades Autónomas o Entidades Locales en las que presten servicios los cargos contra los que se dirige el procedimiento.</p>
+<ol start="3">
+<li>
+<p>En los supuestos previstos en las letras a) y b) del apartado anterior, la instrucción de los correspondientes procedimientos corresponderá a la Oficina de Conflictos de Intereses. En el supuesto contemplado en el apartado c) la instrucción corresponderá al órgano competente en aplicación del régimen disciplinario propio de la Comunidad Autónoma o Entidad Local correspondiente.</p>
+</li>
+<li>
+<p>La competencia para la imposición de sanciones corresponderá:</p>
+</li>
+</ol>
+<p>a) Al Consejo de Ministros cuando el alto cargo tenga la condición de miembro del Gobierno o Secretario de Estado.</p>
+<p>b) Al Ministro de Hacienda y Administraciones Públicas cuando el responsable sea un alto cargo de la Administración General del Estado.</p>
+<p>c) Cuando el procedimiento se dirija contra altos cargos de las Comunidades Autónomas o Entidades Locales, los órganos que tengan atribuidas estas funciones en aplicación del régimen disciplinario propio de Administraciones en las que presten servicios los cargos contra los que se dirige el procedimiento o, en su caso, el Consejo de Gobierno de la Comunidad Autónoma o el Pleno de la Junta de Gobierno de la Entidad Local de que se trate.</p>
+<ol start="5">
+<li>Las resoluciones que se dicten en aplicación del procedimiento sancionador regulado en este título serán recurribles ante el orden jurisdiccional contencioso-administrativo.</li>
+</ol>
+</div><div class="articulo" id="art-32-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 32 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El plazo de prescripción de las infracciones previstas en este título será de cinco años para las infracciones muy graves, tres años para las graves y un año para las leves.</p>
+</li>
+<li>
+<p>Las sanciones impuestas por la comisión de infracciones muy graves prescribirán a los cinco años, las impuestas por infracciones graves a los tres años y las que sean consecuencia de la comisión de infracciones leves prescribirán en el plazo de un año.</p>
+</li>
+<li>
+<p>Para el cómputo de los plazos de prescripción regulados en los dos apartados anteriores, así como para las causas de su interrupción, se estará a lo dispuesto en el artículo 132 de la Ley 30/1992, de 30 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 19/2013, Título III: Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h4>
+<div class="articulo" id="art-33-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 33 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Se crea el Consejo de Transparencia y Buen Gobierno como organismo público de los previstos en la disposición adicional décima de la Ley 6/1997, de 14 de abril, de Organización y Funcionamiento de la Administración General del Estado. Estará adscrito al Ministerio de Hacienda y Administraciones Públicas.</p>
+</li>
+<li>
+<p>El Consejo de Transparencia y Buen Gobierno tiene personalidad jurídica propia y plena capacidad de obrar. Actúa con autonomía y plena independencia en el cumplimiento de sus fines.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-34-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 34 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno tiene por finalidad promover la transparencia de la actividad pública, velar por el cumplimiento de las obligaciones de publicidad, salvaguardar el ejercicio de derecho de acceso a la información pública y garantizar la observancia de las disposiciones de buen gobierno.</p>
+</div><div class="articulo" id="art-35-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 35 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno estará compuesto por los siguientes órganos:</p>
+<p>a) La Comisión de Transparencia y Buen Gobierno.</p>
+<p>b) El Presidente del Consejo de Transparencia y Buen Gobierno que lo será también de su Comisión.</p>
+</div><div class="articulo" id="art-36-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 36 Ley 19/2013</h5>
+<ol>
+<li>
+<p>La Comisión de Transparencia y Buen Gobierno ejercerá todas las competencias que le asigna esta Ley, así como aquellas que les sean atribuidas en su normativa de desarrollo.</p>
+</li>
+<li>
+<p>Dicha Comisión estará compuesta por:</p>
+</li>
+</ol>
+<p>a) El Presidente.</p>
+<p>b) Un Diputado.</p>
+<p>c) Un Senador.</p>
+<p>d) Un representante del Tribunal de Cuentas.</p>
+<p>e) Un representante del Defensor del Pueblo.</p>
+<p>f) Un representante de la Agencia Española de Protección de Datos.</p>
+<p>g) Un representante de la Secretaría de Estado de Administraciones Públicas.</p>
+<p>h) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.</p>
+<ol start="3">
+<li>
+<p>La condición de miembro de la Comisión del Consejo de Transparencia y Buen Gobierno no exigirá dedicación exclusiva ni dará derecho a remuneración con excepción de lo previsto en el artículo siguiente.</p>
+</li>
+<li>
+<p>Al menos una vez al año, la Comisión de Transparencia y Buen Gobierno convocará a los representantes de los organismos que, con funciones similares a las desarrolladas por ella, hayan sido creados por las Comunidades Autónomas en ejercicio de sus competencias. A esta reunión podrá ser convocado un representante de la Administración Local propuesto por la Federación Española de Municipios y Provincias.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-37-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 37 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno será nombrado por un período no renovable de cinco años mediante Real Decreto, a propuesta del titular del Ministerio de Hacienda y Administraciones Públicas, entre personas de reconocido prestigio y competencia profesional previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados. El Congreso, a través de la Comisión competente y por acuerdo adoptado por mayoría absoluta, deberá refrendar el nombramiento del candidato propuesto en el plazo de un mes natural desde la recepción de la correspondiente comunicación.</p>
+</li>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno cesará en su cargo por la expiración de su mandato, a petición propia o por separación acordada por el Gobierno, previa instrucción del correspondiente procedimiento por el titular del Ministerio de Hacienda y Administraciones Públicas, por incumplimiento grave de sus obligaciones, incapacidad permanente para el ejercicio de su función, incompatibilidad sobrevenida o condena por delito doloso.</p>
+</li>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno percibirá las retribuciones fijadas de acuerdo con el Real Decreto 451/2012, de 5 de marzo, por el que se regula el régimen retributivo de los máximos responsables y directivos en el sector público empresarial y otras entidades.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-38-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 38 Ley 19/2013</h5>
+<ol>
+<li>Para la consecución de sus objetivos, el Consejo de Transparencia y Buen Gobierno tiene encomendadas las siguientes funciones:</li>
+</ol>
+<p>a) Adoptar recomendaciones para el mejor cumplimiento de las obligaciones contenidas en esta Ley.</p>
+<p>b) Asesorar en materia de transparencia, acceso a la información pública y buen gobierno.</p>
+<p>c) Informar preceptivamente los proyectos normativos de carácter estatal que desarrollen esta Ley o que estén relacionados con su objeto.</p>
+<p>d) Evaluar el grado de aplicación de esta Ley. Para ello, elaborará anualmente una memoria en la que se incluirá información sobre el cumplimiento de las obligaciones previstas y que será presentada ante las Cortes Generales.</p>
+<p>e) Promover la elaboración de borradores de recomendaciones y de directrices y normas de desarrollo de buenas prácticas en materia de transparencia, acceso a la información pública y buen gobierno.</p>
+<p>f) Promover actividades de formación y sensibilización para un mejor conocimiento de las materias reguladas por esta Ley.</p>
+<p>g) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
+<p>h) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
+<ol start="2">
+<li>El Presidente del Consejo de Transparencia y Buen Gobierno ejercerá las siguientes funciones:</li>
+</ol>
+<p>a) Adoptar criterios de interpretación uniforme de las obligaciones contenidas en esta Ley.</p>
+<p>b) Velar por el cumplimiento de las obligaciones de publicidad contenidas en el capítulo II del título I de acuerdo con lo previsto en el artículo 9 de esta Ley.</p>
+<p>c) Conocer de las reclamaciones que se presenten en aplicación del artículo 24 de esta Ley.</p>
+<p>d) Responder las consultas que, con carácter facultativo, le planteen los órganos encargados de tramitar y resolver las solicitudes de acceso a la información.</p>
+<p>e) Instar el inicio del procedimiento sancionador previsto en el título II de esta Ley. El órgano competente deberá motivar, en su caso, su decisión de no incoar el procedimiento.</p>
+<p>f) Aprobar el anteproyecto de presupuesto.</p>
+<p>g) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
+</div><div class="articulo" id="art-39-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 39 Ley 19/2013</h5>
+<ol>
+<li>El Consejo de Transparencia y Buen Gobierno se regirá, además de por lo dispuesto en esta Ley, por:</li>
+</ol>
+<p>a) Las disposiciones de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, que le sean de aplicación. Anualmente elaborará un anteproyecto de presupuesto con la estructura que establezca el Ministerio de Hacienda y Administraciones Públicas para su elevación al Gobierno y su posterior integración en los Presupuestos Generales del Estado.</p>
+<p>b) El Real Decreto Legislativo 3/2011, de 14 de noviembre, por el que se aprueba el Texto Refundido de la Ley de Contratos del Sector Público.</p>
+<p>c) La Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas, y, en lo no previsto en ella, por el Derecho privado en sus adquisiciones patrimoniales.</p>
+<p>d) La Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las demás normas aplicables al personal funcionario de la Administración General del Estado, en materia de medios personales.</p>
+<p>e) La Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y por la normativa que le sea de aplicación, en lo no dispuesto por esta Ley, cuando desarrolle sus funciones públicas.</p>
+<ol start="2">
+<li>
+<p>El Consejo de Ministros aprobará mediante Real Decreto el Estatuto del Consejo de Transparencia y Buen Gobierno, en el que se establecerá su organización, estructura, funcionamiento, así como todos los aspectos que sean necesarios para el cumplimiento de sus funciones.</p>
+</li>
+<li>
+<p>Con carácter general, los puestos de trabajo del Consejo de Transparencia y Buen Gobierno serán desempeñados por funcionarios públicos de acuerdo con lo establecido en la Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las normas de función pública aplicables al personal funcionario de la Administración General del Estado. El personal laboral podrá desempeñar puestos de trabajo que se ajusten a la normativa de función pública de la Administración General del Estado. Asimismo, el personal que pase a prestar servicios en el Consejo de Transparencia y Buen Gobierno mediante los procedimientos de provisión previstos en la Administración General del Estado mantendrá la condición de personal funcionario o laboral, de acuerdo con la legislación aplicable.</p>
+</li>
+<li>
+<p>El Consejo de Transparencia y Buen Gobierno contará para el cumplimiento de sus fines con los siguientes bienes y medios económicos:</p>
+</li>
+</ol>
+<p>a) Las asignaciones que se establezcan anualmente con cargos a los Presupuestos Generales del Estado.</p>
+<p>b) Los bienes y valores que constituyan su patrimonio, así como los productos y rentas del mismo.</p>
+<p>c) Cualesquiera otros que legalmente puedan serle atribuidos.</p>
+</div><div class="articulo" id="art-40-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 40 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno elevará anualmente a las Cortes Generales una memoria sobre el desarrollo de sus actividades y sobre el grado de cumplimiento de las disposiciones establecidas en esta Ley. El Presidente del Consejo de Transparencia y Buen Gobierno comparecerá ante la Comisión correspondiente para dar cuenta de tal memoria, así como cuantas veces sea requerido para ello.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: disposición adicional cuarta</h4>
+<div class="articulo" id="disposicion-adicional-cuarta-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional cuarta Ley 19/2013</h5>
+<ol>
+<li>La resolución de la reclamación prevista en el artículo 24 corresponderá, en los supuestos de resoluciones dictadas por las Administraciones de las Comunidades Autónomas y su sector público, y por las Entidades Locales comprendidas en su ámbito territorial, al órgano independiente que determinen las Comunidades Autónomas.</li>
+</ol>
+<p>No obstante lo dispuesto en el párrafo anterior, contra las resoluciones dictadas por las Asambleas Legislativas y las instituciones análogas al Consejo de Estado, Consejo Económico y Social, Tribunal de Cuentas y Defensor del Pueblo en el caso de esas mismas reclamaciones sólo cabrá la interposición de recurso contencioso-administrativo.</p>
+<ol start="2">
+<li>
+<p>Las Comunidades Autónomas podrán atribuir la competencia para la resolución de la reclamación prevista en el artículo 24 al Consejo de Transparencia y Buen Gobierno. A tal efecto, deberán celebrar el correspondiente convenio con la Administración General del Estado, en el que se estipulen las condiciones en que la Comunidad sufragará los gastos derivados de esta asunción de competencias.</p>
+</li>
+<li>
+<p>Las Ciudades con Estatuto de Autonomía podrán designar sus propios órganos independientes o bien atribuir la competencia al Consejo de Transparencia y Buen Gobierno, celebrando al efecto un Convenio en los términos previstos en el apartado anterior.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 3/2015, del alto cargo (arts. 1, 19 y 25 a 28)</h4>
+<div class="articulo" id="art-1-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 3/2015</h5>
+<ol>
+<li>
+<p>La presente ley tiene por objeto establecer el régimen jurídico aplicable a quienes ejercen un alto cargo en la Administración General del Estado y en las entidades del sector público estatal.</p>
+</li>
+<li>
+<p>A los efectos previstos en esta ley, se consideran altos cargos:</p>
+</li>
+</ol>
+<p>a) Los miembros del Gobierno y los Secretarios de Estado.</p>
+<p>b) Los Subsecretarios y asimilados; los Secretarios Generales; los Delegados del Gobierno en las Comunidades Autónomas y en Ceuta y Melilla; los Delegados del Gobierno en entidades de Derecho Público; y los jefes de misión diplomática permanente, así como los jefes de representación permanente ante organizaciones internacionales.</p>
+<p>c) Los Secretarios Generales Técnicos, Directores Generales de la Administración General del Estado y asimilados.</p>
+<p>d) Los Presidentes, los Vicepresidentes, los Directores Generales, los Directores ejecutivos y asimilados en entidades del sector público estatal, administrativo, fundacional o empresarial, vinculadas o dependientes de la Administración General del Estado que tengan la condición de máximos responsables y cuyo nombramiento se efectúe por decisión del Consejo de Ministros o por sus propios órganos de gobierno y, en todo caso, los Presidentes y Directores con rango de Director General de las Entidades Gestoras y Servicios Comunes de la Seguridad Social; los Presidentes y Directores de las Agencias Estatales, los Presidentes y Directores de las Autoridades Portuarias y el Presidente y el Secretario General del Consejo Económico y Social.</p>
+<p>e) El Presidente, el Vicepresidente y el resto de los miembros del Consejo de la Comisión Nacional de los Mercados y de la Competencia, el Presidente del Consejo de Transparencia y Buen Gobierno, el Presidente de la Autoridad Independiente de Responsabilidad Fiscal, el Presidente, Vicepresidente y los Vocales del Consejo de la Comisión Nacional del Mercado de Valores, el Presidente, los Consejeros y el Secretario General del Consejo de Seguridad Nuclear, así como el Presidente y los miembros de los órganos rectores de cualquier otro organismo regulador o de supervisión.</p>
+<p>f) Los Directores, Directores ejecutivos, Secretarios Generales o equivalentes de los organismos reguladores y de supervisión.</p>
+<p>g) Los titulares de cualquier otro puesto de trabajo en el sector público estatal, cualquiera que sea su denominación, cuyo nombramiento se efectúe por el Consejo de Ministros, con excepción de aquellos que tengan la consideración de Subdirectores Generales y asimilados.</p>
+<ol start="3">
+<li>No tendrá la consideración de alto cargo quien sea nombrado por el Consejo de Ministros para el ejercicio temporal de alguna función o representación pública y no tenga en ese momento la condición de alto cargo.</li>
+</ol>
+</div><div class="articulo" id="art-19-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 19 Ley 3/2015</h5>
+<ol>
+<li>
+<p>La Oficina de Conflictos de Intereses, adscrita al Ministerio de Hacienda y Administraciones Públicas, actuará con plena autonomía funcional en el ejercicio de sus funciones.</p>
+</li>
+<li>
+<p>El Director de la Oficina de Conflictos de Intereses, que tendrá rango de Director General, será nombrado por el Consejo de Ministros, a propuesta del Ministro de Hacienda y Administraciones Públicas, previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados, con el fin de que examine si su experiencia, formación y capacidad son adecuadas para el cargo.</p>
+</li>
+<li>
+<p>El titular de la Oficina de Conflictos de Intereses y el personal a su servicio tienen el deber permanente de mantener en secreto los datos e informaciones que conozcan por razón de su trabajo en este órgano y no podrán solicitar o aceptar instrucciones de ninguna entidad pública o privada.</p>
+</li>
+<li>
+<p>Corresponde a la Oficina de Conflictos de Intereses:</p>
+</li>
+</ol>
+<p>a) Elaborar los informes previstos en esta ley.</p>
+<p>b) La gestión del régimen de incompatibilidades de los altos cargos del Estado.</p>
+<p>c) Requerir a quienes sean nombrados o cesen en el ejercicio de un alto cargo de la Administración General del Estado el cumplimiento de las obligaciones previstas en esta ley.</p>
+<p>d) La llevanza y gestión de los Registros de Actividades y de Bienes y Derechos Patrimoniales de altos cargos de la Administración General del Estado, y la responsabilidad de la custodia, seguridad e indemnidad de los datos y documentos que en ellos se contengan.</p>
+<p>e) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
+<ol start="5">
+<li>La Oficina de Conflictos de Intereses podrá solicitar la información, los ficheros, archivos o registros de carácter público y, en especial, los de las Administraciones tributarias y las entidades gestoras y servicios comunes de la Seguridad Social, que resulten necesarios para el ejercicio de sus funciones y que deberán ser proporcionados de conformidad con lo establecido en la Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal y, en su caso, en la Ley 58/2003, de 17 de diciembre, General Tributaria.</li>
+</ol>
+</div><div class="articulo" id="art-25-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 25 Ley 3/2015</h5>
+<ol>
+<li>A los efectos de esta ley, y sin perjuicio del régimen sancionador previsto en la Ley 19/2013, de 9 de diciembre, se consideran infracciones muy graves:</li>
+</ol>
+<p>a) El incumplimiento de las normas de incompatibilidades a que se refiere la presente ley.</p>
+<p>b) La presentación de declaraciones con datos o documentos falsos.</p>
+<p>c) El incumplimiento de las obligaciones a que se refiere el artículo 18 en relación con la gestión de acciones y participaciones societarias.</p>
+<p>d) El falseamiento o el incumplimiento de los requisitos de idoneidad para ser nombrado alto cargo.</p>
+<ol start="2">
+<li>Se consideran infracciones graves:</li>
+</ol>
+<p>a) La no declaración de actividades y de bienes y derechos patrimoniales en los correspondientes Registros, tras el apercibimiento para ello.</p>
+<p>b) La omisión deliberada de datos y documentos que deban ser presentados conforme a lo establecido en esta ley.</p>
+<p>c) El incumplimiento reiterado del deber de abstención de acuerdo con lo previsto en esta ley.</p>
+<p>d) La comisión de la infracción leve prevista en el apartado siguiente cuando el autor ya hubiera sido sancionado por idéntica infracción en los tres años anteriores.</p>
+<ol start="3">
+<li>Se considera infracción leve la declaración extemporánea de actividades o de bienes y derechos patrimoniales en los correspondientes Registros, tras el requerimiento que se formule al efecto.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se deja sin efecto la modificación de los apartados 2 y 3 por Resolución de 16 de septiembre de 2026 que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-19419</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 2 y 3 por la disposición final 1.2 a 5 del Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-18148</p>
+</blockquote>
+</div><div class="articulo" id="art-26-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 26 Ley 3/2015</h5>
+<ol>
+<li>
+<p>Las infracciones muy graves y graves serán sancionadas con la declaración del incumplimiento de la ley y su publicación en el «Boletín Oficial del Estado» una vez haya adquirido firmeza administrativa la resolución correspondiente.</p>
+</li>
+<li>
+<p>La sanción por infracción muy grave comprenderá, además:</p>
+</li>
+</ol>
+<p>a) La destitución en los cargos públicos que ocupen, salvo que ya hubieran cesado en los mismos.</p>
+<p>b) La pérdida del derecho a percibir la compensación tras el cese prevista en el artículo 6 en el caso de que la llevara aparejada.</p>
+<p>c) La obligación de restituir, en su caso, las cantidades percibidas indebidamente en relación a la compensación tras el cese.</p>
+<ol start="3">
+<li>
+<p>Lo dispuesto en este Título se entiende sin perjuicio de la exigencia de las demás responsabilidades a que hubiera lugar. A estos efectos, cuando aparezcan indicios de otras responsabilidades, se ordenará a la Abogacía General del Estado que valore el ejercicio de otras posibles acciones que pudieran corresponder así como, si procede, poner los hechos en conocimiento del Fiscal General del Estado por si pudieran ser constitutivos de delito.</p>
+</li>
+<li>
+<p>Las personas que hayan cometido las infracciones tipificadas como graves o muy graves en esta ley no podrán ser nombradas para ocupar un alto cargo durante un periodo de entre 5 y 10 años.</p>
+</li>
+</ol>
+<p>En la graduación de la medida prevista en el párrafo anterior, se atenderá a lo previsto en la Ley 30/1992, de 26 de noviembre, y su normativa de desarrollo en relación con el procedimiento administrativo sancionador.</p>
+<ol start="5">
+<li>La infracción leve prevista en el artículo 25.3 se sancionará con amonestación.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se deja sin efecto la modificación del apartado 5 por Resolución de 16 de septiembre de 2026 que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-19419</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 5 por la disposición final 1.6 del Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-18148</p>
+</blockquote>
+</div><div class="articulo" id="art-27-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 27 Ley 3/2015</h5>
+<ol>
+<li>El órgano competente para ordenar la incoación del expediente cuando los altos cargos tengan la condición de miembro del Gobierno o de Secretario de Estado será el Consejo de Ministros, a propuesta del Ministro de Hacienda y Administraciones Públicas.</li>
+</ol>
+<p>En los demás supuestos el órgano competente para ordenar la incoación será el Ministro de Hacienda y Administraciones Públicas.</p>
+<ol start="2">
+<li>
+<p>La instrucción de los correspondientes expedientes se realizará por la Oficina de Conflictos de Intereses.</p>
+</li>
+<li>
+<p>Corresponde al Consejo de Ministros la imposición de sanciones por faltas muy graves y, en todo caso, cuando el alto cargo tenga la condición de miembro del Gobierno o de Secretario de Estado. La imposición de sanciones por faltas graves corresponde al Ministro Hacienda y Administraciones Públicas. La sanción por faltas leves corresponderá al Secretario de Estado de Administraciones Públicas.</p>
+</li>
+<li>
+<p>El procedimiento se ajustará a lo previsto en la Ley 30/1992, de 26 de noviembre, y su normativa de desarrollo en relación con el procedimiento administrativo sancionador.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-28-ley-3-2015" tabindex="-1"><h5 class="art-titulo">Artículo 28 Ley 3/2015</h5>
+<ol>
+<li>
+<p>El plazo de prescripción de las infracciones previstas en este Título será de cinco años para las infracciones muy graves, tres años para las graves y un año para las leves.</p>
+</li>
+<li>
+<p>Las sanciones impuestas por la comisión de infracciones muy graves prescribirán a los cinco años, las impuestas por infracciones graves a los tres años y las que sean consecuencia de la comisión de infracciones leves prescribirán en el plazo de un año.</p>
+</li>
+<li>
+<p>Para el cómputo de los plazos de prescripción regulados en los dos apartados anteriores, así como para las causas de su interrupción, se estará a lo dispuesto en el artículo 132 de la Ley 30/1992, de 26 de noviembre.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 40/2015, de Régimen Jurídico del Sector Público (art. 55)</h4>
+<div class="articulo" id="art-55-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 55 Ley 40/2015</h5>
+<ol>
+<li>
+<p>La organización de la Administración General del Estado responde a los principios de división funcional en Departamentos ministeriales y de gestión territorial integrada en Delegaciones del Gobierno en las Comunidades Autónomas, salvo las excepciones previstas por esta Ley.</p>
+</li>
+<li>
+<p>La Administración General del Estado comprende:</p>
+</li>
+</ol>
+<p>a) La Organización Central, que integra los Ministerios y los servicios comunes.</p>
+<p>b) La Organización Territorial.</p>
+<p>c) La Administración General del Estado en el exterior.</p>
+<ol start="3">
+<li>En la organización central son órganos superiores y órganos directivos:</li>
+</ol>
+<p>a) Órganos superiores:</p>
+<p>1.º Los Ministros.</p>
+<p>2.º Los Secretarios de Estado.</p>
+<p>b) Órganos directivos:</p>
+<p>1.º Los Subsecretarios y Secretarios generales.</p>
+<p>2.º Los Secretarios generales técnicos y Directores generales.</p>
+<p>3.º Los Subdirectores generales.</p>
+<ol start="4">
+<li>
+<p>En la organización territorial de la Administración General del Estado son órganos directivos tanto los Delegados del Gobierno en las Comunidades Autónomas, que tendrán rango de Subsecretario, como los Subdelegados del Gobierno en las provincias, los cuales tendrán nivel de Subdirector general.</p>
+</li>
+<li>
+<p>En la Administración General del Estado en el exterior son órganos directivos los embajadores y representantes permanentes ante Organizaciones internacionales.</p>
+</li>
+<li>
+<p>Los órganos superiores y directivos tienen además la condición de alto cargo, excepto los Subdirectores generales y asimilados, de acuerdo con lo previsto en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
+</li>
+<li>
+<p>Todos los demás órganos de la Administración General del Estado se encuentran bajo la dependencia o dirección de un órgano superior o directivo.</p>
+</li>
+<li>
+<p>Los estatutos de los Organismos públicos determinarán sus respectivos órganos directivos.</p>
+</li>
+<li>
+<p>Corresponde a los órganos superiores establecer los planes de actuación de la organización situada bajo su responsabilidad y a los órganos directivos su desarrollo y ejecución.</p>
+</li>
+<li>
+<p>Los Ministros y Secretarios de Estado son nombrados de acuerdo con lo establecido en la Ley 50/1997, de 27 de noviembre, del Gobierno y en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
+</li>
+<li>
+<p>Sin perjuicio de lo previsto en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado, los titulares de los órganos superiores y directivos son nombrados, atendiendo a criterios de competencia profesional y experiencia, en la forma establecida en esta Ley, siendo de aplicación al desempeño de sus funciones:</p>
+</li>
+</ol>
+<p>a) La responsabilidad profesional, personal y directa por la gestión desarrollada.</p>
+<p>b) La sujeción al control y evaluación de la gestión por el órgano superior o directivo competente, sin perjuicio del control establecido por la Ley General Presupuestaria.</p>
+</div><h4 class="ley-grupo">TREBEP: prescripción de faltas y sanciones (art. 97)</h4>
+<div class="articulo" id="art-97-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 97 TREBEP</h5>
+<ol>
+<li>
+<p>Las infracciones muy graves prescribirán a los tres años, las graves a los dos años y las leves a los seis meses; las sanciones impuestas por faltas muy graves prescribirán a los tres años, las impuestas por faltas graves a los dos años y las impuestas por faltas leves al año.</p>
+</li>
+<li>
+<p>El plazo de prescripción de las faltas comenzará a contarse desde que se hubieran cometido, y desde el cese de su comisión cuando se trate de faltas continuadas.</p>
+</li>
+</ol>
+<p>El de las sanciones, desde la firmeza de la resolución sancionadora.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-ámbito-y-principios">1. Ámbito y principios</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: ámbito y principios
 ? Según el art. 25.1 Ley 19/2013, ¿cómo se sabe quién es alto cargo de la AGE a efectos del Título II?
 + Por la normativa en materia de conflictos de intereses
@@ -1414,7 +1986,7 @@ marcar: B6:D6
 &gt; Art. 26.2.b Ley 19/2013, ordinal 6.º: «En el caso de obsequios de una mayor relevancia institucional se procederá a su incorporación al patrimonio de la Administración Pública correspondiente». No se la queda, y la ley no obliga a rechazarla ni a venderla.
 ~ Art. 26.2.b Ley 19/2013, ordinal 6.º: qué pasa con los regalos que exceden de los usos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-las-infracciones">2. Las infracciones</h3>
+<h4 class="n3" id="2-las-infracciones">2. Las infracciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: infracciones de los arts. 27 a 29 Ley 19/2013
 ? Un alto cargo de la AGE no presenta la declaración de bienes que le exige la normativa de altos cargos. ¿Dónde está la regla para sancionarlo?
 + En la Ley 3/2015, por remisión del art. 27 Ley 19/2013
@@ -1464,7 +2036,7 @@ marcar: B6:D6
 &gt; Art. 29.1.e: muy grave la negligencia en la custodia de secretos oficiales, declarados así por ley o clasificados, que sea causa de su publicación o que provoque su difusión o conocimiento indebido. Basta la negligencia: no hace falta intención.
 ~ Art. 29.1, letra e).
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-sanciones-procedimiento-y-prescripción">3. Sanciones, procedimiento y prescripción</h3>
+<h4 class="n3" id="3-sanciones-procedimiento-y-prescripción">3. Sanciones, procedimiento y prescripción</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: arts. 30 a 32
 ? ¿Qué sanción corresponde a una infracción leve del Título II de la Ley 19/2013?
 + Amonestación
@@ -1522,7 +2094,7 @@ marcar: B6:D6
 &gt; Art. 32.2: las sanciones por infracciones muy graves prescriben a los cinco años. Los 10 años son el tope de la prohibición de nombramiento (art. 30.4), no un plazo de prescripción.
 ~ Art. 32.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-el-consejo-de-transparencia-y-el-gobierno-abierto">4. El Consejo de Transparencia y el gobierno abierto</h3>
+<h4 class="n3" id="4-el-consejo-de-transparencia-y-el-gobierno-abierto">4. El Consejo de Transparencia y el gobierno abierto</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: Consejo de Transparencia y gobierno abierto
 ? ¿Qué mayoría necesita la Comisión del Congreso para refrendar el nombramiento del Presidente del Consejo, y en qué plazo?
 + Mayoría absoluta, en un mes natural
@@ -1573,7 +2145,7 @@ marcar: B6:D6
 ~ Dato del temario sobre la OGP.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿A quién se aplica el Título II de la Ley 19/2013 y qué ley dice quién es alto cargo en la AGE? ¿Quién queda fuera aunque sea órgano directivo?</li>
@@ -1598,7 +2170,7 @@ marcar: B6:D6
 <li>Transparencia, participación, colaboración y rendición de cuentas. El Foro (Orden HFP/134/2018) junta Administraciones y sociedad civil y participa en la elaboración, el seguimiento y la evaluación de los Planes.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Cuántos principios generales enumera el art. 26.2.a Ley 19/2013?
@@ -1688,7 +2260,7 @@ marcar: B6:D6
 &gt; Disposición adicional cuarta: órgano independiente autonómico o convenio con el Consejo.
 ~ Busca la disposición adicional sobre las reclamaciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas son las preguntas que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Para la consecución de sus objetivos, el Consejo de Transparencia y Buen Gobierno tiene encomendadas varias funciones, entre las que se encuentra: (TAI 2016, libre)
@@ -1748,36 +2320,7 @@ marcar: B6:D6
 ~ Art. 36.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes si a alguien se le aplica el Título II</th>
-<td>Haz las tres preguntas de la Sesión 1: Gobierno o Secretario de Estado, alto cargo de la Ley 3/2015, o alto cargo o asimilado autonómico o local (art. 25 Ley 19/2013)</td>
-</tr>
-<tr><th scope="row">Confundes principios generales y de actuación</th>
-<td>Generales: 7, el rumbo (TDIIDC-R). De actuación: 9, lo concreto (reserva, abstención, regalos, recursos)</td>
-</tr>
-<tr><th scope="row">No sabes el grado de una conducta</th>
-<td>Primero la materia: ¿cuál de los arts. 27, 28 y 29 Ley 19/2013? En el 28, todas muy graves si son culpables. En el 29, mira el perjuicio, el resultado y la reincidencia</td>
-</tr>
-<tr><th scope="row">Mezclas las sanciones</th>
-<td>Leve: amonestación. Grave: publicación o sin indemnización. Muy grave: las dos, más destitución y 5 a 10 años (art. 30)</td>
-</tr>
-<tr><th scope="row">Dudas con quién sanciona</th>
-<td>Gobierno y Secretarios de Estado: Consejo de Ministros. Otros de la AGE: Ministro de Hacienda y AAPP. La Oficina de Conflictos solo instruye (art. 31)</td>
-</tr>
-<tr><th scope="row">Fallas la Comisión del Consejo</th>
-<td>PRE-DI-SE-TRI-DE-AE-SE-AI (art. 36.2). Ojo con «Subsecretaría» en vez de «Secretaría de Estado»</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 17
 examen: si
@@ -1941,7 +2484,7 @@ examen: si
 &gt; Según el temario, la rendición de cuentas obliga a explicar, justificar y asumir resultados. La transparencia publica información, la participación recoge la voz de la ciudadanía y la colaboración construye soluciones con otros.
 ~ Piensa en lo que pasa después de decidir.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1949,512 +2492,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: de la Ley 19/2013, el art. 24, los Títulos II y III enteros (arts. 25 a 40) y la disposición adicional cuarta; de la Ley 3/2015, los arts. 1, 19 y 25 a 28; el art. 55 de la Ley 40/2015 y el art. 97 del TREBEP. Bajo algunos artículos va la nota del BOE que explica sus cambios. La ley conserva los nombres de ministerios de cuando se aprobó. Las remisiones del texto a la Ley 30/1992 y a la Ley 6/1997, ya derogadas, se entienden hechas ahora a las Leyes 39/2015 y 40/2015.</p>
-<details class="ley-todo"><summary>Ver los 25 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Ley 19/2013: reclamación ante el Consejo (art. 24)</h3>
-<div class="articulo" id="art-24-ley-19-2013" tabindex="-1"><h4>Artículo 24 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Frente a toda resolución expresa o presunta en materia de acceso podrá interponerse una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.</p>
-</li>
-<li>
-<p>La reclamación se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo.</p>
-</li>
-<li>
-<p>La tramitación de la reclamación se ajustará a lo dispuesto en materia de recursos en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
-</li>
-</ol>
-<p>Cuando la denegación del acceso a la información se fundamente en la protección de derechos o intereses de terceros se otorgará, previamente a la resolución de la reclamación, trámite de audiencia a las personas que pudieran resultar afectadas para que aleguen lo que a su derecho convenga.</p>
-<ol start="4">
-<li>
-<p>El plazo máximo para resolver y notificar la resolución será de tres meses, transcurrido el cual, la reclamación se entenderá desestimada.</p>
-</li>
-<li>
-<p>Las resoluciones del Consejo de Transparencia y Buen Gobierno se publicarán, previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos en que se establezca reglamentariamente, una vez se hayan notificado a los interesados.</p>
-</li>
-</ol>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno comunicará al Defensor del Pueblo las resoluciones que dicte en aplicación de este artículo.</p>
-<ol start="6">
-<li>La competencia para conocer de dichas reclamaciones corresponderá al Consejo de Transparencia y Buen Gobierno, salvo en aquellos supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico, de acuerdo con lo establecido en la disposición adicional cuarta de esta Ley.</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 19/2013, Título II: buen gobierno (arts. 25 a 32)</h3>
-<div class="articulo" id="art-25-ley-19-2013" tabindex="-1"><h4>Artículo 25 Ley 19/2013</h4>
-<ol>
-<li>En el ámbito de la Administración General del Estado las disposiciones de este título se aplicarán a los miembros del Gobierno, a los Secretarios de Estado y al resto de los altos cargos de la Administración General del Estado y de las entidades del sector público estatal, de Derecho público o privado, vinculadas o dependientes de aquella.</li>
-</ol>
-<p>A estos efectos, se considerarán altos cargos los que tengan tal consideración en aplicación de la normativa en materia de conflictos de intereses.</p>
-<ol start="2">
-<li>
-<p>Este título será de aplicación a los altos cargos o asimilados que, de acuerdo con la normativa autonómica o local que sea de aplicación, tengan tal consideración, incluidos los miembros de las Juntas de Gobierno de las Entidades Locales.</p>
-</li>
-<li>
-<p>La aplicación a los sujetos mencionados en los apartados anteriores de las disposiciones contenidas en este título no afectará, en ningún caso, a la condición de cargo electo que pudieran ostentar.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-26-ley-19-2013" tabindex="-1"><h4>Artículo 26 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Las personas comprendidas en el ámbito de aplicación de este título observarán en el ejercicio de sus funciones lo dispuesto en la Constitución Española y en el resto del ordenamiento jurídico y promoverán el respeto a los derechos fundamentales y a las libertades públicas.</p>
-</li>
-<li>
-<p>Asimismo, adecuarán su actividad a los siguientes:</p>
-</li>
-</ol>
-<p>a) Principios generales:</p>
-<p>1.º Actuarán con transparencia en la gestión de los asuntos públicos, de acuerdo con los principios de eficacia, economía y eficiencia y con el objetivo de satisfacer el interés general.</p>
-<p>2.º Ejercerán sus funciones con dedicación al servicio público, absteniéndose de cualquier conducta que sea contraria a estos principios.</p>
-<p>3.º Respetarán el principio de imparcialidad, de modo que mantengan un criterio independiente y ajeno a todo interés particular.</p>
-<p>4.º Asegurarán un trato igual y sin discriminaciones de ningún tipo en el ejercicio de sus funciones.</p>
-<p>5.º Actuarán con la diligencia debida en el cumplimiento de sus obligaciones y fomentarán la calidad en la prestación de servicios públicos.</p>
-<p>6.º Mantendrán una conducta digna y tratarán a los ciudadanos con esmerada corrección.</p>
-<p>7.º Asumirán la responsabilidad de las decisiones y actuaciones propias y de los organismos que dirigen, sin perjuicio de otras que fueran exigibles legalmente.</p>
-<p>b) Principios de actuación:</p>
-<p>1.º Desempeñarán su actividad con plena dedicación y con pleno respeto a la normativa reguladora de las incompatibilidades y los conflictos de intereses.</p>
-<p>2.º Guardarán la debida reserva respecto a los hechos o informaciones conocidos con motivo u ocasión del ejercicio de sus competencias.</p>
-<p>3.º Pondrán en conocimiento de los órganos competentes cualquier actuación irregular de la cual tengan conocimiento.</p>
-<p>4.º Ejercerán los poderes que les atribuye la normativa vigente con la finalidad exclusiva para la que fueron otorgados y evitarán toda acción que pueda poner en riesgo el interés público o el patrimonio de las Administraciones.</p>
-<p>5.º No se implicarán en situaciones, actividades o intereses incompatibles con sus funciones y se abstendrán de intervenir en los asuntos en que concurra alguna causa que pueda afectar a su objetividad.</p>
-<p>6.º No aceptarán para sí regalos que superen los usos habituales, sociales o de cortesía, ni favores o servicios en condiciones ventajosas que puedan condicionar el desarrollo de sus funciones. En el caso de obsequios de una mayor relevancia institucional se procederá a su incorporación al patrimonio de la Administración Pública correspondiente.</p>
-<p>7.º Desempeñarán sus funciones con transparencia.</p>
-<p>8.º Gestionarán, protegerán y conservarán adecuadamente los recursos públicos, que no podrán ser utilizados para actividades que no sean las permitidas por la normativa que sea de aplicación.</p>
-<p>9.º No se valdrán de su posición en la Administración para obtener ventajas personales o materiales.</p>
-<ol start="3">
-<li>Los principios establecidos en este artículo informarán la interpretación y aplicación del régimen sancionador regulado en este título.</li>
-</ol>
-</div><div class="articulo" id="art-27-ley-19-2013" tabindex="-1"><h4>Artículo 27 Ley 19/2013</h4>
-<p>El incumplimiento de las normas de incompatibilidades o de las que regulan las declaraciones que han de realizar las personas comprendidas en el ámbito de este título será sancionado de conformidad con lo dispuesto en la normativa en materia de conflictos de intereses de la Administración General del Estado y para el resto de Administraciones de acuerdo con su propia normativa que resulte de aplicación.</p>
-</div><div class="articulo" id="art-28-ley-19-2013" tabindex="-1"><h4>Artículo 28 Ley 19/2013</h4>
-<p>Constituyen infracciones muy graves las siguientes conductas cuando sean culpables:</p>
-<p>a) La incursión en alcance en la administración de los fondos públicos cuando la conducta no sea subsumible en ninguno de los tipos que se contemplan en las letras siguientes.</p>
-<p>b) La administración de los recursos y demás derechos de la Hacienda Pública sin sujeción a las disposiciones que regulan su liquidación, recaudación o ingreso en el Tesoro.</p>
-<p>c) Los compromisos de gastos, reconocimiento de obligaciones y ordenación de pagos sin crédito suficiente para realizarlos o con infracción de lo dispuesto en la Ley 47/2003, de 26 de noviembre, General Presupuestaria, o en la de Presupuestos u otra normativa presupuestaria que sea aplicable.</p>
-<p>d) La omisión del trámite de intervención previa de los gastos, obligaciones o pagos, cuando ésta resulte preceptiva o del procedimiento de resolución de discrepancias frente a los reparos suspensivos de la intervención, regulado en la normativa presupuestaria.</p>
-<p>e) La ausencia de justificación de la inversión de los fondos a los que se refieren los artículos 78 y 79 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, o, en su caso, la normativa presupuestaria equivalente de las administraciones distintas de la General del Estado.</p>
-<p>f) El incumplimiento de la obligación de destinar íntegramente los ingresos obtenidos por encima de los previstos en el presupuesto a la reducción del nivel de deuda pública de conformidad con lo previsto en el artículo 12.5 de la Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad Financiera y el incumplimiento de la obligación del destino del superávit presupuestario a la reducción del nivel de endeudamiento neto en los términos previstos en el artículo 32 y la disposición adicional sexta de la citada Ley.</p>
-<p>g) La realización de operaciones de crédito y emisiones de deudas que no cuenten con la preceptiva autorización o, habiéndola obtenido, no se cumpla con lo en ella previsto o se superen los límites previstos en la Ley Orgánica 2/2012, de 27 de abril, la Ley Orgánica 8/1980, de 22 de septiembre, de Financiación de las Comunidades Autónomas, y en el Texto Refundido de la Ley Reguladora de las Haciendas Locales, aprobado por el Real Decreto Legislativo 2/2004, de 5 de marzo.</p>
-<p>h) La no adopción en plazo de las medidas necesarias para evitar el riesgo de incumplimiento, cuando se haya formulado la advertencia prevista en el artículo 19 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>i) La suscripción de un Convenio de colaboración o concesión de una subvención a una Administración Pública que no cuente con el informe favorable del Ministerio de Hacienda y Administraciones Públicas previsto en el artículo 20.3 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>j) La no presentación o la falta de puesta en marcha en plazo del plan económico-financiero o del plan de reequilibrio de conformidad con el artículo 23 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>k) El incumplimiento de las obligaciones de publicación o de suministro de información previstas en la normativa presupuestaria y económico-financiera, siempre que en este último caso se hubiera formulado requerimiento.</p>
-<p>l) La falta de justificación de la desviación, o cuando así se le haya requerido la falta de inclusión de nuevas medidas en el plan económico-financiero o en el plan de reequilibrio de acuerdo con el artículo 24.3 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>m) La no adopción de las medidas previstas en los planes económico-financieros y de reequilibrio, según corresponda, previstos en los artículos 21 y 22 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>n) La no adopción en el plazo previsto del acuerdo de no disponibilidad al que se refieren los artículos 20.5.a) y 25 de la Ley Orgánica 2/2012, de 27 de abril, así como la no constitución del depósito previsto en el citado artículo 25 de la misma Ley, cuando así se haya solicitado.</p>
-<p>ñ) La no adopción de un acuerdo de no disponibilidad, la no constitución del depósito que se hubiere solicitado o la falta de ejecución de las medidas propuestas por la Comisión de Expertos cuando se hubiere formulado el requerimiento del Gobierno previsto en el artículo 26.1 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>o) El incumplimiento de las instrucciones dadas por el Gobierno para ejecutar las medidas previstas en el artículo 26.1 de la Ley Orgánica 2/2012, de 27 de abril.</p>
-<p>p) El incumplimiento de la obligación de rendir cuentas regulada en el artículo 137 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria u otra normativa presupuestaria que sea aplicable.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados f) y n) por la disposición final 3 de la Ley Orgánica 9/2013, de 20 de diciembre. Ref. BOE-A-2013-13425.</p>
-</blockquote>
-</div><div class="articulo" id="art-29-ley-19-2013" tabindex="-1"><h4>Artículo 29 Ley 19/2013</h4>
-<ol>
-<li>Son infracciones muy graves:</li>
-</ol>
-<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las Comunidades Autónomas y Ciudades de Ceuta y Melilla, en el ejercicio de sus funciones.</p>
-<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad u orientación sexual, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de origen racial o étnico, religión o convicciones, discapacidad, edad u orientación sexual y el acoso moral, sexual y por razón de sexo.</p>
-<p>c) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
-<p>d) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
-<p>e) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
-<p>f) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
-<p>g) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
-<p>h) La prevalencia de la condición de alto cargo para obtener un beneficio indebido para sí o para otro.</p>
-<p>i) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
-<p>j) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
-<p>k) El acoso laboral.</p>
-<p>l) La comisión de una infracción grave cuando el autor hubiera sido sancionado por dos infracciones graves a lo largo del año anterior contra las que no quepa recurso en la vía administrativa.</p>
-<ol start="2">
-<li>Son infracciones graves:</li>
-</ol>
-<p>a) El abuso de autoridad en el ejercicio del cargo.</p>
-<p>b) La intervención en un procedimiento administrativo cuando se dé alguna de las causas de abstención legalmente señaladas.</p>
-<p>c) La emisión de informes y la adopción de acuerdos manifiestamente ilegales cuando causen perjuicio a la Administración o a los ciudadanos y no constituyan infracción muy grave.</p>
-<p>d) No guardar el debido sigilo respecto a los asuntos que se conozcan por razón del cargo, cuando causen perjuicio a la Administración o se utilice en provecho propio.</p>
-<p>e) El incumplimiento de los plazos u otras disposiciones de procedimiento en materia de incompatibilidades, cuando no suponga el mantenimiento de una situación de incompatibilidad.</p>
-<p>f) La comisión de una infracción leve cuando el autor hubiera sido sancionado por dos infracciones leves a lo largo del año anterior contra las que no quepa recurso en la vía administrativa.</p>
-<ol start="3">
-<li>Son infracciones leves:</li>
-</ol>
-<p>a) La incorrección con los superiores, compañeros o subordinados.</p>
-<p>b) El descuido o negligencia en el ejercicio de sus funciones y el incumplimiento de los principios de actuación del artículo 26.2.b) cuando ello no constituya infracción grave o muy grave o la conducta no se encuentre tipificada en otra norma.</p>
-</div><div class="articulo" id="art-30-ley-19-2013" tabindex="-1"><h4>Artículo 30 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Las infracciones leves serán sancionadas con una amonestación.</p>
-</li>
-<li>
-<p>Por la comisión de una infracción grave se impondrán al infractor algunas de las siguientes sanciones:</p>
-</li>
-</ol>
-<p>a) La declaración del incumplimiento y su publicación en el «Boletín Oficial del Estado» o diario oficial que corresponda.</p>
-<p>b) La no percepción, en el caso de que la llevara aparejada, de la correspondiente indemnización para el caso de cese en el cargo.</p>
-<ol start="3">
-<li>
-<p>En el caso de las infracciones muy graves, se impondrán en todo caso las sanciones previstas en el apartado anterior.</p>
-</li>
-<li>
-<p>Los sancionados por la comisión de una infracción muy grave serán destituidos del cargo que ocupen salvo que ya hubiesen cesado y no podrán ser nombrados para ocupar ningún puesto de alto cargo o asimilado durante un periodo de entre cinco y diez años con arreglo a los criterios previstos en el apartado siguiente.</p>
-</li>
-<li>
-<p>La comisión de infracciones muy graves, graves o leves se sancionará de acuerdo con los criterios recogidos en el artículo 131.3 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y los siguientes:</p>
-</li>
-</ol>
-<p>a) La naturaleza y entidad de la infracción.</p>
-<p>b) La gravedad del peligro ocasionado o del perjuicio causado.</p>
-<p>c) Las ganancias obtenidas, en su caso, como consecuencia de los actos u omisiones constitutivos de la infracción.</p>
-<p>d) Las consecuencias desfavorables de los hechos para la Hacienda Pública respectiva.</p>
-<p>e) La circunstancia de haber procedido a la subsanación de la infracción por propia iniciativa.</p>
-<p>f) La reparación de los daños o perjuicios causados.</p>
-<p>En la graduación de las sanciones se valorará la existencia de perjuicios para el interés público, la repercusión de la conducta en los ciudadanos, y, en su caso, la percepción indebida de cantidades por el desempeño de actividades públicas incompatibles.</p>
-<ol start="6">
-<li>
-<p>Cuando las infracciones pudieran ser constitutivas de delito, la Administración pondrá los hechos en conocimiento del Fiscal General del Estado y se abstendrá de seguir el procedimiento mientras la autoridad judicial no dicte una resolución que ponga fin al proceso penal.</p>
-</li>
-<li>
-<p>Cuando los hechos estén tipificados como infracción en una norma administrativa especial, se dará cuenta de los mismos a la Administración competente para la instrucción del correspondiente procedimiento sancionador, suspendiéndose las actuaciones hasta la terminación de aquel. No se considerará normativa especial la Ley 47/2003, de 26 de noviembre, General Presupuestaria, respecto de las infracciones previstas en el artículo 28, pudiéndose tramitar el procedimiento de responsabilidad patrimonial simultáneamente al procedimiento sancionador.</p>
-</li>
-<li>
-<p>En todo caso la comisión de las infracciones previstas en el artículo 28 conllevará las siguientes consecuencias:</p>
-</li>
-</ol>
-<p>a) La obligación de restituir, en su caso, las cantidades percibidas o satisfechas indebidamente.</p>
-<p>b) La obligación de indemnizar a la Hacienda Pública en los términos del artículo 176 de la Ley 47/2003, de 26 de noviembre, General Presupuestaria.</p>
-</div><div class="articulo" id="art-31-ley-19-2013" tabindex="-1"><h4>Artículo 31 Ley 19/2013</h4>
-<ol>
-<li>El procedimiento sancionador se iniciará de oficio, por acuerdo del órgano competente, bien por propia iniciativa o como consecuencia de orden superior, petición razonada de otros órganos o denuncia de los ciudadanos.</li>
-</ol>
-<p>La responsabilidad será exigida en procedimiento administrativo instruido al efecto, sin perjuicio de dar conocimiento de los hechos al Tribunal de Cuentas por si procediese, en su caso, la incoación del oportuno procedimiento de responsabilidad contable.</p>
-<ol start="2">
-<li>El órgano competente para ordenar la incoación será:</li>
-</ol>
-<p>a) Cuando el alto cargo tenga la condición de miembro del Gobierno o de Secretario de Estado, el Consejo de Ministros a propuesta del Ministro de Hacienda y Administraciones Públicas.</p>
-<p>b) Cuando los presuntos responsables sean personas al servicio de la Administración General del Estado distintas de los anteriores, el Ministro de Hacienda y Administraciones Públicas.</p>
-<p>c) Cuando los presuntos responsables sean personas al servicio de la Administración autonómica o local, la orden de incoación del procedimiento se dará por los órganos que tengan atribuidas estas funciones en aplicación del régimen disciplinario propio de las Comunidades Autónomas o Entidades Locales en las que presten servicios los cargos contra los que se dirige el procedimiento.</p>
-<ol start="3">
-<li>
-<p>En los supuestos previstos en las letras a) y b) del apartado anterior, la instrucción de los correspondientes procedimientos corresponderá a la Oficina de Conflictos de Intereses. En el supuesto contemplado en el apartado c) la instrucción corresponderá al órgano competente en aplicación del régimen disciplinario propio de la Comunidad Autónoma o Entidad Local correspondiente.</p>
-</li>
-<li>
-<p>La competencia para la imposición de sanciones corresponderá:</p>
-</li>
-</ol>
-<p>a) Al Consejo de Ministros cuando el alto cargo tenga la condición de miembro del Gobierno o Secretario de Estado.</p>
-<p>b) Al Ministro de Hacienda y Administraciones Públicas cuando el responsable sea un alto cargo de la Administración General del Estado.</p>
-<p>c) Cuando el procedimiento se dirija contra altos cargos de las Comunidades Autónomas o Entidades Locales, los órganos que tengan atribuidas estas funciones en aplicación del régimen disciplinario propio de Administraciones en las que presten servicios los cargos contra los que se dirige el procedimiento o, en su caso, el Consejo de Gobierno de la Comunidad Autónoma o el Pleno de la Junta de Gobierno de la Entidad Local de que se trate.</p>
-<ol start="5">
-<li>Las resoluciones que se dicten en aplicación del procedimiento sancionador regulado en este título serán recurribles ante el orden jurisdiccional contencioso-administrativo.</li>
-</ol>
-</div><div class="articulo" id="art-32-ley-19-2013" tabindex="-1"><h4>Artículo 32 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El plazo de prescripción de las infracciones previstas en este título será de cinco años para las infracciones muy graves, tres años para las graves y un año para las leves.</p>
-</li>
-<li>
-<p>Las sanciones impuestas por la comisión de infracciones muy graves prescribirán a los cinco años, las impuestas por infracciones graves a los tres años y las que sean consecuencia de la comisión de infracciones leves prescribirán en el plazo de un año.</p>
-</li>
-<li>
-<p>Para el cómputo de los plazos de prescripción regulados en los dos apartados anteriores, así como para las causas de su interrupción, se estará a lo dispuesto en el artículo 132 de la Ley 30/1992, de 30 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 19/2013, Título III: Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h3>
-<div class="articulo" id="art-33-ley-19-2013" tabindex="-1"><h4>Artículo 33 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Se crea el Consejo de Transparencia y Buen Gobierno como organismo público de los previstos en la disposición adicional décima de la Ley 6/1997, de 14 de abril, de Organización y Funcionamiento de la Administración General del Estado. Estará adscrito al Ministerio de Hacienda y Administraciones Públicas.</p>
-</li>
-<li>
-<p>El Consejo de Transparencia y Buen Gobierno tiene personalidad jurídica propia y plena capacidad de obrar. Actúa con autonomía y plena independencia en el cumplimiento de sus fines.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-34-ley-19-2013" tabindex="-1"><h4>Artículo 34 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno tiene por finalidad promover la transparencia de la actividad pública, velar por el cumplimiento de las obligaciones de publicidad, salvaguardar el ejercicio de derecho de acceso a la información pública y garantizar la observancia de las disposiciones de buen gobierno.</p>
-</div><div class="articulo" id="art-35-ley-19-2013" tabindex="-1"><h4>Artículo 35 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno estará compuesto por los siguientes órganos:</p>
-<p>a) La Comisión de Transparencia y Buen Gobierno.</p>
-<p>b) El Presidente del Consejo de Transparencia y Buen Gobierno que lo será también de su Comisión.</p>
-</div><div class="articulo" id="art-36-ley-19-2013" tabindex="-1"><h4>Artículo 36 Ley 19/2013</h4>
-<ol>
-<li>
-<p>La Comisión de Transparencia y Buen Gobierno ejercerá todas las competencias que le asigna esta Ley, así como aquellas que les sean atribuidas en su normativa de desarrollo.</p>
-</li>
-<li>
-<p>Dicha Comisión estará compuesta por:</p>
-</li>
-</ol>
-<p>a) El Presidente.</p>
-<p>b) Un Diputado.</p>
-<p>c) Un Senador.</p>
-<p>d) Un representante del Tribunal de Cuentas.</p>
-<p>e) Un representante del Defensor del Pueblo.</p>
-<p>f) Un representante de la Agencia Española de Protección de Datos.</p>
-<p>g) Un representante de la Secretaría de Estado de Administraciones Públicas.</p>
-<p>h) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.</p>
-<ol start="3">
-<li>
-<p>La condición de miembro de la Comisión del Consejo de Transparencia y Buen Gobierno no exigirá dedicación exclusiva ni dará derecho a remuneración con excepción de lo previsto en el artículo siguiente.</p>
-</li>
-<li>
-<p>Al menos una vez al año, la Comisión de Transparencia y Buen Gobierno convocará a los representantes de los organismos que, con funciones similares a las desarrolladas por ella, hayan sido creados por las Comunidades Autónomas en ejercicio de sus competencias. A esta reunión podrá ser convocado un representante de la Administración Local propuesto por la Federación Española de Municipios y Provincias.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-37-ley-19-2013" tabindex="-1"><h4>Artículo 37 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno será nombrado por un período no renovable de cinco años mediante Real Decreto, a propuesta del titular del Ministerio de Hacienda y Administraciones Públicas, entre personas de reconocido prestigio y competencia profesional previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados. El Congreso, a través de la Comisión competente y por acuerdo adoptado por mayoría absoluta, deberá refrendar el nombramiento del candidato propuesto en el plazo de un mes natural desde la recepción de la correspondiente comunicación.</p>
-</li>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno cesará en su cargo por la expiración de su mandato, a petición propia o por separación acordada por el Gobierno, previa instrucción del correspondiente procedimiento por el titular del Ministerio de Hacienda y Administraciones Públicas, por incumplimiento grave de sus obligaciones, incapacidad permanente para el ejercicio de su función, incompatibilidad sobrevenida o condena por delito doloso.</p>
-</li>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno percibirá las retribuciones fijadas de acuerdo con el Real Decreto 451/2012, de 5 de marzo, por el que se regula el régimen retributivo de los máximos responsables y directivos en el sector público empresarial y otras entidades.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-38-ley-19-2013" tabindex="-1"><h4>Artículo 38 Ley 19/2013</h4>
-<ol>
-<li>Para la consecución de sus objetivos, el Consejo de Transparencia y Buen Gobierno tiene encomendadas las siguientes funciones:</li>
-</ol>
-<p>a) Adoptar recomendaciones para el mejor cumplimiento de las obligaciones contenidas en esta Ley.</p>
-<p>b) Asesorar en materia de transparencia, acceso a la información pública y buen gobierno.</p>
-<p>c) Informar preceptivamente los proyectos normativos de carácter estatal que desarrollen esta Ley o que estén relacionados con su objeto.</p>
-<p>d) Evaluar el grado de aplicación de esta Ley. Para ello, elaborará anualmente una memoria en la que se incluirá información sobre el cumplimiento de las obligaciones previstas y que será presentada ante las Cortes Generales.</p>
-<p>e) Promover la elaboración de borradores de recomendaciones y de directrices y normas de desarrollo de buenas prácticas en materia de transparencia, acceso a la información pública y buen gobierno.</p>
-<p>f) Promover actividades de formación y sensibilización para un mejor conocimiento de las materias reguladas por esta Ley.</p>
-<p>g) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
-<p>h) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
-<ol start="2">
-<li>El Presidente del Consejo de Transparencia y Buen Gobierno ejercerá las siguientes funciones:</li>
-</ol>
-<p>a) Adoptar criterios de interpretación uniforme de las obligaciones contenidas en esta Ley.</p>
-<p>b) Velar por el cumplimiento de las obligaciones de publicidad contenidas en el capítulo II del título I de acuerdo con lo previsto en el artículo 9 de esta Ley.</p>
-<p>c) Conocer de las reclamaciones que se presenten en aplicación del artículo 24 de esta Ley.</p>
-<p>d) Responder las consultas que, con carácter facultativo, le planteen los órganos encargados de tramitar y resolver las solicitudes de acceso a la información.</p>
-<p>e) Instar el inicio del procedimiento sancionador previsto en el título II de esta Ley. El órgano competente deberá motivar, en su caso, su decisión de no incoar el procedimiento.</p>
-<p>f) Aprobar el anteproyecto de presupuesto.</p>
-<p>g) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
-</div><div class="articulo" id="art-39-ley-19-2013" tabindex="-1"><h4>Artículo 39 Ley 19/2013</h4>
-<ol>
-<li>El Consejo de Transparencia y Buen Gobierno se regirá, además de por lo dispuesto en esta Ley, por:</li>
-</ol>
-<p>a) Las disposiciones de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, que le sean de aplicación. Anualmente elaborará un anteproyecto de presupuesto con la estructura que establezca el Ministerio de Hacienda y Administraciones Públicas para su elevación al Gobierno y su posterior integración en los Presupuestos Generales del Estado.</p>
-<p>b) El Real Decreto Legislativo 3/2011, de 14 de noviembre, por el que se aprueba el Texto Refundido de la Ley de Contratos del Sector Público.</p>
-<p>c) La Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas, y, en lo no previsto en ella, por el Derecho privado en sus adquisiciones patrimoniales.</p>
-<p>d) La Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las demás normas aplicables al personal funcionario de la Administración General del Estado, en materia de medios personales.</p>
-<p>e) La Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y por la normativa que le sea de aplicación, en lo no dispuesto por esta Ley, cuando desarrolle sus funciones públicas.</p>
-<ol start="2">
-<li>
-<p>El Consejo de Ministros aprobará mediante Real Decreto el Estatuto del Consejo de Transparencia y Buen Gobierno, en el que se establecerá su organización, estructura, funcionamiento, así como todos los aspectos que sean necesarios para el cumplimiento de sus funciones.</p>
-</li>
-<li>
-<p>Con carácter general, los puestos de trabajo del Consejo de Transparencia y Buen Gobierno serán desempeñados por funcionarios públicos de acuerdo con lo establecido en la Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las normas de función pública aplicables al personal funcionario de la Administración General del Estado. El personal laboral podrá desempeñar puestos de trabajo que se ajusten a la normativa de función pública de la Administración General del Estado. Asimismo, el personal que pase a prestar servicios en el Consejo de Transparencia y Buen Gobierno mediante los procedimientos de provisión previstos en la Administración General del Estado mantendrá la condición de personal funcionario o laboral, de acuerdo con la legislación aplicable.</p>
-</li>
-<li>
-<p>El Consejo de Transparencia y Buen Gobierno contará para el cumplimiento de sus fines con los siguientes bienes y medios económicos:</p>
-</li>
-</ol>
-<p>a) Las asignaciones que se establezcan anualmente con cargos a los Presupuestos Generales del Estado.</p>
-<p>b) Los bienes y valores que constituyan su patrimonio, así como los productos y rentas del mismo.</p>
-<p>c) Cualesquiera otros que legalmente puedan serle atribuidos.</p>
-</div><div class="articulo" id="art-40-ley-19-2013" tabindex="-1"><h4>Artículo 40 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno elevará anualmente a las Cortes Generales una memoria sobre el desarrollo de sus actividades y sobre el grado de cumplimiento de las disposiciones establecidas en esta Ley. El Presidente del Consejo de Transparencia y Buen Gobierno comparecerá ante la Comisión correspondiente para dar cuenta de tal memoria, así como cuantas veces sea requerido para ello.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: disposición adicional cuarta</h3>
-<div class="articulo" id="disposicion-adicional-cuarta-ley-19-2013" tabindex="-1"><h4>Disposición adicional cuarta Ley 19/2013</h4>
-<ol>
-<li>La resolución de la reclamación prevista en el artículo 24 corresponderá, en los supuestos de resoluciones dictadas por las Administraciones de las Comunidades Autónomas y su sector público, y por las Entidades Locales comprendidas en su ámbito territorial, al órgano independiente que determinen las Comunidades Autónomas.</li>
-</ol>
-<p>No obstante lo dispuesto en el párrafo anterior, contra las resoluciones dictadas por las Asambleas Legislativas y las instituciones análogas al Consejo de Estado, Consejo Económico y Social, Tribunal de Cuentas y Defensor del Pueblo en el caso de esas mismas reclamaciones sólo cabrá la interposición de recurso contencioso-administrativo.</p>
-<ol start="2">
-<li>
-<p>Las Comunidades Autónomas podrán atribuir la competencia para la resolución de la reclamación prevista en el artículo 24 al Consejo de Transparencia y Buen Gobierno. A tal efecto, deberán celebrar el correspondiente convenio con la Administración General del Estado, en el que se estipulen las condiciones en que la Comunidad sufragará los gastos derivados de esta asunción de competencias.</p>
-</li>
-<li>
-<p>Las Ciudades con Estatuto de Autonomía podrán designar sus propios órganos independientes o bien atribuir la competencia al Consejo de Transparencia y Buen Gobierno, celebrando al efecto un Convenio en los términos previstos en el apartado anterior.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 3/2015, del alto cargo (arts. 1, 19 y 25 a 28)</h3>
-<div class="articulo" id="art-1-ley-3-2015" tabindex="-1"><h4>Artículo 1 Ley 3/2015</h4>
-<ol>
-<li>
-<p>La presente ley tiene por objeto establecer el régimen jurídico aplicable a quienes ejercen un alto cargo en la Administración General del Estado y en las entidades del sector público estatal.</p>
-</li>
-<li>
-<p>A los efectos previstos en esta ley, se consideran altos cargos:</p>
-</li>
-</ol>
-<p>a) Los miembros del Gobierno y los Secretarios de Estado.</p>
-<p>b) Los Subsecretarios y asimilados; los Secretarios Generales; los Delegados del Gobierno en las Comunidades Autónomas y en Ceuta y Melilla; los Delegados del Gobierno en entidades de Derecho Público; y los jefes de misión diplomática permanente, así como los jefes de representación permanente ante organizaciones internacionales.</p>
-<p>c) Los Secretarios Generales Técnicos, Directores Generales de la Administración General del Estado y asimilados.</p>
-<p>d) Los Presidentes, los Vicepresidentes, los Directores Generales, los Directores ejecutivos y asimilados en entidades del sector público estatal, administrativo, fundacional o empresarial, vinculadas o dependientes de la Administración General del Estado que tengan la condición de máximos responsables y cuyo nombramiento se efectúe por decisión del Consejo de Ministros o por sus propios órganos de gobierno y, en todo caso, los Presidentes y Directores con rango de Director General de las Entidades Gestoras y Servicios Comunes de la Seguridad Social; los Presidentes y Directores de las Agencias Estatales, los Presidentes y Directores de las Autoridades Portuarias y el Presidente y el Secretario General del Consejo Económico y Social.</p>
-<p>e) El Presidente, el Vicepresidente y el resto de los miembros del Consejo de la Comisión Nacional de los Mercados y de la Competencia, el Presidente del Consejo de Transparencia y Buen Gobierno, el Presidente de la Autoridad Independiente de Responsabilidad Fiscal, el Presidente, Vicepresidente y los Vocales del Consejo de la Comisión Nacional del Mercado de Valores, el Presidente, los Consejeros y el Secretario General del Consejo de Seguridad Nuclear, así como el Presidente y los miembros de los órganos rectores de cualquier otro organismo regulador o de supervisión.</p>
-<p>f) Los Directores, Directores ejecutivos, Secretarios Generales o equivalentes de los organismos reguladores y de supervisión.</p>
-<p>g) Los titulares de cualquier otro puesto de trabajo en el sector público estatal, cualquiera que sea su denominación, cuyo nombramiento se efectúe por el Consejo de Ministros, con excepción de aquellos que tengan la consideración de Subdirectores Generales y asimilados.</p>
-<ol start="3">
-<li>No tendrá la consideración de alto cargo quien sea nombrado por el Consejo de Ministros para el ejercicio temporal de alguna función o representación pública y no tenga en ese momento la condición de alto cargo.</li>
-</ol>
-</div><div class="articulo" id="art-19-ley-3-2015" tabindex="-1"><h4>Artículo 19 Ley 3/2015</h4>
-<ol>
-<li>
-<p>La Oficina de Conflictos de Intereses, adscrita al Ministerio de Hacienda y Administraciones Públicas, actuará con plena autonomía funcional en el ejercicio de sus funciones.</p>
-</li>
-<li>
-<p>El Director de la Oficina de Conflictos de Intereses, que tendrá rango de Director General, será nombrado por el Consejo de Ministros, a propuesta del Ministro de Hacienda y Administraciones Públicas, previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados, con el fin de que examine si su experiencia, formación y capacidad son adecuadas para el cargo.</p>
-</li>
-<li>
-<p>El titular de la Oficina de Conflictos de Intereses y el personal a su servicio tienen el deber permanente de mantener en secreto los datos e informaciones que conozcan por razón de su trabajo en este órgano y no podrán solicitar o aceptar instrucciones de ninguna entidad pública o privada.</p>
-</li>
-<li>
-<p>Corresponde a la Oficina de Conflictos de Intereses:</p>
-</li>
-</ol>
-<p>a) Elaborar los informes previstos en esta ley.</p>
-<p>b) La gestión del régimen de incompatibilidades de los altos cargos del Estado.</p>
-<p>c) Requerir a quienes sean nombrados o cesen en el ejercicio de un alto cargo de la Administración General del Estado el cumplimiento de las obligaciones previstas en esta ley.</p>
-<p>d) La llevanza y gestión de los Registros de Actividades y de Bienes y Derechos Patrimoniales de altos cargos de la Administración General del Estado, y la responsabilidad de la custodia, seguridad e indemnidad de los datos y documentos que en ellos se contengan.</p>
-<p>e) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
-<ol start="5">
-<li>La Oficina de Conflictos de Intereses podrá solicitar la información, los ficheros, archivos o registros de carácter público y, en especial, los de las Administraciones tributarias y las entidades gestoras y servicios comunes de la Seguridad Social, que resulten necesarios para el ejercicio de sus funciones y que deberán ser proporcionados de conformidad con lo establecido en la Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal y, en su caso, en la Ley 58/2003, de 17 de diciembre, General Tributaria.</li>
-</ol>
-</div><div class="articulo" id="art-25-ley-3-2015" tabindex="-1"><h4>Artículo 25 Ley 3/2015</h4>
-<ol>
-<li>A los efectos de esta ley, y sin perjuicio del régimen sancionador previsto en la Ley 19/2013, de 9 de diciembre, se consideran infracciones muy graves:</li>
-</ol>
-<p>a) El incumplimiento de las normas de incompatibilidades a que se refiere la presente ley.</p>
-<p>b) La presentación de declaraciones con datos o documentos falsos.</p>
-<p>c) El incumplimiento de las obligaciones a que se refiere el artículo 18 en relación con la gestión de acciones y participaciones societarias.</p>
-<p>d) El falseamiento o el incumplimiento de los requisitos de idoneidad para ser nombrado alto cargo.</p>
-<ol start="2">
-<li>Se consideran infracciones graves:</li>
-</ol>
-<p>a) La no declaración de actividades y de bienes y derechos patrimoniales en los correspondientes Registros, tras el apercibimiento para ello.</p>
-<p>b) La omisión deliberada de datos y documentos que deban ser presentados conforme a lo establecido en esta ley.</p>
-<p>c) El incumplimiento reiterado del deber de abstención de acuerdo con lo previsto en esta ley.</p>
-<p>d) La comisión de la infracción leve prevista en el apartado siguiente cuando el autor ya hubiera sido sancionado por idéntica infracción en los tres años anteriores.</p>
-<ol start="3">
-<li>Se considera infracción leve la declaración extemporánea de actividades o de bienes y derechos patrimoniales en los correspondientes Registros, tras el requerimiento que se formule al efecto.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se deja sin efecto la modificación de los apartados 2 y 3 por Resolución de 16 de septiembre de 2026 que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-19419</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 2 y 3 por la disposición final 1.2 a 5 del Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-18148</p>
-</blockquote>
-</div><div class="articulo" id="art-26-ley-3-2015" tabindex="-1"><h4>Artículo 26 Ley 3/2015</h4>
-<ol>
-<li>
-<p>Las infracciones muy graves y graves serán sancionadas con la declaración del incumplimiento de la ley y su publicación en el «Boletín Oficial del Estado» una vez haya adquirido firmeza administrativa la resolución correspondiente.</p>
-</li>
-<li>
-<p>La sanción por infracción muy grave comprenderá, además:</p>
-</li>
-</ol>
-<p>a) La destitución en los cargos públicos que ocupen, salvo que ya hubieran cesado en los mismos.</p>
-<p>b) La pérdida del derecho a percibir la compensación tras el cese prevista en el artículo 6 en el caso de que la llevara aparejada.</p>
-<p>c) La obligación de restituir, en su caso, las cantidades percibidas indebidamente en relación a la compensación tras el cese.</p>
-<ol start="3">
-<li>
-<p>Lo dispuesto en este Título se entiende sin perjuicio de la exigencia de las demás responsabilidades a que hubiera lugar. A estos efectos, cuando aparezcan indicios de otras responsabilidades, se ordenará a la Abogacía General del Estado que valore el ejercicio de otras posibles acciones que pudieran corresponder así como, si procede, poner los hechos en conocimiento del Fiscal General del Estado por si pudieran ser constitutivos de delito.</p>
-</li>
-<li>
-<p>Las personas que hayan cometido las infracciones tipificadas como graves o muy graves en esta ley no podrán ser nombradas para ocupar un alto cargo durante un periodo de entre 5 y 10 años.</p>
-</li>
-</ol>
-<p>En la graduación de la medida prevista en el párrafo anterior, se atenderá a lo previsto en la Ley 30/1992, de 26 de noviembre, y su normativa de desarrollo en relación con el procedimiento administrativo sancionador.</p>
-<ol start="5">
-<li>La infracción leve prevista en el artículo 25.3 se sancionará con amonestación.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se deja sin efecto la modificación del apartado 5 por Resolución de 16 de septiembre de 2026 que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-19419</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 5 por la disposición final 1.6 del Real Decreto-ley 21/2026, de 25 de agosto. Ref. BOE-A-2026-18148</p>
-</blockquote>
-</div><div class="articulo" id="art-27-ley-3-2015" tabindex="-1"><h4>Artículo 27 Ley 3/2015</h4>
-<ol>
-<li>El órgano competente para ordenar la incoación del expediente cuando los altos cargos tengan la condición de miembro del Gobierno o de Secretario de Estado será el Consejo de Ministros, a propuesta del Ministro de Hacienda y Administraciones Públicas.</li>
-</ol>
-<p>En los demás supuestos el órgano competente para ordenar la incoación será el Ministro de Hacienda y Administraciones Públicas.</p>
-<ol start="2">
-<li>
-<p>La instrucción de los correspondientes expedientes se realizará por la Oficina de Conflictos de Intereses.</p>
-</li>
-<li>
-<p>Corresponde al Consejo de Ministros la imposición de sanciones por faltas muy graves y, en todo caso, cuando el alto cargo tenga la condición de miembro del Gobierno o de Secretario de Estado. La imposición de sanciones por faltas graves corresponde al Ministro Hacienda y Administraciones Públicas. La sanción por faltas leves corresponderá al Secretario de Estado de Administraciones Públicas.</p>
-</li>
-<li>
-<p>El procedimiento se ajustará a lo previsto en la Ley 30/1992, de 26 de noviembre, y su normativa de desarrollo en relación con el procedimiento administrativo sancionador.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-28-ley-3-2015" tabindex="-1"><h4>Artículo 28 Ley 3/2015</h4>
-<ol>
-<li>
-<p>El plazo de prescripción de las infracciones previstas en este Título será de cinco años para las infracciones muy graves, tres años para las graves y un año para las leves.</p>
-</li>
-<li>
-<p>Las sanciones impuestas por la comisión de infracciones muy graves prescribirán a los cinco años, las impuestas por infracciones graves a los tres años y las que sean consecuencia de la comisión de infracciones leves prescribirán en el plazo de un año.</p>
-</li>
-<li>
-<p>Para el cómputo de los plazos de prescripción regulados en los dos apartados anteriores, así como para las causas de su interrupción, se estará a lo dispuesto en el artículo 132 de la Ley 30/1992, de 26 de noviembre.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 40/2015, de Régimen Jurídico del Sector Público (art. 55)</h3>
-<div class="articulo" id="art-55-ley-40-2015" tabindex="-1"><h4>Artículo 55 Ley 40/2015</h4>
-<ol>
-<li>
-<p>La organización de la Administración General del Estado responde a los principios de división funcional en Departamentos ministeriales y de gestión territorial integrada en Delegaciones del Gobierno en las Comunidades Autónomas, salvo las excepciones previstas por esta Ley.</p>
-</li>
-<li>
-<p>La Administración General del Estado comprende:</p>
-</li>
-</ol>
-<p>a) La Organización Central, que integra los Ministerios y los servicios comunes.</p>
-<p>b) La Organización Territorial.</p>
-<p>c) La Administración General del Estado en el exterior.</p>
-<ol start="3">
-<li>En la organización central son órganos superiores y órganos directivos:</li>
-</ol>
-<p>a) Órganos superiores:</p>
-<p>1.º Los Ministros.</p>
-<p>2.º Los Secretarios de Estado.</p>
-<p>b) Órganos directivos:</p>
-<p>1.º Los Subsecretarios y Secretarios generales.</p>
-<p>2.º Los Secretarios generales técnicos y Directores generales.</p>
-<p>3.º Los Subdirectores generales.</p>
-<ol start="4">
-<li>
-<p>En la organización territorial de la Administración General del Estado son órganos directivos tanto los Delegados del Gobierno en las Comunidades Autónomas, que tendrán rango de Subsecretario, como los Subdelegados del Gobierno en las provincias, los cuales tendrán nivel de Subdirector general.</p>
-</li>
-<li>
-<p>En la Administración General del Estado en el exterior son órganos directivos los embajadores y representantes permanentes ante Organizaciones internacionales.</p>
-</li>
-<li>
-<p>Los órganos superiores y directivos tienen además la condición de alto cargo, excepto los Subdirectores generales y asimilados, de acuerdo con lo previsto en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
-</li>
-<li>
-<p>Todos los demás órganos de la Administración General del Estado se encuentran bajo la dependencia o dirección de un órgano superior o directivo.</p>
-</li>
-<li>
-<p>Los estatutos de los Organismos públicos determinarán sus respectivos órganos directivos.</p>
-</li>
-<li>
-<p>Corresponde a los órganos superiores establecer los planes de actuación de la organización situada bajo su responsabilidad y a los órganos directivos su desarrollo y ejecución.</p>
-</li>
-<li>
-<p>Los Ministros y Secretarios de Estado son nombrados de acuerdo con lo establecido en la Ley 50/1997, de 27 de noviembre, del Gobierno y en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
-</li>
-<li>
-<p>Sin perjuicio de lo previsto en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado, los titulares de los órganos superiores y directivos son nombrados, atendiendo a criterios de competencia profesional y experiencia, en la forma establecida en esta Ley, siendo de aplicación al desempeño de sus funciones:</p>
-</li>
-</ol>
-<p>a) La responsabilidad profesional, personal y directa por la gestión desarrollada.</p>
-<p>b) La sujeción al control y evaluación de la gestión por el órgano superior o directivo competente, sin perjuicio del control establecido por la Ley General Presupuestaria.</p>
-</div><h3 class="ley-grupo">TREBEP: prescripción de faltas y sanciones (art. 97)</h3>
-<div class="articulo" id="art-97-trebep" tabindex="-1"><h4>Artículo 97 TREBEP</h4>
-<ol>
-<li>
-<p>Las infracciones muy graves prescribirán a los tres años, las graves a los dos años y las leves a los seis meses; las sanciones impuestas por faltas muy graves prescribirán a los tres años, las impuestas por faltas graves a los dos años y las impuestas por faltas leves al año.</p>
-</li>
-<li>
-<p>El plazo de prescripción de las faltas comenzará a contarse desde que se hubieran cometido, y desde el cese de su comisión cuando se trate de faltas continuadas.</p>
-</li>
-</ol>
-<p>El de las sanciones, desde la firmeza de la resolución sancionadora.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-16/index.html"><small>Tema anterior · 16</small><strong>Transparencia y acceso a la información pública (Ley 19/2013)</strong></a><a class="siguiente" href="../unidad-18/index.html"><small>Tema siguiente · 18</small><strong>La Agenda 2030, los ODS y el Gobierno Abierto</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2835,7 +2873,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2854,7 +2893,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2870,11 +2909,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

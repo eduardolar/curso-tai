@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-administrar-un-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar un sistema</span></a></li><li><a href="#inventario-línea-base-y-gestión-del-cambio"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Inventario, línea base y gestión del cambio</span></a></li><li><a href="#identidades-privilegios-y-administración-segura"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Identidades, privilegios y administración segura</span></a></li><li><a href="#servicios-y-tareas-programadas"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Servicios y tareas programadas</span></a></li><li><a href="#instalación-y-gestión-de-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Instalación y gestión de software</span></a></li><li><a href="#actualizaciones-y-parches"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Actualizaciones y parches</span></a></li><li><a href="#monitorización-registros-y-capacidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Monitorización, registros y capacidad</span></a></li><li><a href="#mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Mantenimiento del almacenamiento y del sistema de ficheros</span></a></li><li><a href="#arranque-y-recuperación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Arranque y recuperación</span></a></li><li><a href="#diagnóstico-y-reparación"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y reparación</span></a></li><li><a href="#tres-supuestos-prácticos-resueltos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tres supuestos prácticos resueltos</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Administración del sistema operativo y software de base"><span>Bloque IV</span><span>Tema oficial IV.1</span><span>Tema 58</span></p>
 <h1>Administración del sistema operativo y software de base: actualización, mantenimiento y reparación</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-administrar-un-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar un sistema</span></a></li><li><a href="#inventario-línea-base-y-gestión-del-cambio"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Inventario, línea base y gestión del cambio</span></a></li><li><a href="#identidades-privilegios-y-administración-segura"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Identidades, privilegios y administración segura</span></a></li><li><a href="#servicios-y-tareas-programadas"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Servicios y tareas programadas</span></a></li><li><a href="#instalación-y-gestión-de-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Instalación y gestión de software</span></a></li><li><a href="#actualizaciones-y-parches"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Actualizaciones y parches</span></a></li><li><a href="#monitorización-registros-y-capacidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Monitorización, registros y capacidad</span></a></li><li><a href="#mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Mantenimiento del almacenamiento y del sistema de ficheros</span></a></li><li><a href="#arranque-y-recuperación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Arranque y recuperación</span></a></li><li><a href="#diagnóstico-y-reparación"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y reparación</span></a></li><li><a href="#tres-supuestos-prácticos-resueltos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tres supuestos prácticos resueltos</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-administrar-un-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar un sistema</span></a></li><li><a href="#inventario-línea-base-y-gestión-del-cambio"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Inventario, línea base y gestión del cambio</span></a></li><li><a href="#identidades-privilegios-y-administración-segura"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Identidades, privilegios y administración segura</span></a></li><li><a href="#servicios-y-tareas-programadas"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Servicios y tareas programadas</span></a></li><li><a href="#instalación-y-gestión-de-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Instalación y gestión de software</span></a></li><li><a href="#actualizaciones-y-parches"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Actualizaciones y parches</span></a></li><li><a href="#monitorización-registros-y-capacidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Monitorización, registros y capacidad</span></a></li><li><a href="#mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Mantenimiento del almacenamiento y del sistema de ficheros</span></a></li><li><a href="#arranque-y-recuperación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Arranque y recuperación</span></a></li><li><a href="#diagnóstico-y-reparación"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y reparación</span></a></li><li><a href="#tres-supuestos-prácticos-resueltos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tres supuestos prácticos resueltos</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> administras un sistema Linux o Windows como un ciclo controlado (inventario, cambio, validación) y eliges la herramienta y la secuencia segura para instalar, actualizar, vigilar, mantener y reparar.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Comandos de administración de Linux: <code>systemctl</code>, <code>journalctl</code>, <code>apt</code>, <code>rpm</code>/<code>yum</code>, <code>fsck</code>, <code>useradd</code>, <code>sudo</code> y <code>crontab</code>.</li>
 <li>Windows: <code>sfc /scannow</code>, <code>chkdsk</code>, <code>DISM</code>, Windows Update y WSUS, y la clave de BitLocker.</li>
 <li>Supuestos prácticos: un servicio que no arranca tras actualizar, un disco lleno o un equipo que no inicia.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-administrar-un-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar un sistema</span></a></li><li><a href="#inventario-línea-base-y-gestión-del-cambio"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Inventario, línea base y gestión del cambio</span></a></li><li><a href="#identidades-privilegios-y-administración-segura"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Identidades, privilegios y administración segura</span></a></li><li><a href="#servicios-y-tareas-programadas"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Servicios y tareas programadas</span></a></li><li><a href="#instalación-y-gestión-de-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Instalación y gestión de software</span></a></li><li><a href="#actualizaciones-y-parches"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Actualizaciones y parches</span></a></li><li><a href="#monitorización-registros-y-capacidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Monitorización, registros y capacidad</span></a></li><li><a href="#mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Mantenimiento del almacenamiento y del sistema de ficheros</span></a></li><li><a href="#arranque-y-recuperación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Arranque y recuperación</span></a></li><li><a href="#diagnóstico-y-reparación"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y reparación</span></a></li><li><a href="#tres-supuestos-prácticos-resueltos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tres supuestos prácticos resueltos</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-administrar-un-sistema"><h2 id="qué-es-administrar-un-sistema" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es administrar un sistema</h2><p>Administrar un sistema operativo es mantenerlo <strong>útil, estable, seguro y recuperable</strong> durante toda su vida. Se parece al mantenimiento de un coche: no solo se repara la avería; también se revisa, se cambian piezas antes de que fallen y se guarda el libro de mantenimiento para saber en qué estado está.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-administrar-un-sistema"><h3 id="qué-es-administrar-un-sistema" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es administrar un sistema</h3><p>Administrar un sistema operativo es mantenerlo <strong>útil, estable, seguro y recuperable</strong> durante toda su vida. Se parece al mantenimiento de un coche: no solo se repara la avería; también se revisa, se cambian piezas antes de que fallen y se guarda el libro de mantenimiento para saber en qué estado está.</p>
 <figure class="figura"><a class="ampliar" href="img/58-ciclo-administracion.png"><img class="ampliable" width="1500" height="773" src="img/58-ciclo-administracion.png" alt="El ciclo de la administración: el estado deseado y el estado real, y las seis etapas inventario, evaluación, planificación, ejecución, validación y documentación"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El administrador compara siempre dos cosas: el <strong>estado deseado</strong> (lo que dice una línea base aprobada) y el <strong>estado real</strong> (lo que muestran el inventario y la monitorización). Cualquier diferencia entre ambos es una <strong>desviación</strong>, y corregirla es el trabajo.</p>
 <p>El <strong>software de base</strong> es lo que permite funcionar a las aplicaciones y les da servicios generales. No es solo el sistema operativo:</p>
@@ -932,7 +968,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Compara lo que hay con lo que está aprobado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="inventario-línea-base-y-gestión-del-cambio"><h2 id="inventario-línea-base-y-gestión-del-cambio" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Inventario, línea base y gestión del cambio</h2><p><strong>No puede mantenerse lo que no se conoce.</strong> El inventario anota, de cada equipo, su función, su responsable, el SO y su arquitectura, los paquetes, los controladores, el firmware, la criticidad y hasta cuándo tiene soporte. Ninguna orden aislada es el inventario entero; se combinan varias:</p>
+<section class="seccion apartado" aria-labelledby="inventario-línea-base-y-gestión-del-cambio"><h3 id="inventario-línea-base-y-gestión-del-cambio" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Inventario, línea base y gestión del cambio</h3><p><strong>No puede mantenerse lo que no se conoce.</strong> El inventario anota, de cada equipo, su función, su responsable, el SO y su arquitectura, los paquetes, los controladores, el firmware, la criticidad y hasta cuándo tiene soporte. Ninguna orden aislada es el inventario entero; se combinan varias:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1006,7 +1042,7 @@ marcar: C3
 ~ El repositorio lo puede leer mucha gente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="identidades-privilegios-y-administración-segura"><h2 id="identidades-privilegios-y-administración-segura" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Identidades, privilegios y administración segura</h2><p>Una <strong>cuenta</strong> identifica a una persona o a un proceso. Un <strong>grupo</strong> facilita dar permisos a varios a la vez. Un <strong>privilegio</strong> autoriza operaciones especiales del sistema. La regla de oro es el <strong>mínimo privilegio</strong>: la sesión normal trabaja sin poderes y solo se eleva la operación que lo necesita.</p>
+<section class="seccion apartado" aria-labelledby="identidades-privilegios-y-administración-segura"><h3 id="identidades-privilegios-y-administración-segura" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Identidades, privilegios y administración segura</h3><p>Una <strong>cuenta</strong> identifica a una persona o a un proceso. Un <strong>grupo</strong> facilita dar permisos a varios a la vez. Un <strong>privilegio</strong> autoriza operaciones especiales del sistema. La regla de oro es el <strong>mínimo privilegio</strong>: la sesión normal trabaja sin poderes y solo se eleva la operación que lo necesita.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1071,7 +1107,7 @@ marcar: C3
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/58-identidades-privilegios.png"><img loading="lazy" class="ampliable" width="1500" height="1002" src="img/58-identidades-privilegios.png" alt="Cuatro tarjetas (cuenta, grupo, privilegio y mínimo privilegio), una tabla que compara Linux y Windows en identificador interno, cuentas locales, elevación, permisos y cuentas de servicio, y dos recuadros sobre sudoers y el token de acceso de Windows."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="servicios-y-tareas-programadas"><h2 id="servicios-y-tareas-programadas" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Servicios y tareas programadas</h2><p>Un <strong>servicio</strong> (o <em>demonio</em>) es un programa que queda en segundo plano atendiendo algo: SSH, la impresión, un servidor web. Un buen servicio tiene una finalidad conocida, una cuenta con pocos poderes, dependencias declaradas y registros para comprobar que funciona.</p>
+<section class="seccion apartado" aria-labelledby="servicios-y-tareas-programadas"><h3 id="servicios-y-tareas-programadas" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Servicios y tareas programadas</h3><p>Un <strong>servicio</strong> (o <em>demonio</em>) es un programa que queda en segundo plano atendiendo algo: SSH, la impresión, un servidor web. Un buen servicio tiene una finalidad conocida, una cuenta con pocos poderes, dependencias declaradas y registros para comprobar que funciona.</p>
 <p>En Linux moderno lo gestiona <strong>systemd</strong> con <code>systemctl</code> (<code>status</code>, <code>start</code>, <code>stop</code>, <code>restart</code>, <code>enable</code>). <code>enable</code> lo activa para el próximo arranque y <code>start</code> lo inicia ahora; <code>enable --now</code> hace las dos cosas. Sus ficheros de definición se llaman <em>unidades</em> (<code>nginx.service</code>) y declaran las dependencias:</p>
 <div class="tabla"><table>
 <thead>
@@ -1175,7 +1211,7 @@ marcar: C2:C6
 ~ El nombre de la orden delata a quién habla.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="instalación-y-gestión-de-software"><h2 id="instalación-y-gestión-de-software" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Instalación y gestión de software</h2><p>Un <strong>paquete</strong> reúne archivos, metadatos, versión, arquitectura y dependencias. Hay dos capas: la herramienta de <strong>bajo nivel</strong> conoce lo ya instalado y trabaja con el fichero de un paquete; el <strong>gestor superior</strong> consulta repositorios y resuelve dependencias. Instalar a mano un fichero sin el gestor puede romper esa cadena de mantenimiento.</p>
+<section class="seccion apartado" aria-labelledby="instalación-y-gestión-de-software"><h3 id="instalación-y-gestión-de-software" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Instalación y gestión de software</h3><p>Un <strong>paquete</strong> reúne archivos, metadatos, versión, arquitectura y dependencias. Hay dos capas: la herramienta de <strong>bajo nivel</strong> conoce lo ya instalado y trabaja con el fichero de un paquete; el <strong>gestor superior</strong> consulta repositorios y resuelve dependencias. Instalar a mano un fichero sin el gestor puede romper esa cadena de mantenimiento.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1298,7 +1334,7 @@ marcar: C2:C6
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/58-paquetes-software.png"><img loading="lazy" class="ampliable" width="1500" height="1008" src="img/58-paquetes-software.png" alt="Tabla de capa baja, capa alta y fichero para Debian y Ubuntu (dpkg, apt, deb), Fedora y RHEL (rpm, dnf, rpm), componentes de Windows y aplicaciones de Windows, cuatro órdenes de apt que se confunden y dos recuadros sobre qué garantizan la firma del repositorio y el hash."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="actualizaciones-y-parches"><h2 id="actualizaciones-y-parches" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Actualizaciones y parches</h2><p>Un <strong>parche</strong> corrige un problema concreto. Una <strong>actualización</strong> reúne correcciones o mejoras. Una <strong>acumulativa</strong> incluye las anteriores aplicables. Una <strong>versión mayor</strong> puede cambiar interfaces y requisitos. Un <strong>retroceso</strong> o <em>downgrade</em> instala una versión anterior.</p>
+<section class="seccion apartado" aria-labelledby="actualizaciones-y-parches"><h3 id="actualizaciones-y-parches" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Actualizaciones y parches</h3><p>Un <strong>parche</strong> corrige un problema concreto. Una <strong>actualización</strong> reúne correcciones o mejoras. Una <strong>acumulativa</strong> incluye las anteriores aplicables. Una <strong>versión mayor</strong> puede cambiar interfaces y requisitos. Un <strong>retroceso</strong> o <em>downgrade</em> instala una versión anterior.</p>
 <p>La guía NIST SP 800-40 Rev. 4 define la gestión de parches como identificar, priorizar, adquirir, instalar y verificar parches, y la encuadra como mantenimiento preventivo:</p>
 <div class="tabla"><table>
 <thead>
@@ -1358,7 +1394,7 @@ marcar: C2:C6
 ~ Todavía no se ha tocado ningún equipo real.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="monitorización-registros-y-capacidad"><h2 id="monitorización-registros-y-capacidad" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Monitorización, registros y capacidad</h2><p>La <strong>monitorización</strong> muestra el estado y la tendencia; el <strong>registro</strong> (<em>log</em>) reconstruye lo que pasó. Se vigilan disponibilidad, latencia, errores, saturación y capacidad. Un valor aislado engaña: una CPU al 90 % durante una copia programada puede ser normal. La <strong>línea base</strong> de comportamiento habitual es lo que distingue una anomalía. La monitorización de redes con SNMP o NetFlow es del tema 61.</p>
+<section class="seccion apartado" aria-labelledby="monitorización-registros-y-capacidad"><h3 id="monitorización-registros-y-capacidad" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Monitorización, registros y capacidad</h3><p>La <strong>monitorización</strong> muestra el estado y la tendencia; el <strong>registro</strong> (<em>log</em>) reconstruye lo que pasó. Se vigilan disponibilidad, latencia, errores, saturación y capacidad. Un valor aislado engaña: una CPU al 90 % durante una copia programada puede ser normal. La <strong>línea base</strong> de comportamiento habitual es lo que distingue una anomalía. La monitorización de redes con SNMP o NetFlow es del tema 61.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1497,7 +1533,7 @@ marcar: B5
 ~ El número, aislado, no identifica un evento.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><h2 id="mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Mantenimiento del almacenamiento y del sistema de ficheros</h2><p>El mantenimiento vigila la capacidad <strong>antes</strong> de que el volumen se llene. En Linux hay dos límites: los <strong>bloques</strong> (el espacio en bytes) y los <strong>inodos</strong> (las fichas que describen cada fichero). Puede quedar espacio y no poder crear ficheros porque se agotaron los inodos.</p>
+<section class="seccion apartado" aria-labelledby="mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros"><h3 id="mantenimiento-del-almacenamiento-y-del-sistema-de-ficheros" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Mantenimiento del almacenamiento y del sistema de ficheros</h3><p>El mantenimiento vigila la capacidad <strong>antes</strong> de que el volumen se llene. En Linux hay dos límites: los <strong>bloques</strong> (el espacio en bytes) y los <strong>inodos</strong> (las fichas que describen cada fichero). Puede quedar espacio y no poder crear ficheros porque se agotaron los inodos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1607,7 +1643,7 @@ marcar: B4
 ~ Una letra recuerda a la palabra «recuperar».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="arranque-y-recuperación"><h2 id="arranque-y-recuperación" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Arranque y recuperación</h2><p>Un equipo arranca en <strong>cinco etapas</strong>. Saber hasta cuál llegó señala qué capa hay que reparar. El tema 43 explica BIOS y UEFI; aquí interesa el diagnóstico.</p>
+<section class="seccion apartado" aria-labelledby="arranque-y-recuperación"><h3 id="arranque-y-recuperación" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Arranque y recuperación</h3><p>Un equipo arranca en <strong>cinco etapas</strong>. Saber hasta cuál llegó señala qué capa hay que reparar. El tema 43 explica BIOS y UEFI; aquí interesa el diagnóstico.</p>
 <figure class="figura"><a class="ampliar" href="img/58-etapas-arranque.png"><img loading="lazy" class="ampliable" width="1500" height="684" src="img/58-etapas-arranque.png" alt="Las cinco etapas del arranque: firmware, cargador, núcleo e initramfs, primer proceso y espacio de usuario"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El <strong>cargador</strong> habitual en Linux es GRUB 2. Vive en <code>/boot</code> junto con el núcleo y el <strong>initramfs</strong>, un sistema mínimo en memoria que prepara el montaje de la raíz. El primer proceso es <code>systemd</code> (o <code>init</code> en sistemas antiguos).</p>
 <p>Los <strong>niveles de ejecución</strong> clásicos de SysV (<em>runlevels</em>) tienen su equivalente en los <em>targets</em> de systemd:</p>
@@ -1673,7 +1709,7 @@ marcar: B4
 ~ El cargador ya ofrece lo que hace falta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="diagnóstico-y-reparación"><h2 id="diagnóstico-y-reparación" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Diagnóstico y reparación</h2><p><strong>Diagnosticar es reducir la incertidumbre.</strong> Se define el síntoma, cuándo empezó, a quién afecta y qué impacto tiene; se guarda la evidencia (hora, procesos, conexiones, mensajes, configuración), se cruzan los registros y se formula una hipótesis que se pueda comprobar. Se prueba primero lo menos invasivo, se corrige, se valida el servicio real y se documenta la causa.</p>
+<section class="seccion apartado" aria-labelledby="diagnóstico-y-reparación"><h3 id="diagnóstico-y-reparación" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Diagnóstico y reparación</h3><p><strong>Diagnosticar es reducir la incertidumbre.</strong> Se define el síntoma, cuándo empezó, a quién afecta y qué impacto tiene; se guarda la evidencia (hora, procesos, conexiones, mensajes, configuración), se cruzan los registros y se formula una hipótesis que se pueda comprobar. Se prueba primero lo menos invasivo, se corrige, se valida el servicio real y se documenta la causa.</p>
 <p><strong>Reiniciar</strong> puede devolver el servicio, pero borra el estado volátil y no explica la causa. <strong>Cambiar a la vez</strong> la red, un paquete y unos permisos impide saber qué lo arregló. Una hipótesis se prueba cada vez, de una en una.</p>
 <div class="tabla"><table>
 <thead>
@@ -1762,7 +1798,7 @@ marcar: B4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/58-diagnostico-reparacion.png"><img loading="lazy" class="ampliable" width="1500" height="1087" src="img/58-diagnostico-reparacion.png" alt="Seis pasos numerados del diagnóstico (síntoma, evidencia, hipótesis, lo menos invasivo, validar, documentar), dos trampas (reiniciar y cambiar varias cosas a la vez), qué capa repara cada herramienta y la recomendación de reparar primero con DISM y después con SFC."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="tres-supuestos-prácticos-resueltos"><h2 id="tres-supuestos-prácticos-resueltos" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Tres supuestos prácticos resueltos</h2><p>Los tres casos siguientes se resuelven con el método del apartado anterior. Léelos como una receta: evidencia, hipótesis, intervención mínima, validación y registro.</p>
+<section class="seccion apartado" aria-labelledby="tres-supuestos-prácticos-resueltos"><h3 id="tres-supuestos-prácticos-resueltos" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Tres supuestos prácticos resueltos</h3><p>Los tres casos siguientes se resuelven con el método del apartado anterior. Léelos como una receta: evidencia, hipótesis, intervención mínima, validación y registro.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Un servicio deja de arrancar tras actualizar
 tabla caso:
 Paso;Acción
@@ -1821,8 +1857,39 @@ paso: **Cierra.** Al recuperar el arranque se revisan historial de mantenimiento
 marcar: A6:B6
 </pre></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado, con casos y trampas. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-administrar-y-mantener">1. Administrar y mantener</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes actualizar con reparar</th>
+<td>Actualizar cambia a otra revisión del software; reparar devuelve a un estado correcto algo dañado</td>
+</tr>
+<tr><th scope="row">No recuerdas qué hace <code>apt update</code></th>
+<td>Solo renueva el catálogo: para instalar hace falta <code>upgrade</code>, <code>full-upgrade</code> o <code>install</code></td>
+</tr>
+<tr><th scope="row">Te lías con la severidad de syslog</th>
+<td>Syslog numera al revés de lo intuitivo: 0 es lo más grave y 7 lo más leve</td>
+</tr>
+<tr><th scope="row">No sabes qué herramienta de Windows elegir</th>
+<td><code>chkdsk</code> repara el volumen, <code>DISM</code> el almacén de componentes y <code>sfc</code> los ficheros protegidos; para componentes dañados se repara antes con DISM y luego con SFC</td>
+</tr>
+<tr><th scope="row">Dudas si un disco está lleno de bloques o de inodos</th>
+<td><code>df -h</code> mira bloques, <code>df -i</code> mira inodos y la diferencia con <code>du</code> apunta a ficheros borrados abiertos</td>
+</tr>
+<tr><th scope="row">No sabes por dónde empezar un diagnóstico</th>
+<td>Síntoma, evidencia, una hipótesis, la prueba menos invasiva, validación y registro</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-administrar-y-mantener">1. Administrar y mantener</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: administrar y mantener
 ? ¿Qué distingue al mantenimiento predictivo de los demás?
 + Decide según tendencias o indicadores, como el crecimiento
@@ -1848,7 +1915,7 @@ marcar: A6:B6
 &gt; Pasar a otra revisión para corregir defectos o seguridad es actualizar. Reparar es recuperar una instalación dañada, el retroceso instala una versión anterior y una desviación es una diferencia, no una operación.
 ~ Piensa en si la instalación estaba dañada o solo era vulnerable.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-inventario-y-cambio">2. Inventario y cambio</h3>
+<h4 class="n3" id="2-inventario-y-cambio">2. Inventario y cambio</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: inventario y cambio
 ? Un técnico exporta una clave del Registro de Windows y dice que ya tiene «una copia del sistema». ¿Qué falla en esa afirmación?
 + Exportar una clave guarda solo esa clave, no el sistema
@@ -1866,7 +1933,7 @@ marcar: A6:B6
 &gt; Se guarda la revisión para poder volver, se valida la sintaxis y se conoce el mecanismo de recarga. Editar a ciegas, desconectar a todos o borrar el fichero aumentan el riesgo sin necesidad.
 ~ Piensa en poder volver atrás.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-identidades-y-privilegios">3. Identidades y privilegios</h3>
+<h4 class="n3" id="3-identidades-y-privilegios">3. Identidades y privilegios</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: identidades y privilegios
 ? Una usuaria pertenece al grupo de administradores de Windows y, aun así, UAC le pide confirmar al instalar un programa. ¿Por qué?
 + Ser administradora no hace que todo se ejecute elevado
@@ -1892,7 +1959,7 @@ marcar: A6:B6
 &gt; `sudo -i` (como `sudo -s`) abre un intérprete interactivo con privilegios, si la política lo permite. No es una orden aislada, ni copia nada ni crea grupos.
 ~ Hay una sesión interactiva, no una sola orden.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-servicios-y-tareas">4. Servicios y tareas</h3>
+<h4 class="n3" id="4-servicios-y-tareas">4. Servicios y tareas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: servicios y tareas
 ? Un técnico edita directamente la unidad `nginx.service` que instaló el paquete, para cambiar un parámetro. ¿Qué riesgo corre y cuál es la alternativa?
 + Una actualización puede pisarla; usar un *drop-in*
@@ -1918,7 +1985,7 @@ marcar: A6:B6
 &gt; El inicio retrasado arranca el servicio después de lo esencial, pero sigue siendo automático. Deshabilitado no lo arranca nunca, manual necesita que alguien o algo lo inicie y el automático inmediato compite en el arranque.
 ~ Quiere que arranque solo, pero no el primero.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-paquetes">5. Paquetes</h3>
+<h4 class="n3" id="5-paquetes">5. Paquetes</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: paquetes
 ? Un técnico ejecuta `apt update` y da por hecho que el servidor ya está actualizado. ¿Qué ha ocurrido realmente?
 + Solo se han renovado los índices del catálogo local
@@ -1944,7 +2011,7 @@ marcar: A6:B6
 &gt; Una acumulativa integra correcciones previas aplicables, y no siempre se puede deshacer una a una. DISM sí administra paquetes, la firma no impide desinstalar y `winget` no es el mecanismo interno de mantenimiento.
 ~ La acumulativa incluye lo que había antes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-actualizaciones-y-parches">6. Actualizaciones y parches</h3>
+<h4 class="n3" id="6-actualizaciones-y-parches">6. Actualizaciones y parches</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: actualizaciones y parches
 ? Tras un `apt upgrade` que incluyó el núcleo, `uname -r` sigue mostrando la versión anterior. ¿Qué explica esto?
 + El núcleo nuevo está instalado, pero falta reiniciar
@@ -1970,7 +2037,7 @@ marcar: A6:B6
 &gt; La automatización reduce la variabilidad pero amplifica los errores: necesita concurrencia limitada, reintentos acotados, registro y parada. No quita las pruebas, no impide registrar y no obliga a quitar la firma.
 ~ Lo automático repite también las equivocaciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-registros-y-monitorización">7. Registros y monitorización</h3>
+<h4 class="n3" id="7-registros-y-monitorización">7. Registros y monitorización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: registros y monitorización
 ? La CPU de un servidor marca el 95 % durante la copia programada de la madrugada. ¿Qué conclusión es prudente?
 + Compararlo con la línea base: puede ser normal
@@ -1996,7 +2063,7 @@ marcar: A6:B6
 &gt; La RFC 5424 define el formato y no garantiza cifrado; el transporte TLS se define en la RFC 5425. No obliga a cifrar, la severidad no activa el cifrado y sí puede cifrarse con TLS.
 ~ El formato y el transporte son documentos distintos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-almacenamiento-y-ficheros">8. Almacenamiento y ficheros</h3>
+<h4 class="n3" id="8-almacenamiento-y-ficheros">8. Almacenamiento y ficheros</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: almacenamiento y ficheros
 ? Un administrador ejecuta `fstrim` en un SSD esperando desfragmentarlo y liberar espacio. ¿Qué hace realmente?
 + Avisa al dispositivo de qué espacio libre puede reutilizar
@@ -2022,7 +2089,7 @@ marcar: A6:B6
 &gt; `du -x` no cruza a otros sistemas de ficheros montados. `df -i` y `df -h` son de `df`, y `lsof +L1` busca ficheros borrados abiertos.
 ~ Una letra pide que se quede en un único volumen.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-arranque-y-recuperación">9. Arranque y recuperación</h3>
+<h4 class="n3" id="9-arranque-y-recuperación">9. Arranque y recuperación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: arranque y recuperación
 ? En un servidor Linux, un técnico quiere un entorno donde estén montados más sistemas y servicios que en el mínimo posible, para corregir configuración. ¿Qué target elige?
 + `rescue.target`
@@ -2048,7 +2115,7 @@ marcar: A6:B6
 &gt; Se actúa sobre la capa afectada: el controlador. Reinstalar o restablecer son recursos extremos y `chkdsk` repara el sistema de ficheros, no un controlador.
 ~ Empieza por la capa afectada.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="10-diagnóstico-y-reparación">10. Diagnóstico y reparación</h3>
+<h4 class="n3" id="10-diagnóstico-y-reparación">10. Diagnóstico y reparación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 10: diagnóstico y reparación
 ? Un servidor va lento y el técnico lo reinicia. Mejora. ¿Qué se ha perdido?
 + El estado volátil y pistas sobre la causa
@@ -2074,7 +2141,7 @@ marcar: A6:B6
 &gt; `rpm -V` compara con la base: una diferencia puede ser un ajuste legítimo o un daño, y la herramienta no corrige. No prueba corrupción segura, no mira la firma (eso es `rpmkeys --checksig`) y el fichero sí pertenece al paquete.
 ~ Diferencia no significa daño.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="11-supuestos-prácticos">11. Supuestos prácticos</h3>
+<h4 class="n3" id="11-supuestos-prácticos">11. Supuestos prácticos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 11: supuestos prácticos
 ? Tras actualizar, un servicio no arranca y su registro habla de una directiva desconocida en la configuración. ¿Qué hace el técnico?
 + Restaura la revisión anterior de esa configuración y prueba
@@ -2101,7 +2168,7 @@ marcar: A6:B6
 ~ Menos invasivo primero.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué diferencia hay entre estado deseado y estado real, y cómo se llama la diferencia?</li>
@@ -2128,7 +2195,7 @@ marcar: A6:B6
 <li>Firmware, cargador, núcleo e initramfs, primer proceso y espacio de usuario. <code>chkdsk</code> y <code>fsck</code> reparan el sistema de ficheros, <code>sfc</code> los ficheros protegidos de Windows y <code>DISM</code> el almacén de componentes.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe solo la cifra, salvo que se pida otra cosa.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Cuántos campos tiene una línea de `crontab` de POSIX, contando la orden?
@@ -2200,7 +2267,7 @@ marcar: A6:B6
 &gt; El temario cita NIST SP 800-40 Rev. 4.
 ~ Es una cifra pequeña.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas son las preguntas reales de los exámenes TAI del INAP sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 
@@ -2366,36 +2433,7 @@ marcar: A6:B6
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes actualizar con reparar</th>
-<td>Actualizar cambia a otra revisión del software; reparar devuelve a un estado correcto algo dañado</td>
-</tr>
-<tr><th scope="row">No recuerdas qué hace <code>apt update</code></th>
-<td>Solo renueva el catálogo: para instalar hace falta <code>upgrade</code>, <code>full-upgrade</code> o <code>install</code></td>
-</tr>
-<tr><th scope="row">Te lías con la severidad de syslog</th>
-<td>Syslog numera al revés de lo intuitivo: 0 es lo más grave y 7 lo más leve</td>
-</tr>
-<tr><th scope="row">No sabes qué herramienta de Windows elegir</th>
-<td><code>chkdsk</code> repara el volumen, <code>DISM</code> el almacén de componentes y <code>sfc</code> los ficheros protegidos; para componentes dañados se repara antes con DISM y luego con SFC</td>
-</tr>
-<tr><th scope="row">Dudas si un disco está lleno de bloques o de inodos</th>
-<td><code>df -h</code> mira bloques, <code>df -i</code> mira inodos y la diferencia con <code>du</code> apunta a ficheros borrados abiertos</td>
-</tr>
-<tr><th scope="row">No sabes por dónde empezar un diagnóstico</th>
-<td>Síntoma, evidencia, una hipótesis, la prueba menos invasiva, validación y registro</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 58
 examen: si
@@ -2559,7 +2597,7 @@ examen: si
 &gt; En controladores y firmware se comprueban modelo, alimentación y recuperación, porque una interrupción o incompatibilidad puede impedir arrancar. Que sea más nueva no basta, las aplicaciones abiertas no ayudan y el servicio de impresión no interviene.
 ~ Una interrupción a mitad puede dejar el equipo inservible.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2567,7 +2605,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-57/index.html"><small>Tema anterior · 57</small><strong>Ingeniería del software: ciclo de vida, metodologías, Git y CI/CD</strong></a><a class="siguiente" href="../unidad-59/index.html"><small>Tema siguiente · 59</small><strong>Bases de datos, almacenamiento, backup y virtualización</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2948,7 +2986,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2967,7 +3006,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2983,11 +3022,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

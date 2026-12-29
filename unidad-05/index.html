@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-son-las-cortes-generales-art-66"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las Cortes Generales (art. 66)</span></a></li><li><a href="#cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se forman el Congreso y el Senado (arts. 68 y 69)</span></a></li><li><a href="#quién-puede-ser-parlamentario-arts-67-y-70"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede ser parlamentario (arts. 67 y 70)</span></a></li><li><a href="#inviolabilidad-inmunidad-y-aforamiento-art-71"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Inviolabilidad, inmunidad y aforamiento (art. 71)</span></a></li><li><a href="#cómo-funcionan-las-cámaras-arts-72-a-80"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Cómo funcionan las Cámaras (arts. 72 a 80)</span></a></li><li><a href="#la-diputación-permanente-y-la-disolución-arts-78-y-115"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La Diputación Permanente y la disolución (arts. 78 y 115)</span></a></li><li><a href="#ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</span></a></li><li><a href="#quién-puede-proponer-una-ley-arts-87-a-89"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Quién puede proponer una ley (arts. 87 a 89)</span></a></li><li><a href="#el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El camino de una ley ordinaria con veto (arts. 90 y 91)</span></a></li><li><a href="#referéndum-consultivo-y-tratados-arts-92-a-96"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Referéndum consultivo y tratados (arts. 92 a 96)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado"><span>Bloque I</span><span>Tema oficial I.2</span><span>Tema 5</span></p>
 <h1>Cortes Generales (arts. 66–96)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-son-las-cortes-generales-art-66"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las Cortes Generales (art. 66)</span></a></li><li><a href="#cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se forman el Congreso y el Senado (arts. 68 y 69)</span></a></li><li><a href="#quién-puede-ser-parlamentario-arts-67-y-70"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede ser parlamentario (arts. 67 y 70)</span></a></li><li><a href="#inviolabilidad-inmunidad-y-aforamiento-art-71"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Inviolabilidad, inmunidad y aforamiento (art. 71)</span></a></li><li><a href="#cómo-funcionan-las-cámaras-arts-72-a-80"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Cómo funcionan las Cámaras (arts. 72 a 80)</span></a></li><li><a href="#la-diputación-permanente-y-la-disolución-arts-78-y-115"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La Diputación Permanente y la disolución (arts. 78 y 115)</span></a></li><li><a href="#ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</span></a></li><li><a href="#quién-puede-proponer-una-ley-arts-87-a-89"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Quién puede proponer una ley (arts. 87 a 89)</span></a></li><li><a href="#el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El camino de una ley ordinaria con veto (arts. 90 y 91)</span></a></li><li><a href="#referéndum-consultivo-y-tratados-arts-92-a-96"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Referéndum consultivo y tratados (arts. 92 a 96)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-son-las-cortes-generales-art-66"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las Cortes Generales (art. 66)</span></a></li><li><a href="#cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se forman el Congreso y el Senado (arts. 68 y 69)</span></a></li><li><a href="#quién-puede-ser-parlamentario-arts-67-y-70"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede ser parlamentario (arts. 67 y 70)</span></a></li><li><a href="#inviolabilidad-inmunidad-y-aforamiento-art-71"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Inviolabilidad, inmunidad y aforamiento (art. 71)</span></a></li><li><a href="#cómo-funcionan-las-cámaras-arts-72-a-80"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Cómo funcionan las Cámaras (arts. 72 a 80)</span></a></li><li><a href="#la-diputación-permanente-y-la-disolución-arts-78-y-115"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La Diputación Permanente y la disolución (arts. 78 y 115)</span></a></li><li><a href="#ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</span></a></li><li><a href="#quién-puede-proponer-una-ley-arts-87-a-89"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Quién puede proponer una ley (arts. 87 a 89)</span></a></li><li><a href="#el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El camino de una ley ordinaria con veto (arts. 90 y 91)</span></a></li><li><a href="#referéndum-consultivo-y-tratados-arts-92-a-96"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Referéndum consultivo y tratados (arts. 92 a 96)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sabes cómo se forman el Congreso y el Senado, y las mayorías y los plazos de cada tipo de ley.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras de las Cámaras: 300 a 400 diputados en la Constitución y el reparto del Senado, con Ibiza y Formentera ya por separado.</li>
 <li>Inviolabilidad, inmunidad y aforamiento, y la Diputación Permanente.</li>
 <li>Las mayorías y los plazos: ley orgánica, decreto-ley, veto del Senado, sanción, referéndum consultivo y tratados.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-son-las-cortes-generales-art-66"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las Cortes Generales (art. 66)</span></a></li><li><a href="#cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se forman el Congreso y el Senado (arts. 68 y 69)</span></a></li><li><a href="#quién-puede-ser-parlamentario-arts-67-y-70"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Quién puede ser parlamentario (arts. 67 y 70)</span></a></li><li><a href="#inviolabilidad-inmunidad-y-aforamiento-art-71"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Inviolabilidad, inmunidad y aforamiento (art. 71)</span></a></li><li><a href="#cómo-funcionan-las-cámaras-arts-72-a-80"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Cómo funcionan las Cámaras (arts. 72 a 80)</span></a></li><li><a href="#la-diputación-permanente-y-la-disolución-arts-78-y-115"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La Diputación Permanente y la disolución (arts. 78 y 115)</span></a></li><li><a href="#ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</span></a></li><li><a href="#quién-puede-proponer-una-ley-arts-87-a-89"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Quién puede proponer una ley (arts. 87 a 89)</span></a></li><li><a href="#el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El camino de una ley ordinaria con veto (arts. 90 y 91)</span></a></li><li><a href="#referéndum-consultivo-y-tratados-arts-92-a-96"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Referéndum consultivo y tratados (arts. 92 a 96)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-son-las-cortes-generales-art-66"><h2 id="qué-son-las-cortes-generales-art-66" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué son las Cortes Generales (art. 66)</h2><p>El Título III tiene tres capítulos: las Cámaras (arts. 66–80), la elaboración de las leyes (arts. 81–92) y los tratados internacionales (arts. 93–96). Las Cortes son dos Cámaras, Congreso y Senado, pero no pesan lo mismo. Antes de seguir, prueba qué sabes del art. 66.</p>
+<section class="seccion apartado" aria-labelledby="qué-son-las-cortes-generales-art-66"><h3 id="qué-son-las-cortes-generales-art-66" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué son las Cortes Generales (art. 66)</h3><p>El Título III tiene tres capítulos: las Cámaras (arts. 66–80), la elaboración de las leyes (arts. 81–92) y los tratados internacionales (arts. 93–96). Las Cortes son dos Cámaras, Congreso y Senado, pero no pesan lo mismo. Antes de seguir, prueba qué sabes del art. 66.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: las Cortes en el art. 66
 ? «Las Cortes Generales son inviolables» (art. 66.3). ¿Qué protege esa frase?
 + A la institución, las Cortes
@@ -885,7 +921,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «Cortes Generales» no quiere decir dos Cámaras iguales. En la relación con el Gobierno y en las leyes manda el Congreso.</p>
 <figure class="figura"><a class="ampliar" href="img/05-cortes-generales.png"><img class="ampliable" width="1500" height="1007" src="img/05-cortes-generales.png" alt="Las Cortes Generales, que representan al pueblo español y son inviolables, se dividen en Congreso de los Diputados y Senado. Tres tarjetas con sus funciones del art. 66.2: legislar, aprobar los Presupuestos y controlar al Gobierno. Debajo, los tres capítulos del Título III: las Cámaras (66 a 80), elaboración de las leyes (81 a 92) y tratados internacionales (93 a 96), y la trampa de que las dos Cámaras no pesan igual"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><h2 id="cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se forman el Congreso y el Senado (arts. 68 y 69)</h2><p>Mira cómo se reparte el Senado. Hay dos tipos de senadores: los que eligen los votantes y los que designan las comunidades autónomas.</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69"><h3 id="cómo-se-forman-el-congreso-y-el-senado-arts-68-y-69" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se forman el Congreso y el Senado (arts. 68 y 69)</h3><p>Mira cómo se reparte el Senado. Hay dos tipos de senadores: los que eligen los votantes y los que designan las comunidades autónomas.</p>
 <figure class="figura"><a class="ampliar" href="img/05-senado.png"><img loading="lazy" class="ampliable" width="1500" height="999" src="img/05-senado.png" alt="Quién se sienta en el Senado: a la izquierda, los senadores que eligen los votantes, 4 por cada provincia, 3 por cada isla mayor (Gran Canaria, Mallorca y Tenerife), 1 por cada una de ocho islas (Ibiza y Formentera marcadas en naranja, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma) y 2 por Ceuta y 2 por Melilla; a la derecha, los senadores autonómicos, que designa la Asamblea legislativa de cada comunidad en un número que depende de su población; abajo, un aviso en naranja: Ibiza y Formentera tienen un senador cada una por la reforma de 2026, pero se estrenan en las próximas elecciones al Senado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p><strong>Reforma de 2026:</strong> se publicó en el BOE n.º 123 del 20 de mayo de 2026 y entró en vigor ese mismo día. Lo único que retrasa su disposición transitoria única es el estreno de las dos circunscripciones; hasta entonces sigue el senador elegido por las dos islas juntas.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las dos Cámaras
@@ -940,7 +976,7 @@ marcar: C4
 </pre></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> Ceuta y Melilla tienen <strong>1 diputado</strong> y <strong>2 senadores</strong> cada una. La circunscripción del Congreso es la provincia (art. 68.2); en las islas, para el Senado, cada isla con Cabildo o Consejo Insular.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="quién-puede-ser-parlamentario-arts-67-y-70"><h2 id="quién-puede-ser-parlamentario-arts-67-y-70" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Quién puede ser parlamentario (arts. 67 y 70)</h2><p>Contesta antes de leer la explicación.</p>
+<section class="seccion apartado" aria-labelledby="quién-puede-ser-parlamentario-arts-67-y-70"><h3 id="quién-puede-ser-parlamentario-arts-67-y-70" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Quién puede ser parlamentario (arts. 67 y 70)</h3><p>Contesta antes de leer la explicación.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: actas, cargos y partido
 ? Una diputada del Parlamento de Andalucía es elegida senadora. Según la Constitución, ¿puede tener las dos actas?
 + Sí: la CE solo lo prohíbe para el Congreso
@@ -970,7 +1006,7 @@ marcar: C4
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> nadie puede ser diputado y senador a la vez (art. 67.1). Y las reuniones de parlamentarios sin convocatoria reglamentaria no vinculan a las Cámaras (art. 67.3).</p>
 <figure class="figura"><a class="ampliar" href="img/06-inelegibles.png"><img loading="lazy" class="ampliable" width="1500" height="848" src="img/06-inelegibles.png" alt="Seis tarjetas con letra, una por cada apartado del art. 70.1 de quien no puede ser parlamentario: componentes del Tribunal Constitucional, altos cargos salvo el Gobierno, Defensor del Pueblo, jueces y fiscales en activo, militares y policías en activo, y miembros de las Juntas Electorales. Debajo, dos reglas del art. 67: nadie puede ser diputado y senador a la vez, y las reuniones sin convocatoria reglamentaria no vinculan a las Cámaras"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="inviolabilidad-inmunidad-y-aforamiento-art-71"><h2 id="inviolabilidad-inmunidad-y-aforamiento-art-71" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Inviolabilidad, inmunidad y aforamiento (art. 71)</h2><p>El art. 71 da tres prerrogativas, siempre en este orden. Para recordarlas, <strong>ININAFO</strong>: INviolabilidad, INmunidad, AFOramiento.</p>
+<section class="seccion apartado" aria-labelledby="inviolabilidad-inmunidad-y-aforamiento-art-71"><h3 id="inviolabilidad-inmunidad-y-aforamiento-art-71" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Inviolabilidad, inmunidad y aforamiento (art. 71)</h3><p>El art. 71 da tres prerrogativas, siempre en este orden. Para recordarlas, <strong>ININAFO</strong>: INviolabilidad, INmunidad, AFOramiento.</p>
 <figure class="figura"><a class="ampliar" href="img/05-prerrogativas.png"><img loading="lazy" class="ampliable" width="1500" height="757" src="img/05-prerrogativas.png" alt="Tres escudos del art. 71, en el orden IN, IN, AFO: la inviolabilidad, art. 71.1, protege sus opiniones; la inmunidad, art. 71.2, protege su libertad frente a la detención y el proceso penal; el aforamiento, art. 71.3, fija qué tribunal le juzga, la Sala de lo Penal del Tribunal Supremo; abajo, un aviso en naranja: que las Cortes Generales sean inviolables, por el art. 66.3, protege a la institución, no las opiniones de cada parlamentario"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ININAFO en casos
 ? En una discusión privada en la calle, un diputado insulta a un vecino. ¿Le cubre la inviolabilidad?
@@ -1009,7 +1045,7 @@ marcar: C4
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> inviolabilidad (opiniones) no es inmunidad (detención y suplicatorio). El suplicatorio lo decide la Cámara del parlamentario, no la otra.</p>
 <p>La asignación económica de diputados y senadores la fija su propia Cámara (art. 71.4).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-funcionan-las-cámaras-arts-72-a-80"><h2 id="cómo-funcionan-las-cámaras-arts-72-a-80" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Cómo funcionan las Cámaras (arts. 72 a 80)</h2><p>Contesta antes de leer el resumen.</p>
+<section class="seccion apartado" aria-labelledby="cómo-funcionan-las-cámaras-arts-72-a-80"><h3 id="cómo-funcionan-las-cámaras-arts-72-a-80" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Cómo funcionan las Cámaras (arts. 72 a 80)</h3><p>Contesta antes de leer el resumen.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el funcionamiento
 ? Las dos Cámaras se reúnen en sesión conjunta. ¿Quién la preside?
 + El Presidente del Congreso
@@ -1088,7 +1124,7 @@ marcar: C4
 <li><strong>Autonomía (art. 72):</strong> cada Cámara hace su Reglamento, aprueba su presupuesto, elige a su Presidente y a su Mesa, y su Presidente tiene los poderes administrativos y de policía dentro de la sede.</li>
 </ul>
 </section>
-<section class="seccion apartado" aria-labelledby="la-diputación-permanente-y-la-disolución-arts-78-y-115"><h2 id="la-diputación-permanente-y-la-disolución-arts-78-y-115" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La Diputación Permanente y la disolución (arts. 78 y 115)</h2><p>¿Quién vigila cuando las Cámaras no se reúnen? Prueba antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="la-diputación-permanente-y-la-disolución-arts-78-y-115"><h3 id="la-diputación-permanente-y-la-disolución-arts-78-y-115" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La Diputación Permanente y la disolución (arts. 78 y 115)</h3><p>¿Quién vigila cuando las Cámaras no se reúnen? Prueba antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: la Diputación Permanente
 ? El Congreso está disuelto y el Gobierno aprueba un decreto-ley. ¿Quién lo convalida?
 + La Diputación Permanente del Congreso
@@ -1126,7 +1162,7 @@ marcar: C4
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la disolución del art. 115 tiene tres límites. No se puede proponer con una moción de censura en trámite (115.2), no cabe otra antes de un año desde la anterior, salvo el caso del art. 99.5 (115.3), y no se puede disolver el Congreso durante los estados del art. 116 (116.5).</p>
 <figure class="figura"><a class="ampliar" href="img/08-diputacion-disolucion.png"><img loading="lazy" class="ampliable" width="1500" height="888" src="img/08-diputacion-disolucion.png" alt="A la izquierda, las seis características de la Diputación Permanente del art. 78: mínimo de 21 miembros, representa a los grupos, la preside el Presidente de su Cámara, vela por los poderes de las Cámaras, asume sus facultades cuando están disueltas y sigue hasta que se constituyen las nuevas Cortes. A la derecha, los tres caminos de la disolución anticipada y la regla del art. 115.1. Abajo, los tres límites a la disolución"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><h2 id="ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</h2><p>Tres normas con rango de ley que no son una ley ordinaria. La clave es quién actúa primero.</p>
+<section class="seccion apartado" aria-labelledby="ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86"><h3 id="ley-orgánica-decreto-legislativo-y-decreto-ley-arts-81-a-86" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ley orgánica, decreto legislativo y decreto-ley (arts. 81 a 86)</h3><p>Tres normas con rango de ley que no son una ley ordinaria. La clave es quién actúa primero.</p>
 <figure class="figura"><a class="ampliar" href="img/05-normas-del-gobierno.png"><img loading="lazy" class="ampliable" width="1500" height="743" src="img/05-normas-del-gobierno.png" alt="Tres normas con rango de ley y quién actúa primero: la ley orgánica la aprueban las Cortes, con mayoría absoluta del Congreso en una votación final sobre el conjunto del proyecto; en el decreto legislativo, primero las Cortes delegan con una ley de delegación expresa, para una materia concreta y con plazo, y después el Gobierno dicta el texto con rango de ley; en el decreto-ley es al revés, primero el Gobierno lo dicta por extraordinaria y urgente necesidad y después el Congreso lo convalida o lo deroga en 30 días"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las tres normas
 ? ¿Cuál de estas materias va por ley orgánica?
@@ -1173,7 +1209,7 @@ marcar: C4
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="quién-puede-proponer-una-ley-arts-87-a-89"><h2 id="quién-puede-proponer-una-ley-arts-87-a-89" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Quién puede proponer una ley (arts. 87 a 89)</h2><p>Antes de mirar la tabla, prueba con casos.</p>
+<section class="seccion apartado" aria-labelledby="quién-puede-proponer-una-ley-arts-87-a-89"><h3 id="quién-puede-proponer-una-ley-arts-87-a-89" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Quién puede proponer una ley (arts. 87 a 89)</h3><p>Antes de mirar la tabla, prueba con casos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: la iniciativa
 ? Una plataforma reúne 600.000 firmas para una ley que baje el IRPF. ¿Qué pasa?
 + No se admite: es materia tributaria
@@ -1237,7 +1273,7 @@ marcar: C4
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la ILP no cabe en cuatro materias: ley orgánica, tributos, asuntos internacionales y prerrogativa de gracia.</p>
 <figure class="figura"><a class="ampliar" href="img/09-iniciativa-legislativa.png"><img loading="lazy" class="ampliable" width="1500" height="861" src="img/09-iniciativa-legislativa.png" alt="Cuatro caminos numerados que llegan al Congreso de los Diputados: el proyecto de ley del Gobierno, la proposición de ley del Congreso y del Senado, las Asambleas autonómicas y la iniciativa legislativa popular con 500.000 firmas como mínimo. Debajo, las cuatro materias en las que no cabe la iniciativa popular: ley orgánica, tributos, asuntos internacionales y prerrogativa de gracia"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><h2 id="el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>El camino de una ley ordinaria con veto (arts. 90 y 91)</h2><p>Sigue una ley ordinaria desde que la propone el Gobierno hasta el BOE, con el Senado en contra.</p>
+<section class="seccion apartado" aria-labelledby="el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91"><h3 id="el-camino-de-una-ley-ordinaria-con-veto-arts-90-y-91" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>El camino de una ley ordinaria con veto (arts. 90 y 91)</h3><p>Sigue una ley ordinaria desde que la propone el Gobierno hasta el BOE, con el Senado en contra.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Una ley ordinaria con veto del Senado
 tabla ley:
 Fase;Quién;Plazo o mayoría
@@ -1295,7 +1331,7 @@ resaltar: A6:C7
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> proyecto de ley es el del Gobierno (Consejo de Ministros); proposición de ley, el de cualquier otro (arts. 88 y 89).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="referéndum-consultivo-y-tratados-arts-92-a-96"><h2 id="referéndum-consultivo-y-tratados-arts-92-a-96" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Referéndum consultivo y tratados (arts. 92 a 96)</h2><p>El Capítulo III cierra el Título III con los tratados. Antes, el art. 92 abre la puerta a preguntar a los ciudadanos.</p>
+<section class="seccion apartado" aria-labelledby="referéndum-consultivo-y-tratados-arts-92-a-96"><h3 id="referéndum-consultivo-y-tratados-arts-92-a-96" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Referéndum consultivo y tratados (arts. 92 a 96)</h3><p>El Capítulo III cierra el Título III con los tratados. Antes, el art. 92 abre la puerta a preguntar a los ciudadanos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: referéndum y tratados
 ? El Presidente del Gobierno quiere un referéndum consultivo. ¿Quién tiene que autorizarlo antes?
 + El Congreso
@@ -1345,8 +1381,574 @@ resaltar: A6:C7
 <p>De los demás, el Congreso y el Senado solo son informados (art. 94.2). Para denunciar un tratado se sigue el mismo procedimiento que para aprobarlo (art. 96.2).</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-naturaleza-y-composición">1. Naturaleza y composición</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Dudas entre 300, 350 y 400</th>
+<td>Si dice «según la Constitución», es la horquilla de 300 a 400 (art. 68.1). El 350 es de la LOREG</td>
+</tr>
+<tr><th scope="row">Mezclas inviolabilidad, inmunidad y aforamiento</th>
+<td>Repite ININAFO: opiniones, detención y proceso, tribunal</td>
+</tr>
+<tr><th scope="row">No sabes quién va primero en el decreto legislativo y en el decreto-ley</th>
+<td>Delegación: las Cortes primero. Urgencia: el Gobierno primero</td>
+</tr>
+<tr><th scope="row">Confundes mayorías y plazos</th>
+<td>Mira el mapa de abajo y repasa el paso a paso de la ley con veto de la Sesión 1</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de los artículos que necesitas para este tema, copiado del BOE (Constitución consolidada, con la reforma del art. 69.3 de 2026): el Título III entero, agrupado por capítulos, y los demás artículos que cita el tema. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162) y la LO 3/1984, de iniciativa legislativa popular (arts. 2 y 3).</p>
+<details class="ley-todo"><summary>Ver los 49 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Capítulo I: De las Cámaras (arts. 66 a 80)</h4>
+<div class="articulo" id="art-66" tabindex="-1"><h5 class="art-titulo">Artículo 66</h5>
+<ol>
+<li>
+<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
+</li>
+<li>
+<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
+</li>
+<li>
+<p>Las Cortes Generales son inviolables.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-67" tabindex="-1"><h5 class="art-titulo">Artículo 67</h5>
+<ol>
+<li>
+<p>Nadie podrá ser miembro de las dos Cámaras simultáneamente, ni acumular el acta de una Asamblea de Comunidad Autónoma con la de Diputado al Congreso.</p>
+</li>
+<li>
+<p>Los miembros de las Cortes Generales no estarán ligados por mandato imperativo.</p>
+</li>
+<li>
+<p>Las reuniones de Parlamentarios que se celebren sin convocatoria reglamentaria no vincularán a las Cámaras, y no podrán ejercer sus funciones ni ostentar sus privilegios.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-68" tabindex="-1"><h5 class="art-titulo">Artículo 68</h5>
+<ol>
+<li>
+<p>El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la ley.</p>
+</li>
+<li>
+<p>La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de Diputados, asignando una representación mínima inicial a cada circunscripción y distribuyendo los demás en proporción a la población.</p>
+</li>
+<li>
+<p>La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional.</p>
+</li>
+<li>
+<p>El Congreso es elegido por cuatro años. El mandato de los Diputados termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
+</li>
+<li>
+<p>Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.</p>
+</li>
+</ol>
+<p>La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.</p>
+<ol start="6">
+<li>Las elecciones tendrán lugar entre los treinta días y sesenta días desde la terminación del mandato. El Congreso electo deberá ser convocado dentro de los veinticinco días siguientes a la celebración de las elecciones.</li>
+</ol>
+</div><div class="articulo" id="art-69" tabindex="-1"><h5 class="art-titulo">Artículo 69</h5>
+<ol>
+<li>
+<p>El Senado es la Cámara de representación territorial.</p>
+</li>
+<li>
+<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
+</li>
+<li>
+<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
+</li>
+<li>
+<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
+</li>
+<li>
+<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
+</li>
+<li>
+<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
+</blockquote>
+</div><div class="articulo" id="art-70" tabindex="-1"><h5 class="art-titulo">Artículo 70</h5>
+<ol>
+<li>La ley electoral determinará las causas de inelegibilidad e incompatibilidad de los Diputados y Senadores, que comprenderán, en todo caso:</li>
+</ol>
+<p>a) A los componentes del Tribunal Constitucional.</p>
+<p>b) A los altos cargos de la Administración del Estado que determine la ley, con la excepción de los miembros del Gobierno.</p>
+<p>c) Al Defensor del Pueblo.</p>
+<p>d) A los Magistrados, Jueces y Fiscales en activo.</p>
+<p>e) A los militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo.</p>
+<p>f) A los miembros de las Juntas Electorales.</p>
+<ol start="2">
+<li>La validez de las actas y credenciales de los miembros de ambas Cámaras estará sometida al control judicial, en los términos que establezca la ley electoral.</li>
+</ol>
+</div><div class="articulo" id="art-71" tabindex="-1"><h5 class="art-titulo">Artículo 71</h5>
+<ol>
+<li>
+<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
+</li>
+<li>
+<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
+</li>
+<li>
+<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
+</li>
+<li>
+<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-72" tabindex="-1"><h5 class="art-titulo">Artículo 72</h5>
+<ol>
+<li>
+<p>Las Cámaras establecen sus propios Reglamentos, aprueban autónomamente sus presupuestos y, de común acuerdo, regulan el Estatuto del Personal de las Cortes Generales. Los Reglamentos y su reforma serán sometidos a una votación final sobre su totalidad, que requerirá la mayoría absoluta.</p>
+</li>
+<li>
+<p>Las Cámaras eligen sus respectivos Presidentes y los demás miembros de sus Mesas. Las sesiones conjuntas serán presididas por el Presidente del Congreso y se regirán por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara.</p>
+</li>
+<li>
+<p>Los Presidentes de las Cámaras ejercen en nombre de las mismas todos los poderes administrativos y facultades de policía en el interior de sus respectivas sedes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-73" tabindex="-1"><h5 class="art-titulo">Artículo 73</h5>
+<ol>
+<li>
+<p>Las Cámaras se reunirán anualmente en dos períodos ordinarios de sesiones: el primero, de septiembre a diciembre, y el segundo, de febrero a junio.</p>
+</li>
+<li>
+<p>Las Cámaras podrán reunirse en sesiones extraordinarias a petición del Gobierno, de la Diputación Permanente o de la mayoría absoluta de los miembros de cualquiera de las Cámaras. Las sesiones extraordinarias deberán convocarse sobre un orden del día determinado y serán clausuradas una vez que éste haya sido agotado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-74" tabindex="-1"><h5 class="art-titulo">Artículo 74</h5>
+<ol>
+<li>
+<p>Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales.</p>
+</li>
+<li>
+<p>Las decisiones de las Cortes Generales previstas en los artículos 94, 1, 145, 2 y 158, 2, se adoptarán por mayoría de cada una de las Cámaras. En el primer caso, el procedimiento se iniciará por el Congreso, y en los otros dos, por el Senado. En ambos casos, si no hubiera acuerdo entre Senado y Congreso, se intentará obtener por una Comisión Mixta compuesta de igual número de Diputados y Senadores. La Comisión presentará un texto que será votado por ambas Cámaras. Si no se aprueba en la forma establecida, decidirá el Congreso por mayoría absoluta.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-75" tabindex="-1"><h5 class="art-titulo">Artículo 75</h5>
+<ol>
+<li>
+<p>Las Cámaras funcionarán en Pleno y por Comisiones.</p>
+</li>
+<li>
+<p>Las Cámaras podrán delegar en las Comisiones Legislativas Permanentes la aprobación de proyectos o proposiciones de ley. El Pleno podrá, no obstante, recabar en cualquier momento el debate y votación de cualquier proyecto o proposición de ley que haya sido objeto de esta delegación.</p>
+</li>
+<li>
+<p>Quedan exceptuados de lo dispuesto en el apartado anterior la reforma constitucional, las cuestiones internacionales, las leyes orgánicas y de bases y los Presupuestos Generales del Estado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-76" tabindex="-1"><h5 class="art-titulo">Artículo 76</h5>
+<ol>
+<li>
+<p>El Congreso y el Senado, y, en su caso, ambas Cámaras conjuntamente, podrán nombrar Comisiones de investigación sobre cualquier asunto de interés público. Sus conclusiones no serán vinculantes para los Tribunales, ni afectarán a las resoluciones judiciales, sin perjuicio de que el resultado de la investigación sea comunicado al Ministerio Fiscal para el ejercicio, cuando proceda, de las acciones oportunas.</p>
+</li>
+<li>
+<p>Será obligatorio comparecer a requerimiento de las Cámaras. La ley regulará las sanciones que puedan imponerse por incumplimiento de esta obligación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-77" tabindex="-1"><h5 class="art-titulo">Artículo 77</h5>
+<ol>
+<li>
+<p>Las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.</p>
+</li>
+<li>
+<p>Las Cámaras pueden remitir al Gobierno las peticiones que reciban. El Gobierno está obligado a explicarse sobre su contenido, siempre que las Cámaras lo exijan.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-78" tabindex="-1"><h5 class="art-titulo">Artículo 78</h5>
+<ol>
+<li>
+<p>En cada Cámara habrá una Diputación Permanente compuesta por un mínimo de veintiún miembros, que representarán a los grupos parlamentarios, en proporción a su importancia numérica.</p>
+</li>
+<li>
+<p>Las Diputaciones Permanentes estarán presididas por el Presidente de la Cámara respectiva y tendrán como funciones la prevista en el artículo 73, la de asumir las facultades que correspondan a las Cámaras, de acuerdo con los artículos 86 y 116, en caso de que éstas hubieren sido disueltas o hubiere expirado su mandato y la de velar por los poderes de las Cámaras cuando éstas no estén reunidas.</p>
+</li>
+<li>
+<p>Expirado el mandato o en caso de disolución, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta la constitución de las nuevas Cortes Generales.</p>
+</li>
+<li>
+<p>Reunida la Cámara correspondiente, la Diputación Permanente dará cuenta de los asuntos tratados y de sus decisiones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-79" tabindex="-1"><h5 class="art-titulo">Artículo 79</h5>
+<ol>
+<li>
+<p>Para adoptar acuerdos, las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros.</p>
+</li>
+<li>
+<p>Dichos acuerdos, para ser válidos, deberán ser aprobados por la mayoría de los miembros presentes, sin perjuicio de las mayorías especiales que establezcan la Constitución o las leyes orgánicas y las que para elección de personas establezcan los Reglamentos de las Cámaras.</p>
+</li>
+<li>
+<p>El voto de Senadores y Diputados es personal e indelegable.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-80" tabindex="-1"><h5 class="art-titulo">Artículo 80</h5>
+<p>Las sesiones plenarias de las Cámaras serán públicas, salvo acuerdo en contrario de cada Cámara, adoptado por mayoría absoluta o con arreglo al Reglamento.</p>
+</div><h4 class="ley-grupo">Capítulo II: De la elaboración de las leyes (arts. 81 a 92)</h4>
+<div class="articulo" id="art-81" tabindex="-1"><h5 class="art-titulo">Artículo 81</h5>
+<ol>
+<li>
+<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
+</li>
+<li>
+<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-82" tabindex="-1"><h5 class="art-titulo">Artículo 82</h5>
+<ol>
+<li>
+<p>Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley sobre materias determinadas no incluidas en el artículo anterior.</p>
+</li>
+<li>
+<p>La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo.</p>
+</li>
+<li>
+<p>La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Gobierno.</p>
+</li>
+<li>
+<p>Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio.</p>
+</li>
+<li>
+<p>La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos.</p>
+</li>
+<li>
+<p>Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-83" tabindex="-1"><h5 class="art-titulo">Artículo 83</h5>
+<p>Las leyes de bases no podrán en ningún caso:</p>
+<p>a) Autorizar la modificación de la propia ley de bases.</p>
+<p>b) Facultar para dictar normas con carácter retroactivo.</p>
+</div><div class="articulo" id="art-84" tabindex="-1"><h5 class="art-titulo">Artículo 84</h5>
+<p>Cuando una proposición de ley o una enmienda fuere contraria a una delegación legislativa en vigor, el Gobierno está facultado para oponerse a su tramitación. En tal supuesto, podrá presentarse una proposición de ley para la derogación total o parcial de la ley de delegación.</p>
+</div><div class="articulo" id="art-85" tabindex="-1"><h5 class="art-titulo">Artículo 85</h5>
+<p>Las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos.</p>
+</div><div class="articulo" id="art-86" tabindex="-1"><h5 class="art-titulo">Artículo 86</h5>
+<ol>
+<li>
+<p>En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades de los ciudadanos regulados en el Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general.</p>
+</li>
+<li>
+<p>Los Decretos-leyes deberán ser inmediatamente sometidos a debate y votación de totalidad al Congreso de los Diputados, convocado al efecto si no estuviere reunido, en el plazo de los treinta días siguientes a su promulgación. El Congreso habrá de pronunciarse expresamente dentro de dicho plazo sobre su convalidación o derogación, para lo cual el Reglamento establecerá un procedimiento especial y sumario.</p>
+</li>
+<li>
+<p>Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-87" tabindex="-1"><h5 class="art-titulo">Artículo 87</h5>
+<ol>
+<li>
+<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
+</li>
+<li>
+<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-88" tabindex="-1"><h5 class="art-titulo">Artículo 88</h5>
+<p>Los proyectos de ley serán aprobados en Consejo de Ministros, que los someterá al Congreso, acompañados de una exposición de motivos y de los antecedentes necesarios para pronunciarse sobre ellos.</p>
+</div><div class="articulo" id="art-89" tabindex="-1"><h5 class="art-titulo">Artículo 89</h5>
+<ol>
+<li>
+<p>La tramitación de las proposiciones de ley se regulará por los Reglamentos de las Cámaras, sin que la prioridad debida a los proyectos de ley impida el ejercicio de la iniciativa legislativa en los términos regulados por el artículo 87.</p>
+</li>
+<li>
+<p>Las proposiciones de ley que, de acuerdo con el artículo 87, tome en consideración el Senado, se remitirán al Congreso para su trámite en éste como tal proposición.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-90" tabindex="-1"><h5 class="art-titulo">Artículo 90</h5>
+<ol>
+<li>
+<p>Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a la deliberación de éste.</p>
+</li>
+<li>
+<p>El Senado en el plazo de dos meses, a partir del día de la recepción del texto, puede, mediante mensaje motivado, oponer su veto o introducir enmiendas al mismo. El veto deberá ser aprobado por mayoría absoluta. El proyecto no podrá ser sometido al Rey para sanción sin que el Congreso ratifique por mayoría absoluta, en caso de veto, el texto inicial, o por mayoría simple, una vez transcurridos dos meses desde la interposición del mismo, o se pronuncie sobre las enmiendas, aceptándolas o no por mayoría simple.</p>
+</li>
+<li>
+<p>El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o por el Congreso de los Diputados.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-91" tabindex="-1"><h5 class="art-titulo">Artículo 91</h5>
+<p>El Rey sancionará en el plazo de quince días las leyes aprobadas por las Cortes Generales, y las promulgará y ordenará su inmediata publicación.</p>
+</div><div class="articulo" id="art-92" tabindex="-1"><h5 class="art-titulo">Artículo 92</h5>
+<ol>
+<li>
+<p>Las decisiones políticas de especial trascendencia podrán ser sometidas a referéndum consultivo de todos los ciudadanos.</p>
+</li>
+<li>
+<p>El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Capítulo III: De los Tratados Internacionales (arts. 93 a 96)</h4>
+<div class="articulo" id="art-93" tabindex="-1"><h5 class="art-titulo">Artículo 93</h5>
+<p>Mediante ley orgánica se podrá autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. Corresponde a las Cortes Generales o al Gobierno, según los casos, la garantía del cumplimiento de estos tratados y de las resoluciones emanadas de los organismos internacionales o supranacionales titulares de la cesión.</p>
+</div><div class="articulo" id="art-94" tabindex="-1"><h5 class="art-titulo">Artículo 94</h5>
+<ol>
+<li>La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:</li>
+</ol>
+<p>a) Tratados de carácter político.</p>
+<p>b) Tratados o convenios de carácter militar.</p>
+<p>c) Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I.</p>
+<p>d) Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública.</p>
+<p>e) Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución.</p>
+<ol start="2">
+<li>El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios.</li>
+</ol>
+</div><div class="articulo" id="art-95" tabindex="-1"><h5 class="art-titulo">Artículo 95</h5>
+<ol>
+<li>
+<p>La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional.</p>
+</li>
+<li>
+<p>El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-96" tabindex="-1"><h5 class="art-titulo">Artículo 96</h5>
+<ol>
+<li>
+<p>Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. Sus disposiciones sólo podrán ser derogadas, modificadas o suspendidas en la forma prevista en los propios tratados o de acuerdo con las normas generales del Derecho internacional.</p>
+</li>
+<li>
+<p>Para la denuncia de los tratados y convenios internacionales se utilizará el mismo procedimiento previsto para su aprobación en el artículo 94.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Otros artículos de la Constitución que cita el tema</h4>
+<div class="articulo" id="art-13" tabindex="-1"><h5 class="art-titulo">Artículo 13</h5>
+<ol>
+<li>
+<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
+</li>
+<li>
+<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
+</li>
+<li>
+<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
+</li>
+<li>
+<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
+</blockquote>
+</div><div class="articulo" id="art-97" tabindex="-1"><h5 class="art-titulo">Artículo 97</h5>
+<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+</div><div class="articulo" id="art-99" tabindex="-1"><h5 class="art-titulo">Artículo 99</h5>
+<ol>
+<li>
+<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
+</li>
+<li>
+<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
+</li>
+<li>
+<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
+</li>
+<li>
+<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-107" tabindex="-1"><h5 class="art-titulo">Artículo 107</h5>
+<p>El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia.</p>
+</div><div class="articulo" id="art-112" tabindex="-1"><h5 class="art-titulo">Artículo 112</h5>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
+</div><div class="articulo" id="art-113" tabindex="-1"><h5 class="art-titulo">Artículo 113</h5>
+<ol>
+<li>
+<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
+</li>
+<li>
+<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
+</li>
+<li>
+<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-115" tabindex="-1"><h5 class="art-titulo">Artículo 115</h5>
+<ol>
+<li>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
+</li>
+<li>
+<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
+</li>
+<li>
+<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-116" tabindex="-1"><h5 class="art-titulo">Artículo 116</h5>
+<ol>
+<li>
+<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
+</li>
+<li>
+<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
+</li>
+<li>
+<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
+</li>
+<li>
+<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
+</li>
+<li>
+<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
+</li>
+</ol>
+<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
+<ol start="6">
+<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+</ol>
+</div><div class="articulo" id="art-134" tabindex="-1"><h5 class="art-titulo">Artículo 134</h5>
+<ol>
+<li>
+<p>Corresponde al Gobierno la elaboración de los Presupuestos Generales del Estado y a las Cortes Generales, su examen, enmienda y aprobación.</p>
+</li>
+<li>
+<p>Los Presupuestos Generales del Estado tendrán carácter anual, incluirán la totalidad de los gastos e ingresos del sector público estatal y en ellos se consignará el importe de los beneficios fiscales que afecten a los tributos del Estado.</p>
+</li>
+<li>
+<p>El Gobierno deberá presentar ante el Congreso de los Diputados los Presupuestos Generales del Estado al menos tres meses antes de la expiración de los del año anterior.</p>
+</li>
+<li>
+<p>Si la Ley de Presupuestos no se aprobara antes del primer día del ejercicio económico correspondiente, se considerarán automáticamente prorrogados los Presupuestos del ejercicio anterior hasta la aprobación de los nuevos.</p>
+</li>
+<li>
+<p>Aprobados los Presupuestos Generales del Estado, el Gobierno podrá presentar proyectos de ley que impliquen aumento del gasto público o disminución de los ingresos correspondientes al mismo ejercicio presupuestario.</p>
+</li>
+<li>
+<p>Toda proposición o enmienda que suponga aumento de los créditos o disminución de los ingresos presupuestarios requerirá la conformidad del Gobierno para su tramitación.</p>
+</li>
+<li>
+<p>La Ley de Presupuestos no puede crear tributos. Podrá modificarlos cuando una ley tributaria sustantiva así lo prevea.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-137" tabindex="-1"><h5 class="art-titulo">Artículo 137</h5>
+<p>El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses.</p>
+</div><div class="articulo" id="art-147" tabindex="-1"><h5 class="art-titulo">Artículo 147</h5>
+<p><em>Extracto: apartado 3.</em></p>
+<ol start="3">
+<li>La reforma de los Estatutos se ajustará al procedimiento establecido en los mismos y requerirá, en todo caso, la aprobación por las Cortes Generales, mediante ley orgánica.</li>
+</ol>
+</div><div class="articulo" id="art-150" tabindex="-1"><h5 class="art-titulo">Artículo 150</h5>
+<p><em>Extracto: apartado 2.</em></p>
+<ol start="2">
+<li>El Estado podrá transferir o delegar en las Comunidades Autónomas, mediante ley orgánica, facultades correspondientes a materia de titularidad estatal que por su propia naturaleza sean susceptibles de transferencia o delegación. La ley preverá en cada caso la correspondiente transferencia de medios financieros, así como las formas de control que se reserve el Estado.</li>
+</ol>
+</div><div class="articulo" id="art-162" tabindex="-1"><h5 class="art-titulo">Artículo 162</h5>
+<ol>
+<li>Están legitimados:</li>
+</ol>
+<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
+<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<ol start="2">
+<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
+</ol>
+</div><div class="articulo" id="art-167" tabindex="-1"><h5 class="art-titulo">Artículo 167</h5>
+<ol>
+<li>
+<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
+</li>
+<li>
+<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-168" tabindex="-1"><h5 class="art-titulo">Artículo 168</h5>
+<ol>
+<li>
+<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
+</li>
+<li>
+<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-162-loreg" tabindex="-1"><h5 class="art-titulo">Artículo 162 LOREG</h5>
+<ol>
+<li>
+<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
+</li>
+<li>
+<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
+</li>
+<li>
+<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
+</li>
+</ol>
+<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
+<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
+<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
+<ol start="4">
+<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
+</ol>
+</div><div class="articulo" id="art-2-lo-3-1984" tabindex="-1"><h5 class="art-titulo">Artículo 2 LO 3/1984</h5>
+<p><em>Materias excluidas de la iniciativa legislativa popular.</em></p>
+<p>Están excluidas de la iniciativa legislativa popular las siguientes materias:</p>
+<ol>
+<li>
+<p>Las que, según la Constitución, son propias de Leyes Orgánicas.</p>
+</li>
+<li>
+<p>Las de naturaleza tributaria.</p>
+</li>
+<li>
+<p>Las de carácter internacional.</p>
+</li>
+<li>
+<p>Las referentes a la prerrogativa de gracia.</p>
+</li>
+<li>
+<p>Las mencionadas en los artículos 131 y 134.1 de la Constitución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-3-lo-3-1984" tabindex="-1"><h5 class="art-titulo">Artículo 3 LO 3/1984</h5>
+<p><em>Requisitos de la iniciativa popular.</em></p>
+<ol>
+<li>
+<p>La iniciativa popular se ejerce mediante la presentación de proposiciones de Ley suscritas por las firmas de, al menos, 500.000 electores autenticadas en la forma que determina la presente Ley.</p>
+</li>
+<li>
+<p>El escrito de presentación deberá contener:</p>
+</li>
+</ol>
+<p>a) El texto articulado de la proposición de Ley precedido de una exposición de motivos.</p>
+<p>b) (Suprimido)</p>
+<p>c) La relación de los miembros que componen la Comisión Promotora de la iniciativa, con expresión de los datos personales de todos ellos.</p>
+<blockquote>
+<p>Nota del BOE: Se suprime el apartado 2.b) por el art. único.2 de la Ley Orgánica 4/2006, de 26 de mayo. Ref. BOE-A-2006-9290</p>
+</blockquote>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-naturaleza-y-composición">1. Naturaleza y composición</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: las Cámaras y su composición
 ? ¿Qué artículo dice que el Senado es «la Cámara de representación territorial»?
 + Art. 69.1
@@ -1404,7 +2006,7 @@ resaltar: A6:C7
 &gt; Art. 69.5: la designación es de «la Asamblea legislativa o, en su defecto, [del] órgano colegiado superior de la Comunidad Autónoma», según su Estatuto y con representación proporcional.
 ~ Art. 69.5.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-estatuto-y-funcionamiento">2. Estatuto y funcionamiento</h3>
+<h4 class="n3" id="2-estatuto-y-funcionamiento">2. Estatuto y funcionamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: estatuto, prerrogativas y funcionamiento
 ? ¿Qué es el suplicatorio?
 + La autorización de la Cámara para inculpar o procesar
@@ -1470,7 +2072,7 @@ resaltar: A6:C7
 &gt; Art. 72.1: cada Cámara aprueba su Reglamento y sus reformas con mayoría absoluta en una votación final sobre su totalidad. La mayoría absoluta de cada Cámara es para el Reglamento de las Cortes Generales (art. 72.2).
 ~ Art. 72.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-las-fuentes-y-la-iniciativa">3. Las fuentes y la iniciativa</h3>
+<h4 class="n3" id="3-las-fuentes-y-la-iniciativa">3. Las fuentes y la iniciativa</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: tipos de normas e iniciativa
 ? «La ley orgánica es superior a la ley ordinaria». ¿Qué falla?
 + Es cuestión de materia, no de jerarquía
@@ -1536,7 +2138,7 @@ resaltar: A6:C7
 &gt; Art. 87.3: «Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular». Según el BOE, es la LO 3/1984, de 26 de marzo, reguladora de la iniciativa legislativa popular.
 ~ Art. 87.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-procedimiento-referéndum-y-tratados">4. Procedimiento, referéndum y tratados</h3>
+<h4 class="n3" id="4-procedimiento-referéndum-y-tratados">4. Procedimiento, referéndum y tratados</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: la ley, el referéndum y los tratados
 ? ¿Qué mayoría necesita el Senado para aprobar un veto?
 + Mayoría absoluta
@@ -1595,7 +2197,7 @@ resaltar: A6:C7
 ~ Art. 95.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué cuatro cosas hacen las Cortes según el art. 66.2? ¿Qué quiere decir que son inviolables?</li>
@@ -1622,7 +2224,7 @@ resaltar: A6:C7
 <li>Lo propone el Presidente del Gobierno, lo autoriza antes el Congreso y lo convoca el Rey (art. 92.2).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-plazos">2. Cifras y plazos</h3>
+<h4 class="n3" id="2-cifras-y-plazos">2. Cifras y plazos</h4>
 <p>Escribe la cifra. En los plazos vale «25» o «25 días». Las fechas valen como «20 de mayo de 2026» o como «20/05/2026».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y plazos del tema
 ? ¿Cuántos diputados tiene el Congreso como mínimo, según la Constitución?
@@ -1735,7 +2337,7 @@ resaltar: A6:C7
 &gt; En el BOE n.º 123, el 20 de mayo de 2026, y entró en vigor ese mismo día.
 ~ Un día después de la sanción del Rey.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Qué es lo que caracteriza a un decreto-ley? (TAI 2015, libre)
@@ -1875,30 +2477,7 @@ resaltar: A6:C7
 ~ Mira el art. 67.2 CE.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Dudas entre 300, 350 y 400</th>
-<td>Si dice «según la Constitución», es la horquilla de 300 a 400 (art. 68.1). El 350 es de la LOREG</td>
-</tr>
-<tr><th scope="row">Mezclas inviolabilidad, inmunidad y aforamiento</th>
-<td>Repite ININAFO: opiniones, detención y proceso, tribunal</td>
-</tr>
-<tr><th scope="row">No sabes quién va primero en el decreto legislativo y en el decreto-ley</th>
-<td>Delegación: las Cortes primero. Urgencia: el Gobierno primero</td>
-</tr>
-<tr><th scope="row">Confundes mayorías y plazos</th>
-<td>Mira el mapa de abajo y repasa el paso a paso de la ley con veto de la Sesión 1</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 5
 examen: si
@@ -2062,7 +2641,7 @@ examen: si
 &gt; Art. 94.1, letras c), d) y e): derechos del Título I, obligaciones financieras y cambios de leyes necesitan autorización previa. Un convenio que no entra en ninguna letra solo se comunica a las Cámaras (art. 94.2).
 ~ Art. 94.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2070,548 +2649,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de los artículos que necesitas para este tema, copiado del BOE (Constitución consolidada, con la reforma del art. 69.3 de 2026): el Título III entero, agrupado por capítulos, y los demás artículos que cita el tema. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162) y la LO 3/1984, de iniciativa legislativa popular (arts. 2 y 3).</p>
-<details class="ley-todo"><summary>Ver los 49 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Capítulo I: De las Cámaras (arts. 66 a 80)</h3>
-<div class="articulo" id="art-66" tabindex="-1"><h4>Artículo 66</h4>
-<ol>
-<li>
-<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
-</li>
-<li>
-<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
-</li>
-<li>
-<p>Las Cortes Generales son inviolables.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-67" tabindex="-1"><h4>Artículo 67</h4>
-<ol>
-<li>
-<p>Nadie podrá ser miembro de las dos Cámaras simultáneamente, ni acumular el acta de una Asamblea de Comunidad Autónoma con la de Diputado al Congreso.</p>
-</li>
-<li>
-<p>Los miembros de las Cortes Generales no estarán ligados por mandato imperativo.</p>
-</li>
-<li>
-<p>Las reuniones de Parlamentarios que se celebren sin convocatoria reglamentaria no vincularán a las Cámaras, y no podrán ejercer sus funciones ni ostentar sus privilegios.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-68" tabindex="-1"><h4>Artículo 68</h4>
-<ol>
-<li>
-<p>El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la ley.</p>
-</li>
-<li>
-<p>La circunscripción electoral es la provincia. Las poblaciones de Ceuta y Melilla estarán representadas cada una de ellas por un Diputado. La ley distribuirá el número total de Diputados, asignando una representación mínima inicial a cada circunscripción y distribuyendo los demás en proporción a la población.</p>
-</li>
-<li>
-<p>La elección se verificará en cada circunscripción atendiendo a criterios de representación proporcional.</p>
-</li>
-<li>
-<p>El Congreso es elegido por cuatro años. El mandato de los Diputados termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
-</li>
-<li>
-<p>Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.</p>
-</li>
-</ol>
-<p>La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.</p>
-<ol start="6">
-<li>Las elecciones tendrán lugar entre los treinta días y sesenta días desde la terminación del mandato. El Congreso electo deberá ser convocado dentro de los veinticinco días siguientes a la celebración de las elecciones.</li>
-</ol>
-</div><div class="articulo" id="art-69" tabindex="-1"><h4>Artículo 69</h4>
-<ol>
-<li>
-<p>El Senado es la Cámara de representación territorial.</p>
-</li>
-<li>
-<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
-</li>
-<li>
-<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
-</li>
-<li>
-<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
-</li>
-<li>
-<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
-</li>
-<li>
-<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
-</blockquote>
-</div><div class="articulo" id="art-70" tabindex="-1"><h4>Artículo 70</h4>
-<ol>
-<li>La ley electoral determinará las causas de inelegibilidad e incompatibilidad de los Diputados y Senadores, que comprenderán, en todo caso:</li>
-</ol>
-<p>a) A los componentes del Tribunal Constitucional.</p>
-<p>b) A los altos cargos de la Administración del Estado que determine la ley, con la excepción de los miembros del Gobierno.</p>
-<p>c) Al Defensor del Pueblo.</p>
-<p>d) A los Magistrados, Jueces y Fiscales en activo.</p>
-<p>e) A los militares profesionales y miembros de las Fuerzas y Cuerpos de Seguridad y Policía en activo.</p>
-<p>f) A los miembros de las Juntas Electorales.</p>
-<ol start="2">
-<li>La validez de las actas y credenciales de los miembros de ambas Cámaras estará sometida al control judicial, en los términos que establezca la ley electoral.</li>
-</ol>
-</div><div class="articulo" id="art-71" tabindex="-1"><h4>Artículo 71</h4>
-<ol>
-<li>
-<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
-</li>
-<li>
-<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
-</li>
-<li>
-<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
-</li>
-<li>
-<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-72" tabindex="-1"><h4>Artículo 72</h4>
-<ol>
-<li>
-<p>Las Cámaras establecen sus propios Reglamentos, aprueban autónomamente sus presupuestos y, de común acuerdo, regulan el Estatuto del Personal de las Cortes Generales. Los Reglamentos y su reforma serán sometidos a una votación final sobre su totalidad, que requerirá la mayoría absoluta.</p>
-</li>
-<li>
-<p>Las Cámaras eligen sus respectivos Presidentes y los demás miembros de sus Mesas. Las sesiones conjuntas serán presididas por el Presidente del Congreso y se regirán por un Reglamento de las Cortes Generales aprobado por mayoría absoluta de cada Cámara.</p>
-</li>
-<li>
-<p>Los Presidentes de las Cámaras ejercen en nombre de las mismas todos los poderes administrativos y facultades de policía en el interior de sus respectivas sedes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-73" tabindex="-1"><h4>Artículo 73</h4>
-<ol>
-<li>
-<p>Las Cámaras se reunirán anualmente en dos períodos ordinarios de sesiones: el primero, de septiembre a diciembre, y el segundo, de febrero a junio.</p>
-</li>
-<li>
-<p>Las Cámaras podrán reunirse en sesiones extraordinarias a petición del Gobierno, de la Diputación Permanente o de la mayoría absoluta de los miembros de cualquiera de las Cámaras. Las sesiones extraordinarias deberán convocarse sobre un orden del día determinado y serán clausuradas una vez que éste haya sido agotado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-74" tabindex="-1"><h4>Artículo 74</h4>
-<ol>
-<li>
-<p>Las Cámaras se reunirán en sesión conjunta para ejercer las competencias no legislativas que el Título II atribuye expresamente a las Cortes Generales.</p>
-</li>
-<li>
-<p>Las decisiones de las Cortes Generales previstas en los artículos 94, 1, 145, 2 y 158, 2, se adoptarán por mayoría de cada una de las Cámaras. En el primer caso, el procedimiento se iniciará por el Congreso, y en los otros dos, por el Senado. En ambos casos, si no hubiera acuerdo entre Senado y Congreso, se intentará obtener por una Comisión Mixta compuesta de igual número de Diputados y Senadores. La Comisión presentará un texto que será votado por ambas Cámaras. Si no se aprueba en la forma establecida, decidirá el Congreso por mayoría absoluta.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-75" tabindex="-1"><h4>Artículo 75</h4>
-<ol>
-<li>
-<p>Las Cámaras funcionarán en Pleno y por Comisiones.</p>
-</li>
-<li>
-<p>Las Cámaras podrán delegar en las Comisiones Legislativas Permanentes la aprobación de proyectos o proposiciones de ley. El Pleno podrá, no obstante, recabar en cualquier momento el debate y votación de cualquier proyecto o proposición de ley que haya sido objeto de esta delegación.</p>
-</li>
-<li>
-<p>Quedan exceptuados de lo dispuesto en el apartado anterior la reforma constitucional, las cuestiones internacionales, las leyes orgánicas y de bases y los Presupuestos Generales del Estado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-76" tabindex="-1"><h4>Artículo 76</h4>
-<ol>
-<li>
-<p>El Congreso y el Senado, y, en su caso, ambas Cámaras conjuntamente, podrán nombrar Comisiones de investigación sobre cualquier asunto de interés público. Sus conclusiones no serán vinculantes para los Tribunales, ni afectarán a las resoluciones judiciales, sin perjuicio de que el resultado de la investigación sea comunicado al Ministerio Fiscal para el ejercicio, cuando proceda, de las acciones oportunas.</p>
-</li>
-<li>
-<p>Será obligatorio comparecer a requerimiento de las Cámaras. La ley regulará las sanciones que puedan imponerse por incumplimiento de esta obligación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-77" tabindex="-1"><h4>Artículo 77</h4>
-<ol>
-<li>
-<p>Las Cámaras pueden recibir peticiones individuales y colectivas, siempre por escrito, quedando prohibida la presentación directa por manifestaciones ciudadanas.</p>
-</li>
-<li>
-<p>Las Cámaras pueden remitir al Gobierno las peticiones que reciban. El Gobierno está obligado a explicarse sobre su contenido, siempre que las Cámaras lo exijan.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-78" tabindex="-1"><h4>Artículo 78</h4>
-<ol>
-<li>
-<p>En cada Cámara habrá una Diputación Permanente compuesta por un mínimo de veintiún miembros, que representarán a los grupos parlamentarios, en proporción a su importancia numérica.</p>
-</li>
-<li>
-<p>Las Diputaciones Permanentes estarán presididas por el Presidente de la Cámara respectiva y tendrán como funciones la prevista en el artículo 73, la de asumir las facultades que correspondan a las Cámaras, de acuerdo con los artículos 86 y 116, en caso de que éstas hubieren sido disueltas o hubiere expirado su mandato y la de velar por los poderes de las Cámaras cuando éstas no estén reunidas.</p>
-</li>
-<li>
-<p>Expirado el mandato o en caso de disolución, las Diputaciones Permanentes seguirán ejerciendo sus funciones hasta la constitución de las nuevas Cortes Generales.</p>
-</li>
-<li>
-<p>Reunida la Cámara correspondiente, la Diputación Permanente dará cuenta de los asuntos tratados y de sus decisiones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-79" tabindex="-1"><h4>Artículo 79</h4>
-<ol>
-<li>
-<p>Para adoptar acuerdos, las Cámaras deben estar reunidas reglamentariamente y con asistencia de la mayoría de sus miembros.</p>
-</li>
-<li>
-<p>Dichos acuerdos, para ser válidos, deberán ser aprobados por la mayoría de los miembros presentes, sin perjuicio de las mayorías especiales que establezcan la Constitución o las leyes orgánicas y las que para elección de personas establezcan los Reglamentos de las Cámaras.</p>
-</li>
-<li>
-<p>El voto de Senadores y Diputados es personal e indelegable.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-80" tabindex="-1"><h4>Artículo 80</h4>
-<p>Las sesiones plenarias de las Cámaras serán públicas, salvo acuerdo en contrario de cada Cámara, adoptado por mayoría absoluta o con arreglo al Reglamento.</p>
-</div><h3 class="ley-grupo">Capítulo II: De la elaboración de las leyes (arts. 81 a 92)</h3>
-<div class="articulo" id="art-81" tabindex="-1"><h4>Artículo 81</h4>
-<ol>
-<li>
-<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
-</li>
-<li>
-<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-82" tabindex="-1"><h4>Artículo 82</h4>
-<ol>
-<li>
-<p>Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley sobre materias determinadas no incluidas en el artículo anterior.</p>
-</li>
-<li>
-<p>La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo.</p>
-</li>
-<li>
-<p>La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Gobierno.</p>
-</li>
-<li>
-<p>Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio.</p>
-</li>
-<li>
-<p>La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos.</p>
-</li>
-<li>
-<p>Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-83" tabindex="-1"><h4>Artículo 83</h4>
-<p>Las leyes de bases no podrán en ningún caso:</p>
-<p>a) Autorizar la modificación de la propia ley de bases.</p>
-<p>b) Facultar para dictar normas con carácter retroactivo.</p>
-</div><div class="articulo" id="art-84" tabindex="-1"><h4>Artículo 84</h4>
-<p>Cuando una proposición de ley o una enmienda fuere contraria a una delegación legislativa en vigor, el Gobierno está facultado para oponerse a su tramitación. En tal supuesto, podrá presentarse una proposición de ley para la derogación total o parcial de la ley de delegación.</p>
-</div><div class="articulo" id="art-85" tabindex="-1"><h4>Artículo 85</h4>
-<p>Las disposiciones del Gobierno que contengan legislación delegada recibirán el título de Decretos Legislativos.</p>
-</div><div class="articulo" id="art-86" tabindex="-1"><h4>Artículo 86</h4>
-<ol>
-<li>
-<p>En caso de extraordinaria y urgente necesidad, el Gobierno podrá dictar disposiciones legislativas provisionales que tomarán la forma de Decretos-leyes y que no podrán afectar al ordenamiento de las instituciones básicas del Estado, a los derechos, deberes y libertades de los ciudadanos regulados en el Título I, al régimen de las Comunidades Autónomas ni al Derecho electoral general.</p>
-</li>
-<li>
-<p>Los Decretos-leyes deberán ser inmediatamente sometidos a debate y votación de totalidad al Congreso de los Diputados, convocado al efecto si no estuviere reunido, en el plazo de los treinta días siguientes a su promulgación. El Congreso habrá de pronunciarse expresamente dentro de dicho plazo sobre su convalidación o derogación, para lo cual el Reglamento establecerá un procedimiento especial y sumario.</p>
-</li>
-<li>
-<p>Durante el plazo establecido en el apartado anterior, las Cortes podrán tramitarlos como proyectos de ley por el procedimiento de urgencia.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-87" tabindex="-1"><h4>Artículo 87</h4>
-<ol>
-<li>
-<p>La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de acuerdo con la Constitución y los Reglamentos de las Cámaras.</p>
-</li>
-<li>
-<p>Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las formas de ejercicio y requisitos de la iniciativa popular para la presentación de proposiciones de ley. En todo caso se exigirán no menos de 500.000 firmas acreditadas. No procederá dicha iniciativa en materias propias de ley orgánica, tributarias o de carácter internacional, ni en lo relativo a la prerrogativa de gracia.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-88" tabindex="-1"><h4>Artículo 88</h4>
-<p>Los proyectos de ley serán aprobados en Consejo de Ministros, que los someterá al Congreso, acompañados de una exposición de motivos y de los antecedentes necesarios para pronunciarse sobre ellos.</p>
-</div><div class="articulo" id="art-89" tabindex="-1"><h4>Artículo 89</h4>
-<ol>
-<li>
-<p>La tramitación de las proposiciones de ley se regulará por los Reglamentos de las Cámaras, sin que la prioridad debida a los proyectos de ley impida el ejercicio de la iniciativa legislativa en los términos regulados por el artículo 87.</p>
-</li>
-<li>
-<p>Las proposiciones de ley que, de acuerdo con el artículo 87, tome en consideración el Senado, se remitirán al Congreso para su trámite en éste como tal proposición.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-90" tabindex="-1"><h4>Artículo 90</h4>
-<ol>
-<li>
-<p>Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a la deliberación de éste.</p>
-</li>
-<li>
-<p>El Senado en el plazo de dos meses, a partir del día de la recepción del texto, puede, mediante mensaje motivado, oponer su veto o introducir enmiendas al mismo. El veto deberá ser aprobado por mayoría absoluta. El proyecto no podrá ser sometido al Rey para sanción sin que el Congreso ratifique por mayoría absoluta, en caso de veto, el texto inicial, o por mayoría simple, una vez transcurridos dos meses desde la interposición del mismo, o se pronuncie sobre las enmiendas, aceptándolas o no por mayoría simple.</p>
-</li>
-<li>
-<p>El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o por el Congreso de los Diputados.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-91" tabindex="-1"><h4>Artículo 91</h4>
-<p>El Rey sancionará en el plazo de quince días las leyes aprobadas por las Cortes Generales, y las promulgará y ordenará su inmediata publicación.</p>
-</div><div class="articulo" id="art-92" tabindex="-1"><h4>Artículo 92</h4>
-<ol>
-<li>
-<p>Las decisiones políticas de especial trascendencia podrán ser sometidas a referéndum consultivo de todos los ciudadanos.</p>
-</li>
-<li>
-<p>El referéndum será convocado por el Rey, mediante propuesta del Presidente del Gobierno, previamente autorizada por el Congreso de los Diputados.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las condiciones y el procedimiento de las distintas modalidades de referéndum previstas en esta Constitución.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Capítulo III: De los Tratados Internacionales (arts. 93 a 96)</h3>
-<div class="articulo" id="art-93" tabindex="-1"><h4>Artículo 93</h4>
-<p>Mediante ley orgánica se podrá autorizar la celebración de tratados por los que se atribuya a una organización o institución internacional el ejercicio de competencias derivadas de la Constitución. Corresponde a las Cortes Generales o al Gobierno, según los casos, la garantía del cumplimiento de estos tratados y de las resoluciones emanadas de los organismos internacionales o supranacionales titulares de la cesión.</p>
-</div><div class="articulo" id="art-94" tabindex="-1"><h4>Artículo 94</h4>
-<ol>
-<li>La prestación del consentimiento del Estado para obligarse por medio de tratados o convenios requerirá la previa autorización de las Cortes Generales, en los siguientes casos:</li>
-</ol>
-<p>a) Tratados de carácter político.</p>
-<p>b) Tratados o convenios de carácter militar.</p>
-<p>c) Tratados o convenios que afecten a la integridad territorial del Estado o a los derechos y deberes fundamentales establecidos en el Título I.</p>
-<p>d) Tratados o convenios que impliquen obligaciones financieras para la Hacienda Pública.</p>
-<p>e) Tratados o convenios que supongan modificación o derogación de alguna ley o exijan medidas legislativas para su ejecución.</p>
-<ol start="2">
-<li>El Congreso y el Senado serán inmediatamente informados de la conclusión de los restantes tratados o convenios.</li>
-</ol>
-</div><div class="articulo" id="art-95" tabindex="-1"><h4>Artículo 95</h4>
-<ol>
-<li>
-<p>La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional.</p>
-</li>
-<li>
-<p>El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-96" tabindex="-1"><h4>Artículo 96</h4>
-<ol>
-<li>
-<p>Los tratados internacionales válidamente celebrados, una vez publicados oficialmente en España, formarán parte del ordenamiento interno. Sus disposiciones sólo podrán ser derogadas, modificadas o suspendidas en la forma prevista en los propios tratados o de acuerdo con las normas generales del Derecho internacional.</p>
-</li>
-<li>
-<p>Para la denuncia de los tratados y convenios internacionales se utilizará el mismo procedimiento previsto para su aprobación en el artículo 94.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Otros artículos de la Constitución que cita el tema</h3>
-<div class="articulo" id="art-13" tabindex="-1"><h4>Artículo 13</h4>
-<ol>
-<li>
-<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
-</li>
-<li>
-<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
-</li>
-<li>
-<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
-</li>
-<li>
-<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
-</blockquote>
-</div><div class="articulo" id="art-97" tabindex="-1"><h4>Artículo 97</h4>
-<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
-</div><div class="articulo" id="art-99" tabindex="-1"><h4>Artículo 99</h4>
-<ol>
-<li>
-<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
-</li>
-<li>
-<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
-</li>
-<li>
-<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
-</li>
-<li>
-<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-107" tabindex="-1"><h4>Artículo 107</h4>
-<p>El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia.</p>
-</div><div class="articulo" id="art-112" tabindex="-1"><h4>Artículo 112</h4>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
-</div><div class="articulo" id="art-113" tabindex="-1"><h4>Artículo 113</h4>
-<ol>
-<li>
-<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
-</li>
-<li>
-<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
-</li>
-<li>
-<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-115" tabindex="-1"><h4>Artículo 115</h4>
-<ol>
-<li>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
-</li>
-<li>
-<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
-</li>
-<li>
-<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-116" tabindex="-1"><h4>Artículo 116</h4>
-<ol>
-<li>
-<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
-</li>
-<li>
-<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
-</li>
-<li>
-<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
-</li>
-<li>
-<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
-</li>
-<li>
-<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
-</li>
-</ol>
-<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
-<ol start="6">
-<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
-</ol>
-</div><div class="articulo" id="art-134" tabindex="-1"><h4>Artículo 134</h4>
-<ol>
-<li>
-<p>Corresponde al Gobierno la elaboración de los Presupuestos Generales del Estado y a las Cortes Generales, su examen, enmienda y aprobación.</p>
-</li>
-<li>
-<p>Los Presupuestos Generales del Estado tendrán carácter anual, incluirán la totalidad de los gastos e ingresos del sector público estatal y en ellos se consignará el importe de los beneficios fiscales que afecten a los tributos del Estado.</p>
-</li>
-<li>
-<p>El Gobierno deberá presentar ante el Congreso de los Diputados los Presupuestos Generales del Estado al menos tres meses antes de la expiración de los del año anterior.</p>
-</li>
-<li>
-<p>Si la Ley de Presupuestos no se aprobara antes del primer día del ejercicio económico correspondiente, se considerarán automáticamente prorrogados los Presupuestos del ejercicio anterior hasta la aprobación de los nuevos.</p>
-</li>
-<li>
-<p>Aprobados los Presupuestos Generales del Estado, el Gobierno podrá presentar proyectos de ley que impliquen aumento del gasto público o disminución de los ingresos correspondientes al mismo ejercicio presupuestario.</p>
-</li>
-<li>
-<p>Toda proposición o enmienda que suponga aumento de los créditos o disminución de los ingresos presupuestarios requerirá la conformidad del Gobierno para su tramitación.</p>
-</li>
-<li>
-<p>La Ley de Presupuestos no puede crear tributos. Podrá modificarlos cuando una ley tributaria sustantiva así lo prevea.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-137" tabindex="-1"><h4>Artículo 137</h4>
-<p>El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses.</p>
-</div><div class="articulo" id="art-147" tabindex="-1"><h4>Artículo 147</h4>
-<p><em>Extracto: apartado 3.</em></p>
-<ol start="3">
-<li>La reforma de los Estatutos se ajustará al procedimiento establecido en los mismos y requerirá, en todo caso, la aprobación por las Cortes Generales, mediante ley orgánica.</li>
-</ol>
-</div><div class="articulo" id="art-150" tabindex="-1"><h4>Artículo 150</h4>
-<p><em>Extracto: apartado 2.</em></p>
-<ol start="2">
-<li>El Estado podrá transferir o delegar en las Comunidades Autónomas, mediante ley orgánica, facultades correspondientes a materia de titularidad estatal que por su propia naturaleza sean susceptibles de transferencia o delegación. La ley preverá en cada caso la correspondiente transferencia de medios financieros, así como las formas de control que se reserve el Estado.</li>
-</ol>
-</div><div class="articulo" id="art-162" tabindex="-1"><h4>Artículo 162</h4>
-<ol>
-<li>Están legitimados:</li>
-</ol>
-<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
-<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<ol start="2">
-<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
-</ol>
-</div><div class="articulo" id="art-167" tabindex="-1"><h4>Artículo 167</h4>
-<ol>
-<li>
-<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
-</li>
-<li>
-<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-168" tabindex="-1"><h4>Artículo 168</h4>
-<ol>
-<li>
-<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
-</li>
-<li>
-<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-162-loreg" tabindex="-1"><h4>Artículo 162 LOREG</h4>
-<ol>
-<li>
-<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
-</li>
-<li>
-<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
-</li>
-<li>
-<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
-</li>
-</ol>
-<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
-<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
-<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
-<ol start="4">
-<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
-</ol>
-</div><div class="articulo" id="art-2-lo-3-1984" tabindex="-1"><h4>Artículo 2 LO 3/1984</h4>
-<p><em>Materias excluidas de la iniciativa legislativa popular.</em></p>
-<p>Están excluidas de la iniciativa legislativa popular las siguientes materias:</p>
-<ol>
-<li>
-<p>Las que, según la Constitución, son propias de Leyes Orgánicas.</p>
-</li>
-<li>
-<p>Las de naturaleza tributaria.</p>
-</li>
-<li>
-<p>Las de carácter internacional.</p>
-</li>
-<li>
-<p>Las referentes a la prerrogativa de gracia.</p>
-</li>
-<li>
-<p>Las mencionadas en los artículos 131 y 134.1 de la Constitución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-3-lo-3-1984" tabindex="-1"><h4>Artículo 3 LO 3/1984</h4>
-<p><em>Requisitos de la iniciativa popular.</em></p>
-<ol>
-<li>
-<p>La iniciativa popular se ejerce mediante la presentación de proposiciones de Ley suscritas por las firmas de, al menos, 500.000 electores autenticadas en la forma que determina la presente Ley.</p>
-</li>
-<li>
-<p>El escrito de presentación deberá contener:</p>
-</li>
-</ol>
-<p>a) El texto articulado de la proposición de Ley precedido de una exposición de motivos.</p>
-<p>b) (Suprimido)</p>
-<p>c) La relación de los miembros que componen la Comisión Promotora de la iniciativa, con expresión de los datos personales de todos ellos.</p>
-<blockquote>
-<p>Nota del BOE: Se suprime el apartado 2.b) por el art. único.2 de la Ley Orgánica 4/2006, de 26 de mayo. Ref. BOE-A-2006-9290</p>
-</blockquote>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-04/index.html"><small>Tema anterior · 4</small><strong>La Corona (arts. 56–65)</strong></a><a class="siguiente" href="../unidad-06/index.html"><small>Tema siguiente · 6</small><strong>Tribunal Constitucional</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2992,7 +3030,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3011,7 +3050,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3027,11 +3066,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

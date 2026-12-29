@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#clase-objeto-y-constructor"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Clase, objeto y constructor</span></a></li><li><a href="#abstracción-encapsulación-modularidad-y-polimorfismo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Abstracción, encapsulación, modularidad y polimorfismo</span></a></li><li><a href="#relaciones-entre-clases-herencia-composición-y-uml"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones entre clases: herencia, composición y UML</span></a></li><li><a href="#sobrecarga-y-sobrescritura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sobrecarga y sobrescritura</span></a></li><li><a href="#clases-abstractas-interfaces-y-constructores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Clases abstractas, interfaces y constructores</span></a></li><li><a href="#diseño-cohesión-acoplamiento-y-solid"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Diseño: cohesión, acoplamiento y SOLID</span></a></li><li><a href="#ventajas-e-inconvenientes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ventajas e inconvenientes</span></a></li><li><a href="#patrones-de-diseño-qué-son-y-cómo-se-agrupan"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Patrones de diseño: qué son y cómo se agrupan</span></a></li><li><a href="#patrones-creacionales"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Patrones creacionales</span></a></li><li><a href="#patrones-estructurales"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Patrones estructurales</span></a></li><li><a href="#patrones-de-comportamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Patrones de comportamiento</span></a></li><li><a href="#el-patrón-mvc"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">El patrón MVC</span></a></li><li><a href="#uml-qué-es-y-sus-14-diagramas"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">UML: qué es y sus 14 diagramas</span></a></li><li><a href="#notación-del-diagrama-de-clases"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Notación del diagrama de clases</span></a></li><li><a href="#casos-de-uso-y-diagramas-de-secuencia"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Casos de uso y diagramas de secuencia</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Diseño y programación orientada a objetos"><span>Bloque III</span><span>Tema oficial III.4</span><span>Tema 51</span></p>
 <h1>Programación orientada a objetos: clases, herencia, patrones de diseño y UML</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#clase-objeto-y-constructor"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Clase, objeto y constructor</span></a></li><li><a href="#abstracción-encapsulación-modularidad-y-polimorfismo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Abstracción, encapsulación, modularidad y polimorfismo</span></a></li><li><a href="#relaciones-entre-clases-herencia-composición-y-uml"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones entre clases: herencia, composición y UML</span></a></li><li><a href="#sobrecarga-y-sobrescritura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sobrecarga y sobrescritura</span></a></li><li><a href="#clases-abstractas-interfaces-y-constructores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Clases abstractas, interfaces y constructores</span></a></li><li><a href="#diseño-cohesión-acoplamiento-y-solid"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Diseño: cohesión, acoplamiento y SOLID</span></a></li><li><a href="#ventajas-e-inconvenientes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ventajas e inconvenientes</span></a></li><li><a href="#patrones-de-diseño-qué-son-y-cómo-se-agrupan"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Patrones de diseño: qué son y cómo se agrupan</span></a></li><li><a href="#patrones-creacionales"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Patrones creacionales</span></a></li><li><a href="#patrones-estructurales"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Patrones estructurales</span></a></li><li><a href="#patrones-de-comportamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Patrones de comportamiento</span></a></li><li><a href="#el-patrón-mvc"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">El patrón MVC</span></a></li><li><a href="#uml-qué-es-y-sus-14-diagramas"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">UML: qué es y sus 14 diagramas</span></a></li><li><a href="#notación-del-diagrama-de-clases"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Notación del diagrama de clases</span></a></li><li><a href="#casos-de-uso-y-diagramas-de-secuencia"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Casos de uso y diagramas de secuencia</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#clase-objeto-y-constructor"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Clase, objeto y constructor</span></a></li><li><a href="#abstracción-encapsulación-modularidad-y-polimorfismo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Abstracción, encapsulación, modularidad y polimorfismo</span></a></li><li><a href="#relaciones-entre-clases-herencia-composición-y-uml"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones entre clases: herencia, composición y UML</span></a></li><li><a href="#sobrecarga-y-sobrescritura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sobrecarga y sobrescritura</span></a></li><li><a href="#clases-abstractas-interfaces-y-constructores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Clases abstractas, interfaces y constructores</span></a></li><li><a href="#diseño-cohesión-acoplamiento-y-solid"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Diseño: cohesión, acoplamiento y SOLID</span></a></li><li><a href="#ventajas-e-inconvenientes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ventajas e inconvenientes</span></a></li><li><a href="#patrones-de-diseño-qué-son-y-cómo-se-agrupan"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Patrones de diseño: qué son y cómo se agrupan</span></a></li><li><a href="#patrones-creacionales"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Patrones creacionales</span></a></li><li><a href="#patrones-estructurales"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Patrones estructurales</span></a></li><li><a href="#patrones-de-comportamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Patrones de comportamiento</span></a></li><li><a href="#el-patrón-mvc"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">El patrón MVC</span></a></li><li><a href="#uml-qué-es-y-sus-14-diagramas"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">UML: qué es y sus 14 diagramas</span></a></li><li><a href="#notación-del-diagrama-de-clases"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Notación del diagrama de clases</span></a></li><li><a href="#casos-de-uso-y-diagramas-de-secuencia"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Casos de uso y diagramas de secuencia</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues clase, objeto, herencia, sobrecarga y sobrescritura, eliges el patrón de diseño que resuelve un problema y lees un diagrama de clases UML con sus relaciones y multiplicidades.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las parejas que se confunden: clase y objeto, sobrecarga y sobrescritura, herencia y composición, agregación y composición, abstracta e interfaz.</li>
 <li>Los patrones GoF: la familia de cada uno (23 = 5 + 7 + 11) y qué problema resuelve (Singleton, Adapter, Decorator, Composite, Observer, Strategy…).</li>
 <li>UML: los 14 diagramas, los símbolos del diagrama de clases (rombos, triángulos, visibilidad, multiplicidad) y los casos de uso y de secuencia.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#clase-objeto-y-constructor"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Clase, objeto y constructor</span></a></li><li><a href="#abstracción-encapsulación-modularidad-y-polimorfismo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Abstracción, encapsulación, modularidad y polimorfismo</span></a></li><li><a href="#relaciones-entre-clases-herencia-composición-y-uml"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones entre clases: herencia, composición y UML</span></a></li><li><a href="#sobrecarga-y-sobrescritura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sobrecarga y sobrescritura</span></a></li><li><a href="#clases-abstractas-interfaces-y-constructores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Clases abstractas, interfaces y constructores</span></a></li><li><a href="#diseño-cohesión-acoplamiento-y-solid"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Diseño: cohesión, acoplamiento y SOLID</span></a></li><li><a href="#ventajas-e-inconvenientes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ventajas e inconvenientes</span></a></li><li><a href="#patrones-de-diseño-qué-son-y-cómo-se-agrupan"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Patrones de diseño: qué son y cómo se agrupan</span></a></li><li><a href="#patrones-creacionales"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Patrones creacionales</span></a></li><li><a href="#patrones-estructurales"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Patrones estructurales</span></a></li><li><a href="#patrones-de-comportamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Patrones de comportamiento</span></a></li><li><a href="#el-patrón-mvc"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">El patrón MVC</span></a></li><li><a href="#uml-qué-es-y-sus-14-diagramas"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">UML: qué es y sus 14 diagramas</span></a></li><li><a href="#notación-del-diagrama-de-clases"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Notación del diagrama de clases</span></a></li><li><a href="#casos-de-uso-y-diagramas-de-secuencia"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Casos de uso y diagramas de secuencia</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="clase-objeto-y-constructor"><h2 id="clase-objeto-y-constructor" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Clase, objeto y constructor</h2><p>Piensa en un molde de galletas. El molde es la <strong>clase</strong>: dice qué forma tienen. Cada galleta que sale es un <strong>objeto</strong> (también se llama <strong>instancia</strong>). Todas siguen el molde, pero cada una tiene sus propias virutas de chocolate.</p>
+<section class="seccion apartado" aria-labelledby="clase-objeto-y-constructor"><h3 id="clase-objeto-y-constructor" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Clase, objeto y constructor</h3><p>Piensa en un molde de galletas. El molde es la <strong>clase</strong>: dice qué forma tienen. Cada galleta que sale es un <strong>objeto</strong> (también se llama <strong>instancia</strong>). Todas siguen el molde, pero cada una tiene sus propias virutas de chocolate.</p>
 <figure class="figura"><a class="ampliar" href="img/51-clase-objetos.png"><img class="ampliable" width="1500" height="731" src="img/51-clase-objetos.png" alt="Una clase Cuenta dibujada como un rectángulo con tres zonas (nombre, atributos y métodos) y tres objetos hechos con ella, a, b y c, cada uno con su propio valor de saldo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Un objeto tiene tres cosas: <strong>identidad</strong> (es él y no otro), <strong>estado</strong> (los valores de sus atributos) y <strong>comportamiento</strong> (sus métodos). El <strong>constructor</strong> es el código que se ejecuta al crear el objeto y le da su primer estado; no es un método de negocio. El ejemplo guarda el saldo en céntimos enteros, porque los decimales binarios pueden dar errores de redondeo con el dinero.</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">class Cuenta:
@@ -915,7 +951,7 @@ paso: `c = Cuenta(135)` es un objeto nuevo con el mismo saldo. Su estado es igua
 ~ ¿Pertenece a cada objeto o a todos?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="abstracción-encapsulación-modularidad-y-polimorfismo"><h2 id="abstracción-encapsulación-modularidad-y-polimorfismo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Abstracción, encapsulación, modularidad y polimorfismo</h2><p>Son cuatro ideas que se confunden entre sí. Cada una tiene su ejemplo cotidiano.</p>
+<section class="seccion apartado" aria-labelledby="abstracción-encapsulación-modularidad-y-polimorfismo"><h3 id="abstracción-encapsulación-modularidad-y-polimorfismo" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Abstracción, encapsulación, modularidad y polimorfismo</h3><p>Son cuatro ideas que se confunden entre sí. Cada una tiene su ejemplo cotidiano.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -987,7 +1023,7 @@ print(round(sum(f.area() for f in figuras), 2))   # 24.57
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-cuatro-ideas.png"><img loading="lazy" class="ampliable" width="1500" height="783" src="img/51-cuatro-ideas.png" alt="Cuatro tarjetas numeradas: abstracción conserva lo esencial, como el mando a distancia; encapsulación controla el acceso para proteger las reglas, como la ranura del cajero; modularidad divide en piezas, como un coche; polimorfismo hace que la misma operación se comporte distinto según el objeto; debajo, dos avisos: encapsular no es solo poner todo private y abstraer no es ocultar al azar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="relaciones-entre-clases-herencia-composición-y-uml"><h2 id="relaciones-entre-clases-herencia-composición-y-uml" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Relaciones entre clases: herencia, composición y UML</h2><p>Las clases se relacionan de seis formas. La <strong>herencia</strong> (o generalización) es la relación <strong>«es-un»</strong>: una CuentaAhorro <em>es una</em> Cuenta y hereda sus atributos y métodos. La <strong>composición</strong> como técnica de diseño es <strong>«tiene-un»</strong>: un Coche <em>tiene un</em> Motor. Heredar solo para reutilizar código no es buena idea; si no hay un verdadero «es-un», se prefiere composición, más flexible.</p>
+<section class="seccion apartado" aria-labelledby="relaciones-entre-clases-herencia-composición-y-uml"><h3 id="relaciones-entre-clases-herencia-composición-y-uml" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Relaciones entre clases: herencia, composición y UML</h3><p>Las clases se relacionan de seis formas. La <strong>herencia</strong> (o generalización) es la relación <strong>«es-un»</strong>: una CuentaAhorro <em>es una</em> Cuenta y hereda sus atributos y métodos. La <strong>composición</strong> como técnica de diseño es <strong>«tiene-un»</strong>: un Coche <em>tiene un</em> Motor. Heredar solo para reutilizar código no es buena idea; si no hay un verdadero «es-un», se prefiere composición, más flexible.</p>
 <p>Según el lenguaje, la herencia puede ser <strong>simple</strong> (una sola clase padre) o <strong>múltiple</strong>. Java y C# admiten herencia simple de clases, pero una clase puede implementar varias interfaces; C++ permite herencia múltiple de clases.</p>
 <figure class="figura"><a class="ampliar" href="img/51-relaciones-uml.png"><img loading="lazy" class="ampliable" width="1500" height="728" src="img/51-relaciones-uml.png" alt="Las seis relaciones del diagrama de clases con su símbolo: asociación, agregación, composición, generalización, realización y dependencia, más las multiplicidades 1, 0..1, * y 1..*"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">class Motor:
@@ -1066,7 +1102,7 @@ print(Coche().arrancar())         # motor en marcha
 ~ El rombo va en el todo y la multiplicidad se lee mirando al otro extremo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="sobrecarga-y-sobrescritura"><h2 id="sobrecarga-y-sobrescritura" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Sobrecarga y sobrescritura</h2><p>Se parecen en el nombre y son cosas distintas.</p>
+<section class="seccion apartado" aria-labelledby="sobrecarga-y-sobrescritura"><h3 id="sobrecarga-y-sobrescritura" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Sobrecarga y sobrescritura</h3><p>Se parecen en el nombre y son cosas distintas.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1128,7 +1164,7 @@ class Prueba {
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-sobrecarga-sobrescritura.png"><img loading="lazy" class="ampliable" width="1500" height="707" src="img/51-sobrecarga-sobrescritura.png" alt="Comparación: la sobrecarga es el mismo nombre con distinta lista de parámetros en la misma clase y se resuelve en compilación por tipos y argumentos; la sobrescritura es redefinir en el subtipo un método heredado con la misma firma y se resuelve en ejecución por despacho dinámico; debajo, el tipo declarado de la variable limita lo que se puede llamar y el tipo real del objeto decide qué versión se ejecuta"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="clases-abstractas-interfaces-y-constructores"><h2 id="clases-abstractas-interfaces-y-constructores" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Clases abstractas, interfaces y constructores</h2><p>Una <strong>clase abstracta</strong> es una clase que no se puede instanciar: sirve de base y puede dejar métodos sin implementar (abstractos) para que los rellenen las hijas, pero también puede tener atributos y métodos ya hechos. Una <strong>interfaz</strong> es un contrato: dice qué operaciones hay (<code>pagar()</code>), sin decir cómo. Una clase la <strong>realiza</strong> (en Java, <code>implements</code>); la herencia de una clase se escribe con <code>extends</code>.</p>
+<section class="seccion apartado" aria-labelledby="clases-abstractas-interfaces-y-constructores"><h3 id="clases-abstractas-interfaces-y-constructores" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Clases abstractas, interfaces y constructores</h3><p>Una <strong>clase abstracta</strong> es una clase que no se puede instanciar: sirve de base y puede dejar métodos sin implementar (abstractos) para que los rellenen las hijas, pero también puede tener atributos y métodos ya hechos. Una <strong>interfaz</strong> es un contrato: dice qué operaciones hay (<code>pagar()</code>), sin decir cómo. Una clase la <strong>realiza</strong> (en Java, <code>implements</code>); la herencia de una clase se escribe con <code>extends</code>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1198,7 +1234,7 @@ print(isinstance(PagoTarjeta(), Pago))  # True
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-abstracta-interfaz.png"><img loading="lazy" class="ampliable" width="1500" height="709" src="img/51-abstracta-interfaz.png" alt="Comparación de clase abstracta e interfaz: ninguna se puede instanciar; la abstracta puede tener atributos y código ya hecho y solo se hereda una; la interfaz es un contrato sin atributos de instancia y se pueden realizar todas las que se quiera; debajo, Pago abstracta, PagoTarjeta como hija concreta que sí se puede usar y Pago que no se puede instanciar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="diseño-cohesión-acoplamiento-y-solid"><h2 id="diseño-cohesión-acoplamiento-y-solid" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Diseño: cohesión, acoplamiento y SOLID</h2><p>Diseñar bien no es crear muchas clases, sino repartir <strong>responsabilidades</strong> con claridad. Hay dos medidas: <strong>cohesión</strong> (cada módulo hace una cosa clara, y conviene que sea <strong>alta</strong>) y <strong>acoplamiento</strong> (cuántas dependencias rígidas hay entre módulos, y conviene que sea <strong>bajo</strong>). Es como un enchufe: si cada aparato se suelda a la pared, cambiar uno obliga a abrirla.</p>
+<section class="seccion apartado" aria-labelledby="diseño-cohesión-acoplamiento-y-solid"><h3 id="diseño-cohesión-acoplamiento-y-solid" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Diseño: cohesión, acoplamiento y SOLID</h3><p>Diseñar bien no es crear muchas clases, sino repartir <strong>responsabilidades</strong> con claridad. Hay dos medidas: <strong>cohesión</strong> (cada módulo hace una cosa clara, y conviene que sea <strong>alta</strong>) y <strong>acoplamiento</strong> (cuántas dependencias rígidas hay entre módulos, y conviene que sea <strong>bajo</strong>). Es como un enchufe: si cada aparato se suelda a la pared, cambiar uno obliga a abrirla.</p>
 <p>Los principios <strong>SOLID</strong> son una guía:</p>
 <div class="tabla"><table>
 <thead>
@@ -1274,7 +1310,7 @@ print(Pedido(d).confirmar(), d.enviados) # ok ['pedido confirmado']
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-solid.png"><img loading="lazy" class="ampliable" width="1500" height="727" src="img/51-solid.png" alt="Cohesión alta y acoplamiento bajo como metas de diseño; debajo, cinco tarjetas con las letras de SOLID: responsabilidad única, abierto y cerrado, sustitución de Liskov, segregación de interfaces e inversión de dependencias; y la inyección de dependencias, que aplica la D: el objeto recibe lo que usa en vez de crearlo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="ventajas-e-inconvenientes"><h2 id="ventajas-e-inconvenientes" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ventajas e inconvenientes</h2><p>Las ventajas de la POO son <strong>potenciales, no automáticas</strong>: la POO no garantiza por sí sola un código mantenible.</p>
+<section class="seccion apartado" aria-labelledby="ventajas-e-inconvenientes"><h3 id="ventajas-e-inconvenientes" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ventajas e inconvenientes</h3><p>Las ventajas de la POO son <strong>potenciales, no automáticas</strong>: la POO no garantiza por sí sola un código mantenible.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1323,7 +1359,7 @@ print(Pedido(d).confirmar(), d.enviados) # ok ['pedido confirmado']
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-ventajas-inconvenientes.png"><img loading="lazy" class="ampliable" width="1500" height="748" src="img/51-ventajas-inconvenientes.png" alt="Tabla de dos columnas: ventajas potenciales de la programación orientada a objetos frente a sus inconvenientes y riesgos, seis filas emparejadas, y debajo cómo mitigarlos: composición mejor que herencia innecesaria, objetos pequeños y cohesionados, inmutabilidad, pruebas automáticas y refactorización"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="patrones-de-diseño-qué-son-y-cómo-se-agrupan"><h2 id="patrones-de-diseño-qué-son-y-cómo-se-agrupan" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Patrones de diseño: qué son y cómo se agrupan</h2><p>Un <strong>patrón de diseño</strong> es una solución reutilizable a un problema que se repite. Describe la intención, los participantes y las consecuencias; <strong>no es código listo para copiar</strong>. Tampoco es un algoritmo (pasos exactos), ni un framework (software ejecutable), ni una arquitectura (organización global), ni un antipatrón (una respuesta habitual con consecuencias malas).</p>
+<section class="seccion apartado" aria-labelledby="patrones-de-diseño-qué-son-y-cómo-se-agrupan"><h3 id="patrones-de-diseño-qué-son-y-cómo-se-agrupan" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Patrones de diseño: qué son y cómo se agrupan</h3><p>Un <strong>patrón de diseño</strong> es una solución reutilizable a un problema que se repite. Describe la intención, los participantes y las consecuencias; <strong>no es código listo para copiar</strong>. Tampoco es un algoritmo (pasos exactos), ni un framework (software ejecutable), ni una arquitectura (organización global), ni un antipatrón (una respuesta habitual con consecuencias malas).</p>
 <p>El catálogo clásico, el de la «Banda de los Cuatro» (<strong>GoF</strong>, <em>Gang of Four</em>), reúne <strong>23 patrones</strong> en tres familias según el problema principal que resuelven (no según su nombre): <strong>creacionales</strong> (cómo se crean los objetos), <strong>estructurales</strong> (cómo se combinan en estructuras mayores) y <strong>de comportamiento</strong> (cómo se reparten tareas y se comunican).</p>
 <figure class="figura"><a class="ampliar" href="img/51-patrones-gof.png"><img loading="lazy" class="ampliable" width="1500" height="993" src="img/51-patrones-gof.png" alt="Los 23 patrones GoF en tres columnas: cinco creacionales, siete estructurales y once de comportamiento, cada uno con una frase del problema que resuelve"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: qué es y qué no es un patrón
@@ -1344,7 +1380,7 @@ print(Pedido(d).confirmar(), d.enviados) # ok ['pedido confirmado']
 ~ Importa para qué sirve.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="patrones-creacionales"><h2 id="patrones-creacionales" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Patrones creacionales</h2><p>Desacoplan quién usa un objeto de <strong>cómo y con qué clase concreta se crea</strong>.</p>
+<section class="seccion apartado" aria-labelledby="patrones-creacionales"><h3 id="patrones-creacionales" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Patrones creacionales</h3><p>Desacoplan quién usa un objeto de <strong>cómo y con qué clase concreta se crea</strong>.</p>
 <ul>
 <li><strong>Factory Method:</strong> delega en subclases o implementaciones la creación concreta.</li>
 <li><strong>Abstract Factory:</strong> crea familias de objetos compatibles sin nombrar sus clases concretas.</li>
@@ -1397,7 +1433,7 @@ print(crear(&quot;sms&quot;).enviar(&quot;hola&quot;))     # sms: hola
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-patrones-creacionales.png"><img loading="lazy" class="ampliable" width="1500" height="567" src="img/51-patrones-creacionales.png" alt="Cinco tarjetas de patrones creacionales: Factory Method delega la creación en subclases; Abstract Factory crea familias de objetos compatibles; Builder construye paso a paso; Prototype clona un prototipo; Singleton asegura una única instancia, con el aviso de que introduce estado global y dificulta las pruebas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="patrones-estructurales"><h2 id="patrones-estructurales" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Patrones estructurales</h2><p>Organizan clases y objetos para formar estructuras mayores sin perder interfaces manejables.</p>
+<section class="seccion apartado" aria-labelledby="patrones-estructurales"><h3 id="patrones-estructurales" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Patrones estructurales</h3><p>Organizan clases y objetos para formar estructuras mayores sin perder interfaces manejables.</p>
 <ul>
 <li><strong>Adapter:</strong> convierte una interfaz en otra que espera el cliente.</li>
 <li><strong>Facade:</strong> ofrece una interfaz simplificada a un subsistema complejo.</li>
@@ -1450,7 +1486,7 @@ print(Mayusculas(Texto()).leer())       # HOLA
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-patrones-estructurales.png"><img loading="lazy" class="ampliable" width="1500" height="691" src="img/51-patrones-estructurales.png" alt="Siete tarjetas de patrones estructurales: Adapter, Facade, Composite, Bridge, Decorator, Proxy y Flyweight, cada uno con su idea en una línea; aviso: Decorator y Proxy envuelven un objeto, pero el primero añade responsabilidades y el segundo controla el acceso"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="patrones-de-comportamiento"><h2 id="patrones-de-comportamiento" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Patrones de comportamiento</h2><p>Reparten responsabilidades y coordinan cómo se comunican los objetos.</p>
+<section class="seccion apartado" aria-labelledby="patrones-de-comportamiento"><h3 id="patrones-de-comportamiento" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Patrones de comportamiento</h3><p>Reparten responsabilidades y coordinan cómo se comunican los objetos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1549,7 +1585,7 @@ print(Pedido(50, SinDescuento()).total(), Pedido(50, Descuento10()).total())  # 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-patrones-comportamiento.png"><img loading="lazy" class="ampliable" width="1500" height="829" src="img/51-patrones-comportamiento.png" alt="Cuadrícula con los once patrones de comportamiento y su idea: Chain of Responsibility, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template Method y Visitor; aviso: Strategy cambia un algoritmo desde fuera y State representa las transiciones de estado del propio objeto"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-patrón-mvc"><h2 id="el-patrón-mvc" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>El patrón MVC</h2><p><strong>MVC</strong> (Modelo-Vista-Controlador) separa una aplicación en tres partes. El <strong>modelo</strong> guarda los datos y las reglas de negocio. La <strong>vista</strong> es lo que ve el usuario. El <strong>controlador</strong> recibe las órdenes del usuario y coordina al modelo y a la vista. Así se puede cambiar la pantalla sin tocar las reglas. El catálogo GoF tiene 23 patrones y MVC no es uno de ellos; es un patrón de la capa de presentación muy usado en frameworks.</p>
+<section class="seccion apartado" aria-labelledby="el-patrón-mvc"><h3 id="el-patrón-mvc" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>El patrón MVC</h3><p><strong>MVC</strong> (Modelo-Vista-Controlador) separa una aplicación en tres partes. El <strong>modelo</strong> guarda los datos y las reglas de negocio. La <strong>vista</strong> es lo que ve el usuario. El <strong>controlador</strong> recibe las órdenes del usuario y coordina al modelo y a la vista. Así se puede cambiar la pantalla sin tocar las reglas. El catálogo GoF tiene 23 patrones y MVC no es uno de ellos; es un patrón de la capa de presentación muy usado en frameworks.</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">class Modelo:                         # datos y reglas
     def __init__(self): self.saldo = 100
     def retirar(self, n):
@@ -1587,7 +1623,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-mvc.png"><img loading="lazy" class="ampliable" width="1500" height="573" src="img/51-mvc.png" alt="Esquema de MVC: el controlador recibe las órdenes del usuario y coordina; la vista es lo que ve el usuario; el modelo guarda los datos y las reglas de negocio; así se puede cambiar la pantalla sin tocar las reglas; MVC no es uno de los 23 patrones del catálogo GoF"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="uml-qué-es-y-sus-14-diagramas"><h2 id="uml-qué-es-y-sus-14-diagramas" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>UML: qué es y sus 14 diagramas</h2><p><strong>UML</strong> (Lenguaje de Modelado Unificado) es un lenguaje <strong>gráfico</strong> de modelado para visualizar, especificar y documentar un sistema. <strong>No es una metodología</strong> de desarrollo ni un <strong>lenguaje de programación</strong>. Un modelo elige los aspectos que importan; no tiene que reproducir todo el código.</p>
+<section class="seccion apartado" aria-labelledby="uml-qué-es-y-sus-14-diagramas"><h3 id="uml-qué-es-y-sus-14-diagramas" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>UML: qué es y sus 14 diagramas</h3><p><strong>UML</strong> (Lenguaje de Modelado Unificado) es un lenguaje <strong>gráfico</strong> de modelado para visualizar, especificar y documentar un sistema. <strong>No es una metodología</strong> de desarrollo ni un <strong>lenguaje de programación</strong>. Un modelo elige los aspectos que importan; no tiene que reproducir todo el código.</p>
 <p>UML 2.x agrupa <strong>14 diagramas</strong>: <strong>7 de estructura</strong> y <strong>7 de comportamiento</strong>, y estos últimos incluyen los <strong>4 de interacción</strong>.</p>
 <figure class="figura"><a class="ampliar" href="img/51-diagramas-uml.png"><img loading="lazy" class="ampliable" width="1500" height="667" src="img/51-diagramas-uml.png" alt="Los 14 diagramas de UML 2.x: siete de estructura y siete de comportamiento, con los cuatro de interacción dentro de estos últimos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
@@ -1635,7 +1671,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 ~ Habla de un flujo de trabajo, no de piezas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="notación-del-diagrama-de-clases"><h2 id="notación-del-diagrama-de-clases" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Notación del diagrama de clases</h2><p>Una <strong>clase</strong> es un rectángulo con tres zonas: nombre, atributos y operaciones. La <strong>visibilidad</strong> va delante: <code>+</code> pública, <code>−</code> privada, <code>#</code> protegida y <code>~</code> de paquete. La <strong>asociación</strong> es una línea continua que puede llevar roles, navegabilidad y <strong>multiplicidad</strong> (1, 0..1, <em>, 1..</em>). La <strong>dependencia</strong> es línea discontinua con flecha hacia el proveedor. La <strong>generalización</strong> lleva triángulo hueco hacia el elemento general, con línea continua; la <strong>realización</strong>, el mismo triángulo con línea discontinua hacia la interfaz. Rombo hueco en el extremo del todo es agregación y rombo negro, composición.</p>
+<section class="seccion apartado" aria-labelledby="notación-del-diagrama-de-clases"><h3 id="notación-del-diagrama-de-clases" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Notación del diagrama de clases</h3><p>Una <strong>clase</strong> es un rectángulo con tres zonas: nombre, atributos y operaciones. La <strong>visibilidad</strong> va delante: <code>+</code> pública, <code>−</code> privada, <code>#</code> protegida y <code>~</code> de paquete. La <strong>asociación</strong> es una línea continua que puede llevar roles, navegabilidad y <strong>multiplicidad</strong> (1, 0..1, <em>, 1..</em>). La <strong>dependencia</strong> es línea discontinua con flecha hacia el proveedor. La <strong>generalización</strong> lleva triángulo hueco hacia el elemento general, con línea continua; la <strong>realización</strong>, el mismo triángulo con línea discontinua hacia la interfaz. Rombo hueco en el extremo del todo es agregación y rombo negro, composición.</p>
 <p>Ejemplo: <code>Cliente 1 — 0..* Pedido</code> se lee «un cliente puede tener cero o muchos pedidos, y cada pedido es de un cliente». <code>Pedido ◆— 1..* LíneaPedido</code> es composición: las líneas dependen del pedido.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: leer un diagrama de clases
 ? En un diagrama aparece `# id` dentro de una clase. ¿Qué significa?
@@ -1664,7 +1700,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-notacion-clases.png"><img loading="lazy" class="ampliable" width="1500" height="1006" src="img/51-notacion-clases.png" alt="Notación del diagrama de clases: un rectángulo de clase con tres zonas, nombre, atributos y operaciones; símbolos de visibilidad más, menos, almohadilla y tilde; ejemplo de multiplicidad un Cliente con cero a muchos Pedido; y una tabla con el dibujo de cada relación: asociación, dependencia, generalización, realización, agregación y composición"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="casos-de-uso-y-diagramas-de-secuencia"><h2 id="casos-de-uso-y-diagramas-de-secuencia" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Casos de uso y diagramas de secuencia</h2><p>En un <strong>diagrama de casos de uso</strong>, el <strong>actor</strong> es un rol externo al sistema y el <strong>caso de uso</strong> es un objetivo que se puede observar. Hay tres relaciones entre casos: <code>&lt;&lt;include&gt;&gt;</code> (comportamiento <strong>obligatorio</strong> reutilizado), <code>&lt;&lt;extend&gt;&gt;</code> (comportamiento <strong>opcional</strong>, condicionado a unos puntos de extensión) y la generalización, que no equivale a ninguna de las dos.</p>
+<section class="seccion apartado" aria-labelledby="casos-de-uso-y-diagramas-de-secuencia"><h3 id="casos-de-uso-y-diagramas-de-secuencia" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Casos de uso y diagramas de secuencia</h3><p>En un <strong>diagrama de casos de uso</strong>, el <strong>actor</strong> es un rol externo al sistema y el <strong>caso de uso</strong> es un objetivo que se puede observar. Hay tres relaciones entre casos: <code>&lt;&lt;include&gt;&gt;</code> (comportamiento <strong>obligatorio</strong> reutilizado), <code>&lt;&lt;extend&gt;&gt;</code> (comportamiento <strong>opcional</strong>, condicionado a unos puntos de extensión) y la generalización, que no equivale a ninguna de las dos.</p>
 <p>En un <strong>diagrama de secuencia</strong>, el eje vertical es el <strong>tiempo hacia abajo</strong>. Las líneas de vida reciben los mensajes y las barras muestran las activaciones. Un mensaje <strong>síncrono</strong> espera respuesta; uno <strong>asíncrono</strong> deja continuar. Los fragmentos <code>alt</code>, <code>opt</code> y <code>loop</code> modelan alternativas, opción y repetición.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: include, extend y secuencia
 ? En un cajero, «Retirar dinero» siempre exige antes «Identificar con PIN». ¿Qué relación hay del primero al segundo?
@@ -1693,8 +1729,39 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/51-casos-uso-secuencia.png"><img loading="lazy" class="ampliable" width="1500" height="715" src="img/51-casos-uso-secuencia.png" alt="Casos de uso: el actor es un rol externo y el caso de uso un objetivo observable, con include obligatorio, extend opcional y generalización distinta de ambos; diagrama de secuencia de ejemplo entre Cliente y Sistema con mensaje síncrono, respuesta y mensaje asíncrono, el tiempo hacia abajo; fragmentos alt, opt y loop"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-objetos-clases-y-encapsulación">1. Objetos, clases y encapsulación</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes clase y objeto</th>
+<td>Clase = molde, objeto = lo que sale del molde. Dos objetos con el mismo estado siguen siendo dos</td>
+</tr>
+<tr><th scope="row">Mezclas sobrecarga y sobrescritura</th>
+<td>Sobrecarga: mismo nombre y distintos parámetros, se decide al compilar. Sobrescritura: el hijo redefine, se decide al ejecutar</td>
+</tr>
+<tr><th scope="row">No sabes si usar herencia o composición</th>
+<td>Pregúntate «¿es un?» o «¿tiene un?». Sin «es-un», composición</td>
+</tr>
+<tr><th scope="row">Dudas entre agregación y composición</th>
+<td>¿La parte sobrevive sin el todo? Sí: rombo hueco. No: rombo negro. El rombo va en el todo</td>
+</tr>
+<tr><th scope="row">No sabes la familia de un patrón</th>
+<td>Pregúntate si resuelve cómo se crea (creacional), cómo se combina (estructural) o cómo se reparten tareas (comportamiento)</td>
+</tr>
+<tr><th scope="row">Te lías entre Decorator y Proxy, o Strategy y State</th>
+<td>Decorator añade, Proxy controla el acceso. Strategy cambia el algoritmo desde fuera, State cambia por el estado interno</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-objetos-clases-y-encapsulación">1. Objetos, clases y encapsulación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Objetos, clases y encapsulación
 ? En Java, `Cuenta x = new Cuenta(5); Cuenta y = x;`. ¿Cuántos objetos Cuenta existen?
 + Uno, con dos referencias
@@ -1728,7 +1795,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; Los decimales binarios no representan exactamente muchos importes (como 0,1) y acumulan errores; con enteros de céntimos las sumas son exactas. Java sí admite decimales y el tamaño o la visibilidad del constructor no tienen que ver.
 ~ Piensa en sumar 0,1 muchas veces.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-herencia-sobrecarga-y-sobrescritura">2. Herencia, sobrecarga y sobrescritura</h3>
+<h4 class="n3" id="2-herencia-sobrecarga-y-sobrescritura">2. Herencia, sobrecarga y sobrescritura</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Herencia, sobrecarga y sobrescritura
 ? `Animal mascota = new Perro();` y `Perro` tiene un método `ladrar()` que `Animal` no tiene. ¿Qué pasa con `mascota.ladrar()`?
 + No compila: Animal no tiene ese método
@@ -1770,7 +1837,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; Un gato es un mamífero. Una ventana tiene botones, una factura se asocia a un cliente y un tren se compone de vagones: «tiene-un» o asociaciones, no herencia.
 ~ Se debe poder decir «X es un Y».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-diseño-y-principios-solid">3. Diseño y principios SOLID</h3>
+<h4 class="n3" id="3-diseño-y-principios-solid">3. Diseño y principios SOLID</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Diseño y principios SOLID
 ? Una clase Informe calcula los datos, los imprime y los guarda en base de datos, y cambia por cualquiera de esas tres razones. ¿Qué principio incumple?
 + Responsabilidad única
@@ -1804,7 +1871,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; Que un cambio se propague a muchas clases indica acoplamiento alto, y suele ir con módulos poco cohesionados. Lo buscado es lo contrario: bajo acoplamiento y alta cohesión.
 ~ Lo deseable es lo contrario.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-patrones-de-diseño-familias-y-distinciones">4. Patrones de diseño: familias y distinciones</h3>
+<h4 class="n3" id="4-patrones-de-diseño-familias-y-distinciones">4. Patrones de diseño: familias y distinciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Patrones: familias y distinciones
 ? ¿Cuántos patrones reúne el catálogo GoF, y cómo se reparten entre creacionales, estructurales y de comportamiento?
 + 23: 5, 7 y 11
@@ -1838,7 +1905,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; Un framework es software ejecutable, no un patrón. Las otras tres describen lo que sí es un patrón.
 ~ Mira qué opción nombra software ya hecho.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-patrones-casos">5. Patrones: casos</h3>
+<h4 class="n3" id="5-patrones-casos">5. Patrones: casos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Patrones: casos
 ? Un portal ofrece un único método `convertirYEnviar()` que por debajo coordina cinco subsistemas. ¿Qué patrón es?
 + Facade
@@ -1888,7 +1955,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; Crear objetos clonando un prototipo es Prototype. Flyweight comparte el estado común para ahorrar memoria, pero no clona.
 ~ Se copia un ejemplar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-uml">6. UML</h3>
+<h4 class="n3" id="6-uml">6. UML</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: UML
 ? ¿Cuántos diagramas define UML 2.x y cómo se reparten?
 + 14: 7 de estructura y 7 de comportamiento
@@ -1931,7 +1998,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 ~ Hay una línea de tiempo con mensajes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di en una frase qué es una clase, qué es un objeto y qué tres cosas tiene un objeto.</li>
@@ -1954,7 +2021,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 <li>Asociación: línea continua. Agregación: rombo hueco. Composición: rombo negro. Generalización: triángulo hueco con línea continua. Realización: triángulo hueco con línea discontinua. Dependencia: línea discontinua con flecha. Visibilidad: + pública, − privada, # protegida, ~ de paquete.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o la palabra.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Cuántos patrones de diseño tiene el catálogo GoF?
@@ -1990,7 +2057,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 &gt; `1..*` es uno o muchos; `*` es cero o muchos; `0..1` es cero o uno.
 ~ Hay un mínimo de uno.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. En las de UML, los exámenes de 2015 y 2016 hablan de UML 2.0 y 2.5: las respuestas siguen valiendo con UML 2.x.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: objetos, herencia y diseño
 ? En el contexto de los lenguajes de programación, ¿con qué término de los siguientes se corresponde la abstracción de un dato y su comportamiento? (TAI 2015, libre)
@@ -2268,36 +2335,7 @@ c.pulsar_retirar(100)    # Error: saldo insuficiente
 ~ Uno de los cuatro símbolos de visibilidad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes clase y objeto</th>
-<td>Clase = molde, objeto = lo que sale del molde. Dos objetos con el mismo estado siguen siendo dos</td>
-</tr>
-<tr><th scope="row">Mezclas sobrecarga y sobrescritura</th>
-<td>Sobrecarga: mismo nombre y distintos parámetros, se decide al compilar. Sobrescritura: el hijo redefine, se decide al ejecutar</td>
-</tr>
-<tr><th scope="row">No sabes si usar herencia o composición</th>
-<td>Pregúntate «¿es un?» o «¿tiene un?». Sin «es-un», composición</td>
-</tr>
-<tr><th scope="row">Dudas entre agregación y composición</th>
-<td>¿La parte sobrevive sin el todo? Sí: rombo hueco. No: rombo negro. El rombo va en el todo</td>
-</tr>
-<tr><th scope="row">No sabes la familia de un patrón</th>
-<td>Pregúntate si resuelve cómo se crea (creacional), cómo se combina (estructural) o cómo se reparten tareas (comportamiento)</td>
-</tr>
-<tr><th scope="row">Te lías entre Decorator y Proxy, o Strategy y State</th>
-<td>Decorator añade, Proxy controla el acceso. Strategy cambia el algoritmo desde fuera, State cambia por el estado interno</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 51
 examen: si
@@ -2461,7 +2499,7 @@ examen: si
 &gt; El antipatrón es la respuesta habitual con consecuencias negativas. El framework es software ejecutable, el algoritmo una secuencia exacta de pasos y la arquitectura, la organización global.
 ~ Lo contrario de una buena práctica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2469,7 +2507,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-50/index.html"><small>Tema anterior · 50</small><strong>ANSI SQL, procedimientos almacenados, eventos y disparadores</strong></a><a class="siguiente" href="../unidad-52/index.html"><small>Tema siguiente · 52</small><strong>Arquitectura Java EE / Jakarta EE y plataforma .NET</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2850,7 +2888,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2869,7 +2908,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2885,11 +2924,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

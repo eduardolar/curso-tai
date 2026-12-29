@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un lenguaje de programación y en qué niveles se escribe</span></a></li><li><a href="#cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se traduce: compilador, intérprete, JIT y transpilador</span></a></li><li><a href="#las-fases-de-un-compilador"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las fases de un compilador</span></a></li><li><a href="#paradigmas-de-programación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Paradigmas de programación</span></a></li><li><a href="#sistema-de-tipos-y-representación-de-datos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sistema de tipos y representación de datos</span></a></li><li><a href="#operadores-tipos-precedencia-y-evaluación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Operadores: tipos, precedencia y evaluación</span></a></li><li><a href="#estructuras-de-control-secuencia-selección-y-bucles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Estructuras de control: secuencia, selección y bucles</span></a></li><li><a href="#procedimientos-funciones-y-paso-de-parámetros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Procedimientos, funciones y paso de parámetros</span></a></li><li><a href="#recursividad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recursividad</span></a></li><li><a href="#vectores-y-registros"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Vectores y registros</span></a></li><li><a href="#estructura-de-un-programa-piezas-ámbito-vida-y-errores"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Estructura de un programa: piezas, ámbito, vida y errores</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Lenguajes de programación"><span>Bloque III</span><span>Tema oficial III.2</span><span>Tema 48</span></p>
 <h1>Lenguajes de programación y algoritmia</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un lenguaje de programación y en qué niveles se escribe</span></a></li><li><a href="#cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se traduce: compilador, intérprete, JIT y transpilador</span></a></li><li><a href="#las-fases-de-un-compilador"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las fases de un compilador</span></a></li><li><a href="#paradigmas-de-programación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Paradigmas de programación</span></a></li><li><a href="#sistema-de-tipos-y-representación-de-datos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sistema de tipos y representación de datos</span></a></li><li><a href="#operadores-tipos-precedencia-y-evaluación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Operadores: tipos, precedencia y evaluación</span></a></li><li><a href="#estructuras-de-control-secuencia-selección-y-bucles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Estructuras de control: secuencia, selección y bucles</span></a></li><li><a href="#procedimientos-funciones-y-paso-de-parámetros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Procedimientos, funciones y paso de parámetros</span></a></li><li><a href="#recursividad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recursividad</span></a></li><li><a href="#vectores-y-registros"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Vectores y registros</span></a></li><li><a href="#estructura-de-un-programa-piezas-ámbito-vida-y-errores"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Estructura de un programa: piezas, ámbito, vida y errores</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un lenguaje de programación y en qué niveles se escribe</span></a></li><li><a href="#cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se traduce: compilador, intérprete, JIT y transpilador</span></a></li><li><a href="#las-fases-de-un-compilador"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las fases de un compilador</span></a></li><li><a href="#paradigmas-de-programación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Paradigmas de programación</span></a></li><li><a href="#sistema-de-tipos-y-representación-de-datos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sistema de tipos y representación de datos</span></a></li><li><a href="#operadores-tipos-precedencia-y-evaluación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Operadores: tipos, precedencia y evaluación</span></a></li><li><a href="#estructuras-de-control-secuencia-selección-y-bucles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Estructuras de control: secuencia, selección y bucles</span></a></li><li><a href="#procedimientos-funciones-y-paso-de-parámetros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Procedimientos, funciones y paso de parámetros</span></a></li><li><a href="#recursividad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recursividad</span></a></li><li><a href="#vectores-y-registros"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Vectores y registros</span></a></li><li><a href="#estructura-de-un-programa-piezas-ámbito-vida-y-errores"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Estructura de un programa: piezas, ámbito, vida y errores</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> lees un trozo de código y dices qué devuelve o qué imprime, distingues compilador, intérprete y JIT, los paradigmas y el sistema de tipos, y manejas operadores, bucles, recursividad, parámetros, vectores y registros.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Preguntas de traza: «¿qué imprime o devuelve este código?», con bucles, operadores y recursión.</li>
 <li>Las parejas que se confunden: sintaxis y semántica, compilador e intérprete, estático y fuerte, valor y referencia, ámbito y vida.</li>
 <li>Los paradigmas y qué lenguaje o idea va con cada uno.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li><strong>Cómo se traza.</strong> Una pregunta de «¿qué devuelve?» se resuelve con papel: una columna por variable y una fila por vuelta del bucle o por llamada. No se adivina: se ejecuta a mano, paso a paso.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un lenguaje de programación y en qué niveles se escribe</span></a></li><li><a href="#cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se traduce: compilador, intérprete, JIT y transpilador</span></a></li><li><a href="#las-fases-de-un-compilador"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las fases de un compilador</span></a></li><li><a href="#paradigmas-de-programación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Paradigmas de programación</span></a></li><li><a href="#sistema-de-tipos-y-representación-de-datos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sistema de tipos y representación de datos</span></a></li><li><a href="#operadores-tipos-precedencia-y-evaluación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Operadores: tipos, precedencia y evaluación</span></a></li><li><a href="#estructuras-de-control-secuencia-selección-y-bucles"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Estructuras de control: secuencia, selección y bucles</span></a></li><li><a href="#procedimientos-funciones-y-paso-de-parámetros"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Procedimientos, funciones y paso de parámetros</span></a></li><li><a href="#recursividad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Recursividad</span></a></li><li><a href="#vectores-y-registros"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Vectores y registros</span></a></li><li><a href="#estructura-de-un-programa-piezas-ámbito-vida-y-errores"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Estructura de un programa: piezas, ámbito, vida y errores</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><h2 id="qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un lenguaje de programación y en qué niveles se escribe</h2><p>Un <strong>lenguaje de programación</strong> es una notación formal para describir algoritmos de forma que una máquina pueda ejecutarlos. Aprender uno se parece a aprender un idioma, y hay tres planos distintos:</p>
+<section class="seccion apartado" aria-labelledby="qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe"><h3 id="qué-es-un-lenguaje-de-programación-y-en-qué-niveles-se-escribe" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un lenguaje de programación y en qué niveles se escribe</h3><p>Un <strong>lenguaje de programación</strong> es una notación formal para describir algoritmos de forma que una máquina pueda ejecutarlos. Aprender uno se parece a aprender un idioma, y hay tres planos distintos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -940,7 +976,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-niveles-lenguaje.png"><img class="ampliable" width="1500" height="829" src="img/48-niveles-lenguaje.png" alt="Los niveles de un lenguaje de programación, del más cercano a la persona al más cercano a la máquina (cuarta generación, alto nivel, ensamblador y lenguaje máquina), y los tres planos: sintaxis, semántica y pragmática."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><h2 id="cómo-se-traduce-compilador-intérprete-jit-y-transpilador" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se traduce: compilador, intérprete, JIT y transpilador</h2><p>El procesador solo entiende su lenguaje máquina, así que el código fuente hay que traducirlo. Imagina traducir un libro a otro idioma:</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-traduce-compilador-intérprete-jit-y-transpilador"><h3 id="cómo-se-traduce-compilador-intérprete-jit-y-transpilador" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se traduce: compilador, intérprete, JIT y transpilador</h3><p>El procesador solo entiende su lenguaje máquina, así que el código fuente hay que traducirlo. Imagina traducir un libro a otro idioma:</p>
 <ul>
 <li>El <strong>compilador</strong> es el traductor profesional: traduce el libro <strong>entero antes</strong> de entregarlo y entrega un texto que se lee sin él. Genera un ejecutable (C, C++, Rust, Go).</li>
 <li>El <strong>intérprete</strong> es el traductor simultáneo: traduce <strong>frase a frase en directo</strong> y no deja nada escrito. Es más flexible para probar, y suele ser más lento.</li>
@@ -968,7 +1004,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-traduccion.png"><img loading="lazy" class="ampliable" width="1500" height="1014" src="img/48-traduccion.png" alt="Cinco maneras de traducir un programa: compilador (traduce todo a ejecutable nativo), intérprete (sentencia a sentencia), JIT (compila a nativo las partes calientes en ejecución), transpilador (de alto nivel a alto nivel) y compilador cruzado (produce para otra plataforma)."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="las-fases-de-un-compilador"><h2 id="las-fases-de-un-compilador" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las fases de un compilador</h2><p>Compilar es como corregir una redacción ajena por etapas: separar las palabras, comprobar que las frases tienen estructura, verificar que dicen algo con sentido y, al final, pasar a limpio. Son <strong>siete fases</strong> y la salida de cada una alimenta a la siguiente. Se recuerdan con la regla <strong>LE-SI-SE-IN-OP-OB-EN</strong>.</p>
+<section class="seccion apartado" aria-labelledby="las-fases-de-un-compilador"><h3 id="las-fases-de-un-compilador" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las fases de un compilador</h3><p>Compilar es como corregir una redacción ajena por etapas: separar las palabras, comprobar que las frases tienen estructura, verificar que dicen algo con sentido y, al final, pasar a limpio. Son <strong>siete fases</strong> y la salida de cada una alimenta a la siguiente. Se recuerdan con la regla <strong>LE-SI-SE-IN-OP-OB-EN</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1036,7 +1072,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ ¿Dentro del ejecutable o aparte?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="paradigmas-de-programación"><h2 id="paradigmas-de-programación" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Paradigmas de programación</h2><p>Un <strong>paradigma</strong> es un estilo para pensar la solución, no un lenguaje. Para organizar una mudanza puedes hacer una lista de pasos, repartir responsabilidades entre personas o fijar reglas que cualquiera pueda seguir. La mayoría de los lenguajes actuales son <strong>multiparadigma</strong>: Python o Java permiten programar de varias formas a la vez.</p>
+<section class="seccion apartado" aria-labelledby="paradigmas-de-programación"><h3 id="paradigmas-de-programación" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Paradigmas de programación</h3><p>Un <strong>paradigma</strong> es un estilo para pensar la solución, no un lenguaje. Para organizar una mudanza puedes hacer una lista de pasos, repartir responsabilidades entre personas o fijar reglas que cualquiera pueda seguir. La mayoría de los lenguajes actuales son <strong>multiparadigma</strong>: Python o Java permiten programar de varias formas a la vez.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1134,7 +1170,7 @@ abuelo(X, Z) :- padre(X, Y), padre(Y, Z).
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-paradigmas.png"><img loading="lazy" class="ampliable" width="1500" height="1028" src="img/48-paradigmas.png" alt="Cinco paradigmas con su idea central y lenguajes representativos (imperativo, orientado a objetos, funcional, lógico y concurrente), imperativo frente a declarativo, ideas clave del funcional y los tres fallos de la concurrencia: condición de carrera, interbloqueo e inanición."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="sistema-de-tipos-y-representación-de-datos"><h2 id="sistema-de-tipos-y-representación-de-datos" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Sistema de tipos y representación de datos</h2><p>El <strong>tipo</strong> de un dato dice qué valores puede tomar y qué operaciones admite: un entero se multiplica, un texto se concatena. El <strong>sistema de tipos</strong> son las reglas que impiden mezclar cosas incompatibles. Hay dos ejes <strong>independientes</strong>:</p>
+<section class="seccion apartado" aria-labelledby="sistema-de-tipos-y-representación-de-datos"><h3 id="sistema-de-tipos-y-representación-de-datos" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Sistema de tipos y representación de datos</h3><p>El <strong>tipo</strong> de un dato dice qué valores puede tomar y qué operaciones admite: un entero se multiplica, un texto se concatena. El <strong>sistema de tipos</strong> son las reglas que impiden mezclar cosas incompatibles. Hay dos ejes <strong>independientes</strong>:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1200,7 +1236,7 @@ abuelo(X, Z) :- padre(X, Y), padre(Y, Z).
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-tipos.png"><img loading="lazy" class="ampliable" width="1500" height="968" src="img/48-tipos.png" alt="Cuadrícula de dos ejes independientes del sistema de tipos, estático o dinámico y fuerte o débil, con Java, Python y JavaScript, el ejemplo de sumar texto y número en Python y JavaScript, y notas sobre cómo se representan los datos en bits."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="operadores-tipos-precedencia-y-evaluación"><h2 id="operadores-tipos-precedencia-y-evaluación" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Operadores: tipos, precedencia y evaluación</h2><p>Un <strong>operador</strong> hace una operación con uno o más <strong>operandos</strong> y da un valor. El símbolo no basta: su significado depende de los tipos y del lenguaje (<code>+</code> suma números o une textos; <code>/</code> puede dividir enteros o reales; <code>^</code> es OR exclusivo bit a bit en C, Java o C#, pero potencia en otros entornos).</p>
+<section class="seccion apartado" aria-labelledby="operadores-tipos-precedencia-y-evaluación"><h3 id="operadores-tipos-precedencia-y-evaluación" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Operadores: tipos, precedencia y evaluación</h3><p>Un <strong>operador</strong> hace una operación con uno o más <strong>operandos</strong> y da un valor. El símbolo no basta: su significado depende de los tipos y del lenguaje (<code>+</code> suma números o une textos; <code>/</code> puede dividir enteros o reales; <code>^</code> es OR exclusivo bit a bit en C, Java o C#, pero potencia en otros entornos).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1288,7 +1324,7 @@ abuelo(X, Z) :- padre(X, Y), padre(Y, Z).
 ~ El signo del resto sigue a un operando distinto en cada lenguaje.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="estructuras-de-control-secuencia-selección-y-bucles"><h2 id="estructuras-de-control-secuencia-selección-y-bucles" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Estructuras de control: secuencia, selección y bucles</h2><p>La <strong>secuencia</strong> es el flujo normal: una instrucción tras otra. La <strong>selección</strong> bifurca: <code>if-else</code> elige entre dos ramas, <code>switch</code>/<code>match</code>/<code>case</code> elige entre varias según un valor, y el <strong>ternario</strong> (<code>cond ? a : b</code>) resume una elección simple en una expresión. En C, Java y JavaScript, un <code>switch</code> sin <code>break</code> <strong>sigue ejecutando los casos siguientes</strong> (<em>fall-through</em>).</p>
+<section class="seccion apartado" aria-labelledby="estructuras-de-control-secuencia-selección-y-bucles"><h3 id="estructuras-de-control-secuencia-selección-y-bucles" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Estructuras de control: secuencia, selección y bucles</h3><p>La <strong>secuencia</strong> es el flujo normal: una instrucción tras otra. La <strong>selección</strong> bifurca: <code>if-else</code> elige entre dos ramas, <code>switch</code>/<code>match</code>/<code>case</code> elige entre varias según un valor, y el <strong>ternario</strong> (<code>cond ? a : b</code>) resume una elección simple en una expresión. En C, Java y JavaScript, un <code>switch</code> sin <code>break</code> <strong>sigue ejecutando los casos siguientes</strong> (<em>fall-through</em>).</p>
 <p>La <strong>iteración</strong> repite instrucciones:</p>
 <div class="tabla"><table>
 <thead>
@@ -1361,7 +1397,7 @@ marcar: D5
 ~ ¿Se mira la condición antes o después de la primera vuelta?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="procedimientos-funciones-y-paso-de-parámetros"><h2 id="procedimientos-funciones-y-paso-de-parámetros" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Procedimientos, funciones y paso de parámetros</h2><p>Un <strong>subprograma</strong> es un bloque con nombre que se escribe una vez y se usa muchas. Hay dos clases:</p>
+<section class="seccion apartado" aria-labelledby="procedimientos-funciones-y-paso-de-parámetros"><h3 id="procedimientos-funciones-y-paso-de-parámetros" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Procedimientos, funciones y paso de parámetros</h3><p>Un <strong>subprograma</strong> es un bloque con nombre que se escribe una vez y se usa muchas. Hay dos clases:</p>
 <ul>
 <li>La <strong>función</strong> devuelve un valor y se puede usar <strong>dentro de una expresión</strong> (<code>total = base + iva(base)</code>).</li>
 <li>El <strong>procedimiento</strong> hace una tarea y no devuelve valor: se llama como una sentencia sola. No necesita ninguna sentencia <code>return</code>.</li>
@@ -1429,7 +1465,7 @@ print(L)           # []
 ~ ¿Dónde está el `return`?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="recursividad"><h2 id="recursividad" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Recursividad</h2><p>Una función es <strong>recursiva</strong> si se llama a sí misma para resolver una versión más pequeña del mismo problema. Es como las muñecas rusas: cada una contiene otra más pequeña hasta la última, que ya no contiene ninguna. Esa última es el <strong>caso base</strong>, la condición de parada. Sin él, la recursión no termina.</p>
+<section class="seccion apartado" aria-labelledby="recursividad"><h3 id="recursividad" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Recursividad</h3><p>Una función es <strong>recursiva</strong> si se llama a sí misma para resolver una versión más pequeña del mismo problema. Es como las muñecas rusas: cada una contiene otra más pequeña hasta la última, que ya no contiene ninguna. Esa última es el <strong>caso base</strong>, la condición de parada. Sin él, la recursión no termina.</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">def fact(n):
     if n == 0:             # caso base
         return 1
@@ -1466,7 +1502,7 @@ print(fact(4))   # 24
 ~ ¿Qué condición detiene la secuencia?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="vectores-y-registros"><h2 id="vectores-y-registros" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Vectores y registros</h2><p>Un <strong>vector</strong> o <strong>array</strong> guarda varios elementos <strong>del mismo tipo</strong> en posiciones consecutivas de memoria y se accede por <strong>índice</strong>. Imagínalo como una fila de butacas numeradas: llegar a la butaca 50 es inmediato, pero meter a alguien en la 3 obliga a correr a todos los de detrás. En la mayoría de lenguajes el primer índice es el <strong>0</strong>, así que un vector de 12 elementos tiene índices del 0 al 11. Pasarse de rango es un error (<code>IndexError</code> en Python). Una <strong>matriz</strong> es un vector de vectores: <code>m[fila][columna]</code>.</p>
+<section class="seccion apartado" aria-labelledby="vectores-y-registros"><h3 id="vectores-y-registros" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Vectores y registros</h3><p>Un <strong>vector</strong> o <strong>array</strong> guarda varios elementos <strong>del mismo tipo</strong> en posiciones consecutivas de memoria y se accede por <strong>índice</strong>. Imagínalo como una fila de butacas numeradas: llegar a la butaca 50 es inmediato, pero meter a alguien en la 3 obliga a correr a todos los de detrás. En la mayoría de lenguajes el primer índice es el <strong>0</strong>, así que un vector de 12 elementos tiene índices del 0 al 11. Pasarse de rango es un error (<code>IndexError</code> en Python). Una <strong>matriz</strong> es un vector de vectores: <code>m[fila][columna]</code>.</p>
 <p>Un <strong>registro</strong> (<em>struct</em>, <em>record</em>) agrupa <strong>campos de distinto tipo</strong> y se accede por <strong>nombre</strong>: una persona con <code>nombre</code> (texto), <code>edad</code> (entero) y <code>activo</code> (booleano). Un <strong>vector de registros</strong> combina ambas cosas: el índice elige el registro y el nombre elige el campo. Ejecutado en Python:</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">v = [10, 20, 30]
 print(v[0], v[2], len(v))      # 10 30 3
@@ -1509,7 +1545,7 @@ for importe, validado in regs:
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-vectores-registros.png"><img loading="lazy" class="ampliable" width="1500" height="1006" src="img/48-vectores-registros.png" alt="Un vector como fila de butacas con índices desde 0, una matriz de tres filas por dos columnas, un registro con campos de distinto tipo accesibles por nombre y un vector de registros."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="estructura-de-un-programa-piezas-ámbito-vida-y-errores"><h2 id="estructura-de-un-programa-piezas-ámbito-vida-y-errores" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Estructura de un programa: piezas, ámbito, vida y errores</h2><p>Un programa necesita decir qué nombres existen, desde dónde se ven y por dónde empieza a ejecutarse. Las piezas habituales:</p>
+<section class="seccion apartado" aria-labelledby="estructura-de-un-programa-piezas-ámbito-vida-y-errores"><h3 id="estructura-de-un-programa-piezas-ámbito-vida-y-errores" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Estructura de un programa: piezas, ámbito, vida y errores</h3><p>Un programa necesita decir qué nombres existen, desde dónde se ven y por dónde empieza a ejecutarse. Las piezas habituales:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1627,8 +1663,39 @@ print(&quot;E&quot;)           # imprime A C D E
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/48-estructura-programa.png"><img loading="lazy" class="ampliable" width="1500" height="1073" src="img/48-estructura-programa.png" alt="Las cinco piezas de un programa, la diferencia entre ámbito (dónde se ve un nombre) y tiempo de vida (cuánto dura el dato), las tres clases de error (compilación, ejecución y lógico) y el flujo try, except y finally."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-lenguajes-traductores-y-fases">1. Lenguajes, traductores y fases</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas sintaxis y semántica</th>
+<td>Sintaxis es la forma (¿está bien escrito?); semántica es el significado (¿tiene sentido?). Un programa puede ser válido y absurdo</td>
+</tr>
+<tr><th scope="row">Dudas entre compilador, intérprete y JIT</th>
+<td>Pregunta cuándo se traduce y qué queda: antes y con ejecutable (compilador), sobre la marcha (intérprete), en ejecución solo lo caliente (JIT)</td>
+</tr>
+<tr><th scope="row">No recuerdas las fases</th>
+<td>Recita LE-SI-SE-IN-OP-OB-EN: Léxico, Sintáctico, Semántico, código Intermedio, Optimización, código Objeto, Enlazado</td>
+</tr>
+<tr><th scope="row">Fallas las preguntas de traza</th>
+<td>Haz una tabla: una columna por variable y una fila por vuelta o por llamada. No lo resuelvas de cabeza</td>
+</tr>
+<tr><th scope="row">Te lías con valor y referencia</th>
+<td>Valor: fotocopia, el original no cambia. Referencia: el original, el cambio se ve fuera. En Python, modificar el objeto se ve fuera; reasignar el nombre, no</td>
+</tr>
+<tr><th scope="row">Mezclas ámbito y vida</th>
+<td>Ámbito: dónde se ve el nombre. Vida: cuánto existe el dato. Un nombre puede dejar de verse y el dato seguir vivo</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-lenguajes-traductores-y-fases">1. Lenguajes, traductores y fases</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 1 a 3: lenguajes y compilación
 ? Un compañero dice: «Python es un lenguaje interpretado, así que nunca se compila». ¿Qué responde el temario?
 + Es cuestión de implementación: CPython compila a bytecode
@@ -1662,7 +1729,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; Tras optimizar el código intermedio se genera el código objeto (ensamblador o máquina) y solo después el enlazado lo une con las bibliotecas para producir el ejecutable.
 ~ Piensa qué se produce antes de unir con bibliotecas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-paradigmas">2. Paradigmas</h3>
+<h4 class="n3" id="2-paradigmas">2. Paradigmas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: paradigmas
 ? Un compañero afirma que Python es «solo orientado a objetos». ¿Qué dice el temario sobre los lenguajes actuales?
 + Son multiparadigma: Python admite varios estilos
@@ -1696,7 +1763,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; Si un dato no cambia después de crearse, ningún proceso lo altera mientras otro lo lee: desaparece toda una familia de errores de concurrencia. La contrapartida es que crear copias puede consumir más memoria, y las funciones siguen haciendo falta.
 ~ ¿Qué problema aparece cuando dos procesos tocan el mismo dato?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-tipos-y-operadores">3. Tipos y operadores</h3>
+<h4 class="n3" id="3-tipos-y-operadores">3. Tipos y operadores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 5 y 6: tipos y operadores
 ? En Python, ¿qué devuelve `chr(ord('A') + 2)`?
 + 'C'
@@ -1738,7 +1805,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; `7 // 2` es la división entera (3) y `7 % 2` es el resto (1): 3 + 1 = 4. El 4,5 saldría con la división real (3,5 + 1), el 3 olvida el resto y el 5 lo cuenta dos veces.
 ~ Un operador da el cociente entero; el otro, lo que sobra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-estructuras-de-control">4. Estructuras de control</h3>
+<h4 class="n3" id="4-estructuras-de-control">4. Estructuras de control</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: control
 ? En JavaScript, con `k = 2` y `r = []`: `switch (k) { case 1: r.push(&quot;uno&quot;); case 2: r.push(&quot;dos&quot;); case 3: r.push(&quot;tres&quot;); break; default: r.push(&quot;def&quot;); }`. ¿Qué contiene `r`?
 + [&quot;dos&quot;, &quot;tres&quot;]
@@ -1772,7 +1839,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; Se evalúa antes de cada una de las 3 vueltas (con i = 1, 2 y 3) y una cuarta vez con i = 4, que es falsa y termina el bucle. El cuerpo se ejecuta 3 veces, pero la condición se mira 4.
 ~ La comprobación también ocurre cuando el bucle termina.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-funciones-y-recursión">5. Funciones y recursión</h3>
+<h4 class="n3" id="5-funciones-y-recursión">5. Funciones y recursión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 8 y 9: funciones y recursión
 ? En Python: `def mod(l): l[0] = 99; l = [0, 0]; l[1] = 77`. Con `T = [1, 2, 3]` y `mod(T)`, ¿qué vale `T`?
 + [99, 2, 3]
@@ -1814,7 +1881,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; La recursión de cola permite que **algunos** compiladores reutilicen el marco, pero no es una garantía universal: Java y CPython, por ejemplo, no lo hacen en general. No es incorrecta, ni depende de que el lenguaje tenga bucles.
 ~ La optimización existe en algunos lenguajes, no en todos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-vectores-estructura-y-errores">6. Vectores, estructura y errores</h3>
+<h4 class="n3" id="6-vectores-estructura-y-errores">6. Vectores, estructura y errores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 10 y 11: vectores, estructura y errores
 ? En Python: `mat = [[0] * 3 for _ in range(2)]` y `for i in range(2): for j in range(3): mat[i][j] = i * 3 + j`. ¿Cuánto vale `mat[1][1]`?
 + 4
@@ -1857,7 +1924,7 @@ print(&quot;E&quot;)           # imprime A C D E
 ~ ¿Quién arranca una biblioteca?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di la diferencia entre sintaxis, semántica y pragmática, y los cuatro niveles de lenguaje.</li>
@@ -1882,7 +1949,7 @@ print(&quot;E&quot;)           # imprime A C D E
 <li>Por valor se recibe una copia; por referencia, el original (o un alias). El ámbito es dónde se ve un nombre; la vida, cuánto existe el dato. Errores: de compilación, de ejecución y lógicos.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra o la palabra.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Cuántas fases tiene la compilación según el temario?
@@ -1930,7 +1997,7 @@ print(&quot;E&quot;)           # imprime A C D E
 &gt; En Python el resto toma el signo del divisor: −9 = 4 · (−3) + 3.
 ~ El resto en Python nunca es negativo con divisor positivo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. Las de código están todas ejecutadas para comprobar la plantilla.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Cuál de las siguientes afirmaciones es FALSA: (TAI 2020-22, libre)
@@ -2078,36 +2145,7 @@ print(&quot;E&quot;)           # imprime A C D E
 ~ Piensa en qué generación es el ensamblador.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas sintaxis y semántica</th>
-<td>Sintaxis es la forma (¿está bien escrito?); semántica es el significado (¿tiene sentido?). Un programa puede ser válido y absurdo</td>
-</tr>
-<tr><th scope="row">Dudas entre compilador, intérprete y JIT</th>
-<td>Pregunta cuándo se traduce y qué queda: antes y con ejecutable (compilador), sobre la marcha (intérprete), en ejecución solo lo caliente (JIT)</td>
-</tr>
-<tr><th scope="row">No recuerdas las fases</th>
-<td>Recita LE-SI-SE-IN-OP-OB-EN: Léxico, Sintáctico, Semántico, código Intermedio, Optimización, código Objeto, Enlazado</td>
-</tr>
-<tr><th scope="row">Fallas las preguntas de traza</th>
-<td>Haz una tabla: una columna por variable y una fila por vuelta o por llamada. No lo resuelvas de cabeza</td>
-</tr>
-<tr><th scope="row">Te lías con valor y referencia</th>
-<td>Valor: fotocopia, el original no cambia. Referencia: el original, el cambio se ve fuera. En Python, modificar el objeto se ve fuera; reasignar el nombre, no</td>
-</tr>
-<tr><th scope="row">Mezclas ámbito y vida</th>
-<td>Ámbito: dónde se ve el nombre. Vida: cuánto existe el dato. Un nombre puede dejar de verse y el dato seguir vivo</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 48
 examen: si
@@ -2271,7 +2309,7 @@ examen: si
 &gt; Capturar y ocultar una excepción sin registrar ni reparar el estado es un error: quien llamó se queda sin información para decidir. `finally` sirve para limpiar, no para arreglar esto, y no depende del tipado.
 ~ Piensa en quién necesita enterarse del fallo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2279,7 +2317,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-47/index.html"><small>Tema anterior · 47</small><strong>Diseño de bases de datos: E/R, normalización y tipos de datos de Access</strong></a><a class="siguiente" href="../unidad-49/index.html"><small>Tema siguiente · 49</small><strong>Access: consultas y SQL</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2660,7 +2698,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2679,7 +2718,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2695,11 +2734,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

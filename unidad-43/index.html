@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-un-sistema-operativo-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un sistema operativo y para qué sirve</span></a></li><li><a href="#tipos-de-sistemas-operativos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tipos de sistemas operativos</span></a></li><li><a href="#el-núcleo-y-cómo-se-organiza"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El núcleo y cómo se organiza</span></a></li><li><a href="#procesos-e-hilos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Procesos e hilos</span></a></li><li><a href="#planificación-de-la-cpu"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Planificación de la CPU</span></a></li><li><a href="#la-memoria-virtual-paginación-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La memoria: virtual, paginación y fragmentación</span></a></li><li><a href="#ficheros-sistemas-de-ficheros-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ficheros, sistemas de ficheros y entrada/salida</span></a></li><li><a href="#windows"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Windows</span></a></li><li><a href="#unix-y-linux-origen-distribuciones-y-estructura"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Unix y Linux: origen, distribuciones y estructura</span></a></li><li><a href="#comandos-básicos-de-linux"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Comandos básicos de Linux</span></a></li><li><a href="#permisos-de-linux-rwx-y-octal"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Permisos de Linux: rwx y octal</span></a></li><li><a href="#sistemas-operativos-móviles-android-e-ios"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Sistemas operativos móviles: Android e iOS</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Sistemas operativos"><span>Bloque II</span><span>Tema oficial II.4</span><span>Tema 43</span></p>
 <h1>Sistemas operativos: Windows, Unix/Linux y móviles</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-un-sistema-operativo-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un sistema operativo y para qué sirve</span></a></li><li><a href="#tipos-de-sistemas-operativos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tipos de sistemas operativos</span></a></li><li><a href="#el-núcleo-y-cómo-se-organiza"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El núcleo y cómo se organiza</span></a></li><li><a href="#procesos-e-hilos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Procesos e hilos</span></a></li><li><a href="#planificación-de-la-cpu"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Planificación de la CPU</span></a></li><li><a href="#la-memoria-virtual-paginación-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La memoria: virtual, paginación y fragmentación</span></a></li><li><a href="#ficheros-sistemas-de-ficheros-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ficheros, sistemas de ficheros y entrada/salida</span></a></li><li><a href="#windows"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Windows</span></a></li><li><a href="#unix-y-linux-origen-distribuciones-y-estructura"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Unix y Linux: origen, distribuciones y estructura</span></a></li><li><a href="#comandos-básicos-de-linux"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Comandos básicos de Linux</span></a></li><li><a href="#permisos-de-linux-rwx-y-octal"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Permisos de Linux: rwx y octal</span></a></li><li><a href="#sistemas-operativos-móviles-android-e-ios"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Sistemas operativos móviles: Android e iOS</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-un-sistema-operativo-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un sistema operativo y para qué sirve</span></a></li><li><a href="#tipos-de-sistemas-operativos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tipos de sistemas operativos</span></a></li><li><a href="#el-núcleo-y-cómo-se-organiza"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El núcleo y cómo se organiza</span></a></li><li><a href="#procesos-e-hilos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Procesos e hilos</span></a></li><li><a href="#planificación-de-la-cpu"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Planificación de la CPU</span></a></li><li><a href="#la-memoria-virtual-paginación-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La memoria: virtual, paginación y fragmentación</span></a></li><li><a href="#ficheros-sistemas-de-ficheros-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ficheros, sistemas de ficheros y entrada/salida</span></a></li><li><a href="#windows"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Windows</span></a></li><li><a href="#unix-y-linux-origen-distribuciones-y-estructura"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Unix y Linux: origen, distribuciones y estructura</span></a></li><li><a href="#comandos-básicos-de-linux"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Comandos básicos de Linux</span></a></li><li><a href="#permisos-de-linux-rwx-y-octal"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Permisos de Linux: rwx y octal</span></a></li><li><a href="#sistemas-operativos-móviles-android-e-ios"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Sistemas operativos móviles: Android e iOS</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> explicas qué hace un sistema operativo y de qué piezas se compone, distingues Windows, Linux y los sistemas móviles, y calculas con permisos Unix, planificación y memoria paginada.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Comandos de Linux (<code>chmod</code>, <code>ls</code>, <code>ps</code>, <code>grep</code>, <code>tar</code>, <code>touch</code>…) y permisos en octal: aparecen en casi todas las convocatorias.</li>
 <li>Conceptos de sistema operativo: kernel, procesos frente a hilos, planificación (Round Robin), paginación y sistemas de ficheros.</li>
 <li>Android e iOS: kernel, paquetes, runtime y sandbox, y las versiones de Android por su nombre.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-un-sistema-operativo-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un sistema operativo y para qué sirve</span></a></li><li><a href="#tipos-de-sistemas-operativos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tipos de sistemas operativos</span></a></li><li><a href="#el-núcleo-y-cómo-se-organiza"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El núcleo y cómo se organiza</span></a></li><li><a href="#procesos-e-hilos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Procesos e hilos</span></a></li><li><a href="#planificación-de-la-cpu"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Planificación de la CPU</span></a></li><li><a href="#la-memoria-virtual-paginación-y-fragmentación"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La memoria: virtual, paginación y fragmentación</span></a></li><li><a href="#ficheros-sistemas-de-ficheros-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ficheros, sistemas de ficheros y entrada/salida</span></a></li><li><a href="#windows"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Windows</span></a></li><li><a href="#unix-y-linux-origen-distribuciones-y-estructura"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Unix y Linux: origen, distribuciones y estructura</span></a></li><li><a href="#comandos-básicos-de-linux"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Comandos básicos de Linux</span></a></li><li><a href="#permisos-de-linux-rwx-y-octal"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Permisos de Linux: rwx y octal</span></a></li><li><a href="#sistemas-operativos-móviles-android-e-ios"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Sistemas operativos móviles: Android e iOS</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-un-sistema-operativo-y-para-qué-sirve"><h2 id="qué-es-un-sistema-operativo-y-para-qué-sirve" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un sistema operativo y para qué sirve</h2><p>El <strong>sistema operativo</strong> (SO) es el programa que se coloca entre el hardware y las aplicaciones. Tiene dos misiones que no conviene mezclar. La primera es <strong>abstraer</strong>: ofrecer objetos cómodos (un fichero, un proceso) y esconder los detalles del aparato (sectores del disco, registros de la CPU). La segunda es <strong>gestionar recursos</strong>: repartir la CPU, la memoria y los dispositivos entre los programas que compiten por ellos, sin que unos pisen a otros.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-un-sistema-operativo-y-para-qué-sirve"><h3 id="qué-es-un-sistema-operativo-y-para-qué-sirve" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un sistema operativo y para qué sirve</h3><p>El <strong>sistema operativo</strong> (SO) es el programa que se coloca entre el hardware y las aplicaciones. Tiene dos misiones que no conviene mezclar. La primera es <strong>abstraer</strong>: ofrecer objetos cómodos (un fichero, un proceso) y esconder los detalles del aparato (sectores del disco, registros de la CPU). La segunda es <strong>gestionar recursos</strong>: repartir la CPU, la memoria y los dispositivos entre los programas que compiten por ellos, sin que unos pisen a otros.</p>
 <p>Piensa en un hotel. Al cliente le dan «la habitación 305 con su llave» (abstracción) y no le hablan de tuberías ni de cuadros eléctricos. A la vez, la dirección vigila que dos clientes no reciban la misma habitación y que el agua caliente llegue a todos (gestión de recursos).</p>
 <figure class="figura"><a class="ampliar" href="img/43-capas-so.png"><img class="ampliable" width="1500" height="778" src="img/43-capas-so.png" alt="Pila de capas: aplicaciones arriba, núcleo del sistema operativo en medio y hardware abajo, con las llamadas al sistema entre las dos primeras"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las funciones concretas del SO son cinco:</p>
@@ -909,7 +945,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Una impresora es un dispositivo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="tipos-de-sistemas-operativos"><h2 id="tipos-de-sistemas-operativos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Tipos de sistemas operativos</h2><p>Los sistemas operativos se clasifican de varias maneras. Una es <strong>por cómo trabajan con los programas</strong>; otra, <strong>por cuántos usuarios y tareas admiten</strong>.</p>
+<section class="seccion apartado" aria-labelledby="tipos-de-sistemas-operativos"><h3 id="tipos-de-sistemas-operativos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Tipos de sistemas operativos</h3><p>Los sistemas operativos se clasifican de varias maneras. Una es <strong>por cómo trabajan con los programas</strong>; otra, <strong>por cuántos usuarios y tareas admiten</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -970,7 +1006,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/43-tipos-so.png"><img loading="lazy" class="ampliable" width="1500" height="772" src="img/43-tipos-so.png" alt="Esquema de los tipos de sistema operativo: por lotes (trabajos en cola, sin nadie delante), tiempo compartido (la CPU salta entre usuarios), tiempo real (plazos garantizados), embebido (aparatos con pocos recursos) y distribuido (varias máquinas como una); debajo, las preguntas independientes de cuántos usuarios, cuántas tareas y cuántas CPU."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-núcleo-y-cómo-se-organiza"><h2 id="el-núcleo-y-cómo-se-organiza" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El núcleo y cómo se organiza</h2><p>El <strong>núcleo</strong> (<em>kernel</em>) es la parte central del SO: la que tiene acceso total al hardware y controla procesos, memoria y dispositivos. El SO completo suma además interfaz gráfica, herramientas y servicios.</p>
+<section class="seccion apartado" aria-labelledby="el-núcleo-y-cómo-se-organiza"><h3 id="el-núcleo-y-cómo-se-organiza" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El núcleo y cómo se organiza</h3><p>El <strong>núcleo</strong> (<em>kernel</em>) es la parte central del SO: la que tiene acceso total al hardware y controla procesos, memoria y dispositivos. El SO completo suma además interfaz gráfica, herramientas y servicios.</p>
 <p>Para protegerse, la CPU trabaja en dos estados, el <strong>modo dual</strong>. En <strong>modo usuario</strong> (anillo 3) el código tiene acceso limitado y no puede ejecutar instrucciones privilegiadas. En <strong>modo kernel</strong> (anillo 0) el código del SO accede a todo el hardware. Una aplicación nunca «entra en modo kernel cuando quiere»: pide un servicio con una <strong>llamada al sistema</strong> (<em>syscall</em>), y la propia CPU cambia a modo privilegiado y entrega el control al núcleo en un punto fijo. Si el programa intenta una instrucción privilegiada por su cuenta, la CPU lanza una excepción y el SO suele cerrarlo.</p>
 <p>Hay varias maneras de construir un núcleo:</p>
 <div class="tabla"><table>
@@ -1038,7 +1074,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/43-nucleo-tipos.png"><img loading="lazy" class="ampliable" width="1500" height="946" src="img/43-nucleo-tipos.png" alt="Comparación de cuatro arquitecturas de núcleo: monolítico (todo en un bloque en modo kernel, como Linux), microkernel (núcleo mínimo y servicios como procesos de usuario, como Minix y QNX), híbrido (Windows NT y macOS) y exokernel (solo protege y reparte el hardware); arriba, modo usuario en anillo 3 y modo kernel en anillo 0."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="procesos-e-hilos"><h2 id="procesos-e-hilos" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Procesos e hilos</h2><p>Un <strong>programa</strong> es un fichero con instrucciones, sin vida. Un <strong>proceso</strong> es ese programa <strong>en ejecución</strong>: su código, su estado (registros y contador de programa), su memoria y sus recursos (ficheros abiertos, conexiones). Para cada uno el SO guarda una «ficha» llamada <strong>PCB</strong> (<em>Process Control Block</em>, bloque de control de proceso) con el PID, el estado, el contador de programa, los registros, la memoria y los ficheros abiertos. Gracias al PCB un proceso se detiene y se reanuda sin enterarse. Cuando el SO quita la CPU a un proceso y se la da a otro (<strong>cambio de contexto</strong>), guarda y restaura ese PCB. Ese trabajo es puro coste: la CPU no avanza ninguna tarea.</p>
+<section class="seccion apartado" aria-labelledby="procesos-e-hilos"><h3 id="procesos-e-hilos" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Procesos e hilos</h3><p>Un <strong>programa</strong> es un fichero con instrucciones, sin vida. Un <strong>proceso</strong> es ese programa <strong>en ejecución</strong>: su código, su estado (registros y contador de programa), su memoria y sus recursos (ficheros abiertos, conexiones). Para cada uno el SO guarda una «ficha» llamada <strong>PCB</strong> (<em>Process Control Block</em>, bloque de control de proceso) con el PID, el estado, el contador de programa, los registros, la memoria y los ficheros abiertos. Gracias al PCB un proceso se detiene y se reanuda sin enterarse. Cuando el SO quita la CPU a un proceso y se la da a otro (<strong>cambio de contexto</strong>), guarda y restaura ese PCB. Ese trabajo es puro coste: la CPU no avanza ninguna tarea.</p>
 <figure class="figura"><a class="ampliar" href="img/43-estados-proceso.png"><img loading="lazy" class="ampliable" width="1500" height="834" src="img/43-estados-proceso.png" alt="Diagrama de estados de un proceso: nuevo, listo, ejecutando, bloqueado y terminado, con sus transiciones"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Dos estados se confunden mucho. Un proceso <strong>listo</strong> puede ejecutarse en cuanto le toque. Uno <strong>bloqueado</strong> espera otra cosa (un dato del disco, un mensaje de red) y no se pone en cola de CPU hasta que eso ocurra.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4a: procesos y sus estados
@@ -1135,7 +1171,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Cuenta cuántas tareas se ejecutan en un instante dado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="planificación-de-la-cpu"><h2 id="planificación-de-la-cpu" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Planificación de la CPU</h2><p>El <strong>planificador</strong> (<em>scheduler</em>) elige qué proceso de los que están <strong>listos</strong> usa la CPU. Hay tres niveles: el planificador <strong>a largo plazo</strong> decide qué trabajos entran en el sistema, el <strong>a medio plazo</strong> saca y mete procesos de la memoria (<em>swapping</em>) y el <strong>a corto plazo</strong> elige cada vez qué proceso listo corre en la CPU. Es el que aparece en los exámenes.</p>
+<section class="seccion apartado" aria-labelledby="planificación-de-la-cpu"><h3 id="planificación-de-la-cpu" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Planificación de la CPU</h3><p>El <strong>planificador</strong> (<em>scheduler</em>) elige qué proceso de los que están <strong>listos</strong> usa la CPU. Hay tres niveles: el planificador <strong>a largo plazo</strong> decide qué trabajos entran en el sistema, el <strong>a medio plazo</strong> saca y mete procesos de la memoria (<em>swapping</em>) y el <strong>a corto plazo</strong> elige cada vez qué proceso listo corre en la CPU. Es el que aparece en los exámenes.</p>
 <p>Se distinguen dos familias. En la planificación <strong>expulsora</strong> el SO puede quitar la CPU a un proceso (por fin de turno o llegada de uno más prioritario). En la <strong>no expulsora</strong> el proceso la conserva hasta que acaba o se bloquea. Windows, Linux y macOS usan planificación expulsora.</p>
 <div class="tabla"><table>
 <thead>
@@ -1216,7 +1252,7 @@ paso: **Conclusión.** Round Robin queda en medio: no es el más corto en espera
 ~ Ordena por duración, de menor a mayor.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="la-memoria-virtual-paginación-y-fragmentación"><h2 id="la-memoria-virtual-paginación-y-fragmentación" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La memoria: virtual, paginación y fragmentación</h2><p>La <strong>memoria virtual</strong> es la ilusión de que cada proceso tiene un espacio de direcciones propio y continuo, aunque la RAM sea más pequeña y esté compartida. La <strong>MMU</strong> (unidad de gestión de memoria) traduce cada dirección virtual que genera la CPU en la dirección física real. <strong>Memoria virtual no es lo mismo que RAM</strong>: la RAM es el hardware; la memoria virtual es la abstracción con tablas de traducción y protección.</p>
+<section class="seccion apartado" aria-labelledby="la-memoria-virtual-paginación-y-fragmentación"><h3 id="la-memoria-virtual-paginación-y-fragmentación" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La memoria: virtual, paginación y fragmentación</h3><p>La <strong>memoria virtual</strong> es la ilusión de que cada proceso tiene un espacio de direcciones propio y continuo, aunque la RAM sea más pequeña y esté compartida. La <strong>MMU</strong> (unidad de gestión de memoria) traduce cada dirección virtual que genera la CPU en la dirección física real. <strong>Memoria virtual no es lo mismo que RAM</strong>: la RAM es el hardware; la memoria virtual es la abstracción con tablas de traducción y protección.</p>
 <p>La <strong>paginación</strong> divide el espacio virtual del proceso en bloques de tamaño fijo llamados <strong>páginas</strong> (normalmente 4 KB) y la RAM física en bloques del mismo tamaño llamados <strong>marcos</strong>. Una <strong>tabla de páginas</strong> por proceso dice en qué marco está cada página. Una dirección virtual se parte en <strong>número de página</strong> (bits altos) y <strong>desplazamiento</strong> (bits bajos). Para traducir se sustituye la página por su marco y el desplazamiento se queda igual.</p>
 <figure class="figura"><a class="ampliar" href="img/43-paginacion.png"><img loading="lazy" class="ampliable" width="1500" height="687" src="img/43-paginacion.png" alt="Traducción de la dirección virtual 0x2B10 con una tabla de páginas hasta la dirección física 0x1B10"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Ahora hazlo tú con otra dirección y la misma tabla de páginas (página 0 en marco 5, página 1 en marco 2, página 2 en marco 1, página 3 en marco 7).</p>
@@ -1300,7 +1336,7 @@ marcar: C6
 ~ Piensa en cuál de las dos divide «a ciegas».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ficheros-sistemas-de-ficheros-y-entradasalida"><h2 id="ficheros-sistemas-de-ficheros-y-entradasalida" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ficheros, sistemas de ficheros y entrada/salida</h2><p>Un <strong>fichero</strong> es una secuencia de bytes con nombre y con datos sobre sí mismo (propietario, permisos, fechas, tamaño). Los <strong>directorios</strong> (carpetas) los organizan en árbol. Una <strong>ruta absoluta</strong> parte de la raíz (<code>/home/ana/informe.pdf</code> en Linux, <code>C:\Users\Ana\informe.pdf</code> en Windows) y una <strong>ruta relativa</strong> parte del directorio donde estás. El <strong>sistema de ficheros</strong> es la forma concreta de organizar el almacenamiento en un disco. Cada SO tiene los suyos:</p>
+<section class="seccion apartado" aria-labelledby="ficheros-sistemas-de-ficheros-y-entradasalida"><h3 id="ficheros-sistemas-de-ficheros-y-entradasalida" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ficheros, sistemas de ficheros y entrada/salida</h3><p>Un <strong>fichero</strong> es una secuencia de bytes con nombre y con datos sobre sí mismo (propietario, permisos, fechas, tamaño). Los <strong>directorios</strong> (carpetas) los organizan en árbol. Una <strong>ruta absoluta</strong> parte de la raíz (<code>/home/ana/informe.pdf</code> en Linux, <code>C:\Users\Ana\informe.pdf</code> en Windows) y una <strong>ruta relativa</strong> parte del directorio donde estás. El <strong>sistema de ficheros</strong> es la forma concreta de organizar el almacenamiento en un disco. Cada SO tiene los suyos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1386,7 +1422,7 @@ paso: **Qué enseña esto.** Cada nivel multiplica por 1.024, así que ficheros 
 ~ La impresora atiende de un trabajo en uno.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="windows"><h2 id="windows" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Windows</h2><p><strong>Windows 11</strong> es la versión actual de la familia Windows de Microsoft (salió el 5 de octubre de 2021). Su núcleo es el híbrido de <strong>Windows NT</strong>. Windows 10 ya no tiene soporte general desde el 14 de octubre de 2025. Cada año llega una actualización de funciones grande. Para instalarlo se exige, entre otros, un procesador de 64 bits con 2 o más núcleos, 4 GB de RAM, 64 GB de almacenamiento, <strong>UEFI con arranque seguro (Secure Boot) y un chip TPM 2.0</strong>.</p>
+<section class="seccion apartado" aria-labelledby="windows"><h3 id="windows" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Windows</h3><p><strong>Windows 11</strong> es la versión actual de la familia Windows de Microsoft (salió el 5 de octubre de 2021). Su núcleo es el híbrido de <strong>Windows NT</strong>. Windows 10 ya no tiene soporte general desde el 14 de octubre de 2025. Cada año llega una actualización de funciones grande. Para instalarlo se exige, entre otros, un procesador de 64 bits con 2 o más núcleos, 4 GB de RAM, 64 GB de almacenamiento, <strong>UEFI con arranque seguro (Secure Boot) y un chip TPM 2.0</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1485,7 +1521,7 @@ paso: **Qué enseña esto.** Cada nivel multiplica por 1.024, así que ficheros 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/43-windows-mapa.png"><img loading="lazy" class="ampliable" width="1500" height="875" src="img/43-windows-mapa.png" alt="Mapa de Windows 11: las cinco ediciones (Home, Pro, Pro for Workstations, Enterprise y Education) con lo que añade cada una, las cinco claves raíz del registro (HKLM, HKCU, HKU, HKCR y HKCC) y cuatro piezas que se confunden: MFT, EFS, BitLocker y UAC."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="unix-y-linux-origen-distribuciones-y-estructura"><h2 id="unix-y-linux-origen-distribuciones-y-estructura" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Unix y Linux: origen, distribuciones y estructura</h2><p><strong>Unix</strong> nació en los laboratorios Bell (años 70) y dio lugar a una familia de sistemas multiusuario y multitarea. <strong>Linux</strong>, creado por Linus Torvalds en 1991, es un núcleo libre de tipo Unix. Junto a las herramientas del proyecto <strong>GNU</strong> forma el sistema <strong>GNU/Linux</strong>. Su licencia permite ejecutar, estudiar, modificar y redistribuir el código. <strong>macOS</strong> es también un Unix (núcleo XNU). Una idea central de Unix: casi todo se trata como un fichero, incluso los dispositivos (<code>/dev/sda</code>).</p>
+<section class="seccion apartado" aria-labelledby="unix-y-linux-origen-distribuciones-y-estructura"><h3 id="unix-y-linux-origen-distribuciones-y-estructura" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Unix y Linux: origen, distribuciones y estructura</h3><p><strong>Unix</strong> nació en los laboratorios Bell (años 70) y dio lugar a una familia de sistemas multiusuario y multitarea. <strong>Linux</strong>, creado por Linus Torvalds en 1991, es un núcleo libre de tipo Unix. Junto a las herramientas del proyecto <strong>GNU</strong> forma el sistema <strong>GNU/Linux</strong>. Su licencia permite ejecutar, estudiar, modificar y redistribuir el código. <strong>macOS</strong> es también un Unix (núcleo XNU). Una idea central de Unix: casi todo se trata como un fichero, incluso los dispositivos (<code>/dev/sda</code>).</p>
 <p>Una <strong>distribución</strong> es un paquete de núcleo Linux, herramientas, instalador y un gestor de paquetes. Se agrupan en familias:</p>
 <div class="tabla"><table>
 <thead>
@@ -1601,7 +1637,7 @@ paso: **Qué enseña esto.** Cada nivel multiplica por 1.024, así que ficheros 
 ~ Es el que puede leer cualquier usuario.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="comandos-básicos-de-linux"><h2 id="comandos-básicos-de-linux" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Comandos básicos de Linux</h2><p>Un <strong>comando</strong> es una orden escrita en la terminal (el <em>shell</em>, normalmente <code>bash</code>). Casi todos llevan <strong>opciones</strong> con guion (<code>-l</code>, <code>-r</code>) y <strong>argumentos</strong> (el fichero o carpeta). Todos los comandos siguientes se usan en las preguntas reales.</p>
+<section class="seccion apartado" aria-labelledby="comandos-básicos-de-linux"><h3 id="comandos-básicos-de-linux" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Comandos básicos de Linux</h3><p>Un <strong>comando</strong> es una orden escrita en la terminal (el <em>shell</em>, normalmente <code>bash</code>). Casi todos llevan <strong>opciones</strong> con guion (<code>-l</code>, <code>-r</code>) y <strong>argumentos</strong> (el fichero o carpeta). Todos los comandos siguientes se usan en las preguntas reales.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1786,7 +1822,7 @@ paso: **Error típico.** Leer los dos primeros campos como «día y mes» daría
 ~ Una mira discos montados, la otra una carpeta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="permisos-de-linux-rwx-y-octal"><h2 id="permisos-de-linux-rwx-y-octal" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Permisos de Linux: rwx y octal</h2><p>Cada fichero tiene un <strong>propietario</strong>, un <strong>grupo</strong> y permisos para tres categorías: <strong>u</strong> (<em>user</em>, el propietario), <strong>g</strong> (<em>group</em>, el grupo) y <strong>o</strong> (<em>others</em>, el resto). En cada categoría hay tres permisos: <strong>r</strong> (leer), <strong>w</strong> (escribir) y <strong>x</strong> (ejecutar). Al hacer <code>ls -l</code> ves una cadena de <strong>10 caracteres</strong>: el primero es el tipo (<code>-</code> fichero, <code>d</code> directorio, <code>l</code> enlace simbólico, <code>c</code> dispositivo de caracteres, <code>b</code> dispositivo de bloques) y los otros nueve son tres tríos <code>rwx</code>.</p>
+<section class="seccion apartado" aria-labelledby="permisos-de-linux-rwx-y-octal"><h3 id="permisos-de-linux-rwx-y-octal" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Permisos de Linux: rwx y octal</h3><p>Cada fichero tiene un <strong>propietario</strong>, un <strong>grupo</strong> y permisos para tres categorías: <strong>u</strong> (<em>user</em>, el propietario), <strong>g</strong> (<em>group</em>, el grupo) y <strong>o</strong> (<em>others</em>, el resto). En cada categoría hay tres permisos: <strong>r</strong> (leer), <strong>w</strong> (escribir) y <strong>x</strong> (ejecutar). Al hacer <code>ls -l</code> ves una cadena de <strong>10 caracteres</strong>: el primero es el tipo (<code>-</code> fichero, <code>d</code> directorio, <code>l</code> enlace simbólico, <code>c</code> dispositivo de caracteres, <code>b</code> dispositivo de bloques) y los otros nueve son tres tríos <code>rwx</code>.</p>
 <p>Ejemplo: <code>-rwxr-x---</code> es un fichero (<code>-</code>), donde el propietario tiene <code>rwx</code>, el grupo <code>r-x</code> y los demás <code>---</code>.</p>
 <p>En <strong>octal</strong> cada permiso es un número: <strong>r = 4, w = 2, x = 1</strong>, y se suman los activos. Cada categoría da un dígito del 0 al 7. El número final tiene <strong>tres dígitos</strong>: propietario, grupo, otros.</p>
 <figure class="figura"><a class="ampliar" href="img/43-permisos-octal.png"><img loading="lazy" class="ampliable" width="1500" height="712" src="img/43-permisos-octal.png" alt="Cálculo de rwxr-xr-x como 755: cada trío de permisos se suma en un dígito"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
@@ -1889,7 +1925,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 ~ Es el bit del directorio `/tmp`.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="sistemas-operativos-móviles-android-e-ios"><h2 id="sistemas-operativos-móviles-android-e-ios" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Sistemas operativos móviles: Android e iOS</h2><p>Un SO móvil hace lo mismo que uno de escritorio (planifica procesos, aísla memoria, gestiona ficheros y dispositivos), pero prioriza la <strong>batería</strong>, los <strong>sensores</strong>, la conexión inalámbrica y el <strong>aislamiento de las aplicaciones</strong>. Por eso limita lo que una app puede hacer en segundo plano, y «cerrar» una app no equivale a borrar sus datos.</p>
+<section class="seccion apartado" aria-labelledby="sistemas-operativos-móviles-android-e-ios"><h3 id="sistemas-operativos-móviles-android-e-ios" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Sistemas operativos móviles: Android e iOS</h3><p>Un SO móvil hace lo mismo que uno de escritorio (planifica procesos, aísla memoria, gestiona ficheros y dispositivos), pero prioriza la <strong>batería</strong>, los <strong>sensores</strong>, la conexión inalámbrica y el <strong>aislamiento de las aplicaciones</strong>. Por eso limita lo que una app puede hacer en segundo plano, y «cerrar» una app no equivale a borrar sus datos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2006,8 +2042,39 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/43-moviles.png"><img loading="lazy" class="ampliable" width="1500" height="723" src="img/43-moviles.png" alt="Comparación de Android (núcleo Linux, apps apk, runtime ART, permisos por app) con iOS (núcleo XNU, apps ipa, código nativo, sandboxing y firma de código), y las capas de Android sobre el núcleo: HAL, ART, framework de aplicaciones y capa del fabricante."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario, con casos y trampas. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-funciones-y-tipos">1. Funciones y tipos</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes proceso e hilo</th>
+<td>Imagina el despacho (proceso, con su archivador) y los empleados (hilos): comparten el archivador, pero cada uno tiene su mesa</td>
+</tr>
+<tr><th scope="row">Mezclas listo y bloqueado</th>
+<td>Listo espera CPU; bloqueado espera otra cosa (disco, red) y no entra en la cola de CPU</td>
+</tr>
+<tr><th scope="row">Te lías con los permisos octales</th>
+<td>Ve tríos: r = 4, w = 2, x = 1, suma cada trío y escribe tres dígitos en orden propietario, grupo, otros</td>
+</tr>
+<tr><th scope="row">No recuerdas dónde está algo en Linux</th>
+<td>Usa E-H-V-D-P: Etc configura, Home aloja usuarios, Var cambia, Dev son dispositivos y Proc muestra procesos</td>
+</tr>
+<tr><th scope="row">Dudas entre página y marco</th>
+<td>La página es del espacio virtual del proceso; el marco, de la RAM física</td>
+</tr>
+<tr><th scope="row">No sabes qué comando es de qué sistema</th>
+<td><code>apt</code> es de Debian y Ubuntu, <code>dnf</code> de Red Hat y <code>net user</code> o <code>Get-Service</code> son de Windows</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-funciones-y-tipos">1. Funciones y tipos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1 y 2: funciones y tipos de SO
 ? Un sistema de control de un tren debe frenar en un plazo garantizado, aunque su procesador sea modesto. ¿Qué afirmación es correcta?
 + Tiempo real: importa cumplir plazos, no la velocidad
@@ -2033,7 +2100,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Multiusuario es tener varias cuentas con permisos propios. Multiproceso es usar varias CPUs y no separa a los usuarios; embebido y por lotes no tienen que ver.
 ~ Piensa en la propiedad que separa a un usuario de otro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-núcleo-y-estructura">2. Núcleo y estructura</h3>
+<h4 class="n3" id="2-núcleo-y-estructura">2. Núcleo y estructura</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: núcleo, modo dual y arquitecturas
 ? Un programa intenta apagar las interrupciones de la CPU directamente. ¿Qué sucede?
 + Excepción de la CPU: es una instrucción privilegiada
@@ -2059,7 +2126,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Al ejecutar los servicios como procesos de usuario, un fallo de un driver queda aislado; el coste es la comunicación entre procesos. En el monolítico un fallo afecta a todo y el exokernel es académico. «Kernel de lotes» no existe.
 ~ El aislamiento se paga con más comunicación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-procesos-e-hilos">3. Procesos e hilos</h3>
+<h4 class="n3" id="3-procesos-e-hilos">3. Procesos e hilos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: procesos, hilos y concurrencia
 ? Un proceso tiene tres hilos. ¿Qué es lo que cada hilo tiene propio y no comparte con los otros?
 + Su pila, sus registros y su contador de programa
@@ -2093,7 +2160,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Cambiar de proceso exige guardar y restaurar el PCB y cambiar el espacio de memoria. Una syscall cambia de modo pero no de proceso, y los hilos del mismo proceso comparten gran parte del contexto.
 ~ El que obliga a guardar y restaurar la ficha completa.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-planificación">4. Planificación</h3>
+<h4 class="n3" id="4-planificación">4. Planificación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: planificación de la CPU
 ? Con FCFS llegan, en este orden, un proceso de 10 unidades y dos de 1 unidad. ¿Qué problema aparece?
 + Efecto convoy: los cortos esperan al largo
@@ -2127,7 +2194,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Espera es solo la cola de listos. El tiempo desde llegada hasta fin es el de retorno; ejecutar y esperar E/S no se cuentan como espera.
 ~ No cuenta ni ejecutar ni esperar un dato.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-memoria">5. Memoria</h3>
+<h4 class="n3" id="5-memoria">5. Memoria</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: memoria virtual y paginación
 ? ¿Es lo mismo memoria virtual que RAM?
 + No: la virtual es una abstracción y la RAM es el hardware
@@ -2161,7 +2228,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; El espacio tiene 2^32 bytes y cada página 2^12: 2^20 = 1.048.576 páginas. 4.096 y 1.024 son los bytes de una página o un kilobyte, y 2^32 es el número de direcciones, no de páginas.
 ~ Divide el espacio entre el tamaño de la página.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-ficheros-y-es">6. Ficheros y E/S</h3>
+<h4 class="n3" id="6-ficheros-y-es">6. Ficheros y E/S</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: ficheros y entrada/salida
 ? Se desmonta un disco con `umount /mnt/datos` y el sistema responde que el dispositivo está ocupado. ¿Qué causa es más probable?
 + Algún proceso tiene ficheros abiertos en ese disco
@@ -2187,7 +2254,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Consultar una y otra vez al dispositivo es polling (espera activa), que malgasta ciclos. La interrupción es el aviso del propio dispositivo, el DMA mueve datos sin la CPU y el spooling encola trabajos.
 ~ La CPU pregunta, no es avisada.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-windows">7. Windows</h3>
+<h4 class="n3" id="7-windows">7. Windows</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: Windows
 ? Para ver y modificar los valores de la configuración de los usuarios de un equipo con Windows, ¿qué herramienta se usa?
 + regedit
@@ -2221,7 +2288,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; NTFS tiene ACL y journaling; FAT32 no tiene ninguno. Los 4 GB son el límite de FAT32, y ambos se montan en Windows y Linux puede leerlos.
 ~ Seguridad y recuperación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-linux-estructura-y-distribuciones">8. Linux: estructura y distribuciones</h3>
+<h4 class="n3" id="8-linux-estructura-y-distribuciones">8. Linux: estructura y distribuciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: Linux, distribuciones y directorios
 ? Un administrador de un servidor Ubuntu quiere instalar un paquete desde los repositorios. ¿Qué orden es la adecuada?
 + apt install paquete
@@ -2255,7 +2322,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; En las distribuciones modernas `/bin` y `/sbin` apuntan a `/usr/bin` y `/usr/sbin`: es lo normal. No hay daño, `/usr/bin` contiene los programas y `/bin` sigue sirviendo a través del enlace.
 ~ Es un diseño moderno, no un fallo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-comandos">9. Comandos</h3>
+<h4 class="n3" id="9-comandos">9. Comandos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 10: comandos de Linux
 ? ¿Qué comando muestra de qué sistema de ficheros y cuánto espacio libre queda en cada disco montado?
 + df -h
@@ -2297,7 +2364,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Campos: 0 (tras los dos puntos), 6 (hora), 1 (día del mes), cualquier mes y cualquier día de la semana. No es a las 00:06 (la hora es el segundo campo), ni todos los días, ni se refiere al lunes.
 ~ El primer campo no es la hora.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="10-permisos">10. Permisos</h3>
+<h4 class="n3" id="10-permisos">10. Permisos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 11: permisos y octal
 ? ¿Qué número octal corresponde a `rwx--x--x`?
 + 711
@@ -2331,7 +2398,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; `d` es directorio. El dispositivo de bloques es `b`, el fichero ordinario `-` y el enlace simbólico `l`.
 ~ Inicial del nombre en inglés.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="11-móviles">11. Móviles</h3>
+<h4 class="n3" id="11-móviles">11. Móviles</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 12: Android e iOS
 ? ¿Qué ejecuta el código de las aplicaciones Android en las versiones modernas?
 + ART (Android Runtime), con código en .dex
@@ -2366,7 +2433,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 ~ Uno se puede estudiar y el otro no.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué dos misiones tiene un sistema operativo y cuáles son sus cinco funciones?</li>
@@ -2393,7 +2460,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 <li>Android: Linux, <code>.apk</code> y espacio aislado por app con permisos. iOS: XNU, <code>.ipa</code> y sandboxing.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe solo la cifra, salvo que se pida otra cosa.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿En qué año salió Windows 11?
@@ -2476,7 +2543,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 &gt; Lollipop es la 5.x.
 ~ Entre KitKat y Marshmallow.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas son las preguntas reales de los exámenes TAI del INAP sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 
@@ -3042,36 +3109,7 @@ paso: **Comprueba el error típico.** `chmod 416` no es «cuatro, uno, seis perm
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes proceso e hilo</th>
-<td>Imagina el despacho (proceso, con su archivador) y los empleados (hilos): comparten el archivador, pero cada uno tiene su mesa</td>
-</tr>
-<tr><th scope="row">Mezclas listo y bloqueado</th>
-<td>Listo espera CPU; bloqueado espera otra cosa (disco, red) y no entra en la cola de CPU</td>
-</tr>
-<tr><th scope="row">Te lías con los permisos octales</th>
-<td>Ve tríos: r = 4, w = 2, x = 1, suma cada trío y escribe tres dígitos en orden propietario, grupo, otros</td>
-</tr>
-<tr><th scope="row">No recuerdas dónde está algo en Linux</th>
-<td>Usa E-H-V-D-P: Etc configura, Home aloja usuarios, Var cambia, Dev son dispositivos y Proc muestra procesos</td>
-</tr>
-<tr><th scope="row">Dudas entre página y marco</th>
-<td>La página es del espacio virtual del proceso; el marco, de la RAM física</td>
-</tr>
-<tr><th scope="row">No sabes qué comando es de qué sistema</th>
-<td><code>apt</code> es de Debian y Ubuntu, <code>dnf</code> de Red Hat y <code>net user</code> o <code>Get-Service</code> son de Windows</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 43
 examen: si
@@ -3235,7 +3273,7 @@ examen: si
 &gt; WSL (*Windows Subsystem for Linux*) ejecuta Linux dentro de Windows. BitLocker cifra, UAC pide confirmaciones y exFAT es un sistema de ficheros.
 ~ Las siglas incluyen la palabra Linux.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -3243,7 +3281,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-42/index.html"><small>Tema anterior · 42</small><strong>Estructuras de datos, ficheros, algoritmos y formatos</strong></a><a class="siguiente" href="../unidad-44/index.html"><small>Tema siguiente · 44</small><strong>Bases de datos relacionales</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3624,7 +3662,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3643,7 +3682,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3659,11 +3698,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

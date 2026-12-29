@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-administrador-de-bases-de-datos-una-función-no-un-programa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El administrador de bases de datos: una función, no un programa</span></a></li><li><a href="#instancia-base-de-datos-esquema-y-tablespace"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Instancia, base de datos, esquema y tablespace</span></a></li><li><a href="#puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Puesta en servicio: línea base, memoria y configuración reproducible</span></a></li><li><a href="#seguridad-operativa-del-sgbd"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Seguridad operativa del SGBD</span></a></li><li><a href="#rendimiento-del-síntoma-a-la-causa"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Rendimiento: del síntoma a la causa</span></a></li><li><a href="#mantenimiento-cambios-y-capacidad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mantenimiento, cambios y capacidad</span></a></li><li><a href="#replicación-y-alta-disponibilidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Replicación y alta disponibilidad</span></a></li><li><a href="#bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Bloques, ficheros y objetos: tres maneras de ver el espacio</span></a></li><li><a href="#das-nas-y-san"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">DAS, NAS y SAN</span></a></li><li><a href="#servicios-de-la-cabina-thin-deduplicación-e-iops"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Servicios de la cabina: thin, deduplicación e IOPS</span></a></li><li><a href="#virtualizar-el-almacenamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Virtualizar el almacenamiento</span></a></li><li><a href="#la-política-de-backup-del-impacto-a-rpo-y-rto"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">La política de backup: del impacto a RPO y RTO</span></a></li><li><a href="#completa-incremental-diferencial-y-sintética"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Completa, incremental, diferencial y sintética</span></a></li><li><a href="#la-regla-3-2-1-la-retención-y-la-frecuencia"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">La regla 3-2-1, la retención y la frecuencia</span></a></li><li><a href="#consistencia-pitr-catálogo-e-inmutabilidad"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Consistencia, PITR, catálogo e inmutabilidad</span></a></li><li><a href="#recuperar-de-verdad-procedimiento-y-prueba"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Recuperar de verdad: procedimiento y prueba</span></a></li><li><a href="#backup-de-sistemas-físicos-y-de-máquinas-virtuales"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Backup de sistemas físicos y de máquinas virtuales</span></a></li><li><a href="#virtualización-de-sistemas-hipervisor-y-máquina-virtual"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Virtualización de sistemas: hipervisor y máquina virtual</span></a></li><li><a href="#recursos-movilidad-alta-disponibilidad-y-contenedores"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Recursos, movilidad, alta disponibilidad y contenedores</span></a></li><li><a href="#virtualización-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Virtualización de puestos de usuario</span></a></li><li><a href="#tres-supuestos-de-administración"><span class="i-num" aria-hidden="true">21</span><span class="i-texto">Tres supuestos de administración</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Administración de bases de datos"><span>Bloque IV</span><span>Tema oficial IV.2</span><span>Tema 59</span></p>
 <h1>Administración de bases de datos, almacenamiento, backup y virtualización</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-administrador-de-bases-de-datos-una-función-no-un-programa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El administrador de bases de datos: una función, no un programa</span></a></li><li><a href="#instancia-base-de-datos-esquema-y-tablespace"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Instancia, base de datos, esquema y tablespace</span></a></li><li><a href="#puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Puesta en servicio: línea base, memoria y configuración reproducible</span></a></li><li><a href="#seguridad-operativa-del-sgbd"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Seguridad operativa del SGBD</span></a></li><li><a href="#rendimiento-del-síntoma-a-la-causa"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Rendimiento: del síntoma a la causa</span></a></li><li><a href="#mantenimiento-cambios-y-capacidad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mantenimiento, cambios y capacidad</span></a></li><li><a href="#replicación-y-alta-disponibilidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Replicación y alta disponibilidad</span></a></li><li><a href="#bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Bloques, ficheros y objetos: tres maneras de ver el espacio</span></a></li><li><a href="#das-nas-y-san"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">DAS, NAS y SAN</span></a></li><li><a href="#servicios-de-la-cabina-thin-deduplicación-e-iops"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Servicios de la cabina: thin, deduplicación e IOPS</span></a></li><li><a href="#virtualizar-el-almacenamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Virtualizar el almacenamiento</span></a></li><li><a href="#la-política-de-backup-del-impacto-a-rpo-y-rto"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">La política de backup: del impacto a RPO y RTO</span></a></li><li><a href="#completa-incremental-diferencial-y-sintética"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Completa, incremental, diferencial y sintética</span></a></li><li><a href="#la-regla-3-2-1-la-retención-y-la-frecuencia"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">La regla 3-2-1, la retención y la frecuencia</span></a></li><li><a href="#consistencia-pitr-catálogo-e-inmutabilidad"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Consistencia, PITR, catálogo e inmutabilidad</span></a></li><li><a href="#recuperar-de-verdad-procedimiento-y-prueba"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Recuperar de verdad: procedimiento y prueba</span></a></li><li><a href="#backup-de-sistemas-físicos-y-de-máquinas-virtuales"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Backup de sistemas físicos y de máquinas virtuales</span></a></li><li><a href="#virtualización-de-sistemas-hipervisor-y-máquina-virtual"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Virtualización de sistemas: hipervisor y máquina virtual</span></a></li><li><a href="#recursos-movilidad-alta-disponibilidad-y-contenedores"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Recursos, movilidad, alta disponibilidad y contenedores</span></a></li><li><a href="#virtualización-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Virtualización de puestos de usuario</span></a></li><li><a href="#tres-supuestos-de-administración"><span class="i-num" aria-hidden="true">21</span><span class="i-texto">Tres supuestos de administración</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-administrador-de-bases-de-datos-una-función-no-un-programa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El administrador de bases de datos: una función, no un programa</span></a></li><li><a href="#instancia-base-de-datos-esquema-y-tablespace"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Instancia, base de datos, esquema y tablespace</span></a></li><li><a href="#puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Puesta en servicio: línea base, memoria y configuración reproducible</span></a></li><li><a href="#seguridad-operativa-del-sgbd"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Seguridad operativa del SGBD</span></a></li><li><a href="#rendimiento-del-síntoma-a-la-causa"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Rendimiento: del síntoma a la causa</span></a></li><li><a href="#mantenimiento-cambios-y-capacidad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mantenimiento, cambios y capacidad</span></a></li><li><a href="#replicación-y-alta-disponibilidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Replicación y alta disponibilidad</span></a></li><li><a href="#bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Bloques, ficheros y objetos: tres maneras de ver el espacio</span></a></li><li><a href="#das-nas-y-san"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">DAS, NAS y SAN</span></a></li><li><a href="#servicios-de-la-cabina-thin-deduplicación-e-iops"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Servicios de la cabina: thin, deduplicación e IOPS</span></a></li><li><a href="#virtualizar-el-almacenamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Virtualizar el almacenamiento</span></a></li><li><a href="#la-política-de-backup-del-impacto-a-rpo-y-rto"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">La política de backup: del impacto a RPO y RTO</span></a></li><li><a href="#completa-incremental-diferencial-y-sintética"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Completa, incremental, diferencial y sintética</span></a></li><li><a href="#la-regla-3-2-1-la-retención-y-la-frecuencia"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">La regla 3-2-1, la retención y la frecuencia</span></a></li><li><a href="#consistencia-pitr-catálogo-e-inmutabilidad"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Consistencia, PITR, catálogo e inmutabilidad</span></a></li><li><a href="#recuperar-de-verdad-procedimiento-y-prueba"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Recuperar de verdad: procedimiento y prueba</span></a></li><li><a href="#backup-de-sistemas-físicos-y-de-máquinas-virtuales"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Backup de sistemas físicos y de máquinas virtuales</span></a></li><li><a href="#virtualización-de-sistemas-hipervisor-y-máquina-virtual"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Virtualización de sistemas: hipervisor y máquina virtual</span></a></li><li><a href="#recursos-movilidad-alta-disponibilidad-y-contenedores"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Recursos, movilidad, alta disponibilidad y contenedores</span></a></li><li><a href="#virtualización-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Virtualización de puestos de usuario</span></a></li><li><a href="#tres-supuestos-de-administración"><span class="i-num" aria-hidden="true">21</span><span class="i-texto">Tres supuestos de administración</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> dices qué hace un administrador de bases de datos y diagnosticas una consulta lenta; distingues bloques, ficheros y objetos y también DAS, NAS y SAN; calculas RPO, RTO y cadenas de restauración de copias; y eliges hipervisor, tipo de escritorio virtual y protección para cada caso.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Completa, incremental y diferencial, la regla 3-2-1, RPO y RTO, y la diferencia entre snapshot, réplica, RAID y backup.</li>
 <li>DAS, NAS y SAN, thin provisioning, deduplicación y virtualización del almacenamiento.</li>
 <li>Hipervisor de tipo 1 y de tipo 2, VDI persistente y no persistente, y qué hace (y qué no) el administrador de la base de datos.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Los cálculos de capacidad usan GB y TB. El caudal va en MiB/s (1 MiB son 1024 KiB) y el enunciado siempre lo dice.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-administrador-de-bases-de-datos-una-función-no-un-programa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El administrador de bases de datos: una función, no un programa</span></a></li><li><a href="#instancia-base-de-datos-esquema-y-tablespace"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Instancia, base de datos, esquema y tablespace</span></a></li><li><a href="#puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Puesta en servicio: línea base, memoria y configuración reproducible</span></a></li><li><a href="#seguridad-operativa-del-sgbd"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Seguridad operativa del SGBD</span></a></li><li><a href="#rendimiento-del-síntoma-a-la-causa"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Rendimiento: del síntoma a la causa</span></a></li><li><a href="#mantenimiento-cambios-y-capacidad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mantenimiento, cambios y capacidad</span></a></li><li><a href="#replicación-y-alta-disponibilidad"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Replicación y alta disponibilidad</span></a></li><li><a href="#bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Bloques, ficheros y objetos: tres maneras de ver el espacio</span></a></li><li><a href="#das-nas-y-san"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">DAS, NAS y SAN</span></a></li><li><a href="#servicios-de-la-cabina-thin-deduplicación-e-iops"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Servicios de la cabina: thin, deduplicación e IOPS</span></a></li><li><a href="#virtualizar-el-almacenamiento"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Virtualizar el almacenamiento</span></a></li><li><a href="#la-política-de-backup-del-impacto-a-rpo-y-rto"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">La política de backup: del impacto a RPO y RTO</span></a></li><li><a href="#completa-incremental-diferencial-y-sintética"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Completa, incremental, diferencial y sintética</span></a></li><li><a href="#la-regla-3-2-1-la-retención-y-la-frecuencia"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">La regla 3-2-1, la retención y la frecuencia</span></a></li><li><a href="#consistencia-pitr-catálogo-e-inmutabilidad"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Consistencia, PITR, catálogo e inmutabilidad</span></a></li><li><a href="#recuperar-de-verdad-procedimiento-y-prueba"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Recuperar de verdad: procedimiento y prueba</span></a></li><li><a href="#backup-de-sistemas-físicos-y-de-máquinas-virtuales"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Backup de sistemas físicos y de máquinas virtuales</span></a></li><li><a href="#virtualización-de-sistemas-hipervisor-y-máquina-virtual"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Virtualización de sistemas: hipervisor y máquina virtual</span></a></li><li><a href="#recursos-movilidad-alta-disponibilidad-y-contenedores"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Recursos, movilidad, alta disponibilidad y contenedores</span></a></li><li><a href="#virtualización-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Virtualización de puestos de usuario</span></a></li><li><a href="#tres-supuestos-de-administración"><span class="i-num" aria-hidden="true">21</span><span class="i-texto">Tres supuestos de administración</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-administrador-de-bases-de-datos-una-función-no-un-programa"><h2 id="el-administrador-de-bases-de-datos-una-función-no-un-programa" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El administrador de bases de datos: una función, no un programa</h2><p>Una base de datos no se mantiene sola después de crear sus tablas. Piensa en una biblioteca: el diseñador decide cómo se cataloga, y el <strong>DBA</strong> (<em>Database Administrator</em>) abre y cierra el edificio, da las credenciales, controla el aforo, detecta estanterías saturadas y prepara el plan por si hay una inundación. Su trabajo dura toda la vida del servicio: instalar, configurar, proteger, observar, anticipar el crecimiento, mantener y recuperar.</p>
+<section class="seccion apartado" aria-labelledby="el-administrador-de-bases-de-datos-una-función-no-un-programa"><h3 id="el-administrador-de-bases-de-datos-una-función-no-un-programa" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El administrador de bases de datos: una función, no un programa</h3><p>Una base de datos no se mantiene sola después de crear sus tablas. Piensa en una biblioteca: el diseñador decide cómo se cataloga, y el <strong>DBA</strong> (<em>Database Administrator</em>) abre y cierra el edificio, da las credenciales, controla el aforo, detecta estanterías saturadas y prepara el plan por si hay una inundación. Su trabajo dura toda la vida del servicio: instalar, configurar, proteger, observar, anticipar el crecimiento, mantener y recuperar.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -911,7 +947,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/59-dba-funcion.png"><img class="ampliable" width="1500" height="798" src="img/59-dba-funcion.png" alt="Tres tarjetas que distinguen la base de datos (los datos), el SGBD (el software) y el DBA (la función), la cadena de tareas del DBA de instalar a recuperar, y las reglas de mínimo privilegio y separación de funciones."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el DBA no es la base de datos ni el SGBD. La base contiene los datos, el SGBD es el software y el DBA es la función que administra el servicio.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="instancia-base-de-datos-esquema-y-tablespace"><h2 id="instancia-base-de-datos-esquema-y-tablespace" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Instancia, base de datos, esquema y tablespace</h2><p>Estos cuatro nombres se confunden mucho. Imagina un restaurante: el almacén de comida sigue ahí aunque cierres; el personal trabajando es lo que se enciende y se apaga. El almacén es la <strong>base de datos</strong> y el personal es la <strong>instancia</strong>.</p>
+<section class="seccion apartado" aria-labelledby="instancia-base-de-datos-esquema-y-tablespace"><h3 id="instancia-base-de-datos-esquema-y-tablespace" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Instancia, base de datos, esquema y tablespace</h3><p>Estos cuatro nombres se confunden mucho. Imagina un restaurante: el almacén de comida sigue ahí aunque cierres; el personal trabajando es lo que se enciende y se apaga. El almacén es la <strong>base de datos</strong> y el personal es la <strong>instancia</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -979,7 +1015,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/59-instancia-esquema.png"><img loading="lazy" class="ampliable" width="1500" height="842" src="img/59-instancia-esquema.png" alt="Instancia (el motor, como el personal del restaurante) frente a base de datos (los datos, como el almacén), tres tarjetas con esquema, tablespace y registro transaccional y los tres tipos de ficheros que hay debajo: de datos, de control y de registro."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><h2 id="puesta-en-servicio-línea-base-memoria-y-configuración-reproducible" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Puesta en servicio: línea base, memoria y configuración reproducible</h2><p>Antes de abrir un servicio se parte de requisitos medibles: volumen, crecimiento, concurrencia, latencia, disponibilidad, retención y protección. Después se eligen versión soportada, codificación, ubicación de datos y registros, puertos, autenticación, certificados y política de actualización. Y, antes de dar acceso, se mide una <strong>línea base</strong>: carga, latencia, IOPS, CPU, memoria, esperas y crecimiento en condiciones normales. Una métrica aislada engaña; lo que sirve es compararla con lo normal.</p>
+<section class="seccion apartado" aria-labelledby="puesta-en-servicio-línea-base-memoria-y-configuración-reproducible"><h3 id="puesta-en-servicio-línea-base-memoria-y-configuración-reproducible" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Puesta en servicio: línea base, memoria y configuración reproducible</h3><p>Antes de abrir un servicio se parte de requisitos medibles: volumen, crecimiento, concurrencia, latencia, disponibilidad, retención y protección. Después se eligen versión soportada, codificación, ubicación de datos y registros, puertos, autenticación, certificados y política de actualización. Y, antes de dar acceso, se mide una <strong>línea base</strong>: carga, latencia, IOPS, CPU, memoria, esperas y crecimiento en condiciones normales. Una métrica aislada engaña; lo que sirve es compararla con lo normal.</p>
 <p>La memoria es la trampa más típica: no consiste en subir al máximo un parámetro, sino en repartir lo que hay. Sigue un ejemplo con un servidor de 64 GiB.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Presupuestar la memoria de un servidor de 64 GiB
 paso: Se reservan 8 GiB para el sistema operativo y 32 GiB para la caché de páginas del SGBD (buffer pool). Quedan 64 − 8 − 32 = 24 GiB.
@@ -1014,7 +1050,7 @@ paso: Conclusión: el límite de conexiones sale de dividir lo que queda (24 GiB
 ~ Datos y servicio no son lo mismo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-operativa-del-sgbd"><h2 id="seguridad-operativa-del-sgbd" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Seguridad operativa del SGBD</h2><p>El acceso distingue tres tipos de identidad. Las <strong>personas</strong> usan cuentas nominativas (una por persona). Las <strong>aplicaciones</strong> usan secretos que se puedan rotar o una identidad de carga, nunca una contraseña escrita en un fichero de texto. Las <strong>tareas privilegiadas</strong> piden una elevación controlada. Los roles simplifican la asignación, pero se revisan: privilegios heredados, cuentas inactivas y permisos concedidos a «público».</p>
+<section class="seccion apartado" aria-labelledby="seguridad-operativa-del-sgbd"><h3 id="seguridad-operativa-del-sgbd" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Seguridad operativa del SGBD</h3><p>El acceso distingue tres tipos de identidad. Las <strong>personas</strong> usan cuentas nominativas (una por persona). Las <strong>aplicaciones</strong> usan secretos que se puedan rotar o una identidad de carga, nunca una contraseña escrita en un fichero de texto. Las <strong>tareas privilegiadas</strong> piden una elevación controlada. Los roles simplifican la asignación, pero se revisan: privilegios heredados, cuentas inactivas y permisos concedidos a «público».</p>
 <p>La protección también va por capas. El <strong>cifrado en tránsito</strong> (normalmente TLS) protege la comunicación. El <strong>cifrado en reposo</strong> (en el motor, en el volumen o en la cabina) protege el soporte. Son cosas distintas: cifrar el disco no impide que una sesión autorizada lea una fila.</p>
 <div class="tabla"><table>
 <thead>
@@ -1079,7 +1115,7 @@ paso: Conclusión: el límite de conexiones sale de dividir lo que queda (24 GiB
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/59-seguridad-sgbd.png"><img loading="lazy" class="ampliable" width="1500" height="920" src="img/59-seguridad-sgbd.png" alt="Tres tipos de identidad (personas, aplicaciones y tareas privilegiadas), cuatro recuadros con lo que protege y lo que no protege TLS, el cifrado de disco, el cifrado de columnas y la auditoría, y notas sobre claves y registros de auditoría."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="rendimiento-del-síntoma-a-la-causa"><h2 id="rendimiento-del-síntoma-a-la-causa" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Rendimiento: del síntoma a la causa</h2><p>Cuando algo va lento, se sigue el recorrido de la petición. Primero se pregunta <strong>dónde se consume el tiempo</strong>: esperando CPU, memoria, almacenamiento, red, bloqueos o un recurso externo. Solo después se baja al motor: sesiones activas, colas, esperas, bloqueos prolongados, interbloqueos, lecturas físicas, escrituras del registro y planes. Cambiar parámetros antes de localizar el cuello de botella puede desplazarlo o esconderlo.</p>
+<section class="seccion apartado" aria-labelledby="rendimiento-del-síntoma-a-la-causa"><h3 id="rendimiento-del-síntoma-a-la-causa" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Rendimiento: del síntoma a la causa</h3><p>Cuando algo va lento, se sigue el recorrido de la petición. Primero se pregunta <strong>dónde se consume el tiempo</strong>: esperando CPU, memoria, almacenamiento, red, bloqueos o un recurso externo. Solo después se baja al motor: sesiones activas, colas, esperas, bloqueos prolongados, interbloqueos, lecturas físicas, escrituras del registro y planes. Cambiar parámetros antes de localizar el cuello de botella puede desplazarlo o esconderlo.</p>
 <p>Dos piezas del motor lo explican casi todo. El <strong>plan de ejecución</strong> dice cómo piensa resolver el optimizador una consulta: recorrer toda la tabla, usar un índice, ordenar o unir. Las <strong>estadísticas</strong> describen cuántas filas hay y cómo se reparten; si están obsoletas, el optimizador puede estimar 100 filas donde hay millones y elegir mal.</p>
 <p>Prueba con una tabla de 100.000 pedidos (SQLite; en PostgreSQL se escribe <code>EXPLAIN</code> y en Oracle <code>EXPLAIN PLAN FOR</code>):</p>
 <figure class="codigo"><figcaption>SQL</figcaption><pre><code class="language-sql">SELECT COUNT(*) FROM pedidos WHERE cliente = 42;
@@ -1128,7 +1164,7 @@ CREATE INDEX idx_cliente ON pedidos(cliente);
 <figure class="figura"><a class="ampliar" href="img/59-rendimiento-causa.png"><img loading="lazy" class="ampliable" width="1500" height="776" src="img/59-rendimiento-causa.png" alt="Primero se pregunta dónde se consume el tiempo (CPU, memoria, almacenamiento, red, bloqueos o recurso externo), luego se baja al motor; una consulta sin índice hace SCAN y con índice hace SEARCH con el mismo resultado; plan de ejecución, estadísticas y coste de los índices."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> más índices no significan siempre más rendimiento.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="mantenimiento-cambios-y-capacidad"><h2 id="mantenimiento-cambios-y-capacidad" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Mantenimiento, cambios y capacidad</h2><p>El mantenimiento preventivo comprueba integridad, crecimiento, espacio, tareas, registros, certificados, estadísticas, réplicas y restauraciones. Se programa en ventanas compatibles y se vigila: automatizar sin avisar de los fallos da falsa confianza.</p>
+<section class="seccion apartado" aria-labelledby="mantenimiento-cambios-y-capacidad"><h3 id="mantenimiento-cambios-y-capacidad" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Mantenimiento, cambios y capacidad</h3><p>El mantenimiento preventivo comprueba integridad, crecimiento, espacio, tareas, registros, certificados, estadísticas, réplicas y restauraciones. Se programa en ventanas compatibles y se vigila: automatizar sin avisar de los fallos da falsa confianza.</p>
 <p>Un <strong>cambio seguro</strong> tiene copia o punto de retorno, ensayo en un entorno representativo, estimación de bloqueos y espacio, criterio de éxito y plan de reversión. En las migraciones de esquema conviene añadir primero una columna que toleren las dos versiones de la aplicación, antes que renombrarla mientras haya clientes antiguos. Y antes de un parche se leen las notas oficiales: compatibilidad de extensiones, formato de datos y ruta de actualización. No se da por hecho que se pueda bajar de versión.</p>
 <p><strong>La capacidad no es el rendimiento.</strong> Puede quedar espacio y haberse agotado las IOPS. Para proyectar se suman datos, índices, registros, temporales, copias locales y margen, y se compara la tendencia con lo que tarda una ampliación.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cuándo hay que pedir más disco
@@ -1163,7 +1199,7 @@ paso: Hay que haberlo pedido antes de 16 − 4 = 12 meses, y mejor con margen.
 ~ Espacio y velocidad no son lo mismo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="replicación-y-alta-disponibilidad"><h2 id="replicación-y-alta-disponibilidad" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Replicación y alta disponibilidad</h2><p>La <strong>replicación</strong> mantiene otra copia operativa de los datos en otro servidor. Puede ser <strong>física</strong> (reproduce los cambios de bajo nivel) o <strong>lógica</strong> (envía operaciones o cambios de objetos elegidos). En modo <strong>síncrono</strong>, el primario espera a que la réplica confirme: se pierde menos, pero cada escritura es más lenta y depende de la réplica. En modo <strong>asíncrono</strong>, el primario confirma antes y la réplica puede ir con retraso.</p>
+<section class="seccion apartado" aria-labelledby="replicación-y-alta-disponibilidad"><h3 id="replicación-y-alta-disponibilidad" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Replicación y alta disponibilidad</h3><p>La <strong>replicación</strong> mantiene otra copia operativa de los datos en otro servidor. Puede ser <strong>física</strong> (reproduce los cambios de bajo nivel) o <strong>lógica</strong> (envía operaciones o cambios de objetos elegidos). En modo <strong>síncrono</strong>, el primario espera a que la réplica confirme: se pierde menos, pero cada escritura es más lenta y depende de la réplica. En modo <strong>asíncrono</strong>, el primario confirma antes y la réplica puede ir con retraso.</p>
 <p>Ejemplo: una escritura tarda 1 ms en el servidor y el viaje de ida y vuelta hasta la réplica son 4 ms. En modo síncrono, la confirmación llega a los 1 + 4 = 5 ms; en asíncrono, al milisegundo.</p>
 <p>Una arquitectura primaria-réplica debe detectar el fallo, elegir un nuevo primario y redirigir a los clientes. Si se corta el enlace entre dos nodos y los dos se creen primarios, se produce un <strong>split brain</strong>: dos primarios escribiendo a la vez. El <strong>quórum</strong> decide quién sigue durante una partición, y el <strong>fencing</strong> aísla al nodo antiguo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: réplica, retraso y split brain
@@ -1202,7 +1238,7 @@ paso: Hay que haberlo pedido antes de 16 − 4 = 12 meses, y mejor con margen.
 <figure class="figura"><a class="ampliar" href="img/59-replicacion-ha.png"><img loading="lazy" class="ampliable" width="1500" height="811" src="img/59-replicacion-ha.png" alt="Replicación física y lógica, comparación entre síncrono (confirma a los 5 ms en el ejemplo) y asíncrono (al milisegundo), el flujo del split brain con quórum y fencing, y la nota de que la replicación no es backup."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> replicación no es backup. La réplica mejora la disponibilidad; la copia con historial permite volver a un estado anterior. Se complementan.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><h2 id="bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Bloques, ficheros y objetos: tres maneras de ver el espacio</h2><p>Los discos duros, los SSD y el RAID son dispositivos y formas de agruparlos (el tema 41 los explica). Aquí importa otra pregunta: <strong>cómo se le presenta el espacio a un servidor</strong>. Hay tres interfaces, no tres marcas de disco.</p>
+<section class="seccion apartado" aria-labelledby="bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio"><h3 id="bloques-ficheros-y-objetos-tres-maneras-de-ver-el-espacio" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Bloques, ficheros y objetos: tres maneras de ver el espacio</h3><p>Los discos duros, los SSD y el RAID son dispositivos y formas de agruparlos (el tema 41 los explica). Aquí importa otra pregunta: <strong>cómo se le presenta el espacio a un servidor</strong>. Hay tres interfaces, no tres marcas de disco.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1258,7 +1294,7 @@ paso: Hay que haberlo pedido antes de 16 − 4 = 12 meses, y mejor con margen.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/59-bloques-ficheros-objetos.png"><img loading="lazy" class="ampliable" width="1500" height="778" src="img/59-bloques-ficheros-objetos.png" alt="Tres tarjetas numeradas con bloques, ficheros y objetos, su analogía con un armario de cajones numerados, un armario organizado y una consigna, y el uso típico de cada modelo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="das-nas-y-san"><h2 id="das-nas-y-san" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>DAS, NAS y SAN</h2><p>Los tres nombres describen <strong>cómo se conecta el almacenamiento</strong>, no qué modelo de acceso ofrece.</p>
+<section class="seccion apartado" aria-labelledby="das-nas-y-san"><h3 id="das-nas-y-san" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>DAS, NAS y SAN</h3><p>Los tres nombres describen <strong>cómo se conecta el almacenamiento</strong>, no qué modelo de acceso ofrece.</p>
 <figure class="figura"><a class="ampliar" href="img/59-das-nas-san.png"><img loading="lazy" class="ampliable" width="1500" height="712" src="img/59-das-nas-san.png" alt="Tres esquemas de almacenamiento. En DAS, un servidor con su almacenamiento conectado directamente por SATA, SAS o PCIe. En NAS, varios clientes llegan por la red a un servidor de ficheros mediante NFS o SMB. En SAN, varios servidores llegan por una red especializada a una cabina que les presenta volúmenes de bloques mediante Fibre Channel, iSCSI o NVMe sobre fabric. Debajo, un aviso en naranja: el protocolo no es el cable"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>DAS</strong>: el almacenamiento cuelga directamente de un servidor (SATA, SAS o PCIe). Es sencillo y de baja latencia, pero compartirlo y moverlo cuesta.</li>
@@ -1302,7 +1338,7 @@ paso: Hay que haberlo pedido antes de 16 − 4 = 12 meses, y mejor con margen.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> no se confunden el protocolo y el cable. NFS e iSCSI usan IP, pero uno ofrece ficheros y el otro bloques.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="servicios-de-la-cabina-thin-deduplicación-e-iops"><h2 id="servicios-de-la-cabina-thin-deduplicación-e-iops" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Servicios de la cabina: thin, deduplicación e IOPS</h2><p>Una cabina de almacenamiento ofrece servicios además de guardar datos: caché, <em>tiering</em> (mover datos entre medios rápidos y lentos), <strong>deduplicación</strong> (eliminar bloques repetidos), compresión, <em>snapshots</em>, clones y réplica. El ahorro de deduplicar y comprimir es escaso sobre datos que ya vienen cifrados o comprimidos, y se mide con carga real.</p>
+<section class="seccion apartado" aria-labelledby="servicios-de-la-cabina-thin-deduplicación-e-iops"><h3 id="servicios-de-la-cabina-thin-deduplicación-e-iops" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Servicios de la cabina: thin, deduplicación e IOPS</h3><p>Una cabina de almacenamiento ofrece servicios además de guardar datos: caché, <em>tiering</em> (mover datos entre medios rápidos y lentos), <strong>deduplicación</strong> (eliminar bloques repetidos), compresión, <em>snapshots</em>, clones y réplica. El ahorro de deduplicar y comprimir es escaso sobre datos que ya vienen cifrados o comprimidos, y se mide con carga real.</p>
 <p>El <strong>aprovisionamiento thick</strong> reserva desde el principio la capacidad comprometida. El <strong>thin provisioning</strong> presenta más capacidad lógica de la que físicamente se asigna y consume bloques a medida que se escriben. Es como vender plazas contando con la ocupación real: eficiente, pero hay que vigilar el conjunto común (el <em>pool</em>). <strong>TRIM/UNMAP</strong> sirve para avisar a la cabina de que unos bloques ya no se usan, si toda la pila lo soporta.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Un pool thin de 10 TB que se llena
 paso: El pool tiene 10 TB físicos. Se crean 5 volúmenes thin de 4 TB lógicos cada uno: 5 × 4 = 20 TB prometidos, el doble del pool (sobreasignación de 2 a 1).
@@ -1346,7 +1382,7 @@ paso: Por eso se vigila la ocupación del pool y su tendencia, no la de cada vol
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> RAID tampoco es backup. Los niveles con redundancia permiten seguir ante ciertos fallos de disco, pero no guardan versiones antiguas ni protegen frente a un borrado, una corrupción lógica, el robo de la cabina o un desastre en el edificio. RAID se explica en el tema 41.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="virtualizar-el-almacenamiento"><h2 id="virtualizar-el-almacenamiento" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Virtualizar el almacenamiento</h2><p>Virtualizar el almacenamiento es separar el recurso lógico que usa el servidor de los dispositivos físicos que lo sostienen. Funciona como un número de teléfono que se mantiene aunque cambie la central: se conserva la identidad lógica y se oculta la implementación. Puede hacerse en cuatro sitios.</p>
+<section class="seccion apartado" aria-labelledby="virtualizar-el-almacenamiento"><h3 id="virtualizar-el-almacenamiento" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Virtualizar el almacenamiento</h3><p>Virtualizar el almacenamiento es separar el recurso lógico que usa el servidor de los dispositivos físicos que lo sostienen. Funciona como un número de teléfono que se mantiene aunque cambie la central: se conserva la identidad lógica y se oculta la implementación. Puede hacerse en cuatro sitios.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1417,7 +1453,7 @@ paso: Por eso se vigila la ocupación del pool y su tendencia, no la de cada vol
 <figure class="figura"><a class="ampliar" href="img/59-virtualizar-almacenamiento.png"><img loading="lazy" class="ampliable" width="1500" height="933" src="img/59-virtualizar-almacenamiento.png" alt="Tabla con las cuatro capas donde se virtualiza el almacenamiento (servidor, red, cabina e hipervisor), dos recuadros sobre snapshot y clone y la advertencia de que un snapshot no equivale a backup."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> un snapshot no equivale automáticamente a backup. El backup exige retención, aislamiento y capacidad de recuperación acordes con la política.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-política-de-backup-del-impacto-a-rpo-y-rto"><h2 id="la-política-de-backup-del-impacto-a-rpo-y-rto" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>La política de backup: del impacto a RPO y RTO</h2><p>Una <strong>política de backup</strong> fija qué se protege, con qué frecuencia, cuánto tiempo se conserva, dónde, quién es responsable y cómo se prueba la recuperación. Parte del impacto: no todos los sistemas necesitan la misma rapidez. Dos cifras lo concretan.</p>
+<section class="seccion apartado" aria-labelledby="la-política-de-backup-del-impacto-a-rpo-y-rto"><h3 id="la-política-de-backup-del-impacto-a-rpo-y-rto" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>La política de backup: del impacto a RPO y RTO</h3><p>Una <strong>política de backup</strong> fija qué se protege, con qué frecuencia, cuánto tiempo se conserva, dónde, quién es responsable y cómo se prueba la recuperación. Parte del impacto: no todos los sistemas necesitan la misma rapidez. Dos cifras lo concretan.</p>
 <ul>
 <li><strong>RPO</strong> (<em>Recovery Point Objective</em>): el punto del pasado al que se deben poder recuperar los datos. Marca la <strong>pérdida máxima tolerable</strong> de datos. Si es de 15 min, una copia nocturna no basta.</li>
 <li><strong>RTO</strong> (<em>Recovery Time Objective</em>): el <strong>tiempo máximo objetivo de indisponibilidad</strong> del servicio.</li>
@@ -1458,7 +1494,7 @@ paso: Por eso se vigila la ocupación del pool y su tendencia, no la de cada vol
 ~ Piensa en que miden cosas distintas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="completa-incremental-diferencial-y-sintética"><h2 id="completa-incremental-diferencial-y-sintética" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Completa, incremental, diferencial y sintética</h2><p>Cada tipo de copia guarda una parte distinta y, por eso, restaura de forma distinta.</p>
+<section class="seccion apartado" aria-labelledby="completa-incremental-diferencial-y-sintética"><h3 id="completa-incremental-diferencial-y-sintética" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Completa, incremental, diferencial y sintética</h3><p>Cada tipo de copia guarda una parte distinta y, por eso, restaura de forma distinta.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1535,7 +1571,7 @@ paso: Si se estropea el incremental del día 2, los de los días 3 y 4 ya no sir
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> completa, incremental, diferencial y sintética son tipos de copia que cambian la ventana y la cadena de restauración. Snapshot, réplica, RAID y archivado son otras cosas.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-regla-3-2-1-la-retención-y-la-frecuencia"><h2 id="la-regla-3-2-1-la-retención-y-la-frecuencia" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>La regla 3-2-1, la retención y la frecuencia</h2><p>La regla práctica <strong>3-2-1</strong> propone: <strong>3</strong> copias de los datos (el original y dos de seguridad), en <strong>2</strong> tipos de soporte distintos y <strong>1</strong> fuera de la sede. Puede reforzarse con una copia desconectada o inmutable y con verificación sin errores. No sustituye al análisis de riesgos: dos volúmenes de la misma cabina comparten riesgos.</p>
+<section class="seccion apartado" aria-labelledby="la-regla-3-2-1-la-retención-y-la-frecuencia"><h3 id="la-regla-3-2-1-la-retención-y-la-frecuencia" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>La regla 3-2-1, la retención y la frecuencia</h3><p>La regla práctica <strong>3-2-1</strong> propone: <strong>3</strong> copias de los datos (el original y dos de seguridad), en <strong>2</strong> tipos de soporte distintos y <strong>1</strong> fuera de la sede. Puede reforzarse con una copia desconectada o inmutable y con verificación sin errores. No sustituye al análisis de riesgos: dos volúmenes de la misma cabina comparten riesgos.</p>
 <p>En el tema 56 la regla se ve desde el puesto de usuario; aquí se aplica a servidores y a infraestructura.</p>
 <div class="tabla"><table>
 <thead>
@@ -1591,7 +1627,7 @@ paso: Si se estropea el incremental del día 2, los de los días 3 y 4 ya no sir
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/59-regla-321-retencion.png"><img loading="lazy" class="ampliable" width="1500" height="770" src="img/59-regla-321-retencion.png" alt="La regla 3-2-1 en tres tarjetas (tres copias, dos tipos de soporte, una fuera de la sede), sus refuerzos y su límite, y dos recuadros sobre frecuencia (ejemplo: cada 4 horas) y retención (ejemplo: 90 días)."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="consistencia-pitr-catálogo-e-inmutabilidad"><h2 id="consistencia-pitr-catálogo-e-inmutabilidad" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Consistencia, PITR, catálogo e inmutabilidad</h2><p>Una copia puede ser <strong>crash-consistent</strong>: equivale al estado tras un corte brusco de corriente, sin avisar a la aplicación, que tendrá que recuperarse al arrancar. Una copia <strong>application-consistent</strong> coordina a la aplicación para vaciar búferes y completar o congelar operaciones. Si se detiene el servicio, la copia es <em>cold</em> (en frío); si se mantiene activo hace falta un mecanismo compatible (<em>hot</em> u <em>online</em>).</p>
+<section class="seccion apartado" aria-labelledby="consistencia-pitr-catálogo-e-inmutabilidad"><h3 id="consistencia-pitr-catálogo-e-inmutabilidad" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Consistencia, PITR, catálogo e inmutabilidad</h3><p>Una copia puede ser <strong>crash-consistent</strong>: equivale al estado tras un corte brusco de corriente, sin avisar a la aplicación, que tendrá que recuperarse al arrancar. Una copia <strong>application-consistent</strong> coordina a la aplicación para vaciar búferes y completar o congelar operaciones. Si se detiene el servicio, la copia es <em>cold</em> (en frío); si se mantiene activo hace falta un mecanismo compatible (<em>hot</em> u <em>online</em>).</p>
 <p>No se debe copiar una base activa como un grupo de ficheros normales, salvo que el SGBD documente ese procedimiento: puede haber páginas en memoria, escrituras a medias y desajuste entre datos y registro. Se usan herramientas del propio motor, agentes que conocen la aplicación o snapshots coordinados.</p>
 <p>La <strong>recuperación a un instante (PITR)</strong> restaura una base y reproduce los registros archivados hasta justo antes del error. El <strong>catálogo</strong> del software de backup apunta trabajos, objetos y ubicaciones: se protege y se documenta cómo reconstruirlo. El repositorio necesita cifrado, separación de funciones, doble factor, e inmutabilidad (WORM, escribir una vez y leer muchas). Y la deduplicación ahorra espacio, pero amplía el impacto de una corrupción o de la pérdida de claves.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: coherencia y recuperación a un instante
@@ -1629,7 +1665,7 @@ paso: Si se estropea el incremental del día 2, los de los días 3 y 4 ya no sir
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/59-consistencia-pitr.png"><img loading="lazy" class="ampliable" width="1500" height="794" src="img/59-consistencia-pitr.png" alt="Copia crash-consistent frente a application-consistent, el flujo de recuperación a un instante (copia base, registros archivados y parada justo antes del error), y tres recuadros sobre copias en frío y en caliente, catálogo e inmutabilidad WORM."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="recuperar-de-verdad-procedimiento-y-prueba"><h2 id="recuperar-de-verdad-procedimiento-y-prueba" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Recuperar de verdad: procedimiento y prueba</h2><p>Al restaurar hay un orden. Estos son los pasos del procedimiento:</p>
+<section class="seccion apartado" aria-labelledby="recuperar-de-verdad-procedimiento-y-prueba"><h3 id="recuperar-de-verdad-procedimiento-y-prueba" class="seccion-titulo" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Recuperar de verdad: procedimiento y prueba</h3><p>Al restaurar hay un orden. Estos son los pasos del procedimiento:</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Procedimiento de recuperación
 paso: **Clasificar** el incidente y conservar evidencia si puede haber un ataque. No se sobrescribe la fuente válida.
 paso: **Elegir** el punto de recuperación y preparar un destino limpio y compatible.
@@ -1664,7 +1700,7 @@ paso: **Validar** integridad, función, permisos, conectividad y rendimiento. De
 ~ Piensa en lo que necesita cada pieza para arrancar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="backup-de-sistemas-físicos-y-de-máquinas-virtuales"><h2 id="backup-de-sistemas-físicos-y-de-máquinas-virtuales" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Backup de sistemas físicos y de máquinas virtuales</h2><p>En un <strong>servidor físico</strong> puede copiarse <strong>por fichero</strong> (se eligen rutas y metadatos) o <strong>por imagen o bloque</strong> (se capturan volúmenes, particiones, cargador y sistema). La primera recupera objetos; la segunda permite la recuperación desde cero (<em>bare-metal recovery</em>) si el equipo de destino es compatible y tiene controladores y firmware adecuados. Recuperar un equipo entero incluye particiones, arranque, red, cuentas, permisos, certificados, tareas, agentes y secretos.</p>
+<section class="seccion apartado" aria-labelledby="backup-de-sistemas-físicos-y-de-máquinas-virtuales"><h3 id="backup-de-sistemas-físicos-y-de-máquinas-virtuales" class="seccion-titulo" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Backup de sistemas físicos y de máquinas virtuales</h3><p>En un <strong>servidor físico</strong> puede copiarse <strong>por fichero</strong> (se eligen rutas y metadatos) o <strong>por imagen o bloque</strong> (se capturan volúmenes, particiones, cargador y sistema). La primera recupera objetos; la segunda permite la recuperación desde cero (<em>bare-metal recovery</em>) si el equipo de destino es compatible y tiene controladores y firmware adecuados. Recuperar un equipo entero incluye particiones, arranque, red, cuentas, permisos, certificados, tareas, agentes y secretos.</p>
 <p>En una <strong>máquina virtual</strong>, además hay discos, CPU, memoria, firmware, redes e identificadores. Algunas plataformas capturan solo los bloques cambiados desde la última copia correcta con <strong>CBT</strong> (<em>Changed Block Tracking</em>). Una copia <strong>sin agente</strong> se coordina desde la plataforma y evita instalar un agente en cada invitado, pero no garantiza por sí sola la coherencia de las aplicaciones; para una base de datos se necesita una puesta en reposo coherente o integración nativa. Una copia <strong>con agente</strong> conoce mejor la aplicación y restaura objetos sueltos, a cambio de instalar y actualizar software en cada VM. Con frecuencia se combinan ambas.</p>
 <div class="tabla"><table>
 <thead>
@@ -1734,7 +1770,7 @@ paso: **Validar** integridad, función, permisos, conectividad y rendimiento. De
 <figure class="figura"><a class="ampliar" href="img/59-backup-fisico-vm.png"><img loading="lazy" class="ampliable" width="1500" height="878" src="img/59-backup-fisico-vm.png" alt="Tabla con cuatro enfoques de backup (ficheros con agente, imagen física, imagen de VM sin agente y agente en la VM): fortaleza, límite y qué recupera cada uno; más recuadros sobre CBT y servidor físico y la advertencia de que copiar el disco virtual no siempre basta."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> copiar el disco virtual no siempre basta. Una VM encendida puede tener datos en caché y transacciones abiertas. El snapshot del hipervisor da un punto de bloques; la coherencia de aplicación exige coordinación adicional.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="virtualización-de-sistemas-hipervisor-y-máquina-virtual"><h2 id="virtualización-de-sistemas-hipervisor-y-máquina-virtual" tabindex="-1"><span class="h-num">18<span class="sr">.</span></span>Virtualización de sistemas: hipervisor y máquina virtual</h2><p>La <strong>virtualización de sistemas</strong> permite ejecutar varios ordenadores lógicos sobre el mismo hardware. Cada <strong>máquina virtual (VM)</strong> tiene CPU virtual, memoria, controladores, discos y red, y ejecuta su propio sistema operativo (el invitado). El <strong>hipervisor</strong> reparte los recursos y mantiene a las VM aisladas unas de otras. NIST SP 800-125 trata la seguridad de estas tecnologías.</p>
+<section class="seccion apartado" aria-labelledby="virtualización-de-sistemas-hipervisor-y-máquina-virtual"><h3 id="virtualización-de-sistemas-hipervisor-y-máquina-virtual" class="seccion-titulo" tabindex="-1"><span class="h-num">18<span class="sr">.</span></span>Virtualización de sistemas: hipervisor y máquina virtual</h3><p>La <strong>virtualización de sistemas</strong> permite ejecutar varios ordenadores lógicos sobre el mismo hardware. Cada <strong>máquina virtual (VM)</strong> tiene CPU virtual, memoria, controladores, discos y red, y ejecuta su propio sistema operativo (el invitado). El <strong>hipervisor</strong> reparte los recursos y mantiene a las VM aisladas unas de otras. NIST SP 800-125 trata la seguridad de estas tecnologías.</p>
 <figure class="figura"><a class="ampliar" href="img/59-hipervisores.png"><img loading="lazy" class="ampliable" width="1500" height="735" src="img/59-hipervisores.png" alt="Tres pilas de capas. Hipervisor de tipo 1: hardware, hipervisor y encima varias máquinas virtuales con su sistema operativo invitado. Hipervisor de tipo 2: hardware, sistema operativo anfitrión, programa hipervisor y encima las máquinas virtuales. Contenedores: hardware, sistema operativo del servidor y encima varios contenedores aislados. En verde se marca la pieza que reparte los recursos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El tipo 1 domina en los centros de datos (ejemplos: VMware ESXi, Hyper-V); el tipo 2 es cómodo en un laboratorio o en un portátil (ejemplos: VirtualBox, VMware Workstation, Parallels Desktop). Algunas arquitecturas reales son híbridas, y en el examen se atiende al modelo.</p>
 <div class="tabla"><table>
@@ -1805,7 +1841,7 @@ paso: **Validar** integridad, función, permisos, conectividad y rendimiento. De
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el tipo 1 se ejecuta directamente sobre el hardware (o una plataforma mínima) y el tipo 2, como aplicación sobre un sistema operativo anfitrión.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="recursos-movilidad-alta-disponibilidad-y-contenedores"><h2 id="recursos-movilidad-alta-disponibilidad-y-contenedores" tabindex="-1"><span class="h-num">19<span class="sr">.</span></span>Recursos, movilidad, alta disponibilidad y contenedores</h2><p>El hipervisor planifica las <strong>vCPU</strong> sobre las CPU físicas, asigna memoria y conecta las VM a conmutadores virtuales. Puede haber <strong>overcommit</strong>: prometer a las VM más recurso virtual del que hay, porque no todas llegan al máximo a la vez. Mejora el aprovechamiento, pero una sobreasignación agresiva provoca contención. Una vCPU no es un núcleo físico reservado, salvo que se configure así. Cuando la memoria falta hay dos recursos: el <strong>ballooning</strong>, que pide al invitado que ceda páginas que no usa, y el <strong>swapping</strong> del hipervisor, que mueve páginas sin saber qué contienen y suele penalizar más. Las reservas, los límites y las prioridades gobiernan la contención.</p>
+<section class="seccion apartado" aria-labelledby="recursos-movilidad-alta-disponibilidad-y-contenedores"><h3 id="recursos-movilidad-alta-disponibilidad-y-contenedores" class="seccion-titulo" tabindex="-1"><span class="h-num">19<span class="sr">.</span></span>Recursos, movilidad, alta disponibilidad y contenedores</h3><p>El hipervisor planifica las <strong>vCPU</strong> sobre las CPU físicas, asigna memoria y conecta las VM a conmutadores virtuales. Puede haber <strong>overcommit</strong>: prometer a las VM más recurso virtual del que hay, porque no todas llegan al máximo a la vez. Mejora el aprovechamiento, pero una sobreasignación agresiva provoca contención. Una vCPU no es un núcleo físico reservado, salvo que se configure así. Cuando la memoria falta hay dos recursos: el <strong>ballooning</strong>, que pide al invitado que ceda páginas que no usa, y el <strong>swapping</strong> del hipervisor, que mueve páginas sin saber qué contienen y suele penalizar más. Las reservas, los límites y las prioridades gobiernan la contención.</p>
 <p>Tres ideas se confunden:</p>
 <div class="tabla"><table>
 <thead>
@@ -1871,7 +1907,7 @@ paso: **Validar** integridad, función, permisos, conectividad y rendimiento. De
 <figure class="figura"><a class="ampliar" href="img/59-recursos-ha-contenedores.png"><img loading="lazy" class="ampliable" width="1500" height="869" src="img/59-recursos-ha-contenedores.png" alt="Tabla que compara migración en vivo, alta disponibilidad y tolerancia a fallos, dos recuadros sobre ballooning y swapping, y otros tres sobre overcommit, imagen maestra y contenedor."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> alta disponibilidad no es tolerancia a fallos. HA reinicia la VM en otro host, con interrupción; la tolerancia a fallos mantiene ejecución redundante para evitarla o reducirla, con más coste.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="virtualización-de-puestos-de-usuario"><h2 id="virtualización-de-puestos-de-usuario" tabindex="-1"><span class="h-num">20<span class="sr">.</span></span>Virtualización de puestos de usuario</h2><p>La <strong>virtualización del puesto</strong> separa el entorno de trabajo del dispositivo físico para centralizar los datos, publicar aplicaciones o facilitar el teletrabajo. La experiencia depende de la red, el protocolo remoto, los gráficos, los periféricos, la autenticación y la capacidad del CPD. Los protocolos remotos transmiten pantalla, teclado, audio y los dispositivos permitidos; la latencia y la pérdida afectan sobre todo a la interacción.</p>
+<section class="seccion apartado" aria-labelledby="virtualización-de-puestos-de-usuario"><h3 id="virtualización-de-puestos-de-usuario" class="seccion-titulo" tabindex="-1"><span class="h-num">20<span class="sr">.</span></span>Virtualización de puestos de usuario</h3><p>La <strong>virtualización del puesto</strong> separa el entorno de trabajo del dispositivo físico para centralizar los datos, publicar aplicaciones o facilitar el teletrabajo. La experiencia depende de la red, el protocolo remoto, los gráficos, los periféricos, la autenticación y la capacidad del CPD. Los protocolos remotos transmiten pantalla, teclado, audio y los dispositivos permitidos; la latencia y la pérdida afectan sobre todo a la interacción.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1947,7 +1983,7 @@ paso: **Validar** integridad, función, permisos, conectividad y rendimiento. De
 <figure class="figura"><a class="ampliar" href="img/59-puestos-usuario.png"><img loading="lazy" class="ampliable" width="1500" height="815" src="img/59-puestos-usuario.png" alt="Tabla con cinco modelos de virtualización de puestos (VDI persistente, VDI no persistente, sesiones compartidas, aplicación publicada y DaaS): qué se asigna, ventaja y reto de cada uno."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> VDI no garantiza una VM por usuario. Puede haber escritorios personales, grupos de VM de sesión única o anfitriones multisesión.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="tres-supuestos-de-administración"><h2 id="tres-supuestos-de-administración" tabindex="-1"><span class="h-num">21<span class="sr">.</span></span>Tres supuestos de administración</h2><p>Estas tres situaciones juntan lo anterior.</p>
+<section class="seccion apartado" aria-labelledby="tres-supuestos-de-administración"><h3 id="tres-supuestos-de-administración" class="seccion-titulo" tabindex="-1"><span class="h-num">21<span class="sr">.</span></span>Tres supuestos de administración</h3><p>Estas tres situaciones juntan lo anterior.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Supuesto 1: un borrado a las 12:23
 paso: Hay una copia base nocturna y registros archivados de forma continua. A las 12:23 se confirma un `DELETE` que borra datos válidos.
 paso: Restaurar la última completa sobre producción devolvería el servicio a medianoche y destruiría los datos válidos de después.
@@ -1992,8 +2028,42 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 ~ Se arregla el origen común.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-administración-de-bases-de-datos">1. Administración de bases de datos</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes instancia, base de datos, esquema y tablespace</th>
+<td>Pregúntate si hablas de lo que se enciende (instancia), de lo que persiste (base), de los nombres (esquema) o de dónde se guarda (tablespace)</td>
+</tr>
+<tr><th scope="row">Mezclas DAS, NAS y SAN</th>
+<td>Fíjate en lo que recibe el servidor: un disco propio (DAS), un volumen de bloques por red (SAN) o carpetas por red (NAS)</td>
+</tr>
+<tr><th scope="row">Calculas mal un caudal</th>
+<td>Multiplica IOPS por el tamaño de bloque y pasa de KiB a MiB dividiendo entre 1.024</td>
+</tr>
+<tr><th scope="row">Mezclas RPO y RTO</th>
+<td>RPO es el punto de recuperación (cuántos datos se pierden) y RTO el tiempo de recuperación (cuánto tarda el servicio)</td>
+</tr>
+<tr><th scope="row">No sabes qué piezas pide una restauración</th>
+<td>Incremental: la completa y todos los incrementales. Diferencial: la completa y el último diferencial</td>
+</tr>
+<tr><th scope="row">Confundes réplica, RAID, snapshot y backup</th>
+<td>Pregunta si guarda versiones anteriores y si sobrevive a un fallo del origen: solo el backup bien hecho cumple las dos cosas</td>
+</tr>
+<tr><th scope="row">Dudas entre tipo 1, tipo 2 y contenedor</th>
+<td>El tipo 1 arranca sobre el hardware, el tipo 2 sobre un sistema anfitrión y el contenedor comparte el núcleo</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-administración-de-bases-de-datos">1. Administración de bases de datos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: DBA, seguridad y configuración
 ? Una auditoría descubre que una persona que dejó el organismo hace un año sigue teniendo una cuenta con rol de administrador en el servidor de datos. ¿Qué práctica la habría detectado?
 + Revisar privilegios heredados, cuentas sin uso y permisos públicos
@@ -2027,7 +2097,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; Reducir la superficie es separar la red de administración de la de clientes, cerrar lo que no se usa y aplicar parches. La caché, el espacio y la retención no cambian quién puede alcanzar el servicio.
 ~ Piensa en quién puede alcanzar el puerto de administración.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-operación-rendimiento-y-continuidad-del-sgbd">2. Operación, rendimiento y continuidad del SGBD</h3>
+<h4 class="n3" id="2-operación-rendimiento-y-continuidad-del-sgbd">2. Operación, rendimiento y continuidad del SGBD</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: rendimiento, cambios y réplicas
 ? Antes de una migración, el percentil 95 de duración de una consulta era de 400 ms y ahora es de 700 ms. ¿Cuánto ha subido, en porcentaje sobre el valor inicial?
 + El 75 %
@@ -2061,7 +2131,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; La replicación lógica envía operaciones o cambios de objetos seleccionados; la física reproduce los cambios de bajo nivel de todo el servidor. Síncrona y asíncrona describen cuándo confirma el primario, no qué se replica.
 ~ Qué se envía, no cuándo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-sistemas-de-almacenamiento">3. Sistemas de almacenamiento</h3>
+<h4 class="n3" id="3-sistemas-de-almacenamiento">3. Sistemas de almacenamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: DAS, NAS, SAN y protocolos
 ? En una SAN, ¿cómo se suele llamar al volumen que la cabina presenta a un servidor, que éste ve como un disco?
 + LUN
@@ -2095,7 +2165,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; La QoS limita las IOPS o el caudal de una carga que acapara el almacenamiento. El tiering, la compresión y el snapshot no reparten el rendimiento entre cargas.
 ~ Piensa en cómo se reparte el rendimiento entre cargas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-virtualización-del-almacenamiento">4. Virtualización del almacenamiento</h3>
+<h4 class="n3" id="4-virtualización-del-almacenamiento">4. Virtualización del almacenamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: capas, movilidad y seguridad
 ? ¿Qué trata la norma ISO/IEC 27040?
 + La seguridad del almacenamiento durante todo su ciclo de vida
@@ -2129,7 +2199,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; En la capa de red se abstraen cabinas heterogéneas, a costa de latencia y de depender de la pieza intermedia. LVM es de la capa del servidor, y OVF es de empaquetado de sistemas virtuales.
 ~ Hay una pieza más en el camino.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-políticas-sistemas-y-procedimientos-de-backup">5. Políticas, sistemas y procedimientos de backup</h3>
+<h4 class="n3" id="5-políticas-sistemas-y-procedimientos-de-backup">5. Políticas, sistemas y procedimientos de backup</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: tipos, repositorio y recuperación
 ? En un esquema «forever incremental», ¿cómo se hacen las copias?
 + Una base inicial y después solo se capturan cambios
@@ -2163,7 +2233,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; Los simulacros cubren alcances distintos y mejoran la política con lo que se aprende. Probar solo lo pequeño o solo la lectura deja sin comprobar lo importante.
 ~ Probar variado y aprender.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-backup-de-sistemas-físicos-y-virtuales">6. Backup de sistemas físicos y virtuales</h3>
+<h4 class="n3" id="6-backup-de-sistemas-físicos-y-virtuales">6. Backup de sistemas físicos y virtuales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: agentes, snapshots e inventario
 ? ¿Qué desventaja tiene una copia con agente en cada máquina virtual?
 + Hay que desplegar y mantener un agente en cada VM
@@ -2197,7 +2267,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; La recuperación completa incluye todo lo que hace funcionar el equipo, y se documenta el orden entre identidad, red, almacenamiento, bases y aplicaciones. Recuperar solo una parte deja un sistema que no arranca o no funciona.
 ~ Mucho más que los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-virtualización-de-sistemas-y-de-puestos-de-usuario">7. Virtualización de sistemas y de puestos de usuario</h3>
+<h4 class="n3" id="7-virtualización-de-sistemas-y-de-puestos-de-usuario">7. Virtualización de sistemas y de puestos de usuario</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: vCPU, contenedores y escritorios
 ? Una VM tiene 4 vCPU. ¿Qué significa?
 + Cuatro CPU virtuales, no núcleos físicos reservados
@@ -2232,7 +2302,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 ~ Por dónde pueden salir los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <div class="tabla"><table>
 <thead>
@@ -2329,7 +2399,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 </tbody>
 </table></div>
 </details>
-<h3 id="2-cifras-y-cálculos">2. Cifras y cálculos</h3>
+<h4 class="n3" id="2-cifras-y-cálculos">2. Cifras y cálculos</h4>
 <p>Escribe la cifra, sin unidades. Si es decimal, usa coma.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y cálculos del tema
 ? Un servidor tiene 128 GiB. Se reservan 16 GiB para el sistema y 64 GiB para la caché del SGBD, y cada conexión puede llegar a 96 MiB. ¿Cuántas conexiones caben, como máximo?
@@ -2423,7 +2493,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 &gt; Tres copias: el original y dos de seguridad, en 2 soportes y con 1 fuera de la sede.
 ~ El original también cuenta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con el temario. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? En relación al gestor de base de datos ORACLE, señale la correcta: (TAI 2018, libre)
@@ -2627,39 +2697,7 @@ paso: La corrección se prueba antes en un anillo pequeño. Imagen, perfil y dat
 ~ Piensa en qué capa se amplía antes: la de abajo o la de arriba.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes instancia, base de datos, esquema y tablespace</th>
-<td>Pregúntate si hablas de lo que se enciende (instancia), de lo que persiste (base), de los nombres (esquema) o de dónde se guarda (tablespace)</td>
-</tr>
-<tr><th scope="row">Mezclas DAS, NAS y SAN</th>
-<td>Fíjate en lo que recibe el servidor: un disco propio (DAS), un volumen de bloques por red (SAN) o carpetas por red (NAS)</td>
-</tr>
-<tr><th scope="row">Calculas mal un caudal</th>
-<td>Multiplica IOPS por el tamaño de bloque y pasa de KiB a MiB dividiendo entre 1.024</td>
-</tr>
-<tr><th scope="row">Mezclas RPO y RTO</th>
-<td>RPO es el punto de recuperación (cuántos datos se pierden) y RTO el tiempo de recuperación (cuánto tarda el servicio)</td>
-</tr>
-<tr><th scope="row">No sabes qué piezas pide una restauración</th>
-<td>Incremental: la completa y todos los incrementales. Diferencial: la completa y el último diferencial</td>
-</tr>
-<tr><th scope="row">Confundes réplica, RAID, snapshot y backup</th>
-<td>Pregunta si guarda versiones anteriores y si sobrevive a un fallo del origen: solo el backup bien hecho cumple las dos cosas</td>
-</tr>
-<tr><th scope="row">Dudas entre tipo 1, tipo 2 y contenedor</th>
-<td>El tipo 1 arranca sobre el hardware, el tipo 2 sobre un sistema anfitrión y el contenedor comparte el núcleo</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 59
 examen: si
@@ -2823,7 +2861,7 @@ examen: si
 &gt; Las tareas privilegiadas piden una elevación controlada, y quien la hace usa su cuenta nominativa, con rastro. Dejar los privilegios permanentes rompe el mínimo privilegio, compartir cuentas pierde el responsable y la cuenta de la aplicación no debe servir para administrar.
 ~ Piensa en qué rastro deja cada opción.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2831,7 +2869,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-58/index.html"><small>Tema anterior · 58</small><strong>Administración del SO y software de base: actualización, mantenimiento y reparación</strong></a><a class="siguiente" href="../unidad-60/index.html"><small>Tema siguiente · 60</small><strong>Correo, contenedores, microservicios y cloud</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3212,7 +3250,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3231,7 +3270,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3247,11 +3286,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

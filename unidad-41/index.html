@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-un-periférico-y-quién-lo-maneja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un periférico y quién lo maneja</span></a></li><li><a href="#usb-conector-generación-y-velocidad"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">USB: conector, generación y velocidad</span></a></li><li><a href="#usb-direcciones-potencia-y-tipos-de-transferencia"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">USB: direcciones, potencia y tipos de transferencia</span></a></li><li><a href="#imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</span></a></li><li><a href="#sin-cables-y-equipos-heredados"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sin cables y equipos heredados</span></a></li><li><a href="#administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Administrar un periférico: detectar, instalar, autorizar, seleccionar</span></a></li><li><a href="#impresión-tipos-cola-y-magnitudes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Impresión: tipos, cola y magnitudes</span></a></li><li><a href="#láser-color-y-red-de-impresión"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Láser, color y red de impresión</span></a></li><li><a href="#almacenamiento-medios-interfaces-y-capacidades"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Almacenamiento: medios, interfaces y capacidades</span></a></li><li><a href="#almacenamiento-2-rendimiento-salud-y-organización"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Almacenamiento (2): rendimiento, salud y organización</span></a></li><li><a href="#raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</span></a></li><li><a href="#visualización-píxeles-hercios-y-proyectores"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Visualización: píxeles, hercios y proyectores</span></a></li><li><a href="#digitalización-1-cómo-se-captura-una-imagen"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Digitalización (1): cómo se captura una imagen</span></a></li><li><a href="#digitalización-2-ocr-formatos-y-digitalización-administrativa"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Digitalización (2): OCR, formatos y digitalización administrativa</span></a></li><li><a href="#videoconferencia-1-equipos-audio-y-conexiones"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Videoconferencia (1): equipos, audio y conexiones</span></a></li><li><a href="#videoconferencia-2-protocolos-códecs-y-topologías"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Videoconferencia (2): protocolos, códecs y topologías</span></a></li><li><a href="#videoconferencia-3-red-diagnóstico-y-privacidad"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Videoconferencia (3): red, diagnóstico y privacidad</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Periféricos: conectividad y administración"><span>Bloque II</span><span>Tema oficial II.2</span><span>Tema 41</span></p>
 <h1>Periféricos: conectividad, impresión, almacenamiento, visualización, digitalización y videoconferencia</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-un-periférico-y-quién-lo-maneja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un periférico y quién lo maneja</span></a></li><li><a href="#usb-conector-generación-y-velocidad"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">USB: conector, generación y velocidad</span></a></li><li><a href="#usb-direcciones-potencia-y-tipos-de-transferencia"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">USB: direcciones, potencia y tipos de transferencia</span></a></li><li><a href="#imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</span></a></li><li><a href="#sin-cables-y-equipos-heredados"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sin cables y equipos heredados</span></a></li><li><a href="#administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Administrar un periférico: detectar, instalar, autorizar, seleccionar</span></a></li><li><a href="#impresión-tipos-cola-y-magnitudes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Impresión: tipos, cola y magnitudes</span></a></li><li><a href="#láser-color-y-red-de-impresión"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Láser, color y red de impresión</span></a></li><li><a href="#almacenamiento-medios-interfaces-y-capacidades"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Almacenamiento: medios, interfaces y capacidades</span></a></li><li><a href="#almacenamiento-2-rendimiento-salud-y-organización"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Almacenamiento (2): rendimiento, salud y organización</span></a></li><li><a href="#raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</span></a></li><li><a href="#visualización-píxeles-hercios-y-proyectores"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Visualización: píxeles, hercios y proyectores</span></a></li><li><a href="#digitalización-1-cómo-se-captura-una-imagen"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Digitalización (1): cómo se captura una imagen</span></a></li><li><a href="#digitalización-2-ocr-formatos-y-digitalización-administrativa"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Digitalización (2): OCR, formatos y digitalización administrativa</span></a></li><li><a href="#videoconferencia-1-equipos-audio-y-conexiones"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Videoconferencia (1): equipos, audio y conexiones</span></a></li><li><a href="#videoconferencia-2-protocolos-códecs-y-topologías"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Videoconferencia (2): protocolos, códecs y topologías</span></a></li><li><a href="#videoconferencia-3-red-diagnóstico-y-privacidad"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Videoconferencia (3): red, diagnóstico y privacidad</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-un-periférico-y-quién-lo-maneja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un periférico y quién lo maneja</span></a></li><li><a href="#usb-conector-generación-y-velocidad"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">USB: conector, generación y velocidad</span></a></li><li><a href="#usb-direcciones-potencia-y-tipos-de-transferencia"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">USB: direcciones, potencia y tipos de transferencia</span></a></li><li><a href="#imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</span></a></li><li><a href="#sin-cables-y-equipos-heredados"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sin cables y equipos heredados</span></a></li><li><a href="#administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Administrar un periférico: detectar, instalar, autorizar, seleccionar</span></a></li><li><a href="#impresión-tipos-cola-y-magnitudes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Impresión: tipos, cola y magnitudes</span></a></li><li><a href="#láser-color-y-red-de-impresión"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Láser, color y red de impresión</span></a></li><li><a href="#almacenamiento-medios-interfaces-y-capacidades"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Almacenamiento: medios, interfaces y capacidades</span></a></li><li><a href="#almacenamiento-2-rendimiento-salud-y-organización"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Almacenamiento (2): rendimiento, salud y organización</span></a></li><li><a href="#raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</span></a></li><li><a href="#visualización-píxeles-hercios-y-proyectores"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Visualización: píxeles, hercios y proyectores</span></a></li><li><a href="#digitalización-1-cómo-se-captura-una-imagen"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Digitalización (1): cómo se captura una imagen</span></a></li><li><a href="#digitalización-2-ocr-formatos-y-digitalización-administrativa"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Digitalización (2): OCR, formatos y digitalización administrativa</span></a></li><li><a href="#videoconferencia-1-equipos-audio-y-conexiones"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Videoconferencia (1): equipos, audio y conexiones</span></a></li><li><a href="#videoconferencia-2-protocolos-códecs-y-topologías"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Videoconferencia (2): protocolos, códecs y topologías</span></a></li><li><a href="#videoconferencia-3-red-diagnóstico-y-privacidad"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Videoconferencia (3): red, diagnóstico y privacidad</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues conector, interfaz, protocolo y controlador; lees las velocidades de USB, Thunderbolt y HDMI sin confundir bits con bytes; diagnosticas un periférico por capas; y calculas capacidades de RAID, tamaños de imagen y pérdidas de paquetes.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las velocidades y las versiones de USB, Thunderbolt y HDMI, y qué es cada cosa (conector, generación, potencia).</li>
 <li>Los niveles de RAID: cuántos discos hacen falta, cuánto se aprovecha y cuántos fallos aguantan.</li>
 <li>Distinciones que se confunden: resolución y velocidad, óptica e interpolada, OCR y copia auténtica, señalización y medios.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Las velocidades llevan dos unidades distintas: bit (b minúscula, Gbit/s) y byte (B mayúscula, MB/s). Un byte son 8 bits. Casi todas las trampas numéricas del tema salen de mezclarlos.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-un-periférico-y-quién-lo-maneja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es un periférico y quién lo maneja</span></a></li><li><a href="#usb-conector-generación-y-velocidad"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">USB: conector, generación y velocidad</span></a></li><li><a href="#usb-direcciones-potencia-y-tipos-de-transferencia"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">USB: direcciones, potencia y tipos de transferencia</span></a></li><li><a href="#imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</span></a></li><li><a href="#sin-cables-y-equipos-heredados"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Sin cables y equipos heredados</span></a></li><li><a href="#administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Administrar un periférico: detectar, instalar, autorizar, seleccionar</span></a></li><li><a href="#impresión-tipos-cola-y-magnitudes"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Impresión: tipos, cola y magnitudes</span></a></li><li><a href="#láser-color-y-red-de-impresión"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Láser, color y red de impresión</span></a></li><li><a href="#almacenamiento-medios-interfaces-y-capacidades"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Almacenamiento: medios, interfaces y capacidades</span></a></li><li><a href="#almacenamiento-2-rendimiento-salud-y-organización"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Almacenamiento (2): rendimiento, salud y organización</span></a></li><li><a href="#raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</span></a></li><li><a href="#visualización-píxeles-hercios-y-proyectores"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Visualización: píxeles, hercios y proyectores</span></a></li><li><a href="#digitalización-1-cómo-se-captura-una-imagen"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Digitalización (1): cómo se captura una imagen</span></a></li><li><a href="#digitalización-2-ocr-formatos-y-digitalización-administrativa"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Digitalización (2): OCR, formatos y digitalización administrativa</span></a></li><li><a href="#videoconferencia-1-equipos-audio-y-conexiones"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Videoconferencia (1): equipos, audio y conexiones</span></a></li><li><a href="#videoconferencia-2-protocolos-códecs-y-topologías"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Videoconferencia (2): protocolos, códecs y topologías</span></a></li><li><a href="#videoconferencia-3-red-diagnóstico-y-privacidad"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Videoconferencia (3): red, diagnóstico y privacidad</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-un-periférico-y-quién-lo-maneja"><h2 id="qué-es-un-periférico-y-quién-lo-maneja" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un periférico y quién lo maneja</h2><p>Un <strong>periférico</strong> es cualquier dispositivo que mete información al sistema, la saca, la guarda o la comunica. Lo que cuenta es su función, no que esté dentro o fuera de la carcasa: el altavoz soldado en un portátil sigue siendo periférico.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-un-periférico-y-quién-lo-maneja"><h3 id="qué-es-un-periférico-y-quién-lo-maneja" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es un periférico y quién lo maneja</h3><p>Un <strong>periférico</strong> es cualquier dispositivo que mete información al sistema, la saca, la guarda o la comunica. Lo que cuenta es su función, no que esté dentro o fuera de la carcasa: el altavoz soldado en un portátil sigue siendo periférico.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -919,7 +955,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/41-periferico.png"><img class="ampliable" width="1500" height="866" src="img/41-periferico.png" alt="Periférico: de entrada, del periférico al sistema; de salida, del sistema al periférico; o de entrada y salida, en los dos sentidos. Tres piezas con nombres parecidos: el controlador de E/S es hardware con registros, el driver es software del sistema operativo y el firmware es el programa que se ejecuta dentro del dispositivo. Tres formas de que la CPU atienda al periférico: polling, donde la CPU pregunta una y otra vez; interrupción, donde el periférico avisa como un timbre; y DMA, donde un controlador pasa bloques a memoria por su cuenta."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="usb-conector-generación-y-velocidad"><h2 id="usb-conector-generación-y-velocidad" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>USB: conector, generación y velocidad</h2><p><strong>USB</strong> es un bus serie con un <strong>host</strong> (el equipo) que manda y dispositivos que obedecen. Al enchufar uno se produce la <strong>enumeración</strong>: el host lee sus descriptores, lo identifica y le asocia un driver. Lo primero que hay que aprender es que <em>Type A</em>, <em>Type B</em> y <em>Type C</em> son <strong>conectores</strong> (la forma física), mientras que <em>USB 2.0</em>, <em>USB 3.x</em> y <em>USB4</em> son <strong>generaciones</strong> (las capacidades).</p>
+<section class="seccion apartado" aria-labelledby="usb-conector-generación-y-velocidad"><h3 id="usb-conector-generación-y-velocidad" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>USB: conector, generación y velocidad</h3><p><strong>USB</strong> es un bus serie con un <strong>host</strong> (el equipo) que manda y dispositivos que obedecen. Al enchufar uno se produce la <strong>enumeración</strong>: el host lee sus descriptores, lo identifica y le asocia un driver. Lo primero que hay que aprender es que <em>Type A</em>, <em>Type B</em> y <em>Type C</em> son <strong>conectores</strong> (la forma física), mientras que <em>USB 2.0</em>, <em>USB 3.x</em> y <em>USB4</em> son <strong>generaciones</strong> (las capacidades).</p>
 <figure class="figura"><a class="ampliar" href="img/41-usb-escalera.png"><img loading="lazy" class="ampliable" width="1500" height="727" src="img/41-usb-escalera.png" alt="Escalera de velocidades de USB: de USB 2.0 High Speed con 480 Mbit/s subiendo por USB 3.2 Gen 1, Gen 2 y Gen 2x2 hasta USB4 y USB4 versión 2.0, con el nombre antiguo de cada escalón"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -993,7 +1029,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 ~ Forma de la pieza y capacidades de la pieza son cosas distintas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="usb-direcciones-potencia-y-tipos-de-transferencia"><h2 id="usb-direcciones-potencia-y-tipos-de-transferencia" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>USB: direcciones, potencia y tipos de transferencia</h2><p>Tres datos más de USB. El direccionamiento permite hasta <strong>127 dispositivos por bus</strong>, contando los hubs, sin que esa cifra garantice ancho de banda ni potencia.</p>
+<section class="seccion apartado" aria-labelledby="usb-direcciones-potencia-y-tipos-de-transferencia"><h3 id="usb-direcciones-potencia-y-tipos-de-transferencia" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>USB: direcciones, potencia y tipos de transferencia</h3><p>Tres datos más de USB. El direccionamiento permite hasta <strong>127 dispositivos por bus</strong>, contando los hubs, sin que esa cifra garantice ancho de banda ni potencia.</p>
 <figure class="figura"><a class="ampliar" href="img/41-usb-potencia.png"><img loading="lazy" class="ampliable" width="1500" height="936" src="img/41-usb-potencia.png" alt="USB con cuatro cosas independientes: hasta 127 dispositivos por bus, contando los hubs; alimentación en un puerto Type A de datos de 500 mA en USB 2.0 y 900 mA en USB 3.x a 5 V, y USB Power Delivery hasta 240 W; cuatro tipos de transferencia, control, bulk, interrupt e isócrona, cada una con su uso y su rasgo. En naranja: una base USB-C se evalúa por datos, vídeo, alimentación y compatibilidad del sistema."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La <strong>alimentación</strong> se comprueba por separado. En un puerto de datos Type A convencional, USB 2.0 ofrece hasta 500 mA a 5 V y USB 3.x hasta 900 mA a 5 V. <strong>USB Power Delivery</strong> negocia la entrega de energía y admite hasta 240 W en modalidades compatibles, siempre que fuente, equipo y cable lo permitan. Un cargador potente no acredita una velocidad de datos alta.</p>
 <p>Las transferencias USB son de cuatro tipos:</p>
@@ -1026,7 +1062,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 </table></div>
 <p>Así, al evaluar una base USB-C se comprueban cuatro cosas independientes: datos, vídeo, alimentación y compatibilidad del sistema.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><h2 id="imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</h2><p>Para llevar imagen a una pantalla hay cinco familias.</p>
+<section class="seccion apartado" aria-labelledby="imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt"><h3 id="imagen-y-sonido-vga-dvi-hdmi-displayport-y-thunderbolt" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Imagen y sonido: VGA, DVI, HDMI, DisplayPort y Thunderbolt</h3><p>Para llevar imagen a una pantalla hay cinco familias.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1079,7 +1115,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/41-video-conexiones.png"><img loading="lazy" class="ampliable" width="1500" height="913" src="img/41-video-conexiones.png" alt="Cinco familias de conexión de imagen y sonido: VGA, vídeo analógico sin audio; DVI, solo vídeo; HDMI, audio y vídeo digitales con 10,2, 18 y 48 Gbit/s según versión; DisplayPort, que encadena monitores y puede ir por USB-C; y Thunderbolt, con datos, vídeo y alimentación, que usa Mini DisplayPort en las versiones 1 y 2 y USB-C en 3, 4 y 5. Velocidades de Thunderbolt: 10, 20, 40 y 80 Gbit/s. En naranja: no todo USB-C es Thunderbolt y un adaptador pasivo solo cambia la forma del conector."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="sin-cables-y-equipos-heredados"><h2 id="sin-cables-y-equipos-heredados" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Sin cables y equipos heredados</h2><p><strong>Bluetooth</strong> es una radio de corto alcance que enlaza periféricos (auriculares, teclado, ratón). <strong>NFC</strong> funciona a muy pocos centímetros y sirve para identificarse o para emparejar con un toque. <strong>Wi-Fi</strong> y <strong>Ethernet</strong> no son buses de periféricos, pero conectan impresoras, escáneres o almacenamiento en red.</p>
+<section class="seccion apartado" aria-labelledby="sin-cables-y-equipos-heredados"><h3 id="sin-cables-y-equipos-heredados" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Sin cables y equipos heredados</h3><p><strong>Bluetooth</strong> es una radio de corto alcance que enlaza periféricos (auriculares, teclado, ratón). <strong>NFC</strong> funciona a muy pocos centímetros y sirve para identificarse o para emparejar con un toque. <strong>Wi-Fi</strong> y <strong>Ethernet</strong> no son buses de periféricos, pero conectan impresoras, escáneres o almacenamiento en red.</p>
 <p>Bluetooth, además, es una tecnología de red personal (WPAN) y opera en la banda ISM de 2,4 GHz. Varios equipos enlazados forman una <strong>piconet</strong>, y su pila de protocolos incluye LMP y L2CAP, entre otros. La variante de bajo consumo, <strong>Bluetooth LE</strong>, tiene 40 canales: 3 de anuncio y 37 de datos.</p>
 <p>Como interfaces heredadas están el <strong>puerto serie</strong> (envía los bits uno detrás de otro, normalmente RS-232 con conector DE-9), el <strong>paralelo</strong> (varios bits a la vez, el de las impresoras antiguas) y <strong>PS/2</strong> (teclado y ratón).</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿qué radio uso?
@@ -1093,7 +1129,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/41-sin-cables.png"><img loading="lazy" class="ampliable" width="1500" height="701" src="img/41-sin-cables.png" alt="Conexiones sin cables: Bluetooth, radio de corto alcance en la banda de 2,4 GHz con piconets y, en la variante LE, 40 canales, 3 de anuncio y 37 de datos; NFC, a muy pocos centímetros; y Wi-Fi y Ethernet, que no son buses de periféricos. Interfaces heredadas: puerto serie RS-232 con conector DE-9, puerto paralelo de impresoras antiguas y PS/2 para teclado y ratón."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><h2 id="administrar-un-periférico-detectar-instalar-autorizar-seleccionar" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Administrar un periférico: detectar, instalar, autorizar, seleccionar</h2><p><strong>Plug and Play</strong> (PnP) automatiza tres cosas: identificar el dispositivo, elegir su driver y asignarle recursos. No significa que no necesite driver ni que siempre quede listo sin intervención.</p>
+<section class="seccion apartado" aria-labelledby="administrar-un-periférico-detectar-instalar-autorizar-seleccionar"><h3 id="administrar-un-periférico-detectar-instalar-autorizar-seleccionar" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Administrar un periférico: detectar, instalar, autorizar, seleccionar</h3><p><strong>Plug and Play</strong> (PnP) automatiza tres cosas: identificar el dispositivo, elegir su driver y asignarle recursos. No significa que no necesite driver ni que siempre quede listo sin intervención.</p>
 <p>Después hay cuatro estados que no son lo mismo: <strong>detectado</strong> (el sistema lo ve), <strong>instalado</strong> (tiene su driver), <strong>autorizado</strong> (los permisos dejan usarlo) y <strong>seleccionado</strong> (la aplicación lo ha elegido como predeterminado). Una cámara puede estar detectada e instalada y, aun así, bloqueada por el navegador.</p>
 <figure class="figura"><a class="ampliar" href="img/41-diagnostico-capas.png"><img loading="lazy" class="ampliable" width="1500" height="807" src="img/41-diagnostico-capas.png" alt="Seis peldaños de un diagnóstico, de lo físico a lo lógico: alimentación y cable, detección, controlador, permisos, servicio o cola, y aplicación"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Los <strong>recursos</strong> clásicos son puertos o direcciones de E/S, regiones de memoria e IRQ. Los canales DMA numerados son de arquitecturas heredadas; el DMA de un dispositivo PCIe moderno no es uno de esos canales. En los sistemas actuales la asignación se automatiza en gran medida.</p>
@@ -1149,7 +1185,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 ~ Ya funciona en el sistema; algo lo frena en el navegador.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="impresión-tipos-cola-y-magnitudes"><h2 id="impresión-tipos-cola-y-magnitudes" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Impresión: tipos, cola y magnitudes</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="impresión-tipos-cola-y-magnitudes"><h3 id="impresión-tipos-cola-y-magnitudes" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Impresión: tipos, cola y magnitudes</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Tipo</th>
@@ -1198,7 +1234,7 @@ paso: Lo habitual es que tarde más. El enlace lo limita el eslabón más lento:
 ~ ¿Qué mide cada sigla?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="láser-color-y-red-de-impresión"><h2 id="láser-color-y-red-de-impresión" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Láser, color y red de impresión</h2><p>En una <strong>láser</strong>, el proceso se repite en seis pasos.</p>
+<section class="seccion apartado" aria-labelledby="láser-color-y-red-de-impresión"><h3 id="láser-color-y-red-de-impresión" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Láser, color y red de impresión</h3><p>En una <strong>láser</strong>, el proceso se repite en seis pasos.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El ciclo electrofotográfico
 paso: Carga: el tambor fotosensible recibe una carga eléctrica uniforme.
 paso: Exposición: un haz de luz descarga las zonas que serán imagen. Queda la imagen latente.
@@ -1244,7 +1280,7 @@ paso: Limpieza: se retira el resto de tóner del tambor y el ciclo puede empezar
 ~ Piensa en la última etapa del ciclo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="almacenamiento-medios-interfaces-y-capacidades"><h2 id="almacenamiento-medios-interfaces-y-capacidades" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Almacenamiento: medios, interfaces y capacidades</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="almacenamiento-medios-interfaces-y-capacidades"><h3 id="almacenamiento-medios-interfaces-y-capacidades" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Almacenamiento: medios, interfaces y capacidades</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Medio</th>
@@ -1305,7 +1341,7 @@ paso: 10¹² ÷ 2³⁰ ≈ 931,3 GiB. No se ha perdido ningún byte: solo cambia
 ~ ¿Qué significa la i de GiB?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="almacenamiento-2-rendimiento-salud-y-organización"><h2 id="almacenamiento-2-rendimiento-salud-y-organización" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Almacenamiento (2): rendimiento, salud y organización</h2><p><strong>Capacidades ópticas nominales:</strong> un CD-R estándar (el de 80 min de audio) se vende como 700 MB; un DVD de una capa ofrece 4,7 GB y de doble capa 8,5 GB; un Blu-ray convencional, 25 GB por capa (25 GB en una y 50 GB en dos); y la extensión BDXL, 100 GB con tres capas y 128 GB con cuatro.</p>
+<section class="seccion apartado" aria-labelledby="almacenamiento-2-rendimiento-salud-y-organización"><h3 id="almacenamiento-2-rendimiento-salud-y-organización" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Almacenamiento (2): rendimiento, salud y organización</h3><p><strong>Capacidades ópticas nominales:</strong> un CD-R estándar (el de 80 min de audio) se vende como 700 MB; un DVD de una capa ofrece 4,7 GB y de doble capa 8,5 GB; un Blu-ray convencional, 25 GB por capa (25 GB en una y 50 GB en dos); y la extensión BDXL, 100 GB con tres capas y 128 GB con cuatro.</p>
 <p>Tres medidas de rendimiento que no se cambian entre sí. El <strong>caudal</strong> secuencial (MB/s o GB/s) es cuánto se copia de seguido. La <strong>latencia</strong> es el tiempo de una operación. Las <strong>IOPS</strong> son operaciones de E/S por segundo. Copiar un archivo enorme y abrir miles de pequeños son cargas distintas.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Espera rotacional de un HDD de 7.200 rpm
 paso: 7.200 vueltas cada 60 segundos son 120 vueltas por segundo.
@@ -1325,7 +1361,7 @@ paso: Al azar, el dato está de media a media vuelta: 8,33 ÷ 2 = 4,17 ms. Es la
 ~ Operaciones, no volumen.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><h2 id="raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</h2><p><strong>RAID</strong> combina discos para ganar rendimiento, disponibilidad o ambas cosas. Si los N discos tienen la misma capacidad C, sin reservas ni repuestos:</p>
+<section class="seccion apartado" aria-labelledby="raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas"><h3 id="raid-cuántos-discos-cuánto-aprovechas-cuántos-fallos-aguantas" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>RAID: cuántos discos, cuánto aprovechas, cuántos fallos aguantas</h3><p><strong>RAID</strong> combina discos para ganar rendimiento, disponibilidad o ambas cosas. Si los N discos tienen la misma capacidad C, sin reservas ni repuestos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1390,7 +1426,7 @@ paso: RAID 10: (4 ÷ 2) × 2 = 4 TB. Dos parejas espejadas y repartidas.
 ~ ¿Hay copia de algo?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="visualización-píxeles-hercios-y-proyectores"><h2 id="visualización-píxeles-hercios-y-proyectores" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Visualización: píxeles, hercios y proyectores</h2><p>La <strong>resolución nativa</strong> es la matriz física del panel (por ejemplo, 1.920 × 1.080 píxeles). El <strong>tamaño</strong> es la diagonal en pulgadas y la <strong>densidad</strong> (<strong>PPI</strong>) son los píxeles por pulgada. A igual diagonal, mayor resolución nativa significa mayor densidad. Si eliges otra resolución en la configuración, no cambias los píxeles reales: normalmente se escala la imagen.</p>
+<section class="seccion apartado" aria-labelledby="visualización-píxeles-hercios-y-proyectores"><h3 id="visualización-píxeles-hercios-y-proyectores" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Visualización: píxeles, hercios y proyectores</h3><p>La <strong>resolución nativa</strong> es la matriz física del panel (por ejemplo, 1.920 × 1.080 píxeles). El <strong>tamaño</strong> es la diagonal en pulgadas y la <strong>densidad</strong> (<strong>PPI</strong>) son los píxeles por pulgada. A igual diagonal, mayor resolución nativa significa mayor densidad. Si eliges otra resolución en la configuración, no cambias los píxeles reales: normalmente se escala la imagen.</p>
 <p>Los nombres de resolución más usados: HD 1.280 × 720, Full HD 1.920 × 1.080, QHD o WQHD 2.560 × 1.440, 4K UHD 3.840 × 2.160 y 8K UHD 7.680 × 4.320. La <strong>p</strong> de 1080p es <em>progresivo</em> (cada actualización dibuja todas las líneas) y la <strong>i</strong> de 1080i es <em>entrelazado</em> (se alternan las líneas pares e impares).</p>
 <p><strong>Tecnologías.</strong> En un LCD la imagen se forma con cristal líquido; «LED» suele significar que ese LCD usa retroiluminación LED. <strong>OLED</strong> es autoemisiva: cada píxel emite luz. Los paneles LCD pueden ser <strong>TN</strong>, <strong>IPS</strong> o <strong>VA</strong>, con distintos compromisos de respuesta, ángulo de visión y contraste. Una pantalla táctil <strong>resistiva</strong> detecta presión y una <strong>capacitiva</strong> detecta variaciones de capacidad eléctrica y facilita gestos multitáctiles. El sensor táctil y la tecnología que forma la imagen son capas distintas.</p>
 <p>Tres magnitudes que se parecen: la <strong>frecuencia de refresco</strong> (Hz) son actualizaciones de la pantalla por segundo; los <strong>fps</strong> son imágenes por segundo que genera o captura un equipo, como una cámara; el <strong>tiempo de respuesta</strong> es lo que tarda un píxel en cambiar de color bajo un método de prueba.</p>
@@ -1419,7 +1455,7 @@ paso: 2 × 1,8 = 3,6 m, aproximadamente, entre la lente y la pantalla.
 ~ Una cosa captura, la otra muestra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="digitalización-1-cómo-se-captura-una-imagen"><h2 id="digitalización-1-cómo-se-captura-una-imagen" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Digitalización (1): cómo se captura una imagen</h2><p><strong>Digitalizar</strong> es muestrear una realidad analógica y codificarla. Un escáner ilumina el documento, una óptica dirige la luz a un sensor (<strong>CCD</strong> o <strong>CIS</strong>) y un conversor analógico-digital produce números. El CIS permite equipos delgados y de poco consumo; el CCD se ha asociado con mejor calidad y profundidad de campo.</p>
+<section class="seccion apartado" aria-labelledby="digitalización-1-cómo-se-captura-una-imagen"><h3 id="digitalización-1-cómo-se-captura-una-imagen" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Digitalización (1): cómo se captura una imagen</h3><p><strong>Digitalizar</strong> es muestrear una realidad analógica y codificarla. Un escáner ilumina el documento, una óptica dirige la luz a un sensor (<strong>CCD</strong> o <strong>CIS</strong>) y un conversor analógico-digital produce números. El CIS permite equipos delgados y de poco consumo; el CCD se ha asociado con mejor calidad y profundidad de campo.</p>
 <p>Cuatro parámetros que no se confunden. La <strong>resolución óptica</strong> es lo que capta el hardware; la <strong>interpolada</strong> añade píxeles calculados que no aportan detalle nuevo. Se mide en ppp o ppi. La <strong>profundidad de color</strong> son los bits por píxel: con 1 bit hay 2 colores, con 8 bits hay 256 y con 24 bits (RGB, 8 por canal) hay 2²⁴ combinaciones. El <strong>rango dinámico</strong> es la diferencia de tonos que capta, y no es resolución espacial. En el modelo <strong>HSB</strong>, los colores se describen por tono, saturación y brillo.</p>
 <p>Las <strong>páginas por min</strong> y las <strong>imágenes por min</strong> no siempre coinciden: con dúplex, 20 hojas escaneadas por las dos caras generan 40 imágenes.</p>
 <p>Tipos de escáner: <strong>plano</strong> (el documento se apoya en el cristal), <strong>con alimentador automático (ADF)</strong>, <strong>cenital</strong> (captura desde arriba, para libros o materiales delicados), <strong>de mano</strong> y <strong>de tambor</strong> (grande y de gran resolución óptica, típico de estudios de diseño). Los estándares de driver de escáner son TWAIN, ISIS y WIA (en Windows); SANE es el de Linux.</p>
@@ -1447,7 +1483,7 @@ paso: El formato, la compresión y los metadatos cambian el tamaño real del arc
 ~ ¿Qué cifra hay que desconfiar?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="digitalización-2-ocr-formatos-y-digitalización-administrativa"><h2 id="digitalización-2-ocr-formatos-y-digitalización-administrativa" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Digitalización (2): OCR, formatos y digitalización administrativa</h2><p>El <strong>OCR</strong> reconoce caracteres en una imagen y produce texto que se puede buscar o editar. Puede confundir 0 con O o 1 con I, por lo que se valida en importes, fechas e identificadores. <strong>OMR</strong> detecta marcas en casillas (un test de opción múltiple) y <strong>MICR</strong> reconoce caracteres impresos con tinta magnética (los cheques). Un lector de códigos de barras o QR no es un OCR de cualquier texto.</p>
+<section class="seccion apartado" aria-labelledby="digitalización-2-ocr-formatos-y-digitalización-administrativa"><h3 id="digitalización-2-ocr-formatos-y-digitalización-administrativa" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Digitalización (2): OCR, formatos y digitalización administrativa</h3><p>El <strong>OCR</strong> reconoce caracteres en una imagen y produce texto que se puede buscar o editar. Puede confundir 0 con O o 1 con I, por lo que se valida en importes, fechas e identificadores. <strong>OMR</strong> detecta marcas en casillas (un test de opción múltiple) y <strong>MICR</strong> reconoce caracteres impresos con tinta magnética (los cheques). Un lector de códigos de barras o QR no es un OCR de cualquier texto.</p>
 <p>Formatos: <strong>TIFF</strong> (archivo y conservación, sin pérdida), <strong>PNG</strong> (gráficos y capturas, sin pérdida), <strong>JPEG</strong> (fotografía, con pérdida), <strong>PDF</strong> (documento, con solo imagen o con capa OCR) y <strong>PDF/A</strong> (familia de perfiles para preservación a largo plazo).</p>
 <p>Un flujo controlado va así: preparar, capturar, enderezar y recortar, ajustar sin destruir el original, OCR si procede, validar, añadir metadatos, guardar y verificar copia y acceso. La resolución, el color y la compresión se eligen según el fin: lectura en pantalla, OCR, impresión o conservación. Si un sello o una anotación se pierde al pasar a blanco y negro, se ajusta el perfil de captura y se repite la captura.</p>
 <p>Dos avisos: ni el OCR ni PDF/A convierten un archivo en copia auténtica, y PDF/A no garantiza por sí solo ni autenticidad ni accesibilidad.</p>
@@ -1471,7 +1507,7 @@ paso: El formato, la compresión y los metadatos cambian el tamaño real del arc
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/41-ocr-digitalizacion.png"><img loading="lazy" class="ampliable" width="1500" height="933" src="img/41-ocr-digitalizacion.png" alt="Digitalización: OCR reconoce caracteres y da texto buscable, OMR detecta marcas en casillas y MICR lee tinta magnética. Formatos TIFF y PNG sin pérdida, JPEG con pérdida, PDF con imagen o capa OCR y PDF/A para preservación a largo plazo. Flujo controlado en seis pasos: preparar y capturar, enderezar y recortar, ajustar sin destruir el original, OCR y validar, añadir metadatos, y guardar y verificar copia y acceso. Según el art. 16.5 LPAC la oficina de asistencia digitaliza el papel y devuelve los originales; en naranja, ni el OCR ni PDF/A hacen una copia auténtica."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="videoconferencia-1-equipos-audio-y-conexiones"><h2 id="videoconferencia-1-equipos-audio-y-conexiones" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Videoconferencia (1): equipos, audio y conexiones</h2><p>La videoconferencia intercambia audio y vídeo en tiempo real. Como sistema de periféricos, comprende capturar, tratar y reproducir imagen y sonido, y transmitirlo por red.</p>
+<section class="seccion apartado" aria-labelledby="videoconferencia-1-equipos-audio-y-conexiones"><h3 id="videoconferencia-1-equipos-audio-y-conexiones" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Videoconferencia (1): equipos, audio y conexiones</h3><p>La videoconferencia intercambia audio y vídeo en tiempo real. Como sistema de periféricos, comprende capturar, tratar y reproducir imagen y sonido, y transmitirlo por red.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1518,7 +1554,7 @@ paso: El formato, la compresión y los metadatos cambian el tamaño real del arc
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/41-videoconferencia-equipos.png"><img loading="lazy" class="ampliable" width="1500" height="840" src="img/41-videoconferencia-equipos.png" alt="Videoconferencia: cámara con resolución, fps y PTZ, micrófonos omnidireccionales, direccionales y arrays, altavoces y barras, y códec que codifica y conecta con la red. La cancelación de eco atenúa el sonido de los altavoces que vuelve al micrófono y la supresión de ruido reduce los sonidos de fondo. Conexiones: USB con UVC para vídeo y UAC para audio, HDMI para pantallas y contenido, Bluetooth con A2DP para audio y HFP para voz, y Ethernet con PoE para alimentación y datos."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="videoconferencia-2-protocolos-códecs-y-topologías"><h2 id="videoconferencia-2-protocolos-códecs-y-topologías" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Videoconferencia (2): protocolos, códecs y topologías</h2><figure class="figura"><a class="ampliar" href="img/41-videoconferencia-carriles.png"><img loading="lazy" class="ampliable" width="1500" height="701" src="img/41-videoconferencia-carriles.png" alt="Dos carriles de una videollamada: arriba la señalización con SIP y SDP que establece y describe la sesión; abajo los medios con RTP y RTCP que llevan el audio y el vídeo, con ICE, STUN y TURN para atravesar NAT y cortafuegos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
+<section class="seccion apartado" aria-labelledby="videoconferencia-2-protocolos-códecs-y-topologías"><h3 id="videoconferencia-2-protocolos-códecs-y-topologías" class="seccion-titulo" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Videoconferencia (2): protocolos, códecs y topologías</h3><figure class="figura"><a class="ampliar" href="img/41-videoconferencia-carriles.png"><img loading="lazy" class="ampliable" width="1500" height="701" src="img/41-videoconferencia-carriles.png" alt="Dos carriles de una videollamada: arriba la señalización con SIP y SDP que establece y describe la sesión; abajo los medios con RTP y RTCP que llevan el audio y el vídeo, con ICE, STUN y TURN para atravesar NAT y cortafuegos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Hay que distinguir <strong>señalización</strong>, <strong>descripción</strong> y <strong>transporte</strong>. <strong>SIP</strong> (IETF) establece, modifica y termina sesiones; <strong>SDP</strong> describe medios, códecs y parámetros; <strong>RTP</strong> lleva el audio y el vídeo con números de secuencia y marcas de tiempo, y <strong>RTCP</strong> aporta informes de recepción. SRTP protege los medios. <strong>H.323</strong> es un marco de la UIT para multimedia sobre redes de paquetes: incluye señalización y negociación, y no es un códec.</p>
 <p>Los <strong>códecs</strong> codifican y decodifican: H.264 (AVC), H.265 (HEVC), VP8, VP9 y AV1 son de vídeo; Opus, G.711 y G.722 son de audio. En una sala, «códec» también se llama al equipo que lo hace.</p>
 <p><strong>WebRTC</strong> es un conjunto de tecnologías de tiempo real para navegadores. <strong>ICE</strong> reúne y prueba rutas posibles; <strong>STUN</strong> ayuda a conocer la dirección y el puerto vistos desde fuera; <strong>TURN</strong> hace de relé cuando la comunicación directa no es viable.</p>
@@ -1541,7 +1577,7 @@ paso: El formato, la compresión y los metadatos cambian el tamaño real del arc
 ~ N personas, N − 1 destinos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="videoconferencia-3-red-diagnóstico-y-privacidad"><h2 id="videoconferencia-3-red-diagnóstico-y-privacidad" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Videoconferencia (3): red, diagnóstico y privacidad</h2><p>El ancho de banda depende de resolución, imágenes por segundo, códec y número de flujos; no hay una cifra universal. La <strong>latencia</strong> es el retardo (hay que decir si es en un sentido o de ida y vuelta, <strong>RTT</strong>). El <strong>jitter</strong> es la variación del retardo. La <strong>pérdida de paquetes</strong> corta la voz o congela la imagen. Un test de velocidad aislado no mide todo eso.</p>
+<section class="seccion apartado" aria-labelledby="videoconferencia-3-red-diagnóstico-y-privacidad"><h3 id="videoconferencia-3-red-diagnóstico-y-privacidad" class="seccion-titulo" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Videoconferencia (3): red, diagnóstico y privacidad</h3><p>El ancho de banda depende de resolución, imágenes por segundo, códec y número de flujos; no hay una cifra universal. La <strong>latencia</strong> es el retardo (hay que decir si es en un sentido o de ida y vuelta, <strong>RTT</strong>). El <strong>jitter</strong> es la variación del retardo. La <strong>pérdida de paquetes</strong> corta la voz o congela la imagen. Un test de velocidad aislado no mide todo eso.</p>
 <p>Dimensionar es sumar los flujos de todos los puestos más audio, señalización, sobrecarga y margen. La <strong>QoS</strong> puede priorizar tráfico sensible al retardo dentro de redes administradas (por ejemplo con DSCP), pero no crea capacidad ni manda en todo Internet.</p>
 <p>Si hay pausas largas entre intervenciones con poca pérdida, se mide el retardo y se aclara si es de ida y vuelta (RTT). Si solo hay audio en un sentido, se examinan la selección de dispositivo, el silenciamiento y la ruta de los medios.</p>
 <p>En privacidad y seguridad: se revisan los permisos de cámara y micrófono del sistema operativo y también los de la aplicación o el sitio web, y se seleccionan por separado cámara, entrada y salida de audio. Un dispositivo detectado no está por ello autorizado ni seleccionado. El <strong>obturador físico</strong> tapa la cámara, pero no silencia el micrófono. <strong>Cifrado entre cliente y servidor</strong> y <strong>cifrado de extremo a extremo</strong> no ofrecen las mismas garantías frente al servicio intermediario; y la protección de WebRTC no implica por sí sola cifrado de extremo a extremo entre todos los participantes. Las reuniones controlan la entrada con contraseña, sala de espera y validación, y limitan quién comparte o graba.</p>
@@ -1570,8 +1606,77 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 ~ Detectada no es autorizada.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-conectividad">1. Conectividad</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes Gbit/s con MB/s</th>
+<td>Escribe la cifra en bits y divide entre 8: 5 Gbit/s son 625 MB/s. Solo los fabricantes de red usan bits; los discos y las copias usan bytes</td>
+</tr>
+<tr><th scope="row">No sabes en qué capa falla un periférico</th>
+<td>Recorre los seis peldaños del diagnóstico, de lo físico a lo lógico, y prueba una sola cosa en cada uno</td>
+</tr>
+<tr><th scope="row">Se te mezclan los niveles de RAID</th>
+<td>Haz la tabla de memoria: discos mínimos, capacidad útil y fallos que tolera. Recuerda que RAID no es una copia</td>
+</tr>
+<tr><th scope="row">Dudas entre resolución, densidad y frecuencia</th>
+<td>Pregúntate si hablas de píxeles físicos (nativa), de píxeles por pulgada (densidad) o de actualizaciones por segundo (Hz)</td>
+</tr>
+<tr><th scope="row">Mezclas SIP, SDP, RTP e ICE</th>
+<td>Recuerda tres cosas: quién señaliza, quién describe y quién transporta. ICE, STUN y TURN son de conectividad</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lpac"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del texto consolidado vigente de la Ley 39/2015 (LPAC), lo que el tema cita: el apartado 5 del art. 16 y el art. 27 entero.</p>
+<details class="ley-todo"><summary>Ver los 2 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">LPAC: digitalización y copias auténticas (arts. 16.5 y 27)</h4>
+<div class="articulo" id="art-16-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 16 LPAC</h5>
+<p><em>Registros.</em></p>
+<p>(Solo el apartado 5.)</p>
+<ol start="5">
+<li>Los documentos presentados de manera presencial ante las Administraciones Públicas, deberán ser digitalizados, de acuerdo con lo previsto en el artículo 27 y demás normativa aplicable, por la oficina de asistencia en materia de registros en la que hayan sido presentados para su incorporación al expediente administrativo electrónico, devolviéndose los originales al interesado, sin perjuicio de aquellos supuestos en que la norma determine la custodia por la Administración de los documentos presentados o resulte obligatoria la presentación de objetos o de documentos en un soporte específico no susceptibles de digitalización.</li>
+</ol>
+</div><div class="articulo" id="art-27-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 27 LPAC</h5>
+<p><em>Validez y eficacia de las copias realizadas por las Administraciones Públicas.</em></p>
+<ol>
+<li>Cada Administración Pública determinará los órganos que tengan atribuidas las competencias de expedición de copias auténticas de los documentos públicos administrativos o privados.</li>
+</ol>
+<p>Las copias auténticas de documentos privados surten únicamente efectos administrativos. Las copias auténticas realizadas por una Administración Pública tendrán validez en las restantes Administraciones.</p>
+<p>A estos efectos, la Administración General del Estado, las Comunidades Autónomas y las Entidades Locales podrán realizar copias auténticas mediante funcionario habilitado o mediante actuación administrativa automatizada.</p>
+<p>Se deberá mantener actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la expedición de copias auténticas que deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de la citada habilitación. En este registro o sistema equivalente constarán, al menos, los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
+<ol start="2">
+<li>Tendrán la consideración de copia auténtica de un documento público administrativo o privado las realizadas, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</li>
+</ol>
+<p>Las copias auténticas tendrán la misma validez y eficacia que los documentos originales.</p>
+<ol start="3">
+<li>Para garantizar la identidad y contenido de las copias electrónicas o en papel, y por tanto su carácter de copias auténticas, las Administraciones Públicas deberán ajustarse a lo previsto en el Esquema Nacional de Interoperabilidad, el Esquema Nacional de Seguridad y sus normas técnicas de desarrollo, así como a las siguientes reglas:</li>
+</ol>
+<p>a) Las copias electrónicas de un documento electrónico original o de una copia electrónica auténtica, con o sin cambio de formato, deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
+<p>b) Las copias electrónicas de documentos en soporte papel o en otro soporte no electrónico susceptible de digitalización, requerirán que el documento haya sido digitalizado y deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
+<p>Se entiende por digitalización, el proceso tecnológico que permite convertir un documento en soporte papel o en otro soporte no electrónico en un fichero electrónico que contiene la imagen codificada, fiel e íntegra del documento.</p>
+<p>c) Las copias en soporte papel de documentos electrónicos requerirán que en las mismas figure la condición de copia y contendrán un código generado electrónicamente u otro sistema de verificación, que permitirá contrastar la autenticidad de la copia mediante el acceso a los archivos electrónicos del órgano u Organismo público emisor.</p>
+<p>d) Las copias en soporte papel de documentos originales emitidos en dicho soporte se proporcionarán mediante una copia auténtica en papel del documento electrónico que se encuentre en poder de la Administración o bien mediante una puesta de manifiesto electrónica conteniendo copia auténtica del documento original.</p>
+<p>A estos efectos, las Administraciones harán públicos, a través de la sede electrónica correspondiente, los códigos seguros de verificación u otro sistema de verificación utilizado.</p>
+<ol start="4">
+<li>Los interesados podrán solicitar, en cualquier momento, la expedición de copias auténticas de los documentos públicos administrativos que hayan sido válidamente emitidos por las Administraciones Públicas. La solicitud se dirigirá al órgano que emitió el documento original, debiendo expedirse, salvo las excepciones derivadas de la aplicación de la Ley 19/2013, de 9 de diciembre, en el plazo de quince días a contar desde la recepción de la solicitud en el registro electrónico de la Administración u Organismo competente.</li>
+</ol>
+<p>Asimismo, las Administraciones Públicas estarán obligadas a expedir copias auténticas electrónicas de cualquier documento en papel que presenten los interesados y que se vaya a incorporar a un expediente administrativo.</p>
+<ol start="5">
+<li>
+<p>Cuando las Administraciones Públicas expidan copias auténticas electrónicas, deberá quedar expresamente así indicado en el documento de la copia.</p>
+</li>
+<li>
+<p>La expedición de copias auténticas de documentos públicos notariales, registrales y judiciales, así como de los diarios oficiales, se regirá por su legislación específica.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-conectividad">1. Conectividad</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Conectividad: USB, vídeo y radio
 ? En una caja de segunda mano pone «USB 3.0». ¿Cómo se llama ahora esa modalidad y qué tasa tiene?
 + USB 3.2 Gen 1, 5 Gbit/s
@@ -1621,7 +1726,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Wi-Fi y Ethernet no son buses de periféricos, aunque conectan impresoras, escáneres y almacenamiento en red. Siguen siendo periféricos, y que sea inalámbrico no cambia su naturaleza.
 ~ Red y bus no son lo mismo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-administración-de-periféricos">2. Administración de periféricos</h3>
+<h4 class="n3" id="2-administración-de-periféricos">2. Administración de periféricos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Administración: diagnóstico y operación
 ? Un escáner ha dejado de aparecer tras moverlo a una base USB. Se detecta al conectarlo directamente al portátil, pero no a través de la base. ¿Qué se investiga ahora?
 + La potencia y el ancho de banda de la base
@@ -1663,7 +1768,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Con mínimo privilegio, imprimir en una cola compartida no exige poder modificarla ni administrar trabajos de otros. Dar de más o exigir administrador son errores de diseño de permisos.
 ~ Solo lo necesario para su tarea.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-impresión">3. Impresión</h3>
+<h4 class="n3" id="3-impresión">3. Impresión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Impresión: red, protocolos y color
 ? ¿Qué puertos TCP habituales usan IPP, LPD/LPR y AppSocket (RAW), en este orden?
 + 631, 515 y 9100
@@ -1705,7 +1810,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; La impresión en color suele usar síntesis sustractiva CMYK (cian, magenta, amarillo y negro). RGB es aditivo, HSB es un modelo de descripción por tono, saturación y brillo, y el color no es solo gris.
 ~ K es el negro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-almacenamiento">4. Almacenamiento</h3>
+<h4 class="n3" id="4-almacenamiento">4. Almacenamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Almacenamiento: rendimiento, soportes y RAID
 ? Un DVD de una capa, un CD-R y un Blu-ray de una capa, de menor a mayor capacidad nominal.
 + CD-R de 700 MB, DVD de 4,7 GB, Blu-ray de 25 GB
@@ -1755,7 +1860,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Las generaciones de SATA son de 1,5, 3 y 6 Gbit/s, no GB/s.
 ~ Mira cuántos bits tiene un byte.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-visualización">5. Visualización</h3>
+<h4 class="n3" id="5-visualización">5. Visualización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Visualización: tecnologías y proyección
 ? ¿Qué rasgo es propio de OLED?
 + Es autoemisiva: cada píxel emite luz
@@ -1797,7 +1902,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Láser identifica la iluminación (lámpara, LED o láser); la imagen la forma una tecnología como LCD o DLP. Los lúmenes miden el flujo luminoso.
 ~ ¿Luz o imagen?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-digitalización">6. Digitalización</h3>
+<h4 class="n3" id="6-digitalización">6. Digitalización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Digitalización: sensores, formatos y copias
 ? ¿Qué sensor de escáner permite equipos delgados y de poco consumo?
 + CIS
@@ -1831,7 +1936,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Páginas e imágenes por min no siempre coinciden: 30 hojas a dos caras son 60 imágenes. 30 sería contar solo hojas, 15 dividir entre 2 y 120 duplicar de más.
 ~ Una hoja, dos imágenes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-videoconferencia">7. Videoconferencia</h3>
+<h4 class="n3" id="7-videoconferencia">7. Videoconferencia</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Videoconferencia: señalización, códecs y salas
 ? ¿Qué papel cumple SDP en una llamada SIP?
 + Describe medios, códecs y parámetros, no el transporte
@@ -1866,7 +1971,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 ~ Multiplica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di la diferencia entre controlador de E/S, driver y firmware, y entre polling, interrupciones y DMA.</li>
@@ -1893,7 +1998,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 <li>SIP señaliza (establece, modifica y termina), SDP describe medios, RTP los transporta, RTCP informa. ICE prueba rutas, STUN descubre la dirección vista desde fuera y TURN retransmite si no hay ruta directa.</li>
 </ol>
 </details>
-<h3 id="2-cifras">2. Cifras</h3>
+<h4 class="n3" id="2-cifras">2. Cifras</h4>
 <p>Calcula con lápiz y escribe solo el número. Los ejemplos de la Sesión 1 tenían otras cifras.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? Un enlace USB 3.2 Gen 2 trabaja a 10 Gbit/s. ¿Cuántos MB/s son, como máximo teórico?
@@ -1957,9 +2062,9 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; 30 ÷ 2.000 = 0,015 = 1,5 %.
 ~ Sobre los esperados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
-<h4 id="usb-thunderbolt-hdmi-y-bluetooth">USB, Thunderbolt, HDMI y Bluetooth</h4>
+<h5 class="n4" id="usb-thunderbolt-hdmi-y-bluetooth">USB, Thunderbolt, HDMI y Bluetooth</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: USB, Thunderbolt, HDMI y Bluetooth
 ? ¿Cuál es la velocidad de transmisión de datos de Thunderbolt 2? (TAI 2015, libre)
 - 10 Gbps
@@ -2037,7 +2142,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 <p><strong>Aviso sobre una pregunta antigua.</strong> En el examen TAI 2017 (libre) se preguntó la potencia máxima de USB-PD con opciones de 18, 36, 60 y 100 W, y la plantilla dio 100 W. Era correcto con las especificaciones de entonces. Con la revisión actual, USB Power Delivery admite hasta 240 W, de modo que una pregunta así ahora exigiría ese dato. Por eso no se incluye como test.</p>
 </blockquote>
 <p>Lo mismo con USB4: la pregunta de 2019 daba 40 Gbit/s como máximo, que era la especificación original; la versión 2.0 de USB4 llega a 80.</p>
-<h4 id="periféricos-impresión-y-pantallas">Periféricos, impresión y pantallas</h4>
+<h5 class="n4" id="periféricos-impresión-y-pantallas">Periféricos, impresión y pantallas</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: periféricos, impresión y pantallas
 ? En cuanto a los periféricos de entrada y, en concreto, los teclados, señale la distribución de teclado que se utiliza principalmente en regiones germanohablantes: (TAI 2015, libre)
 - AZERTY
@@ -2087,7 +2192,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Los paneles LCD son TN, IPS y VA. VN, TA y PSI no son tipos de panel.
 ~ TN, IPS y VA.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="almacenamiento">Almacenamiento</h4>
+<h5 class="n4" id="almacenamiento">Almacenamiento</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: almacenamiento
 ? ¿Cuál de las siguientes afirmaciones sobre los discos SSD es INCORRECTA? (TAI 2016, libre)
 - El origen de las siglas SSD es Solid State Drive.
@@ -2137,7 +2242,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; Un sector es una porción de una pista, no cada lado de un plato: cada lado es una cara. Son ciertas las otras: el cilindro agrupa pistas de varias caras, el clúster es un conjunto continuo de sectores y la pista es una circunferencia dentro de una cara.
 ~ Recuerda la geometría de un disco duro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="raid">RAID</h4>
+<h5 class="n4" id="raid">RAID</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: RAID
 ? ¿Cuál de las siguientes configuraciones RAID crea una copia espejo de datos en dos o más discos? (TAI 2016, libre)
 - RAID 0
@@ -2227,7 +2332,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 &gt; RAID 2 usa códigos Hamming para corregir errores. RAID 1 es espejo, RAID 4 usa un disco de paridad dedicado por bloques y RAID 5 distribuye la paridad.
 ~ Códigos de corrección Hamming.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="digitalización">Digitalización</h4>
+<h5 class="n4" id="digitalización">Digitalización</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: digitalización
 ? ¿Cómo se denomina a los escáneres que son de gran tamaño y permiten escaneos por modelos de color CYMK o RGB, y que debido principalmente a su gran resolución óptica son muy utilizados en estudios de diseño gráfico o artístico? (TAI 2015, libre)
 - de cama plana.
@@ -2262,33 +2367,7 @@ paso: Se mide con incrementos de una misma ventana, no desde el inicio de la lla
 ~ Piensa en la unidad con la que se anuncia este tipo de aparato.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes Gbit/s con MB/s</th>
-<td>Escribe la cifra en bits y divide entre 8: 5 Gbit/s son 625 MB/s. Solo los fabricantes de red usan bits; los discos y las copias usan bytes</td>
-</tr>
-<tr><th scope="row">No sabes en qué capa falla un periférico</th>
-<td>Recorre los seis peldaños del diagnóstico, de lo físico a lo lógico, y prueba una sola cosa en cada uno</td>
-</tr>
-<tr><th scope="row">Se te mezclan los niveles de RAID</th>
-<td>Haz la tabla de memoria: discos mínimos, capacidad útil y fallos que tolera. Recuerda que RAID no es una copia</td>
-</tr>
-<tr><th scope="row">Dudas entre resolución, densidad y frecuencia</th>
-<td>Pregúntate si hablas de píxeles físicos (nativa), de píxeles por pulgada (densidad) o de actualizaciones por segundo (Hz)</td>
-</tr>
-<tr><th scope="row">Mezclas SIP, SDP, RTP e ICE</th>
-<td>Recuerda tres cosas: quién señaliza, quién describe y quién transporta. ICE, STUN y TURN son de conectividad</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 41
 examen: si
@@ -2452,7 +2531,7 @@ examen: si
 &gt; Las pausas largas apuntan a la latencia, y hay que indicar si el dato es de ida y vuelta o de un sentido. El refresco del monitor, los fps de la cámara y la potencia del micrófono no producen pausas largas entre turnos.
 ~ El retraso, no el corte.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2460,48 +2539,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lpac"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del texto consolidado vigente de la Ley 39/2015 (LPAC), lo que el tema cita: el apartado 5 del art. 16 y el art. 27 entero.</p>
-<details class="ley-todo"><summary>Ver los 2 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">LPAC: digitalización y copias auténticas (arts. 16.5 y 27)</h3>
-<div class="articulo" id="art-16-lpac" tabindex="-1"><h4>Artículo 16 LPAC</h4>
-<p><em>Registros.</em></p>
-<p>(Solo el apartado 5.)</p>
-<ol start="5">
-<li>Los documentos presentados de manera presencial ante las Administraciones Públicas, deberán ser digitalizados, de acuerdo con lo previsto en el artículo 27 y demás normativa aplicable, por la oficina de asistencia en materia de registros en la que hayan sido presentados para su incorporación al expediente administrativo electrónico, devolviéndose los originales al interesado, sin perjuicio de aquellos supuestos en que la norma determine la custodia por la Administración de los documentos presentados o resulte obligatoria la presentación de objetos o de documentos en un soporte específico no susceptibles de digitalización.</li>
-</ol>
-</div><div class="articulo" id="art-27-lpac" tabindex="-1"><h4>Artículo 27 LPAC</h4>
-<p><em>Validez y eficacia de las copias realizadas por las Administraciones Públicas.</em></p>
-<ol>
-<li>Cada Administración Pública determinará los órganos que tengan atribuidas las competencias de expedición de copias auténticas de los documentos públicos administrativos o privados.</li>
-</ol>
-<p>Las copias auténticas de documentos privados surten únicamente efectos administrativos. Las copias auténticas realizadas por una Administración Pública tendrán validez en las restantes Administraciones.</p>
-<p>A estos efectos, la Administración General del Estado, las Comunidades Autónomas y las Entidades Locales podrán realizar copias auténticas mediante funcionario habilitado o mediante actuación administrativa automatizada.</p>
-<p>Se deberá mantener actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la expedición de copias auténticas que deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de la citada habilitación. En este registro o sistema equivalente constarán, al menos, los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
-<ol start="2">
-<li>Tendrán la consideración de copia auténtica de un documento público administrativo o privado las realizadas, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</li>
-</ol>
-<p>Las copias auténticas tendrán la misma validez y eficacia que los documentos originales.</p>
-<ol start="3">
-<li>Para garantizar la identidad y contenido de las copias electrónicas o en papel, y por tanto su carácter de copias auténticas, las Administraciones Públicas deberán ajustarse a lo previsto en el Esquema Nacional de Interoperabilidad, el Esquema Nacional de Seguridad y sus normas técnicas de desarrollo, así como a las siguientes reglas:</li>
-</ol>
-<p>a) Las copias electrónicas de un documento electrónico original o de una copia electrónica auténtica, con o sin cambio de formato, deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
-<p>b) Las copias electrónicas de documentos en soporte papel o en otro soporte no electrónico susceptible de digitalización, requerirán que el documento haya sido digitalizado y deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
-<p>Se entiende por digitalización, el proceso tecnológico que permite convertir un documento en soporte papel o en otro soporte no electrónico en un fichero electrónico que contiene la imagen codificada, fiel e íntegra del documento.</p>
-<p>c) Las copias en soporte papel de documentos electrónicos requerirán que en las mismas figure la condición de copia y contendrán un código generado electrónicamente u otro sistema de verificación, que permitirá contrastar la autenticidad de la copia mediante el acceso a los archivos electrónicos del órgano u Organismo público emisor.</p>
-<p>d) Las copias en soporte papel de documentos originales emitidos en dicho soporte se proporcionarán mediante una copia auténtica en papel del documento electrónico que se encuentre en poder de la Administración o bien mediante una puesta de manifiesto electrónica conteniendo copia auténtica del documento original.</p>
-<p>A estos efectos, las Administraciones harán públicos, a través de la sede electrónica correspondiente, los códigos seguros de verificación u otro sistema de verificación utilizado.</p>
-<ol start="4">
-<li>Los interesados podrán solicitar, en cualquier momento, la expedición de copias auténticas de los documentos públicos administrativos que hayan sido válidamente emitidos por las Administraciones Públicas. La solicitud se dirigirá al órgano que emitió el documento original, debiendo expedirse, salvo las excepciones derivadas de la aplicación de la Ley 19/2013, de 9 de diciembre, en el plazo de quince días a contar desde la recepción de la solicitud en el registro electrónico de la Administración u Organismo competente.</li>
-</ol>
-<p>Asimismo, las Administraciones Públicas estarán obligadas a expedir copias auténticas electrónicas de cualquier documento en papel que presenten los interesados y que se vaya a incorporar a un expediente administrativo.</p>
-<ol start="5">
-<li>
-<p>Cuando las Administraciones Públicas expidan copias auténticas electrónicas, deberá quedar expresamente así indicado en el documento de la copia.</p>
-</li>
-<li>
-<p>La expedición de copias auténticas de documentos públicos notariales, registrales y judiciales, así como de los diarios oficiales, se regirá por su legislación específica.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-40/index.html"><small>Tema anterior · 40</small><strong>Arquitectura de ordenadores y componentes internos</strong></a><a class="siguiente" href="../unidad-42/index.html"><small>Tema siguiente · 42</small><strong>Estructuras de datos, ficheros, algoritmos y formatos</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2882,7 +2920,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2901,7 +2940,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2917,11 +2956,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

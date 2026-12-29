@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#ia-aprendizaje-automático-y-aprendizaje-profundo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">IA, aprendizaje automático y aprendizaje profundo</span></a></li><li><a href="#cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</span></a></li><li><a href="#entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Entrenar sin hacer trampas: entrenamiento, validación y prueba</span></a></li><li><a href="#medir-un-clasificador-la-matriz-de-confusión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Medir un clasificador: la matriz de confusión</span></a></li><li><a href="#redes-neuronales-ia-generativa-y-asistentes-con-rag"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Redes neuronales, IA generativa y asistentes con RAG</span></a></li><li><a href="#tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tecnologías asociadas y dónde se usan en la Administración</span></a></li><li><a href="#uso-responsable-y-riesgos"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Uso responsable y riesgos</span></a></li><li><a href="#inteligencia-de-negocio-del-dato-al-almacén"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Inteligencia de negocio: del dato al almacén</span></a></li><li><a href="#modelado-dimensional-hechos-dimensiones-y-esquemas"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Modelado dimensional: hechos, dimensiones y esquemas</span></a></li><li><a href="#cuadros-de-mando-y-kpi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Cuadros de mando y KPI</span></a></li><li><a href="#oltp-y-olap"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OLTP y OLAP</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación"><span>Bloque II</span><span>Tema oficial II.6</span><span>Tema 46</span></p>
 <h1>Fundamentos de inteligencia artificial, inteligencia de negocio y cuadros de mando, OLTP y OLAP</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#ia-aprendizaje-automático-y-aprendizaje-profundo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">IA, aprendizaje automático y aprendizaje profundo</span></a></li><li><a href="#cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</span></a></li><li><a href="#entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Entrenar sin hacer trampas: entrenamiento, validación y prueba</span></a></li><li><a href="#medir-un-clasificador-la-matriz-de-confusión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Medir un clasificador: la matriz de confusión</span></a></li><li><a href="#redes-neuronales-ia-generativa-y-asistentes-con-rag"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Redes neuronales, IA generativa y asistentes con RAG</span></a></li><li><a href="#tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tecnologías asociadas y dónde se usan en la Administración</span></a></li><li><a href="#uso-responsable-y-riesgos"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Uso responsable y riesgos</span></a></li><li><a href="#inteligencia-de-negocio-del-dato-al-almacén"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Inteligencia de negocio: del dato al almacén</span></a></li><li><a href="#modelado-dimensional-hechos-dimensiones-y-esquemas"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Modelado dimensional: hechos, dimensiones y esquemas</span></a></li><li><a href="#cuadros-de-mando-y-kpi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Cuadros de mando y KPI</span></a></li><li><a href="#oltp-y-olap"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OLTP y OLAP</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#ia-aprendizaje-automático-y-aprendizaje-profundo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">IA, aprendizaje automático y aprendizaje profundo</span></a></li><li><a href="#cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</span></a></li><li><a href="#entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Entrenar sin hacer trampas: entrenamiento, validación y prueba</span></a></li><li><a href="#medir-un-clasificador-la-matriz-de-confusión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Medir un clasificador: la matriz de confusión</span></a></li><li><a href="#redes-neuronales-ia-generativa-y-asistentes-con-rag"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Redes neuronales, IA generativa y asistentes con RAG</span></a></li><li><a href="#tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tecnologías asociadas y dónde se usan en la Administración</span></a></li><li><a href="#uso-responsable-y-riesgos"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Uso responsable y riesgos</span></a></li><li><a href="#inteligencia-de-negocio-del-dato-al-almacén"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Inteligencia de negocio: del dato al almacén</span></a></li><li><a href="#modelado-dimensional-hechos-dimensiones-y-esquemas"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Modelado dimensional: hechos, dimensiones y esquemas</span></a></li><li><a href="#cuadros-de-mando-y-kpi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Cuadros de mando y KPI</span></a></li><li><a href="#oltp-y-olap"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OLTP y OLAP</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues IA, aprendizaje automático e IA generativa, calculas las métricas de un clasificador, sabes los riesgos del uso de la IA en la Administración y colocas cada pieza de la inteligencia de negocio (almacén, ETL, esquema en estrella, KPI, OLTP y OLAP, cubos y sus operaciones).</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las ideas que se confunden: IA, aprendizaje automático y aprendizaje profundo; entrenamiento, validación y prueba; precisión y exhaustividad.</li>
 <li>Los riesgos de la IA (sesgos, alucinaciones, datos personales) y qué la distingue de una simple automatización.</li>
 <li>Almacén de datos, esquemas en estrella y en copo de nieve, KPI, OLTP frente a OLAP y las operaciones del cubo.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#ia-aprendizaje-automático-y-aprendizaje-profundo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">IA, aprendizaje automático y aprendizaje profundo</span></a></li><li><a href="#cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</span></a></li><li><a href="#entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Entrenar sin hacer trampas: entrenamiento, validación y prueba</span></a></li><li><a href="#medir-un-clasificador-la-matriz-de-confusión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Medir un clasificador: la matriz de confusión</span></a></li><li><a href="#redes-neuronales-ia-generativa-y-asistentes-con-rag"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Redes neuronales, IA generativa y asistentes con RAG</span></a></li><li><a href="#tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tecnologías asociadas y dónde se usan en la Administración</span></a></li><li><a href="#uso-responsable-y-riesgos"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Uso responsable y riesgos</span></a></li><li><a href="#inteligencia-de-negocio-del-dato-al-almacén"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Inteligencia de negocio: del dato al almacén</span></a></li><li><a href="#modelado-dimensional-hechos-dimensiones-y-esquemas"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Modelado dimensional: hechos, dimensiones y esquemas</span></a></li><li><a href="#cuadros-de-mando-y-kpi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Cuadros de mando y KPI</span></a></li><li><a href="#oltp-y-olap"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OLTP y OLAP</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="ia-aprendizaje-automático-y-aprendizaje-profundo"><h2 id="ia-aprendizaje-automático-y-aprendizaje-profundo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>IA, aprendizaje automático y aprendizaje profundo</h2><p>La <strong>inteligencia artificial (IA)</strong> es el campo de la informática que construye sistemas capaces de tareas que parecen pedir inteligencia: reconocer patrones, entender o generar lenguaje, planificar, recomendar o decidir. No es una técnica única: unos sistemas <strong>aprenden de los datos</strong> y otros <strong>aplican reglas</strong> que alguien escribió.</p>
+<section class="seccion apartado" aria-labelledby="ia-aprendizaje-automático-y-aprendizaje-profundo"><h3 id="ia-aprendizaje-automático-y-aprendizaje-profundo" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>IA, aprendizaje automático y aprendizaje profundo</h3><p>La <strong>inteligencia artificial (IA)</strong> es el campo de la informática que construye sistemas capaces de tareas que parecen pedir inteligencia: reconocer patrones, entender o generar lenguaje, planificar, recomendar o decidir. No es una técnica única: unos sistemas <strong>aprenden de los datos</strong> y otros <strong>aplican reglas</strong> que alguien escribió.</p>
 <p>Por eso conviene separar dos cosas. <strong>Automatizar</strong> es repetir una tarea sin intervención humana (copiar ficheros cada noche con una tarea programada) y no necesita aprender ni razonar. <strong>IA</strong> es la que infiere, aprende o razona.</p>
 <figure class="figura"><a class="ampliar" href="img/46-ia-capas.png"><img class="ampliable" width="1500" height="779" src="img/46-ia-capas.png" alt="Cajas anidadas: la mayor es la inteligencia artificial; dentro, a un lado, los sistemas de reglas y, al otro, el aprendizaje automático, que contiene el aprendizaje profundo, que contiene la IA generativa actual, con el aviso de que no todo el aprendizaje profundo es generativo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Hay dos grandes enfoques. El <strong>simbólico</strong> representa el conocimiento con hechos y reglas explícitas («si el equipo no enciende y el cable está bien, revisar la fuente») y un motor de inferencia las encadena. El <strong>conexionista</strong> usa redes de unidades conectadas cuyos pesos se ajustan con ejemplos, sin escribir las reglas a mano.</p>
@@ -880,7 +916,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «débil» no significa «poco potente». Antes, un poco de historia: en 1950 Alan Turing planteó el juego de imitación, una prueba de comportamiento (¿puede un interrogador, por escrito, distinguir una máquina de una persona?) y no una demostración de conciencia; la reunión de Dartmouth de 1956 se considera el hito fundacional del campo, y las etapas de poca financiación se llaman «inviernos de la IA».</p>
 <p>Volvamos a «débil»: no significa «poco potente». La <strong>IA débil o estrecha</strong> es la que se diseña para una tarea delimitada (reconocer voz, clasificar documentos) y puede superar a una persona en ella. La <strong>IA general</strong> sería la capaz de transferir su capacidad a cualquier dominio, y que un modelo genere texto, imágenes y código no demuestra que tenga conciencia ni inteligencia humana general.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><h2 id="cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</h2><p>El <strong>aprendizaje automático</strong> (machine learning, ML) ajusta un <strong>modelo</strong> (la representación aprendida) a partir de datos. Cada ejemplo se describe con <strong>características</strong> (variables de entrada: idioma, longitud, fecha) y, si se conoce, con una <strong>etiqueta</strong>: la respuesta que se quiere aprender («solicitud», «recurso», «factura»).</p>
+<section class="seccion apartado" aria-labelledby="cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo"><h3 id="cómo-aprende-una-máquina-supervisado-no-supervisado-y-por-refuerzo" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo aprende una máquina: supervisado, no supervisado y por refuerzo</h3><p>El <strong>aprendizaje automático</strong> (machine learning, ML) ajusta un <strong>modelo</strong> (la representación aprendida) a partir de datos. Cada ejemplo se describe con <strong>características</strong> (variables de entrada: idioma, longitud, fecha) y, si se conoce, con una <strong>etiqueta</strong>: la respuesta que se quiere aprender («solicitud», «recurso», «factura»).</p>
 <p>Según la señal con la que aprende, hay tres grandes familias:</p>
 <div class="tabla"><table>
 <thead>
@@ -938,7 +974,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/46-aprendizaje.png"><img loading="lazy" class="ampliable" width="1500" height="866" src="img/46-aprendizaje.png" alt="Las tres familias de aprendizaje automático (supervisado, no supervisado y por refuerzo) con qué reciben, qué buscan y un ejemplo; dentro del supervisado, clasificación (categoría) y regresión (número); y los conceptos de características, etiqueta y modelo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> entrenar y usar son cosas distintas. El <strong>entrenamiento</strong> modifica los parámetros del modelo; la <strong>inferencia</strong> lo aplica a entradas nuevas. Que un modelo clasifique una solicitud no significa que esté aprendiendo de ella.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><h2 id="entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Entrenar sin hacer trampas: entrenamiento, validación y prueba</h2><p>Un modelo vale si <strong>generaliza</strong>: si funciona con datos que no vio al aprender. Para comprobarlo se reparten los datos en tres conjuntos, cada uno con su función:</p>
+<section class="seccion apartado" aria-labelledby="entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba"><h3 id="entrenar-sin-hacer-trampas-entrenamiento-validación-y-prueba" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Entrenar sin hacer trampas: entrenamiento, validación y prueba</h3><p>Un modelo vale si <strong>generaliza</strong>: si funciona con datos que no vio al aprender. Para comprobarlo se reparten los datos en tres conjuntos, cada uno con su función:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -992,7 +1028,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Dos fallos más. El <strong>infraajuste</strong> (underfitting) es lo contrario del sobreajuste: el modelo es demasiado simple o ha aprendido poco y rinde mal tanto con los datos de entrenamiento como con los nuevos. La <strong>deriva</strong> aparece ya en uso: cambian las entradas (formularios nuevos, otra terminología) y un modelo que iba bien empeora, por lo que se vigila y se reentrena cuando la evidencia lo pide.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa de despliegue:</strong> la preparación de los datos (codificar categorías, escalar variables) se aprende con el entrenamiento y debe viajar junto al modelo. Desplegar solo el clasificador, sin su preparación, da errores aunque el fichero del modelo sea correcto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="medir-un-clasificador-la-matriz-de-confusión"><h2 id="medir-un-clasificador-la-matriz-de-confusión" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Medir un clasificador: la matriz de confusión</h2><p>En una clasificación con dos clases hay que decidir cuál es la <strong>positiva</strong>. En un detector de correos maliciosos, positivo es «malicioso» y negativo, «legítimo». La <strong>matriz de confusión</strong> cruza la realidad con lo que predice el sistema:</p>
+<section class="seccion apartado" aria-labelledby="medir-un-clasificador-la-matriz-de-confusión"><h3 id="medir-un-clasificador-la-matriz-de-confusión" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Medir un clasificador: la matriz de confusión</h3><p>En una clasificación con dos clases hay que decidir cuál es la <strong>positiva</strong>. En un detector de correos maliciosos, positivo es «malicioso» y negativo, «legítimo». La <strong>matriz de confusión</strong> cruza la realidad con lo que predice el sistema:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1041,7 +1077,7 @@ paso: **F1** es la media armónica de precisión y exhaustividad: 2 × VP / (2 �
 <p><strong>Umbral y especificidad.</strong> Muchos clasificadores dan una puntuación que se compara con un <strong>umbral</strong>: bajarlo detecta más positivos, pero también produce más falsas alarmas; subirlo hace lo contrario. No tiene que ser 0,5 y se elige con datos de validación. La <strong>especificidad</strong> es la proporción de negativos reales que se reconocen, VN / (VN + FP): en el ejemplo, 70 / 80 = 87,5 %.</p>
 <p>La métrica se elige según el coste del error. Si dejar pasar un ataque es grave, interesa la exhaustividad; si revisar falsas alarmas cuesta mucho, la precisión.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="redes-neuronales-ia-generativa-y-asistentes-con-rag"><h2 id="redes-neuronales-ia-generativa-y-asistentes-con-rag" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Redes neuronales, IA generativa y asistentes con RAG</h2><p>Una <strong>red neuronal</strong> está formada por unidades conectadas en capas: entrada, una o varias <strong>capas ocultas</strong> y salida. Cada neurona combina sus entradas con <strong>pesos</strong>, suma un <strong>sesgo</strong> (un parámetro de cálculo, nada que ver con la discriminación) y aplica una <strong>función de activación</strong>. Al entrenar, una función de pérdida mide el error y la <strong>retropropagación</strong> calcula cómo ajustar los pesos. Si la red tiene muchas capas, es <strong>aprendizaje profundo</strong>.</p>
+<section class="seccion apartado" aria-labelledby="redes-neuronales-ia-generativa-y-asistentes-con-rag"><h3 id="redes-neuronales-ia-generativa-y-asistentes-con-rag" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Redes neuronales, IA generativa y asistentes con RAG</h3><p>Una <strong>red neuronal</strong> está formada por unidades conectadas en capas: entrada, una o varias <strong>capas ocultas</strong> y salida. Cada neurona combina sus entradas con <strong>pesos</strong>, suma un <strong>sesgo</strong> (un parámetro de cálculo, nada que ver con la discriminación) y aplica una <strong>función de activación</strong>. Al entrenar, una función de pérdida mide el error y la <strong>retropropagación</strong> calcula cómo ajustar los pesos. Si la red tiene muchas capas, es <strong>aprendizaje profundo</strong>.</p>
 <p>La <strong>IA generativa</strong> produce contenido nuevo (texto, imágenes, audio, código) a partir de lo aprendido. Un <strong>gran modelo de lenguaje (LLM)</strong> es el modelo generativo de texto: recibe un <strong>prompt</strong> (instrucciones y contexto) y escribe la respuesta prediciendo el siguiente fragmento de texto, repetidamente. Tres técnicas se confunden a menudo:</p>
 <div class="tabla"><table>
 <thead>
@@ -1124,7 +1160,7 @@ paso: **F1** es la media armónica de precisión y exhaustividad: 2 × VP / (2 �
 </table></div>
 <p>No toda IA generativa es un LLM: las imágenes suelen generarse con otros modelos, como los de difusión. Y un modelo <strong>multimodal</strong> trata varias modalidades a la vez, por ejemplo texto e imagen.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><h2 id="tecnologías-asociadas-y-dónde-se-usan-en-la-administración" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tecnologías asociadas y dónde se usan en la Administración</h2><p>La IA no va sola: se apoya en un conjunto de tecnologías con usos distintos. Esta tabla las separa para que no se mezclen:</p>
+<section class="seccion apartado" aria-labelledby="tecnologías-asociadas-y-dónde-se-usan-en-la-administración"><h3 id="tecnologías-asociadas-y-dónde-se-usan-en-la-administración" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tecnologías asociadas y dónde se usan en la Administración</h3><p>La IA no va sola: se apoya en un conjunto de tecnologías con usos distintos. Esta tabla las separa para que no se mezclen:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1232,7 +1268,7 @@ paso: **F1** es la media armónica de precisión y exhaustividad: 2 × VP / (2 �
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="uso-responsable-y-riesgos"><h2 id="uso-responsable-y-riesgos" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Uso responsable y riesgos</h2><p>Una IA <strong>fiable</strong> respeta el marco jurídico, es ética y es robusta técnica y socialmente. Las directrices europeas de IA fiable fijan siete requisitos, que son una referencia ética y técnica, no artículos de ley:</p>
+<section class="seccion apartado" aria-labelledby="uso-responsable-y-riesgos"><h3 id="uso-responsable-y-riesgos" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Uso responsable y riesgos</h3><p>Una IA <strong>fiable</strong> respeta el marco jurídico, es ética y es robusta técnica y socialmente. Las directrices europeas de IA fiable fijan siete requisitos, que son una referencia ética y técnica, no artículos de ley:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1343,7 +1379,7 @@ paso: **F1** es la media armónica de precisión y exhaustividad: 2 × VP / (2 �
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/46-riesgos.png"><img loading="lazy" class="ampliable" width="1500" height="906" src="img/46-riesgos.png" alt="Los siete requisitos de una IA fiable, ocho riesgos con su medida (sesgo, opacidad, sesgo de automatización, privacidad, propiedad intelectual, inyección de instrucciones, envenenamiento de datos y acción indebida) y el marco jurídico: Reglamento de IA, artículo 22 del RGPD y artículo 41 de la Ley 40/2015."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="inteligencia-de-negocio-del-dato-al-almacén"><h2 id="inteligencia-de-negocio-del-dato-al-almacén" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Inteligencia de negocio: del dato al almacén</h2><p>La <strong>inteligencia de negocio</strong> (business intelligence, BI) reúne procesos, métodos y herramientas para integrar, preparar, analizar y presentar datos y así apoyar las decisiones. «Negocio» es la actividad de la organización: en una Administración, prestar servicios y cumplir objetivos públicos. <strong>BI no requiere IA</strong>: un cuadro de mando que compara solicitudes y resoluciones se construye con sumas y agregaciones.</p>
+<section class="seccion apartado" aria-labelledby="inteligencia-de-negocio-del-dato-al-almacén"><h3 id="inteligencia-de-negocio-del-dato-al-almacén" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Inteligencia de negocio: del dato al almacén</h3><p>La <strong>inteligencia de negocio</strong> (business intelligence, BI) reúne procesos, métodos y herramientas para integrar, preparar, analizar y presentar datos y así apoyar las decisiones. «Negocio» es la actividad de la organización: en una Administración, prestar servicios y cumplir objetivos públicos. <strong>BI no requiere IA</strong>: un cuadro de mando que compara solicitudes y resoluciones se construye con sumas y agregaciones.</p>
 <p>La cadena es <strong>dato → información → conocimiento</strong>: «420» es un dato; «420 solicitudes recibidas este mes» es información; verlas junto a la capacidad disponible y detectar una acumulación sostenida es conocimiento. El análisis puede ser <strong>descriptivo</strong> (qué ha pasado), <strong>diagnóstico</strong> (por qué), <strong>predictivo</strong> (qué puede pasar) o <strong>prescriptivo</strong> (qué hacer).</p>
 <figure class="figura"><a class="ampliar" href="img/46-pipeline-bi.png"><img loading="lazy" class="ampliable" width="1500" height="622" src="img/46-pipeline-bi.png" alt="Una cadena de cinco cajas unidas por flechas: fuentes (expedientes, registro, hojas de cálculo), integración con ETL o ELT, almacenamiento analítico (almacén de datos y data marts), capa semántica y explotación (informes, OLAP, cuadros de mando y minería de datos), con una banda inferior de metadatos, seguridad y gobierno que atraviesa todas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La <strong>integración</strong> se hace con ETL o ELT. La diferencia es el orden:</p>
@@ -1431,7 +1467,7 @@ paso: **F1** es la media armónica de precisión y exhaustividad: 2 × VP / (2 �
 <p><strong>Capa semántica, metadatos y calidad.</strong> La <strong>capa semántica</strong> traduce los datos técnicos a conceptos de gestión compartidos: una única definición de «solicitudes recibidas» indica qué registros cuentan y qué fecha los sitúa en el periodo. Los <strong>metadatos</strong> describen los datos (significado, unidad, propietario) y el <strong>linaje</strong> permite seguir su recorrido desde el origen hasta el indicador. Si el personal avisa de que «faltan las solicitudes de esta mañana», se sigue el linaje: se comprueba que existen en el origen, la última extracción correcta, los registros rechazados y la fecha de corte, antes de tocar los filtros o los gráficos. La última carga correcta no es lo mismo que el último intento de carga.</p>
 <p><strong>Minería de datos.</strong> Busca patrones útiles en los datos con métodos estadísticos y de aprendizaje automático (clasificación, regresión, agrupamiento, reglas de asociación, anomalías). En una regla «A → B», el <strong>soporte</strong> es la frecuencia de A y B juntos sobre el total, y la <strong>confianza</strong>, la frecuencia de B cuando aparece A. Con 100 incidencias, 20 con el síntoma A y 15 con A y B: soporte 15 / 100 = 15 %, confianza 15 / 20 = 75 %. Una asociación no prueba causalidad.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="modelado-dimensional-hechos-dimensiones-y-esquemas"><h2 id="modelado-dimensional-hechos-dimensiones-y-esquemas" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Modelado dimensional: hechos, dimensiones y esquemas</h2><p>El <strong>modelado dimensional</strong> organiza los datos para analizarlos desde varias perspectivas. Tiene dos tipos de tabla:</p>
+<section class="seccion apartado" aria-labelledby="modelado-dimensional-hechos-dimensiones-y-esquemas"><h3 id="modelado-dimensional-hechos-dimensiones-y-esquemas" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Modelado dimensional: hechos, dimensiones y esquemas</h3><p>El <strong>modelado dimensional</strong> organiza los datos para analizarlos desde varias perspectivas. Tiene dos tipos de tabla:</p>
 <ul>
 <li><strong>Tabla de hechos:</strong> registra observaciones, eventos o estados de un proceso. Lleva claves hacia las dimensiones y, normalmente, <strong>medidas</strong> numéricas (duración, importe, número de resoluciones).</li>
 <li><strong>Tabla de dimensiones:</strong> aporta el contexto descriptivo con el que se filtra y agrupa: tiempo, unidad, territorio, procedimiento. Una dimensión puede tener <strong>jerarquías</strong> (día → mes → trimestre → año; municipio → provincia → comunidad).</li>
@@ -1545,7 +1581,7 @@ paso: Se recalcula la razón: 58 / 100 = 58 %. Para recalcular el indicador al c
 ~ Se necesita conservar todas las versiones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="cuadros-de-mando-y-kpi"><h2 id="cuadros-de-mando-y-kpi" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Cuadros de mando y KPI</h2><p>Un <strong>cuadro de mando</strong> (dashboard) reúne indicadores y visualizaciones para seguir una actividad y detectar desviaciones. Selecciona la información para una finalidad y un público concretos. Un informe desarrolla detalle y explicaciones largas; el cuadro de mando prioriza una visión sintética, con posibilidad de profundizar.</p>
+<section class="seccion apartado" aria-labelledby="cuadros-de-mando-y-kpi"><h3 id="cuadros-de-mando-y-kpi" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Cuadros de mando y KPI</h3><p>Un <strong>cuadro de mando</strong> (dashboard) reúne indicadores y visualizaciones para seguir una actividad y detectar desviaciones. Selecciona la información para una finalidad y un público concretos. Un informe desarrolla detalle y explicaciones largas; el cuadro de mando prioriza una visión sintética, con posibilidad de profundizar.</p>
 <p>Un <strong>KPI</strong> (key performance indicator, indicador clave de rendimiento) mide el avance hacia un <strong>objetivo relevante</strong>. Toda métrica mide algo, pero no toda métrica es un KPI: el número de accesos a una pantalla solo es clave si ayuda a valorar un objetivo de gestión definido. Un KPI necesita una <strong>ficha de definición</strong>: objetivo, fórmula, unidad, población incluida y excluida, periodo, fuente, frecuencia de actualización, responsable, meta, umbrales y sentido de mejora (interesa reducir el tiempo de espera, pero aumentar el porcentaje de atención satisfactoria).</p>
 <p>Los indicadores pueden ser de <strong>actividad</strong> (lo realizado: atenciones efectuadas), de <strong>resultado</strong> (el efecto conseguido: necesidades resueltas) y de <strong>eficiencia</strong> (relación entre resultados y recursos). Medir solo cantidad puede incentivar cerrar casos sencillos y dejar los complejos, así que conviene equilibrar volumen, calidad y resultado.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Tres indicadores de un centro de atención
@@ -1634,7 +1670,7 @@ paso: Un servicio observado durante 500 horas con 5 horas de indisponibilidad in
 ~ El denominador son las incidencias que ya se han resuelto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="oltp-y-olap"><h2 id="oltp-y-olap" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>OLTP y OLAP</h2><p><strong>OLTP</strong> (online transaction processing) es el procesamiento de transacciones en línea: registrar y actualizar las operaciones de la actividad cotidiana (dar de alta una solicitud, cambiar su estado, registrar un pago). Atiende muchas operaciones breves y concurrentes sobre pocos registros cada una, y le importan la baja latencia, la integridad y el control de la concurrencia. <strong>OLAP</strong> (online analytical processing) es el procesamiento analítico en línea: consultar y explorar información, normalmente histórica e integrada, desde varias dimensiones, con consultas que leen muchos datos y calculan agregados.</p>
+<section class="seccion apartado" aria-labelledby="oltp-y-olap"><h3 id="oltp-y-olap" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>OLTP y OLAP</h3><p><strong>OLTP</strong> (online transaction processing) es el procesamiento de transacciones en línea: registrar y actualizar las operaciones de la actividad cotidiana (dar de alta una solicitud, cambiar su estado, registrar un pago). Atiende muchas operaciones breves y concurrentes sobre pocos registros cada una, y le importan la baja latencia, la integridad y el control de la concurrencia. <strong>OLAP</strong> (online analytical processing) es el procesamiento analítico en línea: consultar y explorar información, normalmente histórica e integrada, desde varias dimensiones, con consultas que leen muchos datos y calculan agregados.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1775,8 +1811,65 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 ~ La «M» es de la estructura donde se guardan los agregados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-ia-y-sus-límites">1. IA y sus límites</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes precisión y exhaustividad</th>
+<td>Mira el denominador: precisión divide entre los positivos predichos (VP + FP) y exhaustividad entre los positivos que existen (VP + FN)</td>
+</tr>
+<tr><th scope="row">No sabes si un cambio de datos es sobreajuste, fuga o deriva</th>
+<td>Pregunta cuándo ocurre: al construir el modelo (sobreajuste y fuga) o ya en uso (deriva)</td>
+</tr>
+<tr><th scope="row">Mezclas las operaciones del cubo</th>
+<td>Sube o baja de nivel (roll-up, drill-down), fija o delimita (slice, dice), gira (pivot) o llega a los registros (drill-through)</td>
+</tr>
+<tr><th scope="row">Dudas entre estrella y copo de nieve</th>
+<td>Si las jerarquías están en una sola tabla de dimensión es estrella; si se reparten en tablas encadenadas, copo de nieve</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de los dos artículos que cita el tema: el art. 22 del Reglamento (UE) 2016/679 (RGPD), del Diario Oficial de la Unión Europea, y el art. 41 de la Ley 40/2015, del BOE.</p>
+<details class="ley-todo"><summary>Ver los 2 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">RGPD: Reglamento (UE) 2016/679</h4>
+<div class="articulo" id="art-22-rgpd" tabindex="-1"><h5 class="art-titulo">Artículo 22 RGPD</h5>
+<ol>
+<li>
+<p>Todo interesado tendrá derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos en él o le afecte significativamente de modo similar.</p>
+</li>
+<li>
+<p>El apartado 1 no se aplicará si la decisión:</p>
+</li>
+</ol>
+<p>a) es necesaria para la celebración o la ejecución de un contrato entre el interesado y un responsable del tratamiento;</p>
+<p>b) está autorizada por el Derecho de la Unión o de los Estados miembros que se aplique al responsable del tratamiento y que establezca asimismo medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado, o</p>
+<p>c) se basa en el consentimiento explícito del interesado.</p>
+<ol start="3">
+<li>
+<p>En los casos a que se refiere el apartado 2, letras a) y c), el responsable del tratamiento adoptará las medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado, como mínimo el derecho a obtener intervención humana por parte del responsable, a expresar su punto de vista y a impugnar la decisión.</p>
+</li>
+<li>
+<p>Las decisiones a que se refiere el apartado 2 no se basarán en las categorías especiales de datos personales contempladas en el artículo 9, apartado 1, salvo que se aplique el artículo 9, apartado 2, letra a) o g), y se hayan tomado medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 40/2015, de Régimen Jurídico del Sector Público</h4>
+<div class="articulo" id="art-41-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 41 Ley 40/2015</h5>
+<ol>
+<li>
+<p>Se entiende por actuación administrativa automatizada, cualquier acto o actuación realizada íntegramente a través de medios electrónicos por una Administración Pública en el marco de un procedimiento administrativo y en la que no haya intervenido de forma directa un empleado público.</p>
+</li>
+<li>
+<p>En caso de actuación administrativa automatizada deberá establecerse previamente el órgano u órganos competentes, según los casos, para la definición de las especificaciones, programación, mantenimiento, supervisión y control de calidad y, en su caso, auditoría del sistema de información y de su código fuente. Asimismo, se indicará el órgano que debe ser considerado responsable a efectos de impugnación.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-ia-y-sus-límites">1. IA y sus límites</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: IA y sus límites
 ? Un sistema clasifica documentos mejor que cualquier persona, pero no sabe hacer nada más. ¿Cómo se le llama?
 + IA débil o estrecha
@@ -1802,7 +1895,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Una conducta compleja o una respuesta fluida no demuestran conciencia ni comprensión equivalente a la humana. La fluidez se aprende, la verdad de cada afirmación hay que comprobarla, y generar texto, código e imágenes tampoco lo convierte en IA general.
 ~ Fluir bien no prueba que se entienda ni que sea cierto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-tipos-de-aprendizaje">2. Tipos de aprendizaje</h3>
+<h4 class="n3" id="2-tipos-de-aprendizaje">2. Tipos de aprendizaje</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: tipos de aprendizaje
 ? Se quiere predecir si un expediente tendrá duración «corta», «media» o «larga». ¿Qué tarea es?
 + Clasificación
@@ -1836,7 +1929,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Los objetivos se obtienen de los propios datos: autosupervisado, típico del preentrenamiento de modelos de lenguaje. En el supervisado habría etiquetas puestas por personas, el refuerzo usa recompensas y el no supervisado busca estructura sin objetivo concreto.
 ~ Los datos fabrican su propia respuesta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-entrenamiento-validación-y-prueba">3. Entrenamiento, validación y prueba</h3>
+<h4 class="n3" id="3-entrenamiento-validación-y-prueba">3. Entrenamiento, validación y prueba</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: evaluar el modelo
 ? Un equipo debe decidir a partir de qué puntuación se marca una solicitud como «sospechosa». ¿Con qué conjunto debe elegir ese umbral?
 + Con el de validación
@@ -1870,7 +1963,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Rendir mal en ambos conjuntos es infraajuste. El sobreajuste rinde bien en entrenamiento y mal fuera; las otras dos tienen otras causas.
 ~ Compara el rendimiento en los dos conjuntos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-métricas">4. Métricas</h3>
+<h4 class="n3" id="4-métricas">4. Métricas</h4>
 <p>Datos para las cuatro preguntas: de 1000 correos, hay 50 maliciosos. El filtro detecta 40 (VP = 40), se le escapan 10 (FN = 10) y marca por error 20 legítimos (FP = 20), así que VN = 930.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: métricas
 ? ¿Qué exhaustividad tiene ese filtro?
@@ -1905,7 +1998,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Si el coste está en los falsos negativos (ataques que se escapan), interesa encontrar la mayoría de los positivos reales: exhaustividad. La precisión pesa más si las falsas alarmas son caras, y la exactitud puede engañar con clases desiguales.
 ~ ¿Qué error es el caro?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-redes-modelos-de-lenguaje-y-rag">5. Redes, modelos de lenguaje y RAG</h3>
+<h4 class="n3" id="5-redes-modelos-de-lenguaje-y-rag">5. Redes, modelos de lenguaje y RAG</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: redes y modelos de lenguaje
 ? ¿Qué es correcto sobre los tokens de un LLM?
 + Pueden ser una palabra, un trozo de palabra o un signo
@@ -1939,7 +2032,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; La ventana de contexto limita cuántos tokens se manejan, pero una ventana extensa no garantiza recuperar correctamente todos los detalles. Ni evita alucinaciones ni modifica los pesos.
 ~ Capacidad no es lo mismo que acierto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-tecnologías-y-aplicaciones">6. Tecnologías y aplicaciones</h3>
+<h4 class="n3" id="6-tecnologías-y-aplicaciones">6. Tecnologías y aplicaciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: tecnologías y aplicaciones
 ? En un sistema experto hay hechos y reglas guardados, y un componente que las aplica para obtener conclusiones. ¿Cuál?
 + El motor de inferencia
@@ -1973,7 +2066,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Debe estar al día, saber hasta dónde llega y poder pasar a una persona. Responder siempre aunque no sepa es origen de alucinaciones, y el tamaño del modelo no es un control.
 ~ Piensa en qué pasa cuando no sabe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-uso-responsable">7. Uso responsable</h3>
+<h4 class="n3" id="7-uso-responsable">7. Uso responsable</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: uso responsable
 ? ¿Cuál de estas NO es uno de los siete requisitos de una IA fiable?
 + Máxima automatización de las decisiones
@@ -2007,7 +2100,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Exige actuar íntegramente por medios electrónicos, sin intervención directa de un empleado público, y definir antes los órganos competentes y el responsable de impugnación. Puede existir sin IA, y la herramienta no adquiere competencia administrativa.
 ~ Art. 41 Ley 40/2015.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-inteligencia-de-negocio">8. Inteligencia de negocio</h3>
+<h4 class="n3" id="8-inteligencia-de-negocio">8. Inteligencia de negocio</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: inteligencia de negocio
 ? ¿Cuál de estas NO es una propiedad clásica del almacén de datos?
 + Orientado a transacciones
@@ -2041,7 +2134,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Una operación idempotente puede reintentarse sin multiplicar el efecto, con claves o marcas de carga. El tipo de carga o la latencia no resuelven los duplicados.
 ~ Repetir no debe cambiar el resultado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-modelado-dimensional">9. Modelado dimensional</h3>
+<h4 class="n3" id="9-modelado-dimensional">9. Modelado dimensional</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: modelado dimensional
 ? En un modelo, Municipio enlaza con Provincia y esta con Comunidad, cada una en su propia tabla. ¿Qué esquema es?
 + Copo de nieve
@@ -2075,7 +2168,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Los pendientes al cierre se pueden sumar entre unidades disjuntas, pero no entre fechas: se contaría repetidamente el mismo trabajo acumulado. Las medidas aditivas sí se suman en todas las dimensiones.
 ~ Sumar saldos de días distintos cuenta lo mismo varias veces.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="10-cuadros-de-mando">10. Cuadros de mando</h3>
+<h4 class="n3" id="10-cuadros-de-mando">10. Cuadros de mando</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 10: cuadros de mando
 ? ¿Cuál de estos datos NO forma parte de la ficha de definición de un KPI?
 + El color del gráfico en el que se muestra
@@ -2117,7 +2210,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Las restricciones de acceso deben cubrir informes, detalle, exportaciones y datos subyacentes. Los cuadros de mando sí pueden tener permisos.
 ~ Un filtro cambia lo que se ve, no lo que se puede sacar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="11-oltp-y-olap">11. OLTP y OLAP</h3>
+<h4 class="n3" id="11-oltp-y-olap">11. OLTP y OLAP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 11: OLTP y OLAP
 ? Un sistema interno de tramitación, sin conexión a Internet, registra solicitudes con transacciones. ¿Puede ser OLTP?
 + Sí: «en línea» es procesamiento interactivo, no Internet
@@ -2168,7 +2261,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 ~ El nombre no es una restricción geométrica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Ordena IA, aprendizaje automático, aprendizaje profundo e IA generativa de lo más amplio a lo más concreto, y di si «débil» significa poco potente.</li>
@@ -2197,7 +2290,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 <li>Atomicidad, consistencia, aislamiento y durabilidad. Roll-up, drill-down, slice, dice, pivot y drill-through. ROLAP, MOLAP y HOLAP.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-cálculos">2. Cifras y cálculos</h3>
+<h4 class="n3" id="2-cifras-y-cálculos">2. Cifras y cálculos</h4>
 <p>Con una calculadora, comprueba estos resultados. Datos de un detector sobre 200 correos: VP = 45, FN = 15, FP = 5 y VN = 135.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Comprueba tus cálculos
 ? ¿Qué exactitud tiene el detector? (en %)
@@ -2276,7 +2369,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 &gt; Son cuatro: atomicidad, consistencia, aislamiento y durabilidad.
 ~ Cuenta las letras de la sigla.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Este tema es nuevo en el programa, por lo que las preguntas reales son pocas. Estas son las que puso el INAP en los exámenes TAI de acceso libre sobre estas materias, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? En el modelo de datos dimensional de Kimball, una dimensión outrigger es: (TAI 2025, libre)
@@ -2304,30 +2397,7 @@ paso: **Drill-through** atraviesa el resumen para ver los expedientes que forman
 ~ Es la palabra clave de Python para cargar módulos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes precisión y exhaustividad</th>
-<td>Mira el denominador: precisión divide entre los positivos predichos (VP + FP) y exhaustividad entre los positivos que existen (VP + FN)</td>
-</tr>
-<tr><th scope="row">No sabes si un cambio de datos es sobreajuste, fuga o deriva</th>
-<td>Pregunta cuándo ocurre: al construir el modelo (sobreajuste y fuga) o ya en uso (deriva)</td>
-</tr>
-<tr><th scope="row">Mezclas las operaciones del cubo</th>
-<td>Sube o baja de nivel (roll-up, drill-down), fija o delimita (slice, dice), gira (pivot) o llega a los registros (drill-through)</td>
-</tr>
-<tr><th scope="row">Dudas entre estrella y copo de nieve</th>
-<td>Si las jerarquías están en una sola tabla de dimensión es estrella; si se reparten en tablas encadenadas, copo de nieve</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen del tema 46
 examen: si
@@ -2491,7 +2561,7 @@ examen: si
 &gt; Una alerta estima un hecho futuro: se evalúa cuando se conoce el resultado real y con expedientes que no sirvieron para ajustar el modelo. No se mezcla con el indicador del mes, calculado con datos observados.
 ~ No se puede juzgar un pronóstico antes de que ocurra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2499,39 +2569,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de los dos artículos que cita el tema: el art. 22 del Reglamento (UE) 2016/679 (RGPD), del Diario Oficial de la Unión Europea, y el art. 41 de la Ley 40/2015, del BOE.</p>
-<details class="ley-todo"><summary>Ver los 2 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">RGPD: Reglamento (UE) 2016/679</h3>
-<div class="articulo" id="art-22-rgpd" tabindex="-1"><h4>Artículo 22 RGPD</h4>
-<ol>
-<li>
-<p>Todo interesado tendrá derecho a no ser objeto de una decisión basada únicamente en el tratamiento automatizado, incluida la elaboración de perfiles, que produzca efectos jurídicos en él o le afecte significativamente de modo similar.</p>
-</li>
-<li>
-<p>El apartado 1 no se aplicará si la decisión:</p>
-</li>
-</ol>
-<p>a) es necesaria para la celebración o la ejecución de un contrato entre el interesado y un responsable del tratamiento;</p>
-<p>b) está autorizada por el Derecho de la Unión o de los Estados miembros que se aplique al responsable del tratamiento y que establezca asimismo medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado, o</p>
-<p>c) se basa en el consentimiento explícito del interesado.</p>
-<ol start="3">
-<li>
-<p>En los casos a que se refiere el apartado 2, letras a) y c), el responsable del tratamiento adoptará las medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado, como mínimo el derecho a obtener intervención humana por parte del responsable, a expresar su punto de vista y a impugnar la decisión.</p>
-</li>
-<li>
-<p>Las decisiones a que se refiere el apartado 2 no se basarán en las categorías especiales de datos personales contempladas en el artículo 9, apartado 1, salvo que se aplique el artículo 9, apartado 2, letra a) o g), y se hayan tomado medidas adecuadas para salvaguardar los derechos y libertades y los intereses legítimos del interesado.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 40/2015, de Régimen Jurídico del Sector Público</h3>
-<div class="articulo" id="art-41-ley-40-2015" tabindex="-1"><h4>Artículo 41 Ley 40/2015</h4>
-<ol>
-<li>
-<p>Se entiende por actuación administrativa automatizada, cualquier acto o actuación realizada íntegramente a través de medios electrónicos por una Administración Pública en el marco de un procedimiento administrativo y en la que no haya intervenido de forma directa un empleado público.</p>
-</li>
-<li>
-<p>En caso de actuación administrativa automatizada deberá establecerse previamente el órgano u órganos competentes, según los casos, para la definición de las especificaciones, programación, mantenimiento, supervisión y control de calidad y, en su caso, auditoría del sistema de información y de su código fuente. Asimismo, se indicará el órgano que debe ser considerado responsable a efectos de impugnación.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-45/index.html"><small>Tema anterior · 45</small><strong>SGBD relacionales, orientados a objetos y NoSQL</strong></a><a class="siguiente" href="../unidad-47/index.html"><small>Tema siguiente · 47</small><strong>Diseño de bases de datos: E/R, normalización y tipos de datos de Access</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2912,7 +2950,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2931,7 +2970,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2947,11 +2986,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

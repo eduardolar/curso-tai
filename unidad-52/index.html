@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#especificación-producto-lenguaje-y-plataforma"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Especificación, producto, lenguaje y plataforma</span></a></li><li><a href="#del-código-a-la-ejecución"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Del código a la ejecución</span></a></li><li><a href="#jakarta-ee-capas-contenedor-y-perfiles"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Jakarta EE: capas, contenedor y perfiles</span></a></li><li><a href="#componentes-de-jakarta-ee-mensajería-y-empaquetado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Componentes de Jakarta EE, mensajería y empaquetado</span></a></li><li><a href="#net-moderno-y-aspnet-core"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">.NET moderno y ASP.NET Core</span></a></li><li><a href="#persistencia-el-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Persistencia: el ORM</span></a></li><li><a href="#seguridad-quién-eres-y-qué-puedes-hacer"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Seguridad: quién eres y qué puedes hacer</span></a></li><li><a href="#interfaces-de-la-api-a-la-pantalla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Interfaces: de la API a la pantalla</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Arquitectura Java EE/Jakarta EE y plataforma.NET: componentes, persistencia y seguridad"><span>Bloque III</span><span>Tema oficial III.5</span><span>Tema 52</span></p>
 <h1>Arquitectura Java EE / Jakarta EE y plataforma .NET</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#especificación-producto-lenguaje-y-plataforma"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Especificación, producto, lenguaje y plataforma</span></a></li><li><a href="#del-código-a-la-ejecución"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Del código a la ejecución</span></a></li><li><a href="#jakarta-ee-capas-contenedor-y-perfiles"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Jakarta EE: capas, contenedor y perfiles</span></a></li><li><a href="#componentes-de-jakarta-ee-mensajería-y-empaquetado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Componentes de Jakarta EE, mensajería y empaquetado</span></a></li><li><a href="#net-moderno-y-aspnet-core"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">.NET moderno y ASP.NET Core</span></a></li><li><a href="#persistencia-el-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Persistencia: el ORM</span></a></li><li><a href="#seguridad-quién-eres-y-qué-puedes-hacer"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Seguridad: quién eres y qué puedes hacer</span></a></li><li><a href="#interfaces-de-la-api-a-la-pantalla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Interfaces: de la API a la pantalla</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#especificación-producto-lenguaje-y-plataforma"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Especificación, producto, lenguaje y plataforma</span></a></li><li><a href="#del-código-a-la-ejecución"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Del código a la ejecución</span></a></li><li><a href="#jakarta-ee-capas-contenedor-y-perfiles"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Jakarta EE: capas, contenedor y perfiles</span></a></li><li><a href="#componentes-de-jakarta-ee-mensajería-y-empaquetado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Componentes de Jakarta EE, mensajería y empaquetado</span></a></li><li><a href="#net-moderno-y-aspnet-core"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">.NET moderno y ASP.NET Core</span></a></li><li><a href="#persistencia-el-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Persistencia: el ORM</span></a></li><li><a href="#seguridad-quién-eres-y-qué-puedes-hacer"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Seguridad: quién eres y qué puedes hacer</span></a></li><li><a href="#interfaces-de-la-api-a-la-pantalla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Interfaces: de la API a la pantalla</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> colocas cada pieza de Java, Jakarta EE y .NET en su nivel (lenguaje, motor, especificación, marco, ORM), y sabes cómo se parecen y en qué se distinguen la persistencia, la seguridad y las interfaces de las dos plataformas.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Confundir especificación con producto, lenguaje con plataforma y contenedor con servidor.</li>
 <li>Los nombres: CLR, CIL, JIT, assembly, CTS/CLS, <code>javax</code> frente a <code>jakarta</code>, WAR/EAR, JPA y Entity Framework Core.</li>
 <li>Persistencia y seguridad: estados de una entidad, <code>merge</code>, <code>flush</code>, autenticación frente a autorización, JWT y CORS.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#especificación-producto-lenguaje-y-plataforma"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Especificación, producto, lenguaje y plataforma</span></a></li><li><a href="#del-código-a-la-ejecución"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Del código a la ejecución</span></a></li><li><a href="#jakarta-ee-capas-contenedor-y-perfiles"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Jakarta EE: capas, contenedor y perfiles</span></a></li><li><a href="#componentes-de-jakarta-ee-mensajería-y-empaquetado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Componentes de Jakarta EE, mensajería y empaquetado</span></a></li><li><a href="#net-moderno-y-aspnet-core"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">.NET moderno y ASP.NET Core</span></a></li><li><a href="#persistencia-el-orm"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Persistencia: el ORM</span></a></li><li><a href="#seguridad-quién-eres-y-qué-puedes-hacer"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Seguridad: quién eres y qué puedes hacer</span></a></li><li><a href="#interfaces-de-la-api-a-la-pantalla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Interfaces: de la API a la pantalla</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="especificación-producto-lenguaje-y-plataforma"><h2 id="especificación-producto-lenguaje-y-plataforma" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Especificación, producto, lenguaje y plataforma</h2><p>Una aplicación de una administración atiende a mucha gente a la vez, guarda datos, controla permisos y habla con otros sistemas. Programar todo eso desde cero sería como construir un edificio fabricando también las tuberías y los cuadros eléctricos. <strong>Jakarta EE</strong> y <strong>.NET</strong> traen esa infraestructura ya hecha.</p>
+<section class="seccion apartado" aria-labelledby="especificación-producto-lenguaje-y-plataforma"><h3 id="especificación-producto-lenguaje-y-plataforma" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Especificación, producto, lenguaje y plataforma</h3><p>Una aplicación de una administración atiende a mucha gente a la vez, guarda datos, controla permisos y habla con otros sistemas. Programar todo eso desde cero sería como construir un edificio fabricando también las tuberías y los cuadros eléctricos. <strong>Jakarta EE</strong> y <strong>.NET</strong> traen esa infraestructura ya hecha.</p>
 <p><strong>Java SE</strong> es la base: el lenguaje Java, su máquina virtual y bibliotecas generales. <strong>Jakarta EE</strong> se construye encima y añade contratos para aplicaciones de servidor (peticiones web, inyección de dependencias, transacciones, persistencia, mensajería, seguridad). Es una <strong>especificación</strong>: dice qué debe hacer un servidor, pero no es un servidor. Eclipse GlassFish, Open Liberty, WildFly y Payara son <strong>productos</strong> que la implementan, y su compatibilidad depende de la versión y del perfil.</p>
 <p>Java EE fue la plataforma empresarial de Java administrada por Oracle. Pasó a la Eclipse Foundation y se rebautizó <strong>Jakarta EE</strong>. Con <strong>Jakarta EE 9</strong> cambió algo que afecta al código: las API empresariales dejaron el espacio de nombres <code>javax.*</code> y pasaron a <code>jakarta.*</code>.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué nivel está?
@@ -906,7 +942,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="del-código-a-la-ejecución"><h2 id="del-código-a-la-ejecución" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Del código a la ejecución</h2><p>Java y C# se escriben en un fichero de texto, pero el procesador no los entiende. Los dos mundos hacen lo mismo: un <strong>compilador</strong> traduce el código a un lenguaje <strong>intermedio</strong> que no es de ningún procesador, y un <strong>motor de ejecución</strong> lo traduce a código nativo mientras el programa corre. Ese traductor al vuelo se llama <strong>JIT</strong> (Just-In-Time).</p>
+<section class="seccion apartado" aria-labelledby="del-código-a-la-ejecución"><h3 id="del-código-a-la-ejecución" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Del código a la ejecución</h3><p>Java y C# se escriben en un fichero de texto, pero el procesador no los entiende. Los dos mundos hacen lo mismo: un <strong>compilador</strong> traduce el código a un lenguaje <strong>intermedio</strong> que no es de ningún procesador, y un <strong>motor de ejecución</strong> lo traduce a código nativo mientras el programa corre. Ese traductor al vuelo se llama <strong>JIT</strong> (Just-In-Time).</p>
 <figure class="figura"><a class="ampliar" href="img/52-codigo-a-ejecucion.png"><img loading="lazy" class="ampliable" width="1500" height="606" src="img/52-codigo-a-ejecucion.png" alt="Dos filas, Java y .NET, con los cinco pasos de cada una: código fuente, compilador, lenguaje intermedio, motor de ejecución con JIT y código nativo del procesador"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>En Java, el intermedio es el <strong>bytecode</strong> y el motor es la <strong>JVM</strong>. El <strong>JRE</strong> es lo necesario para ejecutar (la JVM más las bibliotecas) y el <strong>JDK</strong> añade el compilador y las herramientas para desarrollar. En .NET, el intermedio es <strong>CIL</strong> y el motor es el <strong>CLR</strong> (en .NET moderno, CoreCLR o Mono). El <strong>SDK</strong> de .NET trae los compiladores y herramientas para construir; el entorno de ejecución es lo que hace falta solo para ejecutar.</p>
 <p>El CLR también da <strong>recolección de memoria (GC)</strong>: recupera la memoria de los objetos que ya nadie usa, cuando él decide. Ficheros, conexiones y sockets no se dejan al GC: se liberan al momento con <code>IDisposable</code> y la instrucción <code>using</code>.</p>
@@ -979,7 +1015,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="jakarta-ee-capas-contenedor-y-perfiles"><h2 id="jakarta-ee-capas-contenedor-y-perfiles" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Jakarta EE: capas, contenedor y perfiles</h2><p>Una aplicación típica se divide en <strong>capas</strong>: el cliente, la capa web (recibe HTTP y valida), la de negocio (reglas), la de persistencia (objetos a datos) y los sistemas de información (bases de datos, colas). Son responsabilidades lógicas: pueden ir juntas o repartidas.</p>
+<section class="seccion apartado" aria-labelledby="jakarta-ee-capas-contenedor-y-perfiles"><h3 id="jakarta-ee-capas-contenedor-y-perfiles" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Jakarta EE: capas, contenedor y perfiles</h3><p>Una aplicación típica se divide en <strong>capas</strong>: el cliente, la capa web (recibe HTTP y valida), la de negocio (reglas), la de persistencia (objetos a datos) y los sistemas de información (bases de datos, colas). Son responsabilidades lógicas: pueden ir juntas o repartidas.</p>
 <figure class="figura"><a class="ampliar" href="img/52-capas-contenedor.png"><img loading="lazy" class="ampliable" width="1500" height="718" src="img/52-capas-contenedor.png" alt="Un contenedor con tres capas (web, negocio y persistencia), entre un cliente a la izquierda y los sistemas de información a la derecha"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Lo que lo hace posible es el <strong>contenedor</strong>: un componente declara lo que necesita y el contenedor lo crea, lo inyecta y controla su ciclo de vida (<strong>inversión de control</strong>). El <strong>contenedor web</strong> gestiona servlets, recursos y Faces; el de <strong>Enterprise Beans</strong> añade transacciones declarativas, seguridad por método, invocación remota y beans dirigidos por mensajes.</p>
 <p>Un <strong>perfil</strong> configura la plataforma para un tipo de aplicación. En Jakarta EE 11 hay tres: <strong>Core Profile</strong> (servicios esenciales, microservicios: CDI Lite, REST, JSON), <strong>Web Profile</strong> (Core más Servlet, Faces, Persistence, Transactions, Security, WebSocket…) y <strong>Platform</strong> (Web más Messaging, Mail, Batch, Connectors y Enterprise Beans completo). Jakarta EE 11 también retiró de la plataforma Managed Beans, XML Web Services, XML Binding y SOAP with Attachments.</p>
@@ -1009,7 +1045,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Fíjate en el contenedor que se dedica a la lógica de negocio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="componentes-de-jakarta-ee-mensajería-y-empaquetado"><h2 id="componentes-de-jakarta-ee-mensajería-y-empaquetado" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Componentes de Jakarta EE, mensajería y empaquetado</h2><p>Los componentes principales se entienden por su trabajo:</p>
+<section class="seccion apartado" aria-labelledby="componentes-de-jakarta-ee-mensajería-y-empaquetado"><h3 id="componentes-de-jakarta-ee-mensajería-y-empaquetado" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Componentes de Jakarta EE, mensajería y empaquetado</h3><p>Los componentes principales se entienden por su trabajo:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1091,7 +1127,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/52-componentes-jakarta.png"><img loading="lazy" class="ampliable" width="1500" height="752" src="img/52-componentes-jakarta.png" alt="Ocho tarjetas con los componentes de Jakarta EE, su función y su imagen mental: Servlet ventanilla, CDI central de montaje, Enterprise Beans oficina con transacción y permisos, Persistence traductor objeto-tabla, REST y JSON mostrador, Messaging buzón, Transactions todo o nada y Security control de acceso; ciclo del servlet y empaquetado JAR y WAR"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Al terminar, el resultado se <strong>empaqueta</strong>: un <strong>JAR</strong> (clases y recursos), un <strong>WAR</strong> (aplicación web, con clases en <code>WEB-INF/classes</code>, bibliotecas en <code>WEB-INF/lib</code> y el descriptor opcional <code>WEB-INF/web.xml</code>) y un <strong>EAR</strong> (módulos de una aplicación empresarial, con WAR y JAR dentro). Contraseñas y direcciones no se incrustan en el código: el administrador define un <strong>DataSource</strong> y la aplicación lo localiza con <strong>JNDI</strong>, que traduce un nombre lógico a un recurso, como una agenda traduce un nombre a un contacto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="net-moderno-y-aspnet-core"><h2 id="net-moderno-y-aspnet-core" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>.NET moderno y ASP.NET Core</h2><p><strong>.NET</strong> moderno es la plataforma libre, de código abierto y multiplataforma: entornos de ejecución, bibliotecas, lenguajes, SDK y marcos. No es <strong>.NET Framework</strong>, la implementación original para Windows, ahora en mantenimiento. Desde .NET 5 se quitó «Core» del nombre general, aunque ASP.NET Core y Entity Framework Core lo conservaron. Se publica de dos formas: <em>framework-dependent</em> (necesita el entorno de ejecución instalado) y <em>self-contained</em> (lo lleva incluido y ocupa más).</p>
+<section class="seccion apartado" aria-labelledby="net-moderno-y-aspnet-core"><h3 id="net-moderno-y-aspnet-core" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>.NET moderno y ASP.NET Core</h3><p><strong>.NET</strong> moderno es la plataforma libre, de código abierto y multiplataforma: entornos de ejecución, bibliotecas, lenguajes, SDK y marcos. No es <strong>.NET Framework</strong>, la implementación original para Windows, ahora en mantenimiento. Desde .NET 5 se quitó «Core» del nombre general, aunque ASP.NET Core y Entity Framework Core lo conservaron. Se publica de dos formas: <em>framework-dependent</em> (necesita el entorno de ejecución instalado) y <em>self-contained</em> (lo lleva incluido y ocupa más).</p>
 <p><strong>ASP.NET Core</strong> procesa cada petición por una cadena de componentes intermedios (<em>middleware</em>).</p>
 <figure class="figura"><a class="ampliar" href="img/52-canalizacion-aspnet.png"><img loading="lazy" class="ampliable" width="1500" height="541" src="img/52-canalizacion-aspnet.png" alt="Una petición HTTP atraviesa UseRouting, UseAuthentication y UseAuthorization antes de llegar al endpoint; la respuesta vuelve por la misma cadena"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El <strong>host</strong> integra configuración, registro e <strong>inyección de dependencias</strong>. Un servicio se registra con una duración: <em>transient</em> (nuevo cada vez), <em>scoped</em> (uno por ámbito, normalmente una petición web) o <em>singleton</em> (uno por aplicación). Inyectar un servicio scoped en un singleton crea una <strong>dependencia cautiva</strong> y, en desarrollo, la validación de ámbitos la rechaza.</p>
@@ -1129,7 +1165,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Una de las opciones sirve datos, no pantallas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="persistencia-el-orm"><h2 id="persistencia-el-orm" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Persistencia: el ORM</h2><p>Las bases de datos guardan <strong>filas</strong>; los programas manejan <strong>objetos</strong>. Un <strong>ORM</strong> (Object-Relational Mapping) los relaciona: una clase se asocia a una tabla, un objeto a una fila y sus atributos a columnas. Por debajo están <strong>JDBC</strong> (la API de Java SE para trabajar con bases de datos relacionales) y <strong>ADO.NET</strong>, que dan control directo con conexiones, sentencias SQL y resultados.</p>
+<section class="seccion apartado" aria-labelledby="persistencia-el-orm"><h3 id="persistencia-el-orm" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Persistencia: el ORM</h3><p>Las bases de datos guardan <strong>filas</strong>; los programas manejan <strong>objetos</strong>. Un <strong>ORM</strong> (Object-Relational Mapping) los relaciona: una clase se asocia a una tabla, un objeto a una fila y sus atributos a columnas. Por debajo están <strong>JDBC</strong> (la API de Java SE para trabajar con bases de datos relacionales) y <strong>ADO.NET</strong>, que dan control directo con conexiones, sentencias SQL y resultados.</p>
 <p>En Jakarta EE el ORM es <strong>Jakarta Persistence</strong> (antes JPA): <code>@Entity</code> marca la entidad y <code>@Id</code> su clave. El <code>EntityManager</code> trabaja con un <strong>contexto de persistencia</strong> que vigila los objetos. En .NET es <strong>Entity Framework Core</strong>, con <code>DbContext</code>.</p>
 <figure class="figura"><a class="ampliar" href="img/52-estados-orm.png"><img loading="lazy" class="ampliable" width="1500" height="694" src="img/52-estados-orm.png" alt="Cuatro estados de una entidad en Jakarta Persistence y sus equivalentes en Entity Framework Core"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Dos operaciones se confunden: <code>merge</code> copia el estado de un objeto separado a una instancia gestionada y <strong>devuelve</strong> esa instancia (el objeto recibido no se convierte en gestionado); <code>flush</code> sincroniza cambios con la base de datos pero no confirma la transacción. Además, <strong>no existe un <code>update</code> general</strong>: los cambios de una entidad gestionada se detectan y sincronizan.</p>
@@ -1167,7 +1203,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Una consulta inicial y una más por cada elemento.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-quién-eres-y-qué-puedes-hacer"><h2 id="seguridad-quién-eres-y-qué-puedes-hacer" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Seguridad: quién eres y qué puedes hacer</h2><p><strong>Autenticación</strong> responde «¿quién eres?» y <strong>autorización</strong>, «¿puedes hacer esto?». La identidad puede venir de una base de datos, LDAP, un certificado u OpenID Connect; el permiso se expresa con <strong>roles</strong> y restricciones. Un usuario se asocia a roles, y la aplicación protege las operaciones con esos roles.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-quién-eres-y-qué-puedes-hacer"><h3 id="seguridad-quién-eres-y-qué-puedes-hacer" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Seguridad: quién eres y qué puedes hacer</h3><p><strong>Autenticación</strong> responde «¿quién eres?» y <strong>autorización</strong>, «¿puedes hacer esto?». La identidad puede venir de una base de datos, LDAP, un certificado u OpenID Connect; el permiso se expresa con <strong>roles</strong> y restricciones. Un usuario se asocia a roles, y la aplicación protege las operaciones con esos roles.</p>
 <p>En Jakarta EE la seguridad declarativa usa anotaciones (<code>@RolesAllowed</code>, <code>@PermitAll</code>, <code>@DenyAll</code>) o descriptores. En ASP.NET Core se usan esquemas de autenticación y <code>[Authorize]</code>, roles o políticas. En ambos mundos, <strong>ocultar un botón no sustituye la comprobación en el servidor</strong>, y un <strong>JWT firmado</strong> no está cifrado: su contenido puede ser legible.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: seguridad en casos
 ? Una persona inicia sesión correctamente y entra a la pantalla de administración escribiendo la dirección a mano. ¿Qué ha fallado?
@@ -1196,7 +1232,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/52-autenticacion-autorizacion.png"><img loading="lazy" class="ampliable" width="1500" height="688" src="img/52-autenticacion-autorizacion.png" alt="Flujo de tres pasos: autenticación responde quién eres, el usuario se asocia a roles, y la autorización responde si puedes hacer esto; anotaciones de Jakarta EE y de ASP.NET Core; dos avisos: ocultar un botón no sustituye la comprobación en el servidor y un JWT firmado no está cifrado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="interfaces-de-la-api-a-la-pantalla"><h2 id="interfaces-de-la-api-a-la-pantalla" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Interfaces: de la API a la pantalla</h2><p>Una <strong>interfaz</strong> conecta componentes o personas. Una API define rutas, formatos, estados y autenticación; una interfaz humana, presentación, navegación, validación y accesibilidad. Lo que cada plataforma ofrece:</p>
+<section class="seccion apartado" aria-labelledby="interfaces-de-la-api-a-la-pantalla"><h3 id="interfaces-de-la-api-a-la-pantalla" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Interfaces: de la API a la pantalla</h3><p>Una <strong>interfaz</strong> conecta componentes o personas. Una API define rutas, formatos, estados y autenticación; una interfaz humana, presentación, navegación, validación y accesibilidad. Lo que cada plataforma ofrece:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1260,8 +1296,33 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/52-interfaces-plataformas.png"><img loading="lazy" class="ampliable" width="1500" height="765" src="img/52-interfaces-plataformas.png" alt="Tabla de lo que ofrece Java o Jakarta frente a .NET para web en servidor, web por componentes, API HTTP, tiempo real, escritorio Windows y móvil multiplataforma; notas: JSP se compila en un servlet, Swing es de Java SE, JavaFX está separado del JDK desde Java 11, WPF usa XAML y enlace de datos y Windows Forms usa controles y eventos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-plataformas-y-ejecución">1. Plataformas y ejecución</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas lenguaje, motor, especificación y producto</th>
+<td>Vuelve a la tabla «¿en qué nivel está?» de la Sesión 1 y coloca cada nombre en su fila</td>
+</tr>
+<tr><th scope="row">No distingues <code>merge</code>, <code>flush</code> y <code>persist</code></th>
+<td>Repasa la imagen de los estados y di en voz alta qué estado tiene el objeto antes y después</td>
+</tr>
+<tr><th scope="row">Confundes autenticación, autorización, cookie, bearer y JWT</th>
+<td>Pregúntate qué responde cada uno: quién eres, qué puedes hacer, dónde se guarda o en qué formato viaja</td>
+</tr>
+<tr><th scope="row">Dudas entre un WAR, un JAR y un EAR</th>
+<td>Piensa en qué contiene cada uno: clases y recursos, una aplicación web o varios módulos</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-plataformas-y-ejecución">1. Plataformas y ejecución</h4>
 <p>Antes de empezar: <strong>TCK</strong> (Technology Compatibility Kit) es la batería de pruebas con la que se comprueba que un producto cumple una especificación de Jakarta EE para una versión y un perfil. <strong>.NET Standard</strong> es una especificación de API para bibliotecas, no un entorno de ejecución; <code>netstandard2.0</code> conserva amplio alcance, incluido .NET Framework, y una aplicación nueva apunta a un .NET concreto con un <strong>TFM</strong> como <code>net10.0</code>. <strong>Native AOT</strong> compila a código nativo antes de ejecutar; JIT, ReadyToRun y Native AOT intercambian tamaño, arranque, compatibilidad y rendimiento.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: plataformas y ejecución
 ? Un proveedor anuncia que su servidor «es compatible con Jakarta EE». ¿Qué debe poder demostrar?
@@ -1296,7 +1357,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 &gt; El assembly (normalmente un `.dll` o ejecutable) es la unidad de despliegue y versión. El namespace solo organiza nombres, no despliegue. El TFM indica el destino (`net10.0`). La BCL es la biblioteca de clases base de la plataforma, no un paquete de usuario.
 ~ El nombre organiza; algo distinto despliega.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-componentes-y-recursos-de-jakarta-ee">2. Componentes y recursos de Jakarta EE</h3>
+<h4 class="n3" id="2-componentes-y-recursos-de-jakarta-ee">2. Componentes y recursos de Jakarta EE</h4>
 <p>Los ámbitos de CDI abarcan una petición, una sesión, la aplicación o un contexto dependiente. Un WAR no debe incluir una API que el servidor ya aporta (dependencia <code>provided</code>). Los hilos arbitrarios eluden la gestión del servidor: para eso está Jakarta Concurrency, con ejecutores administrados.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: componentes y recursos
 ? Se quiere desplegar como una sola aplicación empresarial un módulo web (WAR) y un módulo de negocio (JAR). ¿Qué artefacto los agrupa?
@@ -1331,7 +1392,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 &gt; Los ámbitos pueden abarcar petición, sesión, aplicación o contexto dependiente: el de sesión dura lo que la sesión. El de petición muere al terminar la petición; el dependiente vive con el objeto que lo recibe; un decorador añade comportamiento, no define duración.
 ~ Mira el alcance temporal que se necesita.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-net-canalización-servicios-y-modelos">3. .NET: canalización, servicios y modelos</h3>
+<h4 class="n3" id="3-net-canalización-servicios-y-modelos">3. .NET: canalización, servicios y modelos</h4>
 <p>La <strong>canalización</strong> de ASP.NET Core ordena sus componentes: en la versión 10 el orden explícito es <code>UseRouting</code>, <code>UseAuthentication</code>, <code>UseAuthorization</code>, y <code>WebApplication</code> puede añadirlos solo si detecta los servicios. <strong>gRPC</strong> usa contratos Protocol Buffers y no es REST. El proyecto <code>.csproj</code>, procesado por <strong>MSBuild</strong>, declara destino y referencias; <strong>NuGet</strong> gestiona los paquetes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ASP.NET Core
 ? Un endpoint protegido con `[Authorize]` siempre responde como si nadie hubiera iniciado sesión. En `Program.cs`, `UseAuthorization` está antes que `UseAuthentication`. ¿Qué pasa?
@@ -1366,7 +1427,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 &gt; El `.csproj` lo procesa MSBuild; NuGet gestiona paquetes. Falla «El .csproj, procesado por NuGet» porque NuGet no procesa el proyecto, falla «El pom.xml, procesado por MSBuild» porque el `pom.xml` es de Maven y falla «El web.config, procesado por el…» porque el `web.config` y el CLR no declaran el destino de compilación.
 ~ El constructor del proyecto es una pieza distinta del gestor de paquetes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-persistencia-consultas-bloqueos-transacciones-y-ef-core">4. Persistencia: consultas, bloqueos, transacciones y EF Core</h3>
+<h4 class="n3" id="4-persistencia-consultas-bloqueos-transacciones-y-ef-core">4. Persistencia: consultas, bloqueos, transacciones y EF Core</h4>
 <p><strong>JPQL</strong> consulta entidades, atributos y relaciones, no tablas ni columnas. Las relaciones pueden cargarse de forma <strong>eager</strong> (inmediata) o <strong>lazy</strong> (diferida); acceder a una relación lazy con el contexto cerrado puede fallar. El <strong>bloqueo optimista</strong> (<code>@Version</code>) detecta al actualizar que otra transacción cambió la fila; el pesimista bloquea antes. Con <code>REQUIRED</code>, un método reutiliza la transacción existente o crea una; con <code>REQUIRES_NEW</code>, suspende la existente y abre otra.</p>
 <p>En EF Core, <code>DbContext</code> representa una sesión y mantiene el <strong>change tracker</strong>; <code>DbSet&lt;T&gt;</code> expone las entidades; LINQ construye consultas que el proveedor traduce; <code>SaveChanges</code> envía los cambios pendientes. Un <strong>token de concurrencia</strong> detecta modificaciones simultáneas (<code>rowversion</code> es de SQL Server) y un conflicto produce <code>DbUpdateConcurrencyException</code>. La ejecución de una consulta LINQ suele <strong>diferirse</strong> hasta enumerarla.</p>
 <p>Antes de leer la explicación, predice qué escribe este fragmento de C#:</p>
@@ -1416,7 +1477,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 &gt; En producción se revisa el SQL, se respalda, se prueba y se aplica con identidad controlada; la aplicación ordinaria no necesita permiso permanente para alterar tablas. Las otras opciones aumentan riesgos o los dan por inexistentes.
 ~ Los cambios de esquema deben revisarse antes de producción.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-seguridad-en-el-servidor-y-en-el-navegador">5. Seguridad en el servidor y en el navegador</h3>
+<h4 class="n3" id="5-seguridad-en-el-servidor-y-en-el-navegador">5. Seguridad en el servidor y en el navegador</h4>
 <p><strong>CORS</strong> no autentica ni cifra: regula qué orígenes pueden leer respuestas desde el navegador. <strong>OAuth 2.0</strong> delega acceso; <strong>OpenID Connect (OIDC)</strong> añade identidad (autentica y aporta afirmaciones). Una cookie de sesión debe llevar <code>Secure</code>, <code>HttpOnly</code> y un <code>SameSite</code> adecuado. Para compartir cookies de autenticación en una granja de servidores, los nodos .NET deben usar el mismo repositorio de claves protegido (Data Protection), el mismo nombre de aplicación y el mismo esquema de autenticación.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: seguridad en casos
 ? Un técnico configura CORS en la API «para impedir que entren usuarios no autorizados». ¿Es correcto?
@@ -1451,7 +1512,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 &gt; Data Protection protege las cookies con un anillo de claves; para compartirlas, los nodos necesitan el mismo repositorio de claves protegido, el mismo nombre de aplicación y el mismo esquema. Las demás opciones no permiten descifrar la cookie del otro nodo.
 ~ Mira qué deben tener en común dos nodos que descifran lo mismo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-comparar-y-administrar">6. Comparar y administrar</h3>
+<h4 class="n3" id="6-comparar-y-administrar">6. Comparar y administrar</h4>
 <p>Tras desplegar en dos nodos, los usuarios pierden la sesión y se agotan las conexiones. Se revisan versión, HTTPS, registros y límites; en Jakarta EE, DataSource, JNDI y transacciones; en ASP.NET Core, <code>DbContext</code> scoped y liberación de recursos. Escalar horizontalmente revela el estado local: añadir nodos no comparte sesiones, cachés ni claves.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: administrar dos nodos
 ? Se añade un segundo nodo y las personas pierden la sesión al cambiar de uno a otro. ¿Qué diagnóstico es correcto?
@@ -1487,7 +1548,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 ~ Dos personas llegan con la misma hora: alguien debe decidir quién se queda con ella.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué diferencia hay entre especificación y producto? Pon dos ejemplos de producto Jakarta EE.</li>
@@ -1512,7 +1573,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 <li>Compatibilidad (versión, HTTPS, límites), copia de seguridad ante cambios de esquema y revisión de migraciones, y despliegue gradual observando errores, latencia y conexiones.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-nombres">2. Cifras y nombres</h3>
+<h4 class="n3" id="2-cifras-y-nombres">2. Cifras y nombres</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Qué versión de Java SE fija Jakarta EE 11 como nivel de compilación requerido?
 = 17
@@ -1548,7 +1609,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 &gt; Cuatro: new, managed, detached y removed.
 ~ Mira la imagen de los estados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Cuál es el componente encargado de compilar el código intermedio a código máquina en tiempo de ejecución en la arquitectura Java EE/Jakarta EE? (TAI 2025, libre)
@@ -1672,30 +1733,7 @@ Console.WriteLine(string.Join(&quot;,&quot;, pares));
 ~ Falta el nombre correcto del objeto que ejecuta sentencias.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas lenguaje, motor, especificación y producto</th>
-<td>Vuelve a la tabla «¿en qué nivel está?» de la Sesión 1 y coloca cada nombre en su fila</td>
-</tr>
-<tr><th scope="row">No distingues <code>merge</code>, <code>flush</code> y <code>persist</code></th>
-<td>Repasa la imagen de los estados y di en voz alta qué estado tiene el objeto antes y después</td>
-</tr>
-<tr><th scope="row">Confundes autenticación, autorización, cookie, bearer y JWT</th>
-<td>Pregúntate qué responde cada uno: quién eres, qué puedes hacer, dónde se guarda o en qué formato viaja</td>
-</tr>
-<tr><th scope="row">Dudas entre un WAR, un JAR y un EAR</th>
-<td>Piensa en qué contiene cada uno: clases y recursos, una aplicación web o varios módulos</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen del tema 52
 examen: si
@@ -1859,11 +1897,11 @@ examen: si
 &gt; Para operaciones largas, una cola y un trabajador permiten devolver un identificador de seguimiento sin mantener abierta la petición. La asincronía no implica menos CPU ni crear siempre un hilo, y los reintentos deben limitarse.
 ~ La respuesta rápida es un recibo, no el resultado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50.</p>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-51/index.html"><small>Tema anterior · 51</small><strong>Programación orientada a objetos, patrones de diseño y UML</strong></a><a class="siguiente" href="../unidad-53/index.html"><small>Tema siguiente · 53</small><strong>Arquitecturas cliente/servidor y multicapa, servicios web y protocolos asociados</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2244,7 +2282,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2263,7 +2302,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2279,11 +2318,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

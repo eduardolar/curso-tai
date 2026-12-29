@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-administrar-una-lan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar una LAN</span></a></li><li><a href="#usuarios-alta-cambio-revisión-y-baja"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Usuarios: alta, cambio, revisión y baja</span></a></li><li><a href="#directorio-ldap-active-directory-y-gpo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Directorio: LDAP, Active Directory y GPO</span></a></li><li><a href="#control-de-acceso-a-la-red-8021x-eap-y-nac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Control de acceso a la red: 802.1X, EAP y NAC</span></a></li><li><a href="#dispositivos-alta-configuración-conmutadores-y-wlan"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dispositivos: alta, configuración, conmutadores y WLAN</span></a></li><li><a href="#snmp-gestor-agente-y-mib"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">SNMP: gestor, agente y MIB</span></a></li><li><a href="#syslog-ssh-y-gestión-automatizada"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Syslog, SSH y gestión automatizada</span></a></li><li><a href="#monitorizar-qué-mirar-y-con-qué-fuente"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Monitorizar: qué mirar y con qué fuente</span></a></li><li><a href="#control-del-tráfico-segmentar-filtrar-y-dar-calidad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Control del tráfico: segmentar, filtrar y dar calidad</span></a></li><li><a href="#diagnóstico-y-supuestos-prácticos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y supuestos prácticos</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Administración de redes de área local"><span>Bloque IV</span><span>Tema oficial IV.4</span><span>Tema 61</span></p>
 <h1>Administración de redes de área local: usuarios, dispositivos, monitorización y control de tráfico</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-administrar-una-lan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar una LAN</span></a></li><li><a href="#usuarios-alta-cambio-revisión-y-baja"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Usuarios: alta, cambio, revisión y baja</span></a></li><li><a href="#directorio-ldap-active-directory-y-gpo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Directorio: LDAP, Active Directory y GPO</span></a></li><li><a href="#control-de-acceso-a-la-red-8021x-eap-y-nac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Control de acceso a la red: 802.1X, EAP y NAC</span></a></li><li><a href="#dispositivos-alta-configuración-conmutadores-y-wlan"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dispositivos: alta, configuración, conmutadores y WLAN</span></a></li><li><a href="#snmp-gestor-agente-y-mib"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">SNMP: gestor, agente y MIB</span></a></li><li><a href="#syslog-ssh-y-gestión-automatizada"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Syslog, SSH y gestión automatizada</span></a></li><li><a href="#monitorizar-qué-mirar-y-con-qué-fuente"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Monitorizar: qué mirar y con qué fuente</span></a></li><li><a href="#control-del-tráfico-segmentar-filtrar-y-dar-calidad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Control del tráfico: segmentar, filtrar y dar calidad</span></a></li><li><a href="#diagnóstico-y-supuestos-prácticos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y supuestos prácticos</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-administrar-una-lan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar una LAN</span></a></li><li><a href="#usuarios-alta-cambio-revisión-y-baja"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Usuarios: alta, cambio, revisión y baja</span></a></li><li><a href="#directorio-ldap-active-directory-y-gpo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Directorio: LDAP, Active Directory y GPO</span></a></li><li><a href="#control-de-acceso-a-la-red-8021x-eap-y-nac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Control de acceso a la red: 802.1X, EAP y NAC</span></a></li><li><a href="#dispositivos-alta-configuración-conmutadores-y-wlan"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dispositivos: alta, configuración, conmutadores y WLAN</span></a></li><li><a href="#snmp-gestor-agente-y-mib"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">SNMP: gestor, agente y MIB</span></a></li><li><a href="#syslog-ssh-y-gestión-automatizada"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Syslog, SSH y gestión automatizada</span></a></li><li><a href="#monitorizar-qué-mirar-y-con-qué-fuente"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Monitorizar: qué mirar y con qué fuente</span></a></li><li><a href="#control-del-tráfico-segmentar-filtrar-y-dar-calidad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Control del tráfico: segmentar, filtrar y dar calidad</span></a></li><li><a href="#diagnóstico-y-supuestos-prácticos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y supuestos prácticos</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues los planos de un equipo de red y las áreas de la gestión, das de alta y de baja a usuarios y dispositivos con mínimo privilegio, interpretas SNMP, syslog y flujos, calculas la utilización de un enlace y decides cuándo toca una ACL y cuándo QoS.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>SNMP (gestor, agente, MIB, OID, versiones, trap e inform), AAA y 802.1X, y directorio con LDAP y Active Directory.</li>
 <li>Qué fuente de monitorización responde a cada pregunta: contadores, registros, flujos o captura.</li>
 <li>ACL frente a QoS: DSCP, colas, control por tasa y conformado.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-administrar-una-lan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es administrar una LAN</span></a></li><li><a href="#usuarios-alta-cambio-revisión-y-baja"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Usuarios: alta, cambio, revisión y baja</span></a></li><li><a href="#directorio-ldap-active-directory-y-gpo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Directorio: LDAP, Active Directory y GPO</span></a></li><li><a href="#control-de-acceso-a-la-red-8021x-eap-y-nac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Control de acceso a la red: 802.1X, EAP y NAC</span></a></li><li><a href="#dispositivos-alta-configuración-conmutadores-y-wlan"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dispositivos: alta, configuración, conmutadores y WLAN</span></a></li><li><a href="#snmp-gestor-agente-y-mib"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">SNMP: gestor, agente y MIB</span></a></li><li><a href="#syslog-ssh-y-gestión-automatizada"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Syslog, SSH y gestión automatizada</span></a></li><li><a href="#monitorizar-qué-mirar-y-con-qué-fuente"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Monitorizar: qué mirar y con qué fuente</span></a></li><li><a href="#control-del-tráfico-segmentar-filtrar-y-dar-calidad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Control del tráfico: segmentar, filtrar y dar calidad</span></a></li><li><a href="#diagnóstico-y-supuestos-prácticos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Diagnóstico y supuestos prácticos</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-administrar-una-lan"><h2 id="qué-es-administrar-una-lan" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es administrar una LAN</h2><p>Una red no está administrada solo porque los cables estén enchufados. Administrar es conseguir que cada persona y cada dispositivo lleguen a lo que necesitan, sin permisos de más y dejando pruebas para explicar lo ocurrido. Se diseña, se configura, se observa, se corrige y se documenta, una y otra vez.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-administrar-una-lan"><h3 id="qué-es-administrar-una-lan" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es administrar una LAN</h3><p>Una red no está administrada solo porque los cables estén enchufados. Administrar es conseguir que cada persona y cada dispositivo lleguen a lo que necesitan, sin permisos de más y dejando pruebas para explicar lo ocurrido. Se diseña, se configura, se observa, se corrige y se documenta, una y otra vez.</p>
 <p>El mapa mental son las áreas <strong>FCAPS</strong>: <strong>F</strong>allos, <strong>C</strong>onfiguración, <strong>C</strong>ontabilidad, <strong>R</strong>endimiento (la P es de <em>performance</em>) y <strong>S</strong>eguridad. No son cajones separados: para resolver una alarma de errores consultas también la configuración, el rendimiento y los cambios.</p>
 <p>Dentro de cada equipo hay tres planos.</p>
 <figure class="figura"><a class="ampliar" href="img/61-planos.png"><img class="ampliable" width="1500" height="701" src="img/61-planos.png" alt="Tres planos de un conmutador: gestión para configurar, consultar y auditar; control para calcular o aprender cómo reenviar; datos para reenviar las tramas de los usuarios. Debajo, un aviso de que la gestión puede ir dentro de banda o fuera de banda"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
@@ -909,7 +945,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Mira qué pregunta responde cada área.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="usuarios-alta-cambio-revisión-y-baja"><h2 id="usuarios-alta-cambio-revisión-y-baja" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Usuarios: alta, cambio, revisión y baja</h2><p>Gestionar usuarios es gobernar <strong>identidades</strong> durante toda su vida. El <strong>alta</strong> concede el acceso inicial; la <strong>modificación</strong> adapta los permisos cuando cambia el puesto; la <strong>revisión</strong> confirma que siguen siendo necesarios y busca privilegios acumulados, cuentas inactivas y excepciones huérfanas; y la <strong>baja</strong> los revoca con rapidez. Una baja incompleta deja una cuenta huérfana, como no recoger la llave al que se va del edificio.</p>
+<section class="seccion apartado" aria-labelledby="usuarios-alta-cambio-revisión-y-baja"><h3 id="usuarios-alta-cambio-revisión-y-baja" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Usuarios: alta, cambio, revisión y baja</h3><p>Gestionar usuarios es gobernar <strong>identidades</strong> durante toda su vida. El <strong>alta</strong> concede el acceso inicial; la <strong>modificación</strong> adapta los permisos cuando cambia el puesto; la <strong>revisión</strong> confirma que siguen siendo necesarios y busca privilegios acumulados, cuentas inactivas y excepciones huérfanas; y la <strong>baja</strong> los revoca con rapidez. Una baja incompleta deja una cuenta huérfana, como no recoger la llave al que se va del edificio.</p>
 <p>La identidad es única y atribuible. Las <strong>cuentas de servicio</strong> necesitan propietario, finalidad, permisos mínimos y credenciales protegidas. Las privilegiadas se separan de las cotidianas, pero cada acción debe seguir siendo atribuible a una persona.</p>
 <p>El modelo <strong>AAA</strong> separa tres preguntas.</p>
 <div class="tabla"><table>
@@ -1012,7 +1048,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/61-ciclo-usuarios.png"><img loading="lazy" class="ampliable" width="1500" height="668" src="img/61-ciclo-usuarios.png" alt="Cuatro tarjetas en fila con flechas: alta, que concede el acceso inicial; modificación, que adapta los permisos cuando cambia el puesto; revisión, que confirma que siguen siendo necesarios y busca privilegios acumulados y cuentas inactivas; y baja, que revoca el acceso con rapidez. Debajo, un recuadro verde sobre la identidad única y atribuible y otro naranja sobre la baja incompleta, que deja una cuenta huérfana"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="directorio-ldap-active-directory-y-gpo"><h2 id="directorio-ldap-active-directory-y-gpo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Directorio: LDAP, Active Directory y GPO</h2><p>Un <strong>directorio</strong> es una base de datos jerárquica de objetos (usuarios, equipos, grupos) pensada para consultarse mucho y cambiar poco. Así la gestión es central y no hay que repetir usuarios en cada equipo.</p>
+<section class="seccion apartado" aria-labelledby="directorio-ldap-active-directory-y-gpo"><h3 id="directorio-ldap-active-directory-y-gpo" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Directorio: LDAP, Active Directory y GPO</h3><p>Un <strong>directorio</strong> es una base de datos jerárquica de objetos (usuarios, equipos, grupos) pensada para consultarse mucho y cambiar poco. Así la gestión es central y no hay que repetir usuarios en cada equipo.</p>
 <ul>
 <li><strong>LDAP</strong> es el protocolo para consultar y modificar un directorio. Escucha en el puerto 389 y, cifrado con TLS, en el 636 (LDAPS). No es «el protocolo de inicio de sesión».</li>
 <li><strong>Kerberos</strong> autentica mediante tíquets, sin enviar la contraseña, y usa el puerto 88. LDAP accede a objetos y atributos; Kerberos autentica: no son equivalentes.</li>
@@ -1064,7 +1100,7 @@ paso: Un profesor de esa OU ve USB permitido. Gana la que se aplica en último l
 ~ Consultar atributos de objetos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="control-de-acceso-a-la-red-8021x-eap-y-nac"><h2 id="control-de-acceso-a-la-red-8021x-eap-y-nac" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Control de acceso a la red: 802.1X, EAP y NAC</h2><p>El <strong>802.1X</strong> (IEEE 802.1X-2020) controla el acceso por <strong>puerto</strong>. Tiene tres piezas: el <strong>suplicante</strong> pide acceso, el <strong>autenticador</strong> (conmutador o punto de acceso) vigila el puerto como un portero y el <strong>servidor de autenticación</strong> (normalmente RADIUS) decide.</p>
+<section class="seccion apartado" aria-labelledby="control-de-acceso-a-la-red-8021x-eap-y-nac"><h3 id="control-de-acceso-a-la-red-8021x-eap-y-nac" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Control de acceso a la red: 802.1X, EAP y NAC</h3><p>El <strong>802.1X</strong> (IEEE 802.1X-2020) controla el acceso por <strong>puerto</strong>. Tiene tres piezas: el <strong>suplicante</strong> pide acceso, el <strong>autenticador</strong> (conmutador o punto de acceso) vigila el puerto como un portero y el <strong>servidor de autenticación</strong> (normalmente RADIUS) decide.</p>
 <figure class="figura"><a class="ampliar" href="img/61-8021x.png"><img loading="lazy" class="ampliable" width="1500" height="573" src="img/61-8021x.png" alt="Flujo de 802.1X: el suplicante habla con el autenticador mediante EAPOL, el autenticador con el servidor mediante RADIUS que transporta el intercambio EAP. Dos avisos: dos conversaciones distintas y tres piezas con tres papeles"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Antes de autenticarse, el puerto solo deja pasar el intercambio necesario para acreditar la identidad. <strong>EAP</strong> es un marco extensible: la seguridad depende del método y de validar el servidor. <strong>EAP-TLS</strong> usa certificados.</p>
 <p>Tras autenticar, la política puede asignar una VLAN, una ACL descargable o un rol. Esto se llama <strong>NAC</strong> (control de admisión a red) cuando combina identidad, postura del dispositivo y política: un equipo desconocido va a cuarentena, un invitado a Internet sin acceso interno y uno corporativo conforme a su segmento. Los equipos antiguos que no soportan 802.1X pueden requerir una <strong>excepción basada en MAC</strong>: es menos segura porque la dirección puede suplantarse, así que se inventaría y se limita con VLAN y ACL. Si el servidor AAA falla, hay que haber decidido de antemano si se deniega el acceso, se mantienen las sesiones o se concede un acceso restringido.</p>
@@ -1095,7 +1131,7 @@ paso: Un profesor de esa OU ve USB permitido. Gana la que se aplica en último l
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> 802.1X no es una variante de Wi-Fi: es control de acceso por puerto y sirve en Ethernet y en inalámbrico. EAP tampoco equivale a RADIUS: EAP es el marco y RADIUS suele transportarlo hasta el servidor.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="dispositivos-alta-configuración-conmutadores-y-wlan"><h2 id="dispositivos-alta-configuración-conmutadores-y-wlan" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Dispositivos: alta, configuración, conmutadores y WLAN</h2><p>La gestión de dispositivos abarca conmutadores, puntos de acceso, controladores, cortafuegos, impresoras, teléfonos IP y sensores. Todos necesitan identificación, ubicación, propietario, configuración segura, actualización, vigilancia y retirada. Un dispositivo sin inventariar es difícil de parchear y fácil de olvidar.</p>
+<section class="seccion apartado" aria-labelledby="dispositivos-alta-configuración-conmutadores-y-wlan"><h3 id="dispositivos-alta-configuración-conmutadores-y-wlan" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Dispositivos: alta, configuración, conmutadores y WLAN</h3><p>La gestión de dispositivos abarca conmutadores, puntos de acceso, controladores, cortafuegos, impresoras, teléfonos IP y sensores. Todos necesitan identificación, ubicación, propietario, configuración segura, actualización, vigilancia y retirada. Un dispositivo sin inventariar es difícil de parchear y fácil de olvidar.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Ciclo de vida de un conmutador
 paso: Incorporar. Verificas procedencia, versión aprobada e identidad propia, y deshabilitas los servicios que no usas.
 paso: Configurar. Gestión, NTP, AAA, syslog y SNMPv3. Sin relojes sincronizados no se correlacionan los sucesos de varios equipos.
@@ -1167,7 +1203,7 @@ paso: Retirar. Revocas credenciales, lo quitas del inventario y borras sus datos
 ~ Copiar a ciegas no es una opción.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="snmp-gestor-agente-y-mib"><h2 id="snmp-gestor-agente-y-mib" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>SNMP: gestor, agente y MIB</h2><p><strong>SNMP</strong> (<em>Simple Network Management Protocol</em>) es el estándar de hecho para gestionar equipos de red: conmutadores, routers, puntos de acceso, servidores, SAI o impresoras. Funciona sobre UDP con dos papeles: el <strong>gestor</strong> o <strong>NMS</strong> (la estación central, como Zabbix, Nagios, LibreNMS, PRTG o Cacti) y el <strong>agente</strong>, que corre en cada equipo y expone sus variables.</p>
+<section class="seccion apartado" aria-labelledby="snmp-gestor-agente-y-mib"><h3 id="snmp-gestor-agente-y-mib" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>SNMP: gestor, agente y MIB</h3><p><strong>SNMP</strong> (<em>Simple Network Management Protocol</em>) es el estándar de hecho para gestionar equipos de red: conmutadores, routers, puntos de acceso, servidores, SAI o impresoras. Funciona sobre UDP con dos papeles: el <strong>gestor</strong> o <strong>NMS</strong> (la estación central, como Zabbix, Nagios, LibreNMS, PRTG o Cacti) y el <strong>agente</strong>, que corre en cada equipo y expone sus variables.</p>
 <figure class="figura"><a class="ampliar" href="img/61-snmp.png"><img loading="lazy" class="ampliable" width="1500" height="727" src="img/61-snmp.png" alt="Esquema de SNMP: a la izquierda la estación de gestión; a la derecha el equipo gestionado con su agente y un árbol de objetos con tres OID de ejemplo; entre ambos, flechas de consulta o modificación, de respuesta y de aviso no pedido"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las variables forman una <strong>MIB</strong> (<em>Management Information Base</em>): un árbol de objetos de interfaces, CPU, memoria o sensores. Cada objeto tiene un <strong>OID</strong>, números separados por puntos. El agente escucha peticiones en el <strong>puerto UDP 161</strong> y el gestor recibe avisos en el <strong>UDP 162</strong>.</p>
 <div class="tabla"><table>
@@ -1277,7 +1313,7 @@ paso: Multiplica por 100 para el porcentaje: 0,3 × 100 = 30 %. La utilización 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la IF-MIB (RFC 2863) expone estado, octetos, errores y descartes. Sus contadores <code>ifHC</code> de 64 bits evitan las vueltas rápidas de los de 32 bits en enlaces veloces.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="syslog-ssh-y-gestión-automatizada"><h2 id="syslog-ssh-y-gestión-automatizada" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Syslog, SSH y gestión automatizada</h2><p><strong>Syslog</strong> transporta sucesos (RFC 5424). Cada mensaje lleva una <strong>facility</strong>, que es la categoría o el subsistema que lo genera, no el equipo de origen, y una <strong>severidad</strong> de 0 a 7. Menor número, mayor gravedad.</p>
+<section class="seccion apartado" aria-labelledby="syslog-ssh-y-gestión-automatizada"><h3 id="syslog-ssh-y-gestión-automatizada" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Syslog, SSH y gestión automatizada</h3><p><strong>Syslog</strong> transporta sucesos (RFC 5424). Cada mensaje lleva una <strong>facility</strong>, que es la categoría o el subsistema que lo genera, no el equipo de origen, y una <strong>severidad</strong> de 0 a 7. Menor número, mayor gravedad.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1371,7 +1407,7 @@ paso: Multiplica por 100 para el porcentaje: 0,3 × 100 = 30 %. La utilización 
 ~ Repetir no cambia nada más.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="monitorizar-qué-mirar-y-con-qué-fuente"><h2 id="monitorizar-qué-mirar-y-con-qué-fuente" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Monitorizar: qué mirar y con qué fuente</h2><p>Monitorizar es comparar la realidad con el nivel esperado. Una pantalla en verde no prueba salud si solo comprueba una dirección: hay que observar dispositivo, interfaz, servicio y experiencia. La monitorización <strong>activa</strong> genera una prueba; la <strong>pasiva</strong> observa tráfico o contadores y refleja el uso real, pero exige proteger los datos.</p>
+<section class="seccion apartado" aria-labelledby="monitorizar-qué-mirar-y-con-qué-fuente"><h3 id="monitorizar-qué-mirar-y-con-qué-fuente" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Monitorizar: qué mirar y con qué fuente</h3><p>Monitorizar es comparar la realidad con el nivel esperado. Una pantalla en verde no prueba salud si solo comprueba una dirección: hay que observar dispositivo, interfaz, servicio y experiencia. La monitorización <strong>activa</strong> genera una prueba; la <strong>pasiva</strong> observa tráfico o contadores y refleja el uso real, pero exige proteger los datos.</p>
 <figure class="figura"><a class="ampliar" href="img/61-monitorizar.png"><img loading="lazy" class="ampliable" width="1500" height="931" src="img/61-monitorizar.png" alt="Esquema de monitorización: cuatro niveles que mirar (dispositivo, interfaz, servicio y experiencia), monitorización activa que genera una prueba frente a pasiva que observa tráfico o contadores, la línea base como lo normal por franja y día, umbrales estáticos y dinámicos, y un aviso de que una pantalla en verde no prueba salud si solo comprueba una dirección"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las métricas de una interfaz son estado, velocidad, octetos, errores, descartes y cambios. Las del servicio, disponibilidad, pérdida, latencia y variación del retardo (<strong>jitter</strong>). Una <strong>línea base</strong> describe lo normal por franja y día: sin ella, un 70 % de uso no significa nada. Los umbrales <strong>estáticos</strong> sirven para límites claros y los <strong>dinámicos</strong> detectan desviaciones respecto a lo normal.</p>
 <div class="tabla"><table>
@@ -1462,7 +1498,7 @@ paso: Multiplica por 100 para el porcentaje: 0,3 × 100 = 30 %. La utilización 
 ~ Suma las velocidades de los puertos copiados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="control-del-tráfico-segmentar-filtrar-y-dar-calidad"><h2 id="control-del-tráfico-segmentar-filtrar-y-dar-calidad" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Control del tráfico: segmentar, filtrar y dar calidad</h2><p>Controlar el tráfico es decidir qué comunicaciones se permiten y cómo se reparten los recursos escasos. Dos preguntas distintas: una <strong>ACL</strong> decide si un paquete puede pasar; <strong>QoS</strong> decide con qué trato pasa cuando compite con otros.</p>
+<section class="seccion apartado" aria-labelledby="control-del-tráfico-segmentar-filtrar-y-dar-calidad"><h3 id="control-del-tráfico-segmentar-filtrar-y-dar-calidad" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Control del tráfico: segmentar, filtrar y dar calidad</h3><p>Controlar el tráfico es decidir qué comunicaciones se permiten y cómo se reparten los recursos escasos. Dos preguntas distintas: una <strong>ACL</strong> decide si un paquete puede pasar; <strong>QoS</strong> decide con qué trato pasa cuando compite con otros.</p>
 <figure class="figura"><a class="ampliar" href="img/61-acl-qos.png"><img loading="lazy" class="ampliable" width="1500" height="522" src="img/61-acl-qos.png" alt="Dos preguntas sobre un mismo paquete: la ACL, de seguridad, decide si puede pasar; la calidad de servicio clasifica, marca, ordena en colas y limita el exceso. Avisos: QoS no crea capacidad y una marca no es una reserva"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las <strong>VLAN</strong> reducen el dominio de difusión, pero para comunicar entre ellas hace falta un dispositivo de capa 3 y una política. La <strong>microsegmentación</strong> aplica políticas más cerca de cada carga o identidad, mientras que una VLAN agrupa conectividad de capa 2: no son sinónimos. Una ACL compara direcciones, protocolo y puertos y aplica una acción. Son <strong>ordenadas</strong>: una regla amplia colocada antes puede tapar a otra más específica. Se nombran, se justifican, registran coincidencias útiles y se revisan para retirar las que no se usan.</p>
 <p>El <strong>control de tormentas</strong> limita por puerto la difusión, la multidifusión y la unidifusión con destino desconocido, pero un umbral bajo puede cortar protocolos legítimos. La <strong>inspección IGMP</strong> reenvía la multidifusión solo a los puertos interesados.</p>
@@ -1549,7 +1585,7 @@ paso: Ninguno de los dos aumenta el ancho de banda físico: solo deciden qué se
 ~ La palabra clave es «retrasar» frente a «descartar».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="diagnóstico-y-supuestos-prácticos"><h2 id="diagnóstico-y-supuestos-prácticos" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Diagnóstico y supuestos prácticos</h2><p>El diagnóstico sigue un método. Se define el <strong>alcance y el síntoma</strong> (quién, desde dónde, desde cuándo y qué funciona todavía), se compara con un usuario, puerto o servicio sano, se recogen datos antes de modificar, se formula una hipótesis comprobable, se cambia <strong>una variable cada vez</strong>, se verifica y se documenta. Reiniciarlo todo borra evidencia y convierte una causa reproducible en una avería intermitente.</p>
+<section class="seccion apartado" aria-labelledby="diagnóstico-y-supuestos-prácticos"><h3 id="diagnóstico-y-supuestos-prácticos" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Diagnóstico y supuestos prácticos</h3><p>El diagnóstico sigue un método. Se define el <strong>alcance y el síntoma</strong> (quién, desde dónde, desde cuándo y qué funciona todavía), se compara con un usuario, puerto o servicio sano, se recogen datos antes de modificar, se formula una hipótesis comprobable, se cambia <strong>una variable cada vez</strong>, se verifica y se documenta. Reiniciarlo todo borra evidencia y convierte una causa reproducible en una avería intermitente.</p>
 <p>El temario lo resume en <strong>VECAD</strong>: <strong>V</strong>er el alcance, <strong>E</strong>stablecer la línea base, <strong>C</strong>orrelacionar fuentes, <strong>A</strong>islar una hipótesis y <strong>D</strong>ocumentar la solución. Primero se mide y después se cambia.</p>
 <p>La <strong>correlación</strong> alinea fuentes por tiempo, dispositivo e interfaz: ante una pérdida a las 10:03, buscas eventos 802.1X, estado del puerto, DHCP y contadores de esa ventana. Por eso NTP y una topología actualizada son controles operativos.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Supuesto: voz entrecortada durante una copia
@@ -1587,8 +1623,42 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 ~ La causa explica; el síntoma describe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Cinco bloques con trampas. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-mapa-de-la-gestión-e-identidades">1. Mapa de la gestión e identidades</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes los tres planos</th>
+<td>Gestión: configurar y observar. Control: decidir cómo reenviar. Datos: reenviar de verdad</td>
+</tr>
+<tr><th scope="row">Mezclas AAA, RADIUS, EAP y 802.1X</th>
+<td>AAA son tres preguntas (quién, qué puede, qué hizo). 802.1X es el portero del puerto, EAP el marco y RADIUS el transporte hasta el servidor</td>
+</tr>
+<tr><th scope="row">No sabes qué GPO gana</th>
+<td>Orden local, sitio, dominio, OU: la última configurada sustituye a las anteriores</td>
+</tr>
+<tr><th scope="row">Dudas entre trap e inform</th>
+<td>El trap no espera confirmación; el inform sí. Los dos van del agente al gestor, al puerto UDP 162</td>
+</tr>
+<tr><th scope="row">No te sale una utilización</th>
+<td>Octetos × 8 = bits; entre segundos = bit/s; entre la velocidad del enlace = fracción; por 100 = porcentaje</td>
+</tr>
+<tr><th scope="row">No sabes qué fuente elegir</th>
+<td>Qué pasó: syslog. Quién habló con quién: flujos. Paquetes exactos: captura. Contadores por puerto: SNMP</td>
+</tr>
+<tr><th scope="row">Confundes policing y shaping</th>
+<td>El control por tasa descarta o remarca el exceso; el conformado lo retrasa en una cola</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-mapa-de-la-gestión-e-identidades">1. Mapa de la gestión e identidades</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Planos, FCAPS e identidades
 ? Una alarma de errores en un enlace obliga a mirar además la configuración, el rendimiento y los últimos cambios. ¿Qué enseña eso sobre FCAPS?
 + Que es un mapa mental: sus áreas no son compartimentos aislados
@@ -1622,7 +1692,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 &gt; El bloqueo frena la adivinación de contraseñas, pero un atacante puede provocar bloqueos a propósito. No afecta a la contabilidad, a los certificados ni a la atribución.
 ~ Lo que protege también puede usarse en contra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-directorio-y-control-de-acceso">2. Directorio y control de acceso</h3>
+<h4 class="n3" id="2-directorio-y-control-de-acceso">2. Directorio y control de acceso</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Directorio, Kerberos y 802.1X
 ? Un servidor de ficheros debe comprobar quién es un cliente mediante tíquets, sin recibir su contraseña, y otra aplicación debe leer el departamento del usuario. ¿Qué protocolos usan?
 + Kerberos para autenticar y LDAP para leer el atributo
@@ -1656,7 +1726,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 &gt; NAC combina identidad, postura y política: un equipo no conforme va a cuarentena con acceso a lo necesario para remediar. Darle la red de trabajo incumple la política, y las otras opciones no resuelven la postura.
 ~ La postura del equipo también cuenta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-dispositivos-y-conmutadores">3. Dispositivos y conmutadores</h3>
+<h4 class="n3" id="3-dispositivos-y-conmutadores">3. Dispositivos y conmutadores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Microprograma, bucles y radio
 ? Un fabricante publica una versión nueva de microprograma de los conmutadores. ¿Qué se hace?
 + Evaluarla y probarla, con respaldo, antes de actualizar
@@ -1690,7 +1760,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 &gt; Una señal intensa no garantiza servicio si muchos clientes comparten canal. Subir potencia sin criterio puede crear enlaces asimétricos, cada SSID añade tráfico y complejidad, y un portal cautivo no sustituye al cifrado.
 ~ Una señal fuerte no basta si hay mucha gente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-snmp-syslog-y-métricas">4. SNMP, syslog y métricas</h3>
+<h4 class="n3" id="4-snmp-syslog-y-métricas">4. SNMP, syslog y métricas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Contadores, prioridad y línea base
 ? Un compañero dice que la MIB guarda el histórico de uso de los puertos de los últimos días. ¿Qué respondes?
 + Que la MIB describe objetos y las muestras las guarda el gestor
@@ -1724,7 +1794,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 &gt; Sin línea base, un porcentaje carece de contexto: no se sabe si es lo habitual. Bajar el umbral o cambiar de fuente no responde a «¿es normal?».
 ~ Lo normal se mide antes de alertar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-tráfico-qos-y-método">5. Tráfico, QoS y método</h3>
+<h4 class="n3" id="5-tráfico-qos-y-método">5. Tráfico, QoS y método</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: DSCP, modelos y método
 ? ¿Cuántos valores distintos puede tomar el campo DSCP?
 + 64
@@ -1759,7 +1829,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 ~ Antes de hipótesis hay que delimitar el problema.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué tres planos tiene un equipo de red y qué hace cada uno?</li>
@@ -1784,7 +1854,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 <li>La ACL decide si el paquete pasa; QoS decide con qué trato pasa. El control por tasa descarta o remarca el exceso; el conformado lo retrasa.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1863,7 +1933,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 &gt; 1 967 296 × 8 = 15 738 368 bits; entre 30 s son 524 612,27: unos 524 612 bit/s.
 ~ Octetos por 8 y entre segundos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: SNMP y gestión de red
 
@@ -2048,39 +2118,7 @@ paso: Comprobación. Comparas pérdida, descartes, variación del retardo y dura
 ~ Repasa las herramientas del apartado 8.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes los tres planos</th>
-<td>Gestión: configurar y observar. Control: decidir cómo reenviar. Datos: reenviar de verdad</td>
-</tr>
-<tr><th scope="row">Mezclas AAA, RADIUS, EAP y 802.1X</th>
-<td>AAA son tres preguntas (quién, qué puede, qué hizo). 802.1X es el portero del puerto, EAP el marco y RADIUS el transporte hasta el servidor</td>
-</tr>
-<tr><th scope="row">No sabes qué GPO gana</th>
-<td>Orden local, sitio, dominio, OU: la última configurada sustituye a las anteriores</td>
-</tr>
-<tr><th scope="row">Dudas entre trap e inform</th>
-<td>El trap no espera confirmación; el inform sí. Los dos van del agente al gestor, al puerto UDP 162</td>
-</tr>
-<tr><th scope="row">No te sale una utilización</th>
-<td>Octetos × 8 = bits; entre segundos = bit/s; entre la velocidad del enlace = fracción; por 100 = porcentaje</td>
-</tr>
-<tr><th scope="row">No sabes qué fuente elegir</th>
-<td>Qué pasó: syslog. Quién habló con quién: flujos. Paquetes exactos: captura. Contadores por puerto: SNMP</td>
-</tr>
-<tr><th scope="row">Confundes policing y shaping</th>
-<td>El control por tasa descarta o remarca el exceso; el conformado lo retrasa en una cola</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 61
 examen: si
@@ -2244,7 +2282,7 @@ examen: si
 &gt; Sin relojes sincronizados no se correlacionan con fiabilidad los sucesos de distintos equipos, y NTP es el control que lo evita. La línea base, 802.1X y LACP no afectan a la hora de los registros.
 ~ Los relojes deben coincidir.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2252,7 +2290,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-60/index.html"><small>Tema anterior · 60</small><strong>Correo, contenedores, microservicios y cloud</strong></a><a class="siguiente" href="../unidad-62/index.html"><small>Tema siguiente · 62</small><strong>Seguridad de los sistemas de información: amenazas, criptografía, firma digital, CPD e incidencias</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2633,7 +2671,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2652,7 +2691,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2668,11 +2707,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

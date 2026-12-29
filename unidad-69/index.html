@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#lan-wlan-vlan-y-las-demás-siglas"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">LAN, WLAN, VLAN y las demás siglas</span></a></li><li><a href="#topologías-de-una-lan-la-física-y-la-lógica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías de una LAN: la física y la lógica</span></a></li><li><a href="#técnicas-de-transmisión-modos-bandas-y-calidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Técnicas de transmisión: modos, bandas y calidad</span></a></li><li><a href="#acceso-al-medio-i-la-contienda-y-la-colisión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Acceso al medio (I): la contienda y la colisión</span></a></li><li><a href="#acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Acceso al medio (II): CSMA/CA en la red inalámbrica</span></a></li><li><a href="#acceso-al-medio-iii-controlado-y-canalizado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Acceso al medio (III): controlado y canalizado</span></a></li><li><a href="#ethernet-trama-y-dirección-mac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ethernet, trama y dirección MAC</span></a></li><li><a href="#los-números-del-ieee-y-los-formatos-de-puerto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los números del IEEE y los formatos de puerto</span></a></li><li><a href="#cómo-aprende-y-reenvía-un-switch"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo aprende y reenvía un switch</span></a></li><li><a href="#dispositivos-de-interconexión"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Dispositivos de interconexión</span></a></li><li><a href="#dominios-de-colisión-y-de-broadcast-cómo-contarlos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dominios de colisión y de broadcast: cómo contarlos</span></a></li><li><a href="#vlan-y-etiqueta-8021q"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">VLAN y etiqueta 802.1Q</span></a></li><li><a href="#stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">STP, RSTP y LACP: bucles y enlaces agrupados</span></a></li><li><a href="#alimentación-por-ethernet-poe"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Alimentación por Ethernet (PoE)</span></a></li><li><a href="#seguridad-básica-de-la-capa-2"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguridad básica de la capa 2</span></a></li><li><a href="#diagnóstico-básico-de-una-lan"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Diagnóstico básico de una LAN</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Redes locales"><span>Bloque IV</span><span>Tema oficial IV.10</span><span>Tema 69</span></p>
 <h1>Redes locales: tipología, transmisión, acceso al medio y dispositivos de interconexión</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#lan-wlan-vlan-y-las-demás-siglas"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">LAN, WLAN, VLAN y las demás siglas</span></a></li><li><a href="#topologías-de-una-lan-la-física-y-la-lógica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías de una LAN: la física y la lógica</span></a></li><li><a href="#técnicas-de-transmisión-modos-bandas-y-calidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Técnicas de transmisión: modos, bandas y calidad</span></a></li><li><a href="#acceso-al-medio-i-la-contienda-y-la-colisión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Acceso al medio (I): la contienda y la colisión</span></a></li><li><a href="#acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Acceso al medio (II): CSMA/CA en la red inalámbrica</span></a></li><li><a href="#acceso-al-medio-iii-controlado-y-canalizado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Acceso al medio (III): controlado y canalizado</span></a></li><li><a href="#ethernet-trama-y-dirección-mac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ethernet, trama y dirección MAC</span></a></li><li><a href="#los-números-del-ieee-y-los-formatos-de-puerto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los números del IEEE y los formatos de puerto</span></a></li><li><a href="#cómo-aprende-y-reenvía-un-switch"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo aprende y reenvía un switch</span></a></li><li><a href="#dispositivos-de-interconexión"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Dispositivos de interconexión</span></a></li><li><a href="#dominios-de-colisión-y-de-broadcast-cómo-contarlos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dominios de colisión y de broadcast: cómo contarlos</span></a></li><li><a href="#vlan-y-etiqueta-8021q"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">VLAN y etiqueta 802.1Q</span></a></li><li><a href="#stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">STP, RSTP y LACP: bucles y enlaces agrupados</span></a></li><li><a href="#alimentación-por-ethernet-poe"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Alimentación por Ethernet (PoE)</span></a></li><li><a href="#seguridad-básica-de-la-capa-2"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguridad básica de la capa 2</span></a></li><li><a href="#diagnóstico-básico-de-una-lan"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Diagnóstico básico de una LAN</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#lan-wlan-vlan-y-las-demás-siglas"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">LAN, WLAN, VLAN y las demás siglas</span></a></li><li><a href="#topologías-de-una-lan-la-física-y-la-lógica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías de una LAN: la física y la lógica</span></a></li><li><a href="#técnicas-de-transmisión-modos-bandas-y-calidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Técnicas de transmisión: modos, bandas y calidad</span></a></li><li><a href="#acceso-al-medio-i-la-contienda-y-la-colisión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Acceso al medio (I): la contienda y la colisión</span></a></li><li><a href="#acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Acceso al medio (II): CSMA/CA en la red inalámbrica</span></a></li><li><a href="#acceso-al-medio-iii-controlado-y-canalizado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Acceso al medio (III): controlado y canalizado</span></a></li><li><a href="#ethernet-trama-y-dirección-mac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ethernet, trama y dirección MAC</span></a></li><li><a href="#los-números-del-ieee-y-los-formatos-de-puerto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los números del IEEE y los formatos de puerto</span></a></li><li><a href="#cómo-aprende-y-reenvía-un-switch"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo aprende y reenvía un switch</span></a></li><li><a href="#dispositivos-de-interconexión"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Dispositivos de interconexión</span></a></li><li><a href="#dominios-de-colisión-y-de-broadcast-cómo-contarlos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dominios de colisión y de broadcast: cómo contarlos</span></a></li><li><a href="#vlan-y-etiqueta-8021q"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">VLAN y etiqueta 802.1Q</span></a></li><li><a href="#stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">STP, RSTP y LACP: bucles y enlaces agrupados</span></a></li><li><a href="#alimentación-por-ethernet-poe"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Alimentación por Ethernet (PoE)</span></a></li><li><a href="#seguridad-básica-de-la-capa-2"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguridad básica de la capa 2</span></a></li><li><a href="#diagnóstico-básico-de-una-lan"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Diagnóstico básico de una LAN</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues LAN, WLAN y VLAN, sabes quién transmite y cuándo (CSMA/CD, CSMA/CA, testigo), lees una trama Ethernet y una dirección MAC, sigues a un switch mientras aprende, cuentas dominios de colisión y de broadcast, y manejas VLAN 802.1Q, STP y PoE.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué dispositivo trabaja en qué capa y qué separa: dominios de colisión (switch) y de broadcast (router, VLAN).</li>
 <li>Los métodos de acceso al medio y a qué red corresponde cada uno: CSMA/CD en Ethernet compartida, CSMA/CA en Wi-Fi, testigo y sondeo en acceso controlado.</li>
 <li>Los números del IEEE que se confunden: 802.3 Ethernet, 802.1Q VLAN, 802.1D y 802.1w para STP, y los estándares PoE.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#lan-wlan-vlan-y-las-demás-siglas"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">LAN, WLAN, VLAN y las demás siglas</span></a></li><li><a href="#topologías-de-una-lan-la-física-y-la-lógica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías de una LAN: la física y la lógica</span></a></li><li><a href="#técnicas-de-transmisión-modos-bandas-y-calidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Técnicas de transmisión: modos, bandas y calidad</span></a></li><li><a href="#acceso-al-medio-i-la-contienda-y-la-colisión"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Acceso al medio (I): la contienda y la colisión</span></a></li><li><a href="#acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Acceso al medio (II): CSMA/CA en la red inalámbrica</span></a></li><li><a href="#acceso-al-medio-iii-controlado-y-canalizado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Acceso al medio (III): controlado y canalizado</span></a></li><li><a href="#ethernet-trama-y-dirección-mac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ethernet, trama y dirección MAC</span></a></li><li><a href="#los-números-del-ieee-y-los-formatos-de-puerto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los números del IEEE y los formatos de puerto</span></a></li><li><a href="#cómo-aprende-y-reenvía-un-switch"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo aprende y reenvía un switch</span></a></li><li><a href="#dispositivos-de-interconexión"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Dispositivos de interconexión</span></a></li><li><a href="#dominios-de-colisión-y-de-broadcast-cómo-contarlos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dominios de colisión y de broadcast: cómo contarlos</span></a></li><li><a href="#vlan-y-etiqueta-8021q"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">VLAN y etiqueta 802.1Q</span></a></li><li><a href="#stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">STP, RSTP y LACP: bucles y enlaces agrupados</span></a></li><li><a href="#alimentación-por-ethernet-poe"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Alimentación por Ethernet (PoE)</span></a></li><li><a href="#seguridad-básica-de-la-capa-2"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguridad básica de la capa 2</span></a></li><li><a href="#diagnóstico-básico-de-una-lan"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Diagnóstico básico de una LAN</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="lan-wlan-vlan-y-las-demás-siglas"><h2 id="lan-wlan-vlan-y-las-demás-siglas" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>LAN, WLAN, VLAN y las demás siglas</h2><p>Una <strong>LAN</strong> (red de área local) conecta equipos dentro de un espacio limitado, como una oficina, un edificio o un campus. Suele tener una sola administración y mucha velocidad. Una <strong>WLAN</strong> es una LAN que usa radio, normalmente con el estándar IEEE 802.11.</p>
+<section class="seccion apartado" aria-labelledby="lan-wlan-vlan-y-las-demás-siglas"><h3 id="lan-wlan-vlan-y-las-demás-siglas" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>LAN, WLAN, VLAN y las demás siglas</h3><p>Una <strong>LAN</strong> (red de área local) conecta equipos dentro de un espacio limitado, como una oficina, un edificio o un campus. Suele tener una sola administración y mucha velocidad. Una <strong>WLAN</strong> es una LAN que usa radio, normalmente con el estándar IEEE 802.11.</p>
 <p>Una <strong>VLAN</strong> es otra cosa: no cambia el alcance, sino que separa por software, dentro de la misma red física, grupos de equipos que no se ven entre sí en la capa 2. Las distancias (un edificio, menos de un kilómetro) son órdenes de magnitud, no fronteras legales: también cuentan quién administra la red y para qué sirve.</p>
 <div class="tabla"><table>
 <thead>
@@ -907,7 +943,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-siglas-red.png"><img class="ampliable" width="1500" height="829" src="img/69-siglas-red.png" alt="Escalera de alcance de menor a mayor: PAN de una persona, LAN de un edificio o campus, MAN de una ciudad y WAN de un país; la WLAN es una LAN por radio; debajo, VLAN y SAN, que no se distinguen por el tamaño"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="topologías-de-una-lan-la-física-y-la-lógica"><h2 id="topologías-de-una-lan-la-física-y-la-lógica" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Topologías de una LAN: la física y la lógica</h2><p>La <strong>topología física</strong> es cómo está tendido el cable. La <strong>topología lógica</strong> es cómo circulan las tramas por él. Pueden no coincidir, y por eso no se deduce el método de acceso solo mirando el cableado.</p>
+<section class="seccion apartado" aria-labelledby="topologías-de-una-lan-la-física-y-la-lógica"><h3 id="topologías-de-una-lan-la-física-y-la-lógica" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Topologías de una LAN: la física y la lógica</h3><p>La <strong>topología física</strong> es cómo está tendido el cable. La <strong>topología lógica</strong> es cómo circulan las tramas por él. Pueden no coincidir, y por eso no se deduce el método de acceso solo mirando el cableado.</p>
 <figure class="figura"><a class="ampliar" href="img/69-hub-switch.png"><img loading="lazy" class="ampliable" width="1500" height="794" src="img/69-hub-switch.png" alt="Dos oficinas con cuatro puestos conectados a un aparato central: a la izquierda con hub, donde lo que envía un puesto sale por todos los puertos y los cuatro comparten el medio, y a la derecha con switch, donde cada enlace es punto a punto y una trama solo recorre los dos cables implicados"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -971,7 +1007,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Mira qué hace el aparato con lo que recibe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="técnicas-de-transmisión-modos-bandas-y-calidad"><h2 id="técnicas-de-transmisión-modos-bandas-y-calidad" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Técnicas de transmisión: modos, bandas y calidad</h2><p>Antes de enviar hay que decidir cómo viajan los bits. El <strong>medio</strong> puede ser guiado (par trenzado, coaxial, fibra) o no guiado (radio, microondas, infrarrojos): el detalle está en el tema 63. Las redes actuales envían los bits <strong>en serie</strong>, uno detrás de otro y a mucha velocidad, y no en paralelo.</p>
+<section class="seccion apartado" aria-labelledby="técnicas-de-transmisión-modos-bandas-y-calidad"><h3 id="técnicas-de-transmisión-modos-bandas-y-calidad" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Técnicas de transmisión: modos, bandas y calidad</h3><p>Antes de enviar hay que decidir cómo viajan los bits. El <strong>medio</strong> puede ser guiado (par trenzado, coaxial, fibra) o no guiado (radio, microondas, infrarrojos): el detalle está en el tema 63. Las redes actuales envían los bits <strong>en serie</strong>, uno detrás de otro y a mucha velocidad, y no en paralelo.</p>
 <ul>
 <li><strong>Simplex:</strong> un solo sentido. <strong>Half-duplex:</strong> los dos sentidos, pero por turnos. <strong>Full-duplex:</strong> los dos a la vez.</li>
 <li><strong>Banda base:</strong> el medio entero lleva una sola señal digital (Ethernet por cable). <strong>Banda ancha:</strong> la capacidad se reparte en bandas o canales modulados. Según el contexto, la expresión cambia de matiz.</li>
@@ -1023,7 +1059,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-transmision-cuatro.png"><img loading="lazy" class="ampliable" width="1500" height="905" src="img/69-transmision-cuatro.png" alt="Cuatro preguntas para describir una transmisión: en qué sentidos, con simplex, half-duplex y full-duplex; a quién, con unicast, broadcast y multicast; cómo se reparte el medio, con FDM, TDM, WDM, CDMA y OFDMA; y qué calidad tiene, con caudal, latencia, jitter y pérdida"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="acceso-al-medio-i-la-contienda-y-la-colisión"><h2 id="acceso-al-medio-i-la-contienda-y-la-colisión" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Acceso al medio (I): la contienda y la colisión</h2><p>Cuando varios equipos comparten un canal, hace falta una regla que diga quién habla. El <strong>control de acceso al medio</strong> puede ser <strong>aleatorio o por contienda</strong> (cada uno lo intenta y se resuelve si choca), <strong>controlado</strong> (solo habla quien tiene turno) o <strong>canalizado</strong> (se reparte el canal en trozos).</p>
+<section class="seccion apartado" aria-labelledby="acceso-al-medio-i-la-contienda-y-la-colisión"><h3 id="acceso-al-medio-i-la-contienda-y-la-colisión" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Acceso al medio (I): la contienda y la colisión</h3><p>Cuando varios equipos comparten un canal, hace falta una regla que diga quién habla. El <strong>control de acceso al medio</strong> puede ser <strong>aleatorio o por contienda</strong> (cada uno lo intenta y se resuelve si choca), <strong>controlado</strong> (solo habla quien tiene turno) o <strong>canalizado</strong> (se reparte el canal en trozos).</p>
 <figure class="figura"><a class="ampliar" href="img/69-colision.png"><img loading="lazy" class="ampliable" width="1500" height="686" src="img/69-colision.png" alt="Cronología de una colisión en una Ethernet compartida: dos puestos transmiten casi a la vez, una línea marca la colisión, ambos envían un aviso, esperan un número distinto de ranuras y reintentan; debajo, cuatro pasos numerados: escuchan, detectan, abortan y retroceden"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1084,7 +1120,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Fíjate en cómo varía 2ⁿ − 1 al subir n.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><h2 id="acceso-al-medio-ii-csmaca-en-la-red-inalámbrica" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Acceso al medio (II): CSMA/CA en la red inalámbrica</h2><p>En radio no es práctico oír una colisión mientras se transmite, porque lo que se envía tiene mucha más potencia que lo que se recibe. Por eso Wi-Fi <strong>evita</strong> la colisión y confirma lo recibido con un ACK. Este procedimiento se llama <strong>DCF</strong>:</p>
+<section class="seccion apartado" aria-labelledby="acceso-al-medio-ii-csmaca-en-la-red-inalámbrica"><h3 id="acceso-al-medio-ii-csmaca-en-la-red-inalámbrica" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Acceso al medio (II): CSMA/CA en la red inalámbrica</h3><p>En radio no es práctico oír una colisión mientras se transmite, porque lo que se envía tiene mucha más potencia que lo que se recibe. Por eso Wi-Fi <strong>evita</strong> la colisión y confirma lo recibido con un ACK. Este procedimiento se llama <strong>DCF</strong>:</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: cómo transmite una estación Wi-Fi con DCF
 paso: **Escucha.** La estación mira el medio. Si estaba ocupado, debe verlo libre durante un intervalo corto llamado DIFS antes de intentarlo.
 paso: **Sortea un contador.** Elige un número al azar dentro de la ventana de contención y lo reduce solo durante las ranuras libres. Si el canal se ocupa de nuevo, lo congela.
@@ -1119,7 +1155,7 @@ paso: **Si no llega el ACK,** el intento falló: se amplía la ventana dentro de
 ~ Cuenta cuántos equipos hay en cada cable.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="acceso-al-medio-iii-controlado-y-canalizado"><h2 id="acceso-al-medio-iii-controlado-y-canalizado" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Acceso al medio (III): controlado y canalizado</h2><p>En el <strong>acceso controlado</strong> solo transmite quien tiene turno, y por eso no hay colisiones.</p>
+<section class="seccion apartado" aria-labelledby="acceso-al-medio-iii-controlado-y-canalizado"><h3 id="acceso-al-medio-iii-controlado-y-canalizado" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Acceso al medio (III): controlado y canalizado</h3><p>En el <strong>acceso controlado</strong> solo transmite quien tiene turno, y por eso no hay colisiones.</p>
 <ul>
 <li><strong>Paso de testigo</strong> (<em>token passing</em>): solo transmite quien posee una trama especial, el testigo. Es determinista, pero hay que gestionar que el testigo se pierda o se duplique. Token Ring (IEEE 802.5) es el ejemplo clásico.</li>
 <li><strong>Sondeo</strong> (<em>polling</em>): una estación primaria pregunta por turno a las secundarias si quieren transmitir. Es centralizado: simple, pero con sobrecarga y dependiente del controlador.</li>
@@ -1176,7 +1212,7 @@ paso: **Si no llega el ACK,** el intento falló: se amplía la ventana dentro de
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-familias-acceso.png"><img loading="lazy" class="ampliable" width="1500" height="700" src="img/69-familias-acceso.png" alt="Tres familias de acceso al medio: contienda, donde todos lo intentan; controlado, donde solo habla quien tiene turno, con testigo, sondeo y reserva; y canalizado, donde cada uno tiene su porción del canal"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="ethernet-trama-y-dirección-mac"><h2 id="ethernet-trama-y-dirección-mac" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ethernet, trama y dirección MAC</h2><p><strong>Ethernet</strong> está normalizada por la familia <strong>IEEE 802.3</strong>. En el modelo IEEE 802, la capa de enlace se divide en dos subcapas: <strong>LLC</strong>, que ofrece la interfaz lógica hacia los protocolos superiores, y <strong>MAC</strong>, que se ocupa del direccionamiento físico, del formato de trama y del acceso al medio. La unidad de datos es la <strong>trama</strong>.</p>
+<section class="seccion apartado" aria-labelledby="ethernet-trama-y-dirección-mac"><h3 id="ethernet-trama-y-dirección-mac" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ethernet, trama y dirección MAC</h3><p><strong>Ethernet</strong> está normalizada por la familia <strong>IEEE 802.3</strong>. En el modelo IEEE 802, la capa de enlace se divide en dos subcapas: <strong>LLC</strong>, que ofrece la interfaz lógica hacia los protocolos superiores, y <strong>MAC</strong>, que se ocupa del direccionamiento físico, del formato de trama y del acceso al medio. La unidad de datos es la <strong>trama</strong>.</p>
 <figure class="figura"><a class="ampliar" href="img/69-trama.png"><img loading="lazy" class="ampliable" width="1500" height="575" src="img/69-trama.png" alt="Una trama Ethernet con sus campos y bytes: preámbulo 8, MAC destino 6, MAC origen 6, tipo 2, datos y relleno de 46 a 1500 y FCS 4; debajo, una dirección MAC de 48 bits dividida en OUI de 24 bits y extensión de 24, y un primer byte de ejemplo con los bits U/L e I/G marcados"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li>El campo <strong>Tipo</strong> (EtherType) dice qué lleva dentro: 0x0800 es IPv4, 0x0806 es ARP y 0x86DD es IPv6.</li>
@@ -1219,7 +1255,7 @@ paso: **Si no llega el ACK,** el intento falló: se amplía la ventana dentro de
 ~ El valor hexadecimal identifica al protocolo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="los-números-del-ieee-y-los-formatos-de-puerto"><h2 id="los-números-del-ieee-y-los-formatos-de-puerto" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los números del IEEE y los formatos de puerto</h2><p>Los exámenes mezclan números de estándar. Todos son de la familia <strong>IEEE 802</strong> y se ordenan por grupos de trabajo.</p>
+<section class="seccion apartado" aria-labelledby="los-números-del-ieee-y-los-formatos-de-puerto"><h3 id="los-números-del-ieee-y-los-formatos-de-puerto" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los números del IEEE y los formatos de puerto</h3><p>Los exámenes mezclan números de estándar. Todos son de la familia <strong>IEEE 802</strong> y se ordenan por grupos de trabajo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1311,7 +1347,7 @@ paso: **Si no llega el ACK,** el intento falló: se amplía la ventana dentro de
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-numeros-ieee.png"><img loading="lazy" class="ampliable" width="1500" height="799" src="img/69-numeros-ieee.png" alt="Dos tablas de números IEEE: los grupos 802.1, 802.3, 802.5, 802.6, 802.11, 802.15 y 802.16, y las variantes de 802.3; debajo, los módulos de fibra SFP, SFP+, QSFP+ y QSFP28 con sus velocidades"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-aprende-y-reenvía-un-switch"><h2 id="cómo-aprende-y-reenvía-un-switch" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Cómo aprende y reenvía un switch</h2><p>Un <strong>switch</strong> no necesita configuración para funcionar: construye una <strong>tabla MAC</strong> (o CAM) observando las tramas. Aprende con la MAC de <strong>origen</strong> y decide con la MAC de <strong>destino</strong>. Sigue el ejemplo con tres PC.</p>
+<section class="seccion apartado" aria-labelledby="cómo-aprende-y-reenvía-un-switch"><h3 id="cómo-aprende-y-reenvía-un-switch" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Cómo aprende y reenvía un switch</h3><p>Un <strong>switch</strong> no necesita configuración para funcionar: construye una <strong>tabla MAC</strong> (o CAM) observando las tramas. Aprende con la MAC de <strong>origen</strong> y decide con la MAC de <strong>destino</strong>. Sigue el ejemplo con tres PC.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: un switch con tres PC y la tabla vacía
 tabla mac:
 Puerto;MAC aprendida
@@ -1362,7 +1398,7 @@ paso: **Si el destino está aprendido en el mismo puerto por el que llegó,** el
 ~ Ya se oyen entre ellos sin ayuda.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="dispositivos-de-interconexión"><h2 id="dispositivos-de-interconexión" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Dispositivos de interconexión</h2><p>Conectar equipos es una cosa; conectar redes es otra. Cada dispositivo trabaja en una capa del modelo OSI y toma decisiones con distinto dato.</p>
+<section class="seccion apartado" aria-labelledby="dispositivos-de-interconexión"><h3 id="dispositivos-de-interconexión" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Dispositivos de interconexión</h3><p>Conectar equipos es una cosa; conectar redes es otra. Cada dispositivo trabaja en una capa del modelo OSI y toma decisiones con distinto dato.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1443,7 +1479,7 @@ paso: **Si el destino está aprendido en el mismo puerto por el que llegó,** el
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-dispositivos-capas.png"><img loading="lazy" class="ampliable" width="1500" height="784" src="img/69-dispositivos-capas.png" alt="Los dispositivos de interconexión por capa: repetidor y hub en la capa 1; bridge, switch y punto de acceso en la 2; router y switch de capa 3 en la 3; y firewall y gateway aparte, con el efecto de cada uno"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="dominios-de-colisión-y-de-broadcast-cómo-contarlos"><h2 id="dominios-de-colisión-y-de-broadcast-cómo-contarlos" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Dominios de colisión y de broadcast: cómo contarlos</h2><p>Un <strong>dominio de colisión</strong> es el conjunto de equipos que pueden chocar entre sí porque comparten medio. Un <strong>dominio de broadcast</strong> es el conjunto que recibe una trama de difusión. Se cuentan con tres reglas: un hub no separa nada, un switch separa colisiones (una por puerto) y un router, o una VLAN, separa broadcasts.</p>
+<section class="seccion apartado" aria-labelledby="dominios-de-colisión-y-de-broadcast-cómo-contarlos"><h3 id="dominios-de-colisión-y-de-broadcast-cómo-contarlos" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Dominios de colisión y de broadcast: cómo contarlos</h3><p>Un <strong>dominio de colisión</strong> es el conjunto de equipos que pueden chocar entre sí porque comparten medio. Un <strong>dominio de broadcast</strong> es el conjunto que recibe una trama de difusión. Se cuentan con tres reglas: un hub no separa nada, un switch separa colisiones (una por puerto) y un router, o una VLAN, separa broadcasts.</p>
 <figure class="figura"><a class="ampliar" href="img/69-dominios.png"><img loading="lazy" class="ampliable" width="1500" height="780" src="img/69-dominios.png" alt="Una oficina con un router, dos switches y cinco puestos: cada cable entre dos aparatos es un dominio de colisión, siete en total, y el router separa dos zonas de broadcast"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: cuenta los dominios
 ? Un switch tiene 4 PC conectados y, en otro puerto, un hub con 5 PC más. ¿Cuántos dominios de colisión hay?
@@ -1479,7 +1515,7 @@ paso: **Si el destino está aprendido en el mismo puerto por el que llegó,** el
 ~ El cable es un enlace nuevo; mira qué lo separaría de broadcast.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="vlan-y-etiqueta-8021q"><h2 id="vlan-y-etiqueta-8021q" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>VLAN y etiqueta 802.1Q</h2><p>Una <strong>VLAN</strong> agrupa puertos en un dominio de broadcast. Un <strong>puerto de acceso</strong> pertenece a una sola VLAN y envía las tramas sin etiqueta (<em>untagged</em>). Un <strong>enlace trunk</strong> lleva varias VLAN a la vez y marca cada trama con una <strong>etiqueta IEEE 802.1Q</strong> (<em>tagged</em>). Para que dos VLAN distintas se comuniquen hace falta encaminamiento de capa 3: un router o un switch de capa 3.</p>
+<section class="seccion apartado" aria-labelledby="vlan-y-etiqueta-8021q"><h3 id="vlan-y-etiqueta-8021q" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>VLAN y etiqueta 802.1Q</h3><p>Una <strong>VLAN</strong> agrupa puertos en un dominio de broadcast. Un <strong>puerto de acceso</strong> pertenece a una sola VLAN y envía las tramas sin etiqueta (<em>untagged</em>). Un <strong>enlace trunk</strong> lleva varias VLAN a la vez y marca cada trama con una <strong>etiqueta IEEE 802.1Q</strong> (<em>tagged</em>). Para que dos VLAN distintas se comuniquen hace falta encaminamiento de capa 3: un router o un switch de capa 3.</p>
 <p>La etiqueta mide 4 bytes (32 bits) y se inserta en la trama:</p>
 <div class="tabla"><table>
 <thead>
@@ -1555,7 +1591,7 @@ interface GigabitEthernet0/24
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-vlan-etiqueta.png"><img loading="lazy" class="ampliable" width="1500" height="938" src="img/69-vlan-etiqueta.png" alt="Un puerto de acceso con una sola VLAN y sin etiqueta, un enlace trunk con varias VLAN y etiqueta 802.1Q, y la etiqueta de 4 bytes dividida en TPID de 16 bits, PCP de 3, DEI de 1 y VID de 12"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><h2 id="stp-rstp-y-lacp-bucles-y-enlaces-agrupados" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>STP, RSTP y LACP: bucles y enlaces agrupados</h2><p>Si los switches se unen formando un anillo de cables, aparece un <strong>bucle</strong> de capa 2. Una trama de broadcast daría vueltas sin fin, se multiplicaría y las tablas MAC se volverían inestables. El <strong>STP</strong> (<em>Spanning Tree Protocol</em>, IEEE 802.1D) elige un <strong>puente raíz</strong> y construye un árbol sin bucles según el coste hasta él: los caminos redundantes quedan preparados para sustituir a uno que falle. Los switches se pasan unos mensajes llamados <strong>BPDU</strong> (<em>Bridge Protocol Data Units</em>).</p>
+<section class="seccion apartado" aria-labelledby="stp-rstp-y-lacp-bucles-y-enlaces-agrupados"><h3 id="stp-rstp-y-lacp-bucles-y-enlaces-agrupados" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>STP, RSTP y LACP: bucles y enlaces agrupados</h3><p>Si los switches se unen formando un anillo de cables, aparece un <strong>bucle</strong> de capa 2. Una trama de broadcast daría vueltas sin fin, se multiplicaría y las tablas MAC se volverían inestables. El <strong>STP</strong> (<em>Spanning Tree Protocol</em>, IEEE 802.1D) elige un <strong>puente raíz</strong> y construye un árbol sin bucles según el coste hasta él: los caminos redundantes quedan preparados para sustituir a uno que falle. Los switches se pasan unos mensajes llamados <strong>BPDU</strong> (<em>Bridge Protocol Data Units</em>).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1623,7 +1659,7 @@ interface GigabitEthernet0/24
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-stp-lacp.png"><img loading="lazy" class="ampliable" width="1500" height="799" src="img/69-stp-lacp.png" alt="Tres switches en triángulo con un puente raíz y un enlace en reserva, una tabla con los cinco estados de STP y el estado Discarding de RSTP, y el agrupamiento de varios cables en un enlace lógico con LACP"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="alimentación-por-ethernet-poe"><h2 id="alimentación-por-ethernet-poe" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Alimentación por Ethernet (PoE)</h2><p><strong>PoE</strong> lleva datos y energía por el mismo cable de cobre. El equipo que da la corriente es el <strong>PSE</strong> (un switch PoE o un inyector); el que la recibe es el <strong>PD</strong> (un punto de acceso, un teléfono VoIP o una cámara IP). Antes de dar corriente, el PSE comprueba con una <strong>firma resistiva</strong> que al otro lado hay un PD compatible.</p>
+<section class="seccion apartado" aria-labelledby="alimentación-por-ethernet-poe"><h3 id="alimentación-por-ethernet-poe" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Alimentación por Ethernet (PoE)</h3><p><strong>PoE</strong> lleva datos y energía por el mismo cable de cobre. El equipo que da la corriente es el <strong>PSE</strong> (un switch PoE o un inyector); el que la recibe es el <strong>PD</strong> (un punto de acceso, un teléfono VoIP o una cámara IP). Antes de dar corriente, el PSE comprueba con una <strong>firma resistiva</strong> que al otro lado hay un PD compatible.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1680,7 +1716,7 @@ interface GigabitEthernet0/24
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-poe.png"><img loading="lazy" class="ampliable" width="1500" height="707" src="img/69-poe.png" alt="El PSE da la corriente y el PD la recibe por el mismo cable; barras con la potencia máxima de cada estándar PoE y la potencia que llega al PD; PoE activo, que negocia, frente a PoE pasivo, que puede dañar un equipo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-básica-de-la-capa-2"><h2 id="seguridad-básica-de-la-capa-2" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Seguridad básica de la capa 2</h2><p>Un switch también se ataca. El <strong>MAC flooding</strong> intenta llenar la tabla CAM con direcciones falsas para que el switch inunde todo. Para frenarlo se usa <strong>port security</strong>, que limita las MAC admitidas por puerto. Una <strong>MAC <em>sticky</em></strong> es una dirección aprendida dinámicamente que pasa a la configuración en ejecución y puede guardarse. Si se supera el máximo permitido, el puerto aplica una acción de violación; en Cisco, por defecto, apaga el puerto.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-básica-de-la-capa-2"><h3 id="seguridad-básica-de-la-capa-2" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Seguridad básica de la capa 2</h3><p>Un switch también se ataca. El <strong>MAC flooding</strong> intenta llenar la tabla CAM con direcciones falsas para que el switch inunde todo. Para frenarlo se usa <strong>port security</strong>, que limita las MAC admitidas por puerto. Una <strong>MAC <em>sticky</em></strong> es una dirección aprendida dinámicamente que pasa a la configuración en ejecución y puede guardarse. Si se supera el máximo permitido, el puerto aplica una acción de violación; en Cisco, por defecto, apaga el puerto.</p>
 <p>El <strong>VLAN hopping</strong> aprovecha configuraciones de troncalización: se mitiga asegurando los trunks y, en Cisco con DTP, desactivando su negociación. Una VLAN reduce el broadcast y la adyacencia de capa 2, pero no bloquea por sí sola el tráfico entre VLAN si el enrutamiento y las ACL lo permiten. El <strong>MAC spoofing</strong> es suplantar una dirección MAC. La seguridad Wi-Fi (WPA2, WPA3 y 802.1X) la verás en el tema 68.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ataques y defensas
 ? Un atacante envía miles de tramas con MAC de origen falsas para llenar la tabla del switch. ¿Qué ataque es y qué defensa lo limita?
@@ -1708,7 +1744,7 @@ interface GigabitEthernet0/24
 ~ Una VLAN no es un cortafuegos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="diagnóstico-básico-de-una-lan"><h2 id="diagnóstico-básico-de-una-lan" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Diagnóstico básico de una LAN</h2><p>Cuando algo falla, se avanza por capas y se combinan varias pruebas. Cada comando aclara un tramo.</p>
+<section class="seccion apartado" aria-labelledby="diagnóstico-básico-de-una-lan"><h3 id="diagnóstico-básico-de-una-lan" class="seccion-titulo" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Diagnóstico básico de una LAN</h3><p>Cuando algo falla, se avanza por capas y se combinan varias pruebas. Cada comando aclara un tramo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1787,8 +1823,39 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/69-seguridad-capa2.png"><img loading="lazy" class="ampliable" width="1500" height="764" src="img/69-seguridad-capa2.png" alt="Tres ataques de capa 2 y su defensa: MAC flooding con port security, VLAN hopping con trunks asegurados y DTP desactivado, y MAC spoofing; con el aviso de que una VLAN no bloquea por sí sola el tráfico entre VLAN"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Aquí no hay texto nuevo: son preguntas por apartados, con casos y trampas. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-topologías-y-transmisión">1. Topologías y transmisión</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes dominio de colisión y de broadcast</th>
+<td>El hub no separa ninguno, el switch separa colisiones (una por puerto) y el router, o una VLAN, separa broadcasts</td>
+</tr>
+<tr><th scope="row">No sabes si es CSMA/CD o CSMA/CA</th>
+<td>CSMA/CD: Ethernet compartida, detecta la colisión. CSMA/CA: Wi-Fi, la evita y confirma con ACK</td>
+</tr>
+<tr><th scope="row">No distingues acceso controlado de contienda</th>
+<td>Controlado: solo habla quien tiene turno (testigo, sondeo). Contienda: todos lo intentan y se resuelve si chocan</td>
+</tr>
+<tr><th scope="row">No recuerdas qué hace un switch con una trama</th>
+<td>Aprende con la MAC de origen y decide con la de destino: conocida, reenvía; desconocida o broadcast, inunda; en el mismo puerto, filtra</td>
+</tr>
+<tr><th scope="row">Mezclas los números IEEE</th>
+<td>802.3 Ethernet, 802.11 Wi-Fi, 802.1D STP, 802.1w RSTP, 802.1Q VLAN, 802.3af, at y bt PoE</td>
+</tr>
+<tr><th scope="row">Dudas con la potencia de PoE</th>
+<td>Compara lo que necesita el dispositivo con la potencia garantizada al PD, no con la del PSE</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-topologías-y-transmisión">1. Topologías y transmisión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: topologías y transmisión
 ? En un anillo unidireccional de seis equipos, A envía a F, que es el vecino anterior de A (el que le entrega el testigo). ¿Cuántos equipos intermedios atraviesa la trama?
 + Cuatro
@@ -1822,7 +1889,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; Las redes modernas usan transmisión serie a alta velocidad. El paralelo es de buses cortos, simplex y dúplex son otros ejes (modo) y la banda ancha no es obligatoria: Ethernet va en banda base.
 ~ Un solo hilo de bits.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-acceso-al-medio">2. Acceso al medio</h3>
+<h4 class="n3" id="2-acceso-al-medio">2. Acceso al medio</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: acceso al medio
 ? ¿Qué hace una estación Ethernet half-duplex al detectar una colisión mientras transmite?
 + Aborta y aplica un retroceso aleatorio
@@ -1864,7 +1931,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; ALOHA transmite sin escuchar y, si choca, espera un tiempo aleatorio. Escuchar antes es de CSMA, abortar de CSMA/CD y el testigo de otro método.
 ~ Es el método más simple.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-ethernet-trama-y-mac">3. Ethernet, trama y MAC</h3>
+<h4 class="n3" id="3-ethernet-trama-y-mac">3. Ethernet, trama y MAC</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Ethernet, trama y MAC
 ? Un router recibe la trama de un PC y la saca hacia el servidor. En esa nueva trama, ¿cuál es la MAC de origen?
 + La de la interfaz del router
@@ -1890,7 +1957,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; FF:FF:FF:FF:FF:FF reparte la trama a todos. 00:00:00:00:00:00 no identifica a nadie, 01:00:5E es una dirección de grupo y 127.0.0.1 es una IP de loopback.
 ~ Son todos los bits a uno.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-switch-dominios-y-dispositivos">4. Switch, dominios y dispositivos</h3>
+<h4 class="n3" id="4-switch-dominios-y-dispositivos">4. Switch, dominios y dispositivos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: switch, dominios y dispositivos
 ? Dos PC conectados al mismo hub, que cuelga de un puerto de un switch, transmiten a la vez. ¿Hasta dónde llega el efecto?
 + Hasta el dominio de ese puerto y su hub
@@ -1924,7 +1991,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; Puede aplicar NAT y ACL. Aprender MAC es de un switch, el retroceso de CSMA/CD y el testigo de otro acceso.
 ~ Funciones de capa 3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-vlan-stp-y-poe">5. VLAN, STP y PoE</h3>
+<h4 class="n3" id="5-vlan-stp-y-poe">5. VLAN, STP y PoE</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: VLAN, STP y PoE
 ? ¿A cuántas VLAN pertenece normalmente un puerto de acceso?
 + A una
@@ -1974,7 +2041,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; 802.3af garantiza 12,95 W al PD, más que 12 W. La cifra de 7 W no es del estándar, el tipo 4 es excesivo y 30 W son del PSE de 802.3at.
 ~ Compara con la potencia al dispositivo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-seguridad-y-diagnóstico">6. Seguridad y diagnóstico</h3>
+<h4 class="n3" id="6-seguridad-y-diagnóstico">6. Seguridad y diagnóstico</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: seguridad y diagnóstico
 ? El ping a la puerta de enlace funciona, pero un ping a un equipo de otra red falla. ¿Dónde hay que mirar?
 + Más allá de la puerta de enlace
@@ -2001,7 +2068,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 ~ Nunca sale del equipo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Distingue LAN, WLAN, VLAN y SAN en una frase cada una.</li>
@@ -2030,7 +2097,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 <li>802.3af (15,4 W de PSE, 12,95 W al PD), 802.3at (30 y 25,5), 802.3bt tipo 3 (60 y 51) y tipo 4 (90 y 71,3).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras de redes locales
 ? ¿Cuántos bits tiene una dirección MAC Ethernet?
 = 48
@@ -2116,7 +2183,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 &gt; Se sortea entre 0 y 2⁵ − 1 = 31, es decir, entre 32 valores.
 ~ Dos elevado al número de colisiones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 
@@ -2369,36 +2436,7 @@ paso: **Camino y nombres.** Usa tracert o traceroute para ver los saltos de capa
 ~ El LED refleja cómo se pusieron de acuerdo tarjeta y puerto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes dominio de colisión y de broadcast</th>
-<td>El hub no separa ninguno, el switch separa colisiones (una por puerto) y el router, o una VLAN, separa broadcasts</td>
-</tr>
-<tr><th scope="row">No sabes si es CSMA/CD o CSMA/CA</th>
-<td>CSMA/CD: Ethernet compartida, detecta la colisión. CSMA/CA: Wi-Fi, la evita y confirma con ACK</td>
-</tr>
-<tr><th scope="row">No distingues acceso controlado de contienda</th>
-<td>Controlado: solo habla quien tiene turno (testigo, sondeo). Contienda: todos lo intentan y se resuelve si chocan</td>
-</tr>
-<tr><th scope="row">No recuerdas qué hace un switch con una trama</th>
-<td>Aprende con la MAC de origen y decide con la de destino: conocida, reenvía; desconocida o broadcast, inunda; en el mismo puerto, filtra</td>
-</tr>
-<tr><th scope="row">Mezclas los números IEEE</th>
-<td>802.3 Ethernet, 802.11 Wi-Fi, 802.1D STP, 802.1w RSTP, 802.1Q VLAN, 802.3af, at y bt PoE</td>
-</tr>
-<tr><th scope="row">Dudas con la potencia de PoE</th>
-<td>Compara lo que necesita el dispositivo con la potencia garantizada al PD, no con la del PSE</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 69
 examen: si
@@ -2562,11 +2600,11 @@ examen: si
 &gt; Los puestos fijos dependen de su cable al switch, no del punto de acceso. Las tabletas sin el punto de acceso quedan aisladas y la VLAN no cambia nada.
 ~ Cada tramo depende de su propio aparato.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-68/index.html"><small>Tema anterior · 68</small><strong>Seguridad en redes (II): acceso remoto seguro, VPN, IPsec, Wi-Fi segura y seguridad en el puesto de usuario</strong></a><span></span></nav>
 </main>
 <footer class="pie">
@@ -2947,7 +2985,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2966,7 +3005,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2982,11 +3021,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

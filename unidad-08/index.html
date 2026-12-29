@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-el-gobierno-funciones-y-composición"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el Gobierno: funciones y composición</span></a></li><li><a href="#cómo-nace-la-investidura-art-99"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo nace: la investidura (art. 99)</span></a></li><li><a href="#cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</span></a></li><li><a href="#confianza-frente-a-censura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Confianza frente a censura</span></a></li><li><a href="#la-disolución-de-las-cortes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La disolución de las Cortes</span></a></li><li><a href="#los-estados-de-alarma-excepción-y-sitio-art-116"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los estados de alarma, excepción y sitio (art. 116)</span></a></li><li><a href="#la-administración-pública-arts-103107"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La Administración Pública (arts. 103–107)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El Gobierno: composición, nombramiento y cese"><span>Bloque I</span><span>Tema oficial I.3</span><span>Tema 8</span></p>
 <h1>El Gobierno y la Administración (arts. 97–116)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-el-gobierno-funciones-y-composición"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el Gobierno: funciones y composición</span></a></li><li><a href="#cómo-nace-la-investidura-art-99"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo nace: la investidura (art. 99)</span></a></li><li><a href="#cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</span></a></li><li><a href="#confianza-frente-a-censura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Confianza frente a censura</span></a></li><li><a href="#la-disolución-de-las-cortes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La disolución de las Cortes</span></a></li><li><a href="#los-estados-de-alarma-excepción-y-sitio-art-116"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los estados de alarma, excepción y sitio (art. 116)</span></a></li><li><a href="#la-administración-pública-arts-103107"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La Administración Pública (arts. 103–107)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-el-gobierno-funciones-y-composición"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el Gobierno: funciones y composición</span></a></li><li><a href="#cómo-nace-la-investidura-art-99"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo nace: la investidura (art. 99)</span></a></li><li><a href="#cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</span></a></li><li><a href="#confianza-frente-a-censura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Confianza frente a censura</span></a></li><li><a href="#la-disolución-de-las-cortes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La disolución de las Cortes</span></a></li><li><a href="#los-estados-de-alarma-excepción-y-sitio-art-116"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los estados de alarma, excepción y sitio (art. 116)</span></a></li><li><a href="#la-administración-pública-arts-103107"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La Administración Pública (arts. 103–107)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> explicas la investidura, la cuestión de confianza y la moción de censura, con sus mayorías y plazos, y sabes quién declara cada estado excepcional.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las mayorías y los plazos de la investidura y de la moción de censura.</li>
 <li>Quién hace qué: quién propone, quién refrenda, quién declara y ante qué Cámara.</li>
 <li>Los límites: Gobierno en funciones, disolución y estados de alarma, excepción y sitio.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-el-gobierno-funciones-y-composición"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el Gobierno: funciones y composición</span></a></li><li><a href="#cómo-nace-la-investidura-art-99"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo nace: la investidura (art. 99)</span></a></li><li><a href="#cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</span></a></li><li><a href="#confianza-frente-a-censura"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Confianza frente a censura</span></a></li><li><a href="#la-disolución-de-las-cortes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La disolución de las Cortes</span></a></li><li><a href="#los-estados-de-alarma-excepción-y-sitio-art-116"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los estados de alarma, excepción y sitio (art. 116)</span></a></li><li><a href="#la-administración-pública-arts-103107"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La Administración Pública (arts. 103–107)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-el-gobierno-funciones-y-composición"><h2 id="qué-es-el-gobierno-funciones-y-composición" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el Gobierno: funciones y composición</h2><p>El Título IV (arts. 97–107) trata del Gobierno y la Administración; el V (arts. 108–116), de su relación con las Cortes. Mira el ciclo completo.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-el-gobierno-funciones-y-composición"><h3 id="qué-es-el-gobierno-funciones-y-composición" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el Gobierno: funciones y composición</h3><p>El Título IV (arts. 97–107) trata del Gobierno y la Administración; el V (arts. 108–116), de su relación con las Cortes. Mira el ciclo completo.</p>
 <figure class="figura"><a class="ampliar" href="img/08-ciclo-gobierno.png"><img class="ampliable" width="1500" height="875" src="img/08-ciclo-gobierno.png" alt="Ciclo de vida del Gobierno en seis cajas: 1 elecciones generales, 2 investidura en el Congreso por el artículo 99, 3 nombramientos del Presidente y de los Ministros por el Rey, 4 gobierna bajo el control del Congreso, 5 cese por elecciones, pérdida de la confianza, dimisión o muerte del Presidente, y 6 en funciones hasta que toma posesión el nuevo Gobierno; una flecha vuelve de 6 a 2, y un aviso en naranja recuerda que Gobierno no es Administración"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: funciones y composición
 ? El Rey tiene el mando supremo de las Fuerzas Armadas (art. 62.h). ¿Quién dirige la Administración militar y la defensa del Estado?
@@ -903,7 +939,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-nace-la-investidura-art-99"><h2 id="cómo-nace-la-investidura-art-99" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo nace: la investidura (art. 99)</h2><p>Sigue la investidura paso a paso. Fíjate en quién actúa en cada momento y en desde cuándo corren los 2 meses.</p>
+<section class="seccion apartado" aria-labelledby="cómo-nace-la-investidura-art-99"><h3 id="cómo-nace-la-investidura-art-99" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo nace: la investidura (art. 99)</h3><p>Sigue la investidura paso a paso. Fíjate en quién actúa en cada momento y en desde cuándo corren los 2 meses.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: La investidura del Presidente, paso a paso
 tabla investidura:
 Paso;Quién;Qué pasa
@@ -963,7 +999,7 @@ marcar: C7
 <p><strong>Regla 48-2:</strong> 48 horas entre la primera y la segunda votación; 2 meses desde la primera votación hasta la disolución.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> los 2 meses no cuentan desde las elecciones ni desde la constitución del Congreso, sino desde la <strong>primera votación de investidura</strong>.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><h2 id="cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</h2><p>Antes de leer, prueba qué sabes del final del ciclo.</p>
+<section class="seccion apartado" aria-labelledby="cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal"><h3 id="cómo-cesa-cese-gobierno-en-funciones-y-responsabilidad-penal" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Cómo cesa: cese, Gobierno en funciones y responsabilidad penal</h3><p>Antes de leer, prueba qué sabes del final del ciclo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el cese
 ? Dimite la Ministra de Hacienda. ¿Qué le pasa al Gobierno?
 + Sigue: el Presidente propone otro Ministro
@@ -1036,7 +1072,7 @@ marcar: C7
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="confianza-frente-a-censura"><h2 id="confianza-frente-a-censura" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Confianza frente a censura</h2><p>Las dos se votan en el Congreso, y cada una tiene su mayoría. Compáralas.</p>
+<section class="seccion apartado" aria-labelledby="confianza-frente-a-censura"><h3 id="confianza-frente-a-censura" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Confianza frente a censura</h3><p>Las dos se votan en el Congreso, y cada una tiene su mayoría. Compáralas.</p>
 <figure class="figura"><a class="ampliar" href="img/08-confianza-censura.png"><img loading="lazy" class="ampliable" width="1500" height="883" src="img/08-confianza-censura.png" alt="Tabla que compara la cuestión de confianza del artículo 112 y la moción de censura del artículo 113: quién la mueve, el Presidente del Gobierno previa deliberación del Consejo de Ministros frente a una décima parte de los diputados, 35 con los 350 de la LOREG; qué lleva, su programa o una declaración de política general frente a un candidato; qué mayoría, simple, más síes que noes, frente a absoluta, más de la mitad de los miembros; y qué pasa si sale mal para el Gobierno, nueva investidura frente a candidato investido; abajo, en verde, la que pide el Gobierno se gana con la simple, y en naranja, la que lo derriba exige la absoluta"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: confianza y censura
 ? Moción de censura, con los 350 diputados que fija la LOREG: 172 síes, 170 noes y 8 abstenciones. ¿Qué pasa?
@@ -1084,7 +1120,7 @@ marcar: C7
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-disolución-de-las-cortes"><h2 id="la-disolución-de-las-cortes" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La disolución de las Cortes</h2><p>Hay dos caminos para disolver. Mira quién propone y quién refrenda en cada uno.</p>
+<section class="seccion apartado" aria-labelledby="la-disolución-de-las-cortes"><h3 id="la-disolución-de-las-cortes" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La disolución de las Cortes</h3><p>Hay dos caminos para disolver. Mira quién propone y quién refrenda en cada uno.</p>
 <figure class="figura"><a class="ampliar" href="img/08-disolucion.png"><img loading="lazy" class="ampliable" width="1500" height="855" src="img/08-disolucion.png" alt="Dos tarjetas: a la izquierda, la disolución anticipada del artículo 115, que propone el Presidente del Gobierno previa deliberación del Consejo de Ministros, decreta el Rey con la fecha de las elecciones y refrenda el Presidente del Gobierno; a la derecha, la disolución por investidura fallida del artículo 99.5, automática a los 2 meses de la primera votación, que decreta el Rey y refrenda el Presidente del Congreso; un aviso en naranja: mismo Rey, distinto refrendo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: los límites de la disolución
 ? Las Cortes se disolvieron por el art. 115 hace 7 meses. Tras las nuevas elecciones, pasan 2 meses desde la primera votación sin Presidente. ¿Qué pasa?
@@ -1145,7 +1181,7 @@ marcar: C7
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la disolución del art. 115 la propone el Presidente del Gobierno; la del art. 99.5 no la propone nadie y la refrenda el <strong>Presidente del Congreso</strong>.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-estados-de-alarma-excepción-y-sitio-art-116"><h2 id="los-estados-de-alarma-excepción-y-sitio-art-116" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los estados de alarma, excepción y sitio (art. 116)</h2><p>Mira quién declara cada estado y cuánto dura. Van de menos a más grave.</p>
+<section class="seccion apartado" aria-labelledby="los-estados-de-alarma-excepción-y-sitio-art-116"><h3 id="los-estados-de-alarma-excepción-y-sitio-art-116" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los estados de alarma, excepción y sitio (art. 116)</h3><p>Mira quién declara cada estado y cuánto dura. Van de menos a más grave.</p>
 <figure class="figura"><a class="ampliar" href="img/08-tres-estados.png"><img loading="lazy" class="ampliable" width="1500" height="946" src="img/08-tres-estados.png" alt="Tres columnas: alarma, del artículo 116.2, la declara el Gobierno por decreto en Consejo de Ministros, da cuenta al Congreso, dura como máximo 15 días y solo se prorroga con autorización del Congreso; excepción, del 116.3, la declara el Gobierno con autorización previa del Congreso, 30 días prorrogables por otros 30; sitio, del 116.4, lo declara el Congreso por mayoría absoluta a propuesta exclusiva del Gobierno, con la duración que fije el Congreso; abajo, una escala de gobierno más aviso, gobierno más permiso previo y decide el Congreso, y un aviso en naranja: el sitio lo declara el Congreso"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: los estados excepcionales
 ? Una epidemia grave obliga a limitar la circulación de personas. ¿Qué estado corresponde según la LO 4/1981?
@@ -1211,7 +1247,7 @@ marcar: C7
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-administración-pública-arts-103107"><h2 id="la-administración-pública-arts-103107" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>La Administración Pública (arts. 103–107)</h2><p>El enunciado del tema oficial I.3 no nombra la Administración, pero el temario la incluye. Aquí va lo esencial, con menos peso que lo anterior. Prueba antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="la-administración-pública-arts-103107"><h3 id="la-administración-pública-arts-103107" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>La Administración Pública (arts. 103–107)</h3><p>El enunciado del tema oficial I.3 no nombra la Administración, pero el temario la incluye. Aquí va lo esencial, con menos peso que lo anterior. Prueba antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: la Administración
 ? Una ley traslada una competencia de un Ministerio a sus direcciones provinciales, que son órganos del propio Ministerio. ¿Qué principio del art. 103.1 aplica?
 + Desconcentración
@@ -1283,8 +1319,603 @@ marcar: C7
 <p>El acceso a archivos y registros administrativos tiene tres límites en la Constitución: la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas. El art. 105 no regula el procedimiento entero: lo remite a la ley, con audiencia del interesado «cuando proceda».</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-funciones-composición-y-nombramiento">1. Funciones, composición y nombramiento</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas las mayorías de confianza y censura</th>
+<td>Regla «confianza simple, censura absoluta»: la que pide el Gobierno se gana con poco; la que lo derriba necesita mucho</td>
+</tr>
+<tr><th scope="row">No recuerdas desde cuándo corren los 2 meses</th>
+<td>Regla 48-2: los dos plazos se cuentan desde las votaciones, no desde las elecciones</td>
+</tr>
+<tr><th scope="row">Dudas de quién refrenda</th>
+<td>El Presidente del Congreso refrenda todo lo que rodea la investidura: propuesta, nombramiento y disolución del 99.5. Lo demás, el Presidente del Gobierno o los Ministros</td>
+</tr>
+<tr><th scope="row">Confundes los tres estados</th>
+<td>Repite «la alarma avisa, la excepción pide permiso y el sitio lo decide el Congreso» y vuelve a la imagen de la Sesión 1</td>
+</tr>
+<tr><th scope="row">Olvidas un límite de la disolución</th>
+<td>Regla MAE: Moción, Año y Estado excepcional</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: los Títulos IV y V de la Constitución enteros (arts. 97 a 116), los demás artículos de la Constitución que se citan y los artículos citados de la Ley 50/1997, del Gobierno, y de la LO 4/1981, de los estados de alarma, excepción y sitio. Abre cada bloque y busca con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162).</p>
+<details class="ley-todo"><summary>Ver los 60 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Título IV: Del Gobierno y de la Administración (arts. 97 a 107)</h4>
+<div class="articulo" id="art-97" tabindex="-1"><h5 class="art-titulo">Artículo 97</h5>
+<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+</div><div class="articulo" id="art-98" tabindex="-1"><h5 class="art-titulo">Artículo 98</h5>
+<ol>
+<li>
+<p>El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.</p>
+</li>
+<li>
+<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión.</p>
+</li>
+<li>
+<p>Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-99" tabindex="-1"><h5 class="art-titulo">Artículo 99</h5>
+<ol>
+<li>
+<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
+</li>
+<li>
+<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
+</li>
+<li>
+<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
+</li>
+<li>
+<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-100" tabindex="-1"><h5 class="art-titulo">Artículo 100</h5>
+<p>Los demás miembros del Gobierno serán nombrados y separados por el Rey, a propuesta de su Presidente.</p>
+</div><div class="articulo" id="art-101" tabindex="-1"><h5 class="art-titulo">Artículo 101</h5>
+<ol>
+<li>
+<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
+</li>
+<li>
+<p>El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-102" tabindex="-1"><h5 class="art-titulo">Artículo 102</h5>
+<ol>
+<li>
+<p>La responsabilidad criminal del Presidente y los demás miembros del Gobierno será exigible, en su caso, ante la Sala de lo Penal del Tribunal Supremo.</p>
+</li>
+<li>
+<p>Si la acusación fuere por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, sólo podrá ser planteada por iniciativa de la cuarta parte de los miembros del Congreso, y con la aprobación de la mayoría absoluta del mismo.</p>
+</li>
+<li>
+<p>La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-103" tabindex="-1"><h5 class="art-titulo">Artículo 103</h5>
+<ol>
+<li>
+<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
+</li>
+<li>
+<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-104" tabindex="-1"><h5 class="art-titulo">Artículo 104</h5>
+<ol>
+<li>
+<p>Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana.</p>
+</li>
+<li>
+<p>Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-105" tabindex="-1"><h5 class="art-titulo">Artículo 105</h5>
+<p>La ley regulará:</p>
+<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
+<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
+<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
+</div><div class="articulo" id="art-106" tabindex="-1"><h5 class="art-titulo">Artículo 106</h5>
+<ol>
+<li>
+<p>Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican.</p>
+</li>
+<li>
+<p>Los particulares, en los términos establecidos por la ley, tendrán derecho a ser indemnizados por toda lesión que sufran en cualquiera de sus bienes y derechos, salvo en los casos de fuerza mayor, siempre que la lesión sea consecuencia del funcionamiento de los servicios públicos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-107" tabindex="-1"><h5 class="art-titulo">Artículo 107</h5>
+<p>El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia.</p>
+</div><h4 class="ley-grupo">Título V: De las relaciones entre el Gobierno y las Cortes Generales (arts. 108 a 116)</h4>
+<div class="articulo" id="art-108" tabindex="-1"><h5 class="art-titulo">Artículo 108</h5>
+<p>El Gobierno responde solidariamente en su gestión política ante el Congreso de los Diputados.</p>
+</div><div class="articulo" id="art-109" tabindex="-1"><h5 class="art-titulo">Artículo 109</h5>
+<p>Las Cámaras y sus Comisiones podrán recabar, a través de los Presidentes de aquéllas, la información y ayuda que precisen del Gobierno y de sus Departamentos y de cualesquiera autoridades del Estado y de las Comunidades Autónomas.</p>
+</div><div class="articulo" id="art-110" tabindex="-1"><h5 class="art-titulo">Artículo 110</h5>
+<ol>
+<li>
+<p>Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno.</p>
+</li>
+<li>
+<p>Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas, y podrán solicitar que informen ante las mismas funcionarios de sus Departamentos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-111" tabindex="-1"><h5 class="art-titulo">Artículo 111</h5>
+<ol>
+<li>
+<p>El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas que se le formulen en las Cámaras. Para esta clase de debate los Reglamentos establecerán un tiempo mínimo semanal.</p>
+</li>
+<li>
+<p>Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su posición.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-112" tabindex="-1"><h5 class="art-titulo">Artículo 112</h5>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
+</div><div class="articulo" id="art-113" tabindex="-1"><h5 class="art-titulo">Artículo 113</h5>
+<ol>
+<li>
+<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
+</li>
+<li>
+<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
+</li>
+<li>
+<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-114" tabindex="-1"><h5 class="art-titulo">Artículo 114</h5>
+<ol>
+<li>
+<p>Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey, procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el artículo 99.</p>
+</li>
+<li>
+<p>Si el Congreso adopta una moción de censura, el Gobierno presentará su dimisión al Rey y el candidato incluido en aquélla se entenderá investido de la confianza de la Cámara a los efectos previstos en el artículo 99. El Rey le nombrará Presidente del Gobierno.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-115" tabindex="-1"><h5 class="art-titulo">Artículo 115</h5>
+<ol>
+<li>
+<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
+</li>
+<li>
+<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
+</li>
+<li>
+<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-116" tabindex="-1"><h5 class="art-titulo">Artículo 116</h5>
+<ol>
+<li>
+<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
+</li>
+<li>
+<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
+</li>
+<li>
+<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
+</li>
+<li>
+<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
+</li>
+<li>
+<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
+</li>
+</ol>
+<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
+<ol start="6">
+<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
+</ol>
+</div><h4 class="ley-grupo">Otros artículos de la Constitución citados en el tema</h4>
+<div class="articulo" id="art-8" tabindex="-1"><h5 class="art-titulo">Artículo 8</h5>
+<ol>
+<li>
+<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-9" tabindex="-1"><h5 class="art-titulo">Artículo 9</h5>
+<ol>
+<li>
+<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+</li>
+<li>
+<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
+</li>
+<li>
+<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-17" tabindex="-1"><h5 class="art-titulo">Artículo 17</h5>
+<ol>
+<li>
+<p>Toda persona tiene derecho a la libertad y a la seguridad. Nadie puede ser privado de su libertad, sino con la observancia de lo establecido en este artículo y en los casos y en la forma previstos en la ley.</p>
+</li>
+<li>
+<p>La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo caso, en el plazo máximo de setenta y dos horas, el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial.</p>
+</li>
+<li>
+<p>Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a declarar. Se garantiza la asistencia de abogado al detenido en las diligencias policiales y judiciales, en los términos que la ley establezca.</p>
+</li>
+<li>
+<p>La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determinará el plazo máximo de duración de la prisión provisional.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-18" tabindex="-1"><h5 class="art-titulo">Artículo 18</h5>
+<ol>
+<li>
+<p>Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.</p>
+</li>
+<li>
+<p>El domicilio es inviolable. Ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito.</p>
+</li>
+<li>
+<p>Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial.</p>
+</li>
+<li>
+<p>La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-19" tabindex="-1"><h5 class="art-titulo">Artículo 19</h5>
+<p>Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional.</p>
+<p>Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos.</p>
+</div><div class="articulo" id="art-21" tabindex="-1"><h5 class="art-titulo">Artículo 21</h5>
+<ol>
+<li>
+<p>Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa.</p>
+</li>
+<li>
+<p>En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas de alteración del orden público, con peligro para personas o bienes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-28" tabindex="-1"><h5 class="art-titulo">Artículo 28</h5>
+<ol>
+<li>
+<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
+</li>
+<li>
+<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-55" tabindex="-1"><h5 class="art-titulo">Artículo 55</h5>
+<ol>
+<li>
+<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
+</li>
+<li>
+<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
+</li>
+</ol>
+<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
+</div><div class="articulo" id="art-56" tabindex="-1"><h5 class="art-titulo">Artículo 56</h5>
+<p><em>Extracto: apartado 3.</em></p>
+<ol start="3">
+<li>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</li>
+</ol>
+</div><div class="articulo" id="art-62" tabindex="-1"><h5 class="art-titulo">Artículo 62</h5>
+<p>Corresponde al Rey:</p>
+<p>a) Sancionar y promulgar las leyes.</p>
+<p>b) Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.</p>
+<p>c) Convocar a referéndum en los casos previstos en la Constitución.</p>
+<p>d) Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.</p>
+<p>e) Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente.</p>
+<p>f) Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes.</p>
+<p>g) Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.</p>
+<p>h) El mando supremo de las Fuerzas Armadas.</p>
+<p>i) Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.</p>
+<p>j) El Alto Patronazgo de las Reales Academias.</p>
+</div><div class="articulo" id="art-64" tabindex="-1"><h5 class="art-titulo">Artículo 64</h5>
+<ol>
+<li>
+<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
+</li>
+<li>
+<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-71" tabindex="-1"><h5 class="art-titulo">Artículo 71</h5>
+<ol>
+<li>
+<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
+</li>
+<li>
+<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
+</li>
+<li>
+<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
+</li>
+<li>
+<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-122" tabindex="-1"><h5 class="art-titulo">Artículo 122</h5>
+<ol>
+<li>
+<p>La ley orgánica del poder judicial determinará la constitución, funcionamiento y gobierno de los Juzgados y Tribunales, así como el estatuto jurídico de los Jueces y Magistrados de carrera, que formarán un Cuerpo único, y del personal al servicio de la Administración de Justicia.</p>
+</li>
+<li>
+<p>El Consejo General del Poder Judicial es el órgano de gobierno del mismo. La ley orgánica establecerá su estatuto y el régimen de incompatibilidades de sus miembros y sus funciones, en particular en materia de nombramientos, ascensos, inspección y régimen disciplinario.</p>
+</li>
+<li>
+<p>El Consejo General del Poder Judicial estará integrado por el Presidente del Tribunal Supremo, que lo presidirá, y por veinte miembros nombrados por el Rey por un período de cinco años. De éstos, doce entre Jueces y Magistrados de todas las categorías judiciales, en los términos que establezca la ley orgánica; cuatro a propuesta del Congreso de los Diputados, y cuatro a propuesta del Senado, elegidos en ambos casos por mayoría de tres quintos de sus miembros, entre abogados y otros juristas, todos ellos de reconocida competencia y con más de quince años de ejercicio en su profesión.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-162" tabindex="-1"><h5 class="art-titulo">Artículo 162</h5>
+<ol>
+<li>Están legitimados:</li>
+</ol>
+<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
+<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<ol start="2">
+<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
+</ol>
+</div><div class="articulo" id="art-169" tabindex="-1"><h5 class="art-titulo">Artículo 169</h5>
+<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
+</div><h4 class="ley-grupo">Ley 50/1997, de 27 de noviembre, del Gobierno (artículos citados)</h4>
+<div class="articulo" id="art-1-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 50/1997</h5>
+<p><em>Del Gobierno.</em></p>
+<ol>
+<li>
+<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+</li>
+<li>
+<p>El Gobierno se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros.</p>
+</li>
+<li>
+<p>Los miembros del Gobierno se reúnen en Consejo de Ministros y en Comisiones Delegadas del Gobierno.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 50/1997</h5>
+<p><em>Del Presidente del Gobierno.</em></p>
+<ol>
+<li>
+<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de los Ministros en su gestión.</p>
+</li>
+<li>
+<p>En todo caso, corresponde al Presidente del Gobierno:</p>
+</li>
+</ol>
+<p>a) Representar al Gobierno.</p>
+<p>b) Establecer el programa político del Gobierno y determinar las directrices de la política interior y exterior y velar por su cumplimiento.</p>
+<p>c) Proponer al Rey, previa deliberación del Consejo de Ministros, la disolución del Congreso, del Senado o de las Cortes Generales.</p>
+<p>d) Plantear ante el Congreso de los Diputados, previa deliberación del Consejo de Ministros, la cuestión de confianza.</p>
+<p>e) Proponer al Rey la convocatoria de un referéndum consultivo, previa autorización del Congreso de los Diputados.</p>
+<p>f) Dirigir la política de defensa y ejercer respecto de las Fuerzas Armadas las funciones previstas en la legislación reguladora de la defensa nacional y de la organización militar.</p>
+<p>g) Convocar, presidir y fijar el orden del día de las reuniones del Consejo de Ministros, sin perjuicio de lo previsto en el artículo 62.g) de la Constitución.</p>
+<p>h) Refrendar, en su caso, los actos del Rey y someterle, para su sanción, las leyes y demás normas con rango de ley, de acuerdo con lo establecido en los artículos 64 y 91 de la Constitución.</p>
+<p>i) Interponer el recurso de inconstitucionalidad.</p>
+<p>j) Crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales, así como las Secretarías de Estado, Asimismo, le corresponde la aprobación de la estructura orgánica de la Presidencia del Gobierno.</p>
+<p>k) Proponer al Rey el nombramiento y separación de los Vicepresidentes y de los Ministros.</p>
+<p>l) Resolver los conflictos de atribuciones que puedan surgir entre los diferentes Ministerios.</p>
+<p>m) Impartir instrucciones a los demás miembros del Gobierno.</p>
+<p>n) Ejercer cuantas otras atribuciones le confieran la Constitución y las leyes.</p>
+</div><div class="articulo" id="art-3-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 3 Ley 50/1997</h5>
+<p><em>Del Vicepresidente o Vicepresidentes del Gobierno.</em></p>
+<ol>
+<li>
+<p>Al Vicepresidente o Vicepresidentes, cuando existan, les corresponderá el ejercicio de las funciones que les encomiende el Presidente.</p>
+</li>
+<li>
+<p>El Vicepresidente que asuma la titularidad de un Departamento Ministerial, ostentará, además, la condición de Ministro.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-4-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 4 Ley 50/1997</h5>
+<p><em>De los Ministros.</em></p>
+<ol>
+<li>Los Ministros, como titulares de sus Departamentos, tienen competencia y responsabilidad en la esfera específica de su actuación, y les corresponde el ejercicio de las siguientes funciones:</li>
+</ol>
+<p>a) Desarrollar la acción del Gobierno en el ámbito de su Departamento, de conformidad con los acuerdos adoptados en Consejo de Ministros o con las directrices del Presidente del Gobierno.</p>
+<p>b) Ejercer la potestad reglamentaria en las materias propias de su Departamento.</p>
+<p>c) Ejercer cuantas otras competencias les atribuyan las leyes, las normas de organización y funcionamiento del Gobierno y cualesquiera otras disposiciones.</p>
+<p>d) Refrendar, en su caso, los actos del Rey en materia de su competencia.</p>
+<ol start="2">
+<li>Además de los Ministros titulares de un Departamento, podrán existir Ministros sin cartera, a los que se les atribuirá la responsabilidad de determinadas funciones gubernamentales. En caso de que existan Ministros sin cartera, por Real Decreto se determinará el ámbito de sus competencias, la estructura administrativa, así como los medios materiales y personales que queden adscritos al mismo.</li>
+</ol>
+</div><div class="articulo" id="art-7-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 7 Ley 50/1997</h5>
+<p><em>De los Secretarios de Estado.</em></p>
+<ol>
+<li>
+<p>Los Secretarios de Estado son órganos superiores de la Administración General del Estado, directamente responsables de la ejecución de la acción del Gobierno en un sector de actividad específica de un Departamento o de la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>Actúan bajo la dirección del titular del Departamento al que pertenezcan. Cuando estén adscritos a la Presidencia del Gobierno, actúan bajo la dirección del Presidente.</p>
+</li>
+<li>
+<p>Las competencias de los Secretarios de Estado son las que se determinan en la Ley de Organización y Funcionamiento de la Administración General del Estado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-10-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 10 Ley 50/1997</h5>
+<p><em>De los Gabinetes.</em></p>
+<ol>
+<li>Los Gabinetes son órganos de apoyo político y técnico del Presidente del Gobierno, de los Vicepresidentes, de los Ministros y de los Secretarios de Estado. Los miembros de los Gabinetes realizan tareas de confianza y asesoramiento especial sin que en ningún caso puedan adoptar actos o resoluciones que correspondan legalmente a los órganos de la Administración General del Estado o de las organizaciones adscritas a ella, sin perjuicio de su asistencia o pertenencia a órganos colegiados que adopten decisiones administrativas. Asimismo, los directores de los gabinetes podrán dictar los actos administrativos propios de la jefatura de la unidad que dirigen.</li>
+</ol>
+<p>Particularmente, los Gabinetes prestan su apoyo a los miembros del Gobierno y Secretarios de Estado en el desarrollo de su labor política, en el cumplimiento de las tareas de carácter parlamentario y en sus relaciones con las instituciones y la organización administrativa.</p>
+<p>El Gabinete de la Presidencia del Gobierno se regulará por Real Decreto del Presidente en el que se determinará, entre otros aspectos, su estructura y funciones. El resto de Gabinetes se regulará por lo dispuesto en esta Ley.</p>
+<ol start="2">
+<li>
+<p>Los Directores de Gabinete tendrán el nivel orgánico que se determine reglamentariamente. El resto de miembros del Gabinete tendrán la situación y grado administrativo que les corresponda en virtud de la legislación correspondiente.</p>
+</li>
+<li>
+<p>Las retribuciones de los miembros de los Gabinetes se determinan por el Consejo de Ministros dentro de las consignaciones presupuestarias establecidas al efecto adecuándose, en todo caso, a las retribuciones de la Administración General del Estado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-11-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 11 Ley 50/1997</h5>
+<p><em>De los requisitos de acceso al cargo.</em></p>
+<p>Para ser miembro del Gobierno se requiere ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo, así como no estar inhabilitado para ejercer empleo o cargo público por sentencia judicial firme y reunir el resto de requisitos de idoneidad previstos en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
+</div><div class="articulo" id="art-12-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 12 Ley 50/1997</h5>
+<p><em>Del nombramiento y cese.</em></p>
+<ol>
+<li>
+<p>El nombramiento y cese del Presidente del Gobierno se producirá en los términos previstos en la Constitución.</p>
+</li>
+<li>
+<p>Los Vicepresidentes y Ministros serán nombrados y separados por el Rey, a propuesta del Presidente del Gobierno. El nombramiento conllevará el cese en el puesto que, en su caso, se estuviera desempeñando, salvo cuando en el caso de los Vicepresidentes, se designe como tal a un Ministro que conserve la titularidad del Departamento. Cuando el cese en el anterior cargo correspondiera al Consejo de Ministros, se dejará constancia de esta circunstancia en el nombramiento del nuevo titular. La separación de los Ministros sin cartera llevará aparejada la extinción de dichos órganos.</p>
+</li>
+</ol>
+<p>2 bis. En el nombramiento de las personas titulares de las Vicepresidencias y los Ministerios se garantizará el principio de presencia equilibrada de mujeres y hombres, de forma que cada uno de los sexos suponga como mínimo el cuarenta por ciento en su conjunto.</p>
+<ol start="3">
+<li>
+<p>La separación de los Vicepresidentes del Gobierno llevará aparejada la extinción de dichos órganos, salvo el caso en que simultáneamente se designe otro vicepresidente en sustitución del separado.</p>
+</li>
+<li>
+<p>Por Real Decreto se regulará el estatuto que fuera aplicable a los Presidentes del Gobierno tras su cese.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 2 bis por el art. 7 de la Ley Orgánica 2/2024, de 1 de agosto. Ref. BOE-A-2024-15936#as-3</p>
+</blockquote>
+</div><div class="articulo" id="art-13-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 13 Ley 50/1997</h5>
+<p><em>De la suplencia.</em></p>
+<ol>
+<li>
+<p>En los casos de vacante, ausencia o enfermedad, las funciones del Presidente del Gobierno serán asumidas por los Vicepresidentes, de acuerdo con el correspondiente orden de prelación, y, en defecto de ellos, por los Ministros, según el orden de precedencia de los Departamentos.</p>
+</li>
+<li>
+<p>La suplencia de los Ministros, para el despacho ordinario de los asuntos de su competencia, será determinada por Real Decreto del Presidente del Gobierno, debiendo recaer, en todo caso, en otro miembro del Gobierno. El Real Decreto expresará entre otras cuestiones la causa y el carácter de la suplencia.</p>
+</li>
+<li>
+<p>No se entenderá por ausencia la interrupción transitoria de la asistencia a la reunión de un órgano colegiado. En tales casos, las funciones que pudieran corresponder al miembro del gobierno durante esa situación serán ejercidas por la siguiente autoridad en rango presente.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-18-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 18 Ley 50/1997</h5>
+<p><em>Del funcionamiento del Consejo de Ministros.</em></p>
+<ol>
+<li>
+<p>El Presidente del Gobierno convoca y preside las reuniones del Consejo de Ministros, actuando como Secretario el Ministro de la Presidencia.</p>
+</li>
+<li>
+<p>Las reuniones del Consejo de Ministros podrán tener carácter decisorio o deliberante.</p>
+</li>
+<li>
+<p>El orden del día de las reuniones del Consejo de Ministros se fijará por el Presidente del Gobierno.</p>
+</li>
+<li>
+<p>De las sesiones del Consejo de Ministros se levantará acta en la que figurarán, exclusivamente, las circunstancias relativas al tiempo y lugar de su celebración, la relación de asistentes, los acuerdos adoptados y los informes presentados.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-21-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 21 Ley 50/1997</h5>
+<p><em>Del Gobierno en funciones.</em></p>
+<ol>
+<li>
+<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
+</li>
+<li>
+<p>El Gobierno cesante continúa en funciones hasta la toma de posesión del nuevo Gobierno, con las limitaciones establecidas en esta Ley.</p>
+</li>
+<li>
+<p>El Gobierno en funciones facilitará el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes al mismo y limitará su gestión al despacho ordinario de los asuntos públicos, absteniéndose de adoptar, salvo casos de urgencia debidamente acreditados o por razones de interés general cuya acreditación expresa así lo justifique, cualesquiera otras medidas.</p>
+</li>
+<li>
+<p>El Presidente del Gobierno en funciones no podrá ejercer las siguientes facultades:</p>
+</li>
+</ol>
+<p>a) Proponer al Rey la disolución de alguna de las Cámaras, o de las Cortes Generales.</p>
+<p>b) Plantear la cuestión de confianza.</p>
+<p>c) Proponer al Rey la convocatoria de un referéndum consultivo.</p>
+<ol start="5">
+<li>El Gobierno en funciones no podrá ejercer las siguientes facultades:</li>
+</ol>
+<p>a) Aprobar el Proyecto de Ley de Presupuestos Generales del Estado.</p>
+<p>b) Presentar proyectos de ley al Congreso de los Diputados o, en su caso, al Senado.</p>
+<ol start="6">
+<li>Las delegaciones legislativas otorgadas por las Cortes Generales quedarán en suspenso durante todo el tiempo que el Gobierno esté en funciones como consecuencia de la celebración de elecciones generales.</li>
+</ol>
+</div><h4 class="ley-grupo">Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio (artículos citados)</h4>
+<div class="articulo" id="art-4-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 4 LO 4/1981</h5>
+<p>El Gobierno, en uso de las facultades que le otorga el artículo ciento dieciséis, dos, de la Constitución podrá declarar el estado de alarma, en todo o parte del territorio nacional, cuando se produzca alguna de las siguientes alteraciones graves de la normalidad.</p>
+<p>a) Catástrofes, calamidades o desgracias públicas, tales como terremotos, inundaciones, incendios urbanos y forestales o accidentes de gran magnitud.</p>
+<p>b) Crisis sanitarias, tales como epidemias y situaciones de contaminación graves.</p>
+<p>c) Paralización de servicios públicos esenciales para la comunidad, cuando no se garantice lo dispuesto en los artículos veintiocho, dos, y treinta y siete, dos, de la Constitución, y concurra alguna de las demás circunstancia o situaciones contenidas en este artículo.</p>
+<p>d) Situaciones de desabastecimiento de productos de primera necesidad.</p>
+</div><div class="articulo" id="art-5-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 5 LO 4/1981</h5>
+<p>Cuando los supuestos a que se refiere el artículo anterior afecten exclusivamente a todo, o parte del ámbito territorial de una Comunidad Autónoma, el Presidente de la misma, podrá solicitar del Gobierno la declaración de estado de alarma.</p>
+</div><div class="articulo" id="art-6-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 6 LO 4/1981</h5>
+<p>Uno. La declaración del estado de alarma se llevará a cabo mediante decreto acordado en Consejo de Ministros.</p>
+<p>Dos. En el decreto se determinará el ámbito territorial, la duración y los efectos del estado de alarma, que no podrá exceder de quince días. Sólo se podrá prorrogar con autorización expresa del Congreso de los Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga.</p>
+</div><div class="articulo" id="art-7-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 7 LO 4/1981</h5>
+<p>A los efectos del estado de alarma la Autoridad competente será el Gobierno o, por delegación de éste, el Presidente de la Comunidad Autónoma cuando la declaración afecte exclusivamente a todo o parte del territorio de una Comunidad.</p>
+</div><div class="articulo" id="art-8-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 8 LO 4/1981</h5>
+<p>Uno. El Gobierno dará cuenta al Congreso de los Diputados de la declaración del estado de alarma y le suministrará la información que le sea requerida.</p>
+<p>Dos. El Gobierno también dará cuenta al Congreso de los Diputados de los decretos que dicte durante la vigencia del estado de alarma en relación con éste.</p>
+</div><div class="articulo" id="art-9-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 9 LO 4/1981</h5>
+<p>Uno. Por la declaración del estado de alarma todas las Autoridades civiles de la Administración Pública del territorio afectado por la declaración, los integrantes de los Cuerpos de Policía de las Comunidades Autónomas y de las Corporaciones Locales, y los demás funcionarios y trabajadores al servicio de las mismas, quedarán bajo las órdenes directas de la Autoridad competente en cuanto sea necesaria para la protección de personas, bienes y lugares, pudiendo imponerles servicios extraordinarios por su duración o por su naturaleza.</p>
+<p>Dos. Cuando la Autoridad competente sea el Presidente de una Comunidad Autónoma podrá requerir la colaboración de los Cuerpos y Fuerzas de Seguridad del Estado, que actuarán bajo la dirección de sus mandos naturales.</p>
+</div><div class="articulo" id="art-10-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 10 LO 4/1981</h5>
+<p>Uno. El incumplimiento o la resistencia a las órdenes de la Autoridad competente en el estado de alarma será sancionado con arreglo a lo dispuesto en las leyes.</p>
+<p>Dos. Si estos actos fuesen cometidos por funcionarios, las Autoridades podrán suspenderlos de inmediato en el ejercicio de sus cargos, pasando, en su caso, el tanto de culpa al juez, y se notificará al superior jerárquico, a los efectos del oportuno expediente disciplinario.</p>
+<p>Tres. Si fuesen cometidos por Autoridades, las facultades de éstas que fuesen necesarias para el cumplimiento de las medidas acordadas en ejecución de la declaración de estado de alarma podrán ser asumidas por la Autoridad competente durante su vigencia.</p>
+</div><div class="articulo" id="art-11-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 11 LO 4/1981</h5>
+<p>Con independencia de lo dispuesto en el artículo anterior, el decreto de declaración del estado de alarma, o los sucesivos que durante su vigencia se dicten, podrán acordar las medidas siguientes:</p>
+<p>a) Limitar la circulación o permanencia de personas o vehículos en horas y lugares determinados, o condicionarlas al cumplimiento de ciertos requisitos.</p>
+<p>b) Practicar requisas temporales de todo tipo de bienes e imponer prestaciones personales obligatorias.</p>
+<p>c) Intervenir y ocupar transitoriamente industrias, fábricas, talleres, explotaciones o locales de cualquier naturaleza, con excepción de domicilios privados, dando cuenta de ello a los Ministerios interesados.</p>
+<p>d) Limitar o racionar el uso de servicios o el consumo de artículos de primera necesidad.</p>
+<p>e) Impartir las órdenes necesarias para asegurar el abastecimiento de los mercados y el funcionamiento de los servicios de los centros de producción afectados por el apartado d) del artículo cuarto.</p>
+</div><div class="articulo" id="art-12-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 12 LO 4/1981</h5>
+<p>Uno. En los supuestos previstos en los apartados a) y b) del artículo cuarto, la Autoridad competente podrá adoptar por sí, según los casos, además de las medidas previstas en los artículos anteriores, las establecidas en las normas para la lucha contra las enfermedades infecciosas, la protección del medio ambiente, en materia de aguas y sobre incendios forestales.</p>
+<p>Dos. En los casos previstos en los apartados c) y d) del artículo cuarto el Gobierno podrá acordar la intervención de empresas o servicios, así como la movilización de su personal, con el fin de asegurar su funcionamiento. Será de aplicación al personal movilizado la normativa vigente sobre movilización que, en todo caso, será supletoria respecto de lo dispuesto en el presente artículo.</p>
+</div><div class="articulo" id="art-13-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 13 LO 4/1981</h5>
+<p>Uno. Cuando el libre ejercicio de los derechos y libertades de los ciudadanos, el normal funcionamiento de las instituciones democráticas, el de los servicios públicos esenciales para la comunidad, o cualquier otro aspecto del orden público, resulten tan gravemente alterados que el ejercicio de las potestades ordinarias fuera insuficiente para restablecerlo y mantenerlo, el Gobierno, de acuerdo con el apartado tres del artículo ciento dieciséis de la Constitución, podrá solicitar del Congreso de los Diputados autorización para declarar el estado de excepción.</p>
+<p>Dos. A los anteriores efectos, el Gobierno remitirá al Congreso de los Diputados una solicitud de autorización que deberá contener los siguientes extremos:</p>
+<p>a) Determinación de los efectos del estado de excepción, con mención expresa de los derechos cuya suspensión se solicita, que no podrán ser otros que los enumerados en el apartado uno del artículo cincuenta y cinco de la Constitución.</p>
+<p>b) Relación de las medidas a adoptar referidas a los derechos cuya suspensión específicamente se solicita.</p>
+<p>c) Ámbito territorial del estado de excepción, así como duración del mismo, que no podrá exceder de treinta días.</p>
+<p>d) La cuantía máxima de las sanciones pecuniarias que la Autoridad gubernativa esté autorizada para imponer, en su caso, a quienes contravengan las disposiciones que dicte durante el estado de excepción.</p>
+<p>Tres. El Congreso debatirá la solicitud de autorización remitida por el Gobierno, pudiendo aprobarla en sus propios términos o introducir modificaciones en la misma.</p>
+</div><div class="articulo" id="art-16-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 16 LO 4/1981</h5>
+<p>Uno. La Autoridad gubernativa podrá detener a cualquier persona si lo considera necesario para la conservación del orden, siempre que, cuando menos, existan fundadas sospechas de que dicha persona vaya a provocar alteraciones del orden público. La detención no podrá exceder de diez días y los detenidos disfrutarán de los derechos que les reconoce el artículo diecisiete, tres, de la Constitución.</p>
+<p>Dos. La detención habrá de ser comunicada al juez competente en el plazo de veinticuatro horas. Durante la detención, el Juez podrá, en todo momento, requerir información y conocer personalmente, o mediante delegación en el Juez de Instrucción del partido o demarcación donde se encuentre el detenido la situación de éste.</p>
+</div><div class="articulo" id="art-32-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 32 LO 4/1981</h5>
+<p>Uno. Cuando se produzca o amenace producirse una insurrección o acto de fuerza contra la soberanía o independencia de España, su integridad territorial o el ordenamiento constitucional, que no pueda resolverse por otros medios, el Gobierno, de conformidad con lo dispuesto en el apartado cuatro del artículo ciento dieciséis de la Constitución, podrá proponer al Congreso de los Diputados la declaración de estado de sitio.</p>
+<p>Dos. La correspondiente declaración determinará el ámbito territorial, duración y condiciones del estado de sitio.</p>
+<p>Tres. La declaración podrá autorizar, además de lo previsto para los estados de alarma y excepción, la suspensión temporal de las garantías jurídicas del detenido que se reconocen en el apartado tres del artículo diecisiete de la Constitución.</p>
+</div><div class="articulo" id="art-33-lo-4-1981" tabindex="-1"><h5 class="art-titulo">Artículo 33 LO 4/1981</h5>
+<p>Uno. En virtud de la declaración del estado de sitio, el Gobierno, que dirige la política militar y de la defensa, de acuerdo con el artículo noventa y siete de la Constitución, asumirá todas las facultades extraordinarias previstas en la misma y en la presente ley.</p>
+<p>Dos. A efectos de lo dispuesto en el párrafo anterior, el Gobierno designará la Autoridad militar que, bajo su dirección, haya de ejecutar las medidas que procedan en el territorio a que el estado de sitio se refiera.</p>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-162-loreg" tabindex="-1"><h5 class="art-titulo">Artículo 162 LOREG</h5>
+<ol>
+<li>
+<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
+</li>
+<li>
+<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
+</li>
+<li>
+<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
+</li>
+</ol>
+<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
+<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
+<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
+<ol start="4">
+<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-funciones-composición-y-nombramiento">1. Funciones, composición y nombramiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el Gobierno por dentro
 ? El Gobierno aprueba un reglamento que contradice una ley. ¿Qué pasa?
 + Lo pueden anular los tribunales
@@ -1334,7 +1965,7 @@ marcar: C7
 &gt; Art. 3.2 de la Ley 50/1997: el Vicepresidente que asume un Departamento ministerial tiene también la condición de Ministro. El Ministro sin cartera es justo el que no lleva Departamento.
 ~ Art. 3.2 de la Ley 50/1997.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-investidura-cese-y-responsabilidad">2. Investidura, cese y responsabilidad</h3>
+<h4 class="n3" id="2-investidura-cese-y-responsabilidad">2. Investidura, cese y responsabilidad</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: nacer y cesar
 ? ¿Cuál de estas situaciones NO abre el procedimiento del art. 99?
 + Un cambio de tres Ministros
@@ -1384,7 +2015,7 @@ marcar: C7
 &gt; Art. 102.3: «La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo». Vale para cualquier delito de Presidente o Ministros que juzgue el Supremo.
 ~ Art. 102.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-control-confianza-censura-y-disolución">3. Control, confianza, censura y disolución</h3>
+<h4 class="n3" id="3-control-confianza-censura-y-disolución">3. Control, confianza, censura y disolución</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: el Congreso frente al Gobierno
 ? Cuestión de confianza, con los 350 diputados que fija la LOREG: 160 síes, 155 noes y 35 abstenciones. ¿Qué pasa?
 + El Gobierno la gana
@@ -1434,7 +2065,7 @@ marcar: C7
 &gt; Art. 115.1: «El decreto de disolución fijará la fecha de las elecciones». El número de diputados lo fija la ley electoral, no el decreto.
 ~ Art. 115.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-estados-excepcionales">4. Estados excepcionales</h3>
+<h4 class="n3" id="4-estados-excepcionales">4. Estados excepcionales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: alarma, excepción y sitio
 ? ¿Quién declara el estado de excepción?
 + El Gobierno, previa autorización del Congreso
@@ -1476,7 +2107,7 @@ marcar: C7
 &gt; Art. 116.5, párrafo final: disuelto el Congreso o expirado su mandato, sus competencias en estos estados las asume su Diputación Permanente.
 ~ Art. 116.5.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-la-administración">5. La Administración</h3>
+<h4 class="n3" id="5-la-administración">5. La Administración</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: la Administración
 ? Pides ver un expediente de un registro administrativo. ¿Qué límite NO está en el art. 105.b?
 + La eficacia administrativa
@@ -1511,7 +2142,7 @@ marcar: C7
 ~ Art. 107.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué cuatro cosas da al Gobierno el art. 97?</li>
@@ -1536,7 +2167,7 @@ marcar: C7
 <li>Según el temario: preceptivo, hay que pedir el dictamen; vinculante, hay que seguirlo. Un dictamen puede ser preceptivo y no vinculante.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-plazos">2. Cifras y plazos</h3>
+<h4 class="n3" id="2-cifras-y-plazos">2. Cifras y plazos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y plazos del tema
 ? ¿Cuántas horas pasan entre la primera y la segunda votación de investidura?
@@ -1632,7 +2263,7 @@ marcar: C7
 &gt; LO 4/1981, de 1 de junio.
 ~ Es de 1981, como la del Defensor del Pueblo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Según la Constitución Española, la cuestión de confianza planteada por el Presidente del Gobierno, se entenderá otorgada cuando vote a su favor la mayoría: (TAI 2015, libre)
@@ -1756,33 +2387,7 @@ marcar: C7
 ~ Mira el art. 18.1 de la Ley 50/1997.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas las mayorías de confianza y censura</th>
-<td>Regla «confianza simple, censura absoluta»: la que pide el Gobierno se gana con poco; la que lo derriba necesita mucho</td>
-</tr>
-<tr><th scope="row">No recuerdas desde cuándo corren los 2 meses</th>
-<td>Regla 48-2: los dos plazos se cuentan desde las votaciones, no desde las elecciones</td>
-</tr>
-<tr><th scope="row">Dudas de quién refrenda</th>
-<td>El Presidente del Congreso refrenda todo lo que rodea la investidura: propuesta, nombramiento y disolución del 99.5. Lo demás, el Presidente del Gobierno o los Ministros</td>
-</tr>
-<tr><th scope="row">Confundes los tres estados</th>
-<td>Repite «la alarma avisa, la excepción pide permiso y el sitio lo decide el Congreso» y vuelve a la imagen de la Sesión 1</td>
-</tr>
-<tr><th scope="row">Olvidas un límite de la disolución</th>
-<td>Regla MAE: Moción, Año y Estado excepcional</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 8
 examen: si
@@ -1946,7 +2551,7 @@ examen: si
 &gt; Art. 106.1: controlan la potestad reglamentaria, la legalidad de la actuación administrativa y su sometimiento a los fines que la justifican. Todos los reglamentos, no solo los del Consejo de Ministros. La dirección política se controla en el Congreso.
 ~ Art. 106.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1954,574 +2559,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: los Títulos IV y V de la Constitución enteros (arts. 97 a 116), los demás artículos de la Constitución que se citan y los artículos citados de la Ley 50/1997, del Gobierno, y de la LO 4/1981, de los estados de alarma, excepción y sitio. Abre cada bloque y busca con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la LOREG (art. 162).</p>
-<details class="ley-todo"><summary>Ver los 60 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Título IV: Del Gobierno y de la Administración (arts. 97 a 107)</h3>
-<div class="articulo" id="art-97" tabindex="-1"><h4>Artículo 97</h4>
-<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
-</div><div class="articulo" id="art-98" tabindex="-1"><h4>Artículo 98</h4>
-<ol>
-<li>
-<p>El Gobierno se compone del Presidente, de los Vicepresidentes, en su caso, de los Ministros y de los demás miembros que establezca la ley.</p>
-</li>
-<li>
-<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de éstos en su gestión.</p>
-</li>
-<li>
-<p>Los miembros del Gobierno no podrán ejercer otras funciones representativas que las propias del mandato parlamentario, ni cualquier otra función pública que no derive de su cargo, ni actividad profesional o mercantil alguna.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto e incompatibilidades de los miembros del Gobierno.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-99" tabindex="-1"><h4>Artículo 99</h4>
-<ol>
-<li>
-<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
-</li>
-<li>
-<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
-</li>
-<li>
-<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
-</li>
-<li>
-<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-100" tabindex="-1"><h4>Artículo 100</h4>
-<p>Los demás miembros del Gobierno serán nombrados y separados por el Rey, a propuesta de su Presidente.</p>
-</div><div class="articulo" id="art-101" tabindex="-1"><h4>Artículo 101</h4>
-<ol>
-<li>
-<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de la confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
-</li>
-<li>
-<p>El Gobierno cesante continuará en funciones hasta la toma de posesión del nuevo Gobierno.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-102" tabindex="-1"><h4>Artículo 102</h4>
-<ol>
-<li>
-<p>La responsabilidad criminal del Presidente y los demás miembros del Gobierno será exigible, en su caso, ante la Sala de lo Penal del Tribunal Supremo.</p>
-</li>
-<li>
-<p>Si la acusación fuere por traición o por cualquier delito contra la seguridad del Estado en el ejercicio de sus funciones, sólo podrá ser planteada por iniciativa de la cuarta parte de los miembros del Congreso, y con la aprobación de la mayoría absoluta del mismo.</p>
-</li>
-<li>
-<p>La prerrogativa real de gracia no será aplicable a ninguno de los supuestos del presente artículo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-103" tabindex="-1"><h4>Artículo 103</h4>
-<ol>
-<li>
-<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
-</li>
-<li>
-<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-104" tabindex="-1"><h4>Artículo 104</h4>
-<ol>
-<li>
-<p>Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana.</p>
-</li>
-<li>
-<p>Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-105" tabindex="-1"><h4>Artículo 105</h4>
-<p>La ley regulará:</p>
-<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
-<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
-<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
-</div><div class="articulo" id="art-106" tabindex="-1"><h4>Artículo 106</h4>
-<ol>
-<li>
-<p>Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican.</p>
-</li>
-<li>
-<p>Los particulares, en los términos establecidos por la ley, tendrán derecho a ser indemnizados por toda lesión que sufran en cualquiera de sus bienes y derechos, salvo en los casos de fuerza mayor, siempre que la lesión sea consecuencia del funcionamiento de los servicios públicos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-107" tabindex="-1"><h4>Artículo 107</h4>
-<p>El Consejo de Estado es el supremo órgano consultivo del Gobierno. Una ley orgánica regulará su composición y competencia.</p>
-</div><h3 class="ley-grupo">Título V: De las relaciones entre el Gobierno y las Cortes Generales (arts. 108 a 116)</h3>
-<div class="articulo" id="art-108" tabindex="-1"><h4>Artículo 108</h4>
-<p>El Gobierno responde solidariamente en su gestión política ante el Congreso de los Diputados.</p>
-</div><div class="articulo" id="art-109" tabindex="-1"><h4>Artículo 109</h4>
-<p>Las Cámaras y sus Comisiones podrán recabar, a través de los Presidentes de aquéllas, la información y ayuda que precisen del Gobierno y de sus Departamentos y de cualesquiera autoridades del Estado y de las Comunidades Autónomas.</p>
-</div><div class="articulo" id="art-110" tabindex="-1"><h4>Artículo 110</h4>
-<ol>
-<li>
-<p>Las Cámaras y sus Comisiones pueden reclamar la presencia de los miembros del Gobierno.</p>
-</li>
-<li>
-<p>Los miembros del Gobierno tienen acceso a las sesiones de las Cámaras y a sus Comisiones y la facultad de hacerse oír en ellas, y podrán solicitar que informen ante las mismas funcionarios de sus Departamentos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-111" tabindex="-1"><h4>Artículo 111</h4>
-<ol>
-<li>
-<p>El Gobierno y cada uno de sus miembros están sometidos a las interpelaciones y preguntas que se le formulen en las Cámaras. Para esta clase de debate los Reglamentos establecerán un tiempo mínimo semanal.</p>
-</li>
-<li>
-<p>Toda interpelación podrá dar lugar a una moción en la que la Cámara manifieste su posición.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-112" tabindex="-1"><h4>Artículo 112</h4>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, puede plantear ante el Congreso de los Diputados la cuestión de confianza sobre su programa o sobre una declaración de política general. La confianza se entenderá otorgada cuando vote a favor de la misma la mayoría simple de los Diputados.</p>
-</div><div class="articulo" id="art-113" tabindex="-1"><h4>Artículo 113</h4>
-<ol>
-<li>
-<p>El Congreso de los Diputados puede exigir la responsabilidad política del Gobierno mediante la adopción por mayoría absoluta de la moción de censura.</p>
-</li>
-<li>
-<p>La moción de censura deberá ser propuesta al menos por la décima parte de los Diputados, y habrá de incluir un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>La moción de censura no podrá ser votada hasta que transcurran cinco días desde su presentación. En los dos primeros días de dicho plazo podrán presentarse mociones alternativas.</p>
-</li>
-<li>
-<p>Si la moción de censura no fuere aprobada por el Congreso, sus signatarios no podrán presentar otra durante el mismo período de sesiones.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-114" tabindex="-1"><h4>Artículo 114</h4>
-<ol>
-<li>
-<p>Si el Congreso niega su confianza al Gobierno, éste presentará su dimisión al Rey, procediéndose a continuación a la designación de Presidente del Gobierno, según lo dispuesto en el artículo 99.</p>
-</li>
-<li>
-<p>Si el Congreso adopta una moción de censura, el Gobierno presentará su dimisión al Rey y el candidato incluido en aquélla se entenderá investido de la confianza de la Cámara a los efectos previstos en el artículo 99. El Rey le nombrará Presidente del Gobierno.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-115" tabindex="-1"><h4>Artículo 115</h4>
-<ol>
-<li>
-<p>El Presidente del Gobierno, previa deliberación del Consejo de Ministros, y bajo su exclusiva responsabilidad, podrá proponer la disolución del Congreso, del Senado o de las Cortes Generales, que será decretada por el Rey. El decreto de disolución fijará la fecha de las elecciones.</p>
-</li>
-<li>
-<p>La propuesta de disolución no podrá presentarse cuando esté en trámite una moción de censura.</p>
-</li>
-<li>
-<p>No procederá nueva disolución antes de que transcurra un año desde la anterior, salvo lo dispuesto en el artículo 99, apartado 5.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-116" tabindex="-1"><h4>Artículo 116</h4>
-<ol>
-<li>
-<p>Una ley orgánica regulará los estados de alarma, de excepción y de sitio, y las competencias y limitaciones correspondientes.</p>
-</li>
-<li>
-<p>El estado de alarma será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros por un plazo máximo de quince días, dando cuenta al Congreso de los Diputados, reunido inmediatamente al efecto y sin cuya autorización no podrá ser prorrogado dicho plazo. El decreto determinará el ámbito territorial a que se extienden los efectos de la declaración.</p>
-</li>
-<li>
-<p>El estado de excepción será declarado por el Gobierno mediante decreto acordado en Consejo de Ministros, previa autorización del Congreso de los Diputados. La autorización y proclamación del estado de excepción deberá determinar expresamente los efectos del mismo, el ámbito territorial a que se extiende y su duración, que no podrá exceder de treinta días, prorrogables por otro plazo igual, con los mismos requisitos.</p>
-</li>
-<li>
-<p>El estado de sitio será declarado por la mayoría absoluta del Congreso de los Diputados, a propuesta exclusiva del Gobierno. El Congreso determinará su ámbito territorial, duración y condiciones.</p>
-</li>
-<li>
-<p>No podrá procederse a la disolución del Congreso mientras estén declarados algunos de los estados comprendidos en el presente artículo, quedando automáticamente convocadas las Cámaras si no estuvieren en período de sesiones. Su funcionamiento, así como el de los demás poderes constitucionales del Estado, no podrán interrumpirse durante la vigencia de estos estados.</p>
-</li>
-</ol>
-<p>Disuelto el Congreso o expirado su mandato, si se produjere alguna de las situaciones que dan lugar a cualquiera de dichos estados, las competencias del Congreso serán asumidas por su Diputación Permanente.</p>
-<ol start="6">
-<li>La declaración de los estados de alarma, de excepción y de sitio no modificarán el principio de responsabilidad del Gobierno y de sus agentes reconocidos en la Constitución y en las leyes.</li>
-</ol>
-</div><h3 class="ley-grupo">Otros artículos de la Constitución citados en el tema</h3>
-<div class="articulo" id="art-8" tabindex="-1"><h4>Artículo 8</h4>
-<ol>
-<li>
-<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-9" tabindex="-1"><h4>Artículo 9</h4>
-<ol>
-<li>
-<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
-</li>
-<li>
-<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
-</li>
-<li>
-<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-17" tabindex="-1"><h4>Artículo 17</h4>
-<ol>
-<li>
-<p>Toda persona tiene derecho a la libertad y a la seguridad. Nadie puede ser privado de su libertad, sino con la observancia de lo establecido en este artículo y en los casos y en la forma previstos en la ley.</p>
-</li>
-<li>
-<p>La detención preventiva no podrá durar más del tiempo estrictamente necesario para la realización de las averiguaciones tendentes al esclarecimiento de los hechos, y, en todo caso, en el plazo máximo de setenta y dos horas, el detenido deberá ser puesto en libertad o a disposición de la autoridad judicial.</p>
-</li>
-<li>
-<p>Toda persona detenida debe ser informada de forma inmediata, y de modo que le sea comprensible, de sus derechos y de las razones de su detención, no pudiendo ser obligada a declarar. Se garantiza la asistencia de abogado al detenido en las diligencias policiales y judiciales, en los términos que la ley establezca.</p>
-</li>
-<li>
-<p>La ley regulará un procedimiento de «habeas corpus» para producir la inmediata puesta a disposición judicial de toda persona detenida ilegalmente. Asimismo, por ley se determinará el plazo máximo de duración de la prisión provisional.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-18" tabindex="-1"><h4>Artículo 18</h4>
-<ol>
-<li>
-<p>Se garantiza el derecho al honor, a la intimidad personal y familiar y a la propia imagen.</p>
-</li>
-<li>
-<p>El domicilio es inviolable. Ninguna entrada o registro podrá hacerse en él sin consentimiento del titular o resolución judicial, salvo en caso de flagrante delito.</p>
-</li>
-<li>
-<p>Se garantiza el secreto de las comunicaciones y, en especial, de las postales, telegráficas y telefónicas, salvo resolución judicial.</p>
-</li>
-<li>
-<p>La ley limitará el uso de la informática para garantizar el honor y la intimidad personal y familiar de los ciudadanos y el pleno ejercicio de sus derechos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-19" tabindex="-1"><h4>Artículo 19</h4>
-<p>Los españoles tienen derecho a elegir libremente su residencia y a circular por el territorio nacional.</p>
-<p>Asimismo, tienen derecho a entrar y salir libremente de España en los términos que la ley establezca. Este derecho no podrá ser limitado por motivos políticos o ideológicos.</p>
-</div><div class="articulo" id="art-21" tabindex="-1"><h4>Artículo 21</h4>
-<ol>
-<li>
-<p>Se reconoce el derecho de reunión pacífica y sin armas. El ejercicio de este derecho no necesitará autorización previa.</p>
-</li>
-<li>
-<p>En los casos de reuniones en lugares de tránsito público y manifestaciones se dará comunicación previa a la autoridad, que sólo podrá prohibirlas cuando existan razones fundadas de alteración del orden público, con peligro para personas o bienes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-28" tabindex="-1"><h4>Artículo 28</h4>
-<ol>
-<li>
-<p>Todos tienen derecho a sindicarse libremente. La ley podrá limitar o exceptuar el ejercicio de este derecho a las Fuerzas o Institutos armados o a los demás Cuerpos sometidos a disciplina militar y regulará las peculiaridades de su ejercicio para los funcionarios públicos. La libertad sindical comprende el derecho a fundar sindicatos y a afiliarse al de su elección, así como el derecho de los sindicatos a formar confederaciones y a fundar organizaciones sindicales internacionales o a afiliarse a las mismas. Nadie podrá ser obligado a afiliarse a un sindicato.</p>
-</li>
-<li>
-<p>Se reconoce el derecho a la huelga de los trabajadores para la defensa de sus intereses. La ley que regule el ejercicio de este derecho establecerá las garantías precisas para asegurar el mantenimiento de los servicios esenciales de la comunidad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-55" tabindex="-1"><h4>Artículo 55</h4>
-<ol>
-<li>
-<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
-</li>
-<li>
-<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
-</li>
-</ol>
-<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
-</div><div class="articulo" id="art-56" tabindex="-1"><h4>Artículo 56</h4>
-<p><em>Extracto: apartado 3.</em></p>
-<ol start="3">
-<li>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</li>
-</ol>
-</div><div class="articulo" id="art-62" tabindex="-1"><h4>Artículo 62</h4>
-<p>Corresponde al Rey:</p>
-<p>a) Sancionar y promulgar las leyes.</p>
-<p>b) Convocar y disolver las Cortes Generales y convocar elecciones en los términos previstos en la Constitución.</p>
-<p>c) Convocar a referéndum en los casos previstos en la Constitución.</p>
-<p>d) Proponer el candidato a Presidente del Gobierno y, en su caso, nombrarlo, así como poner fin a sus funciones en los términos previstos en la Constitución.</p>
-<p>e) Nombrar y separar a los miembros del Gobierno, a propuesta de su Presidente.</p>
-<p>f) Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes.</p>
-<p>g) Ser informado de los asuntos de Estado y presidir, a estos efectos, las sesiones del Consejo de Ministros, cuando lo estime oportuno, a petición del Presidente del Gobierno.</p>
-<p>h) El mando supremo de las Fuerzas Armadas.</p>
-<p>i) Ejercer el derecho de gracia con arreglo a la ley, que no podrá autorizar indultos generales.</p>
-<p>j) El Alto Patronazgo de las Reales Academias.</p>
-</div><div class="articulo" id="art-64" tabindex="-1"><h4>Artículo 64</h4>
-<ol>
-<li>
-<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
-</li>
-<li>
-<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-71" tabindex="-1"><h4>Artículo 71</h4>
-<ol>
-<li>
-<p>Los Diputados y Senadores gozarán de inviolabilidad por las opiniones manifestadas en el ejercicio de sus funciones.</p>
-</li>
-<li>
-<p>Durante el período de su mandato los Diputados y Senadores gozarán asimismo de inmunidad y sólo podrán ser detenidos en caso de flagrante delito. No podrán ser inculpados ni procesados sin la previa autorización de la Cámara respectiva.</p>
-</li>
-<li>
-<p>En las causas contra Diputados y Senadores será competente la Sala de lo Penal del Tribunal Supremo.</p>
-</li>
-<li>
-<p>Los Diputados y Senadores percibirán una asignación que será fijada por las respectivas Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-122" tabindex="-1"><h4>Artículo 122</h4>
-<ol>
-<li>
-<p>La ley orgánica del poder judicial determinará la constitución, funcionamiento y gobierno de los Juzgados y Tribunales, así como el estatuto jurídico de los Jueces y Magistrados de carrera, que formarán un Cuerpo único, y del personal al servicio de la Administración de Justicia.</p>
-</li>
-<li>
-<p>El Consejo General del Poder Judicial es el órgano de gobierno del mismo. La ley orgánica establecerá su estatuto y el régimen de incompatibilidades de sus miembros y sus funciones, en particular en materia de nombramientos, ascensos, inspección y régimen disciplinario.</p>
-</li>
-<li>
-<p>El Consejo General del Poder Judicial estará integrado por el Presidente del Tribunal Supremo, que lo presidirá, y por veinte miembros nombrados por el Rey por un período de cinco años. De éstos, doce entre Jueces y Magistrados de todas las categorías judiciales, en los términos que establezca la ley orgánica; cuatro a propuesta del Congreso de los Diputados, y cuatro a propuesta del Senado, elegidos en ambos casos por mayoría de tres quintos de sus miembros, entre abogados y otros juristas, todos ellos de reconocida competencia y con más de quince años de ejercicio en su profesión.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-162" tabindex="-1"><h4>Artículo 162</h4>
-<ol>
-<li>Están legitimados:</li>
-</ol>
-<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
-<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<ol start="2">
-<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
-</ol>
-</div><div class="articulo" id="art-169" tabindex="-1"><h4>Artículo 169</h4>
-<p>No podrá iniciarse la reforma constitucional en tiempo de guerra o de vigencia de alguno de los estados previstos en el artículo 116.</p>
-</div><h3 class="ley-grupo">Ley 50/1997, de 27 de noviembre, del Gobierno (artículos citados)</h3>
-<div class="articulo" id="art-1-ley-50-1997" tabindex="-1"><h4>Artículo 1 Ley 50/1997</h4>
-<p><em>Del Gobierno.</em></p>
-<ol>
-<li>
-<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
-</li>
-<li>
-<p>El Gobierno se compone del Presidente, del Vicepresidente o Vicepresidentes, en su caso, y de los Ministros.</p>
-</li>
-<li>
-<p>Los miembros del Gobierno se reúnen en Consejo de Ministros y en Comisiones Delegadas del Gobierno.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2-ley-50-1997" tabindex="-1"><h4>Artículo 2 Ley 50/1997</h4>
-<p><em>Del Presidente del Gobierno.</em></p>
-<ol>
-<li>
-<p>El Presidente dirige la acción del Gobierno y coordina las funciones de los demás miembros del mismo, sin perjuicio de la competencia y responsabilidad directa de los Ministros en su gestión.</p>
-</li>
-<li>
-<p>En todo caso, corresponde al Presidente del Gobierno:</p>
-</li>
-</ol>
-<p>a) Representar al Gobierno.</p>
-<p>b) Establecer el programa político del Gobierno y determinar las directrices de la política interior y exterior y velar por su cumplimiento.</p>
-<p>c) Proponer al Rey, previa deliberación del Consejo de Ministros, la disolución del Congreso, del Senado o de las Cortes Generales.</p>
-<p>d) Plantear ante el Congreso de los Diputados, previa deliberación del Consejo de Ministros, la cuestión de confianza.</p>
-<p>e) Proponer al Rey la convocatoria de un referéndum consultivo, previa autorización del Congreso de los Diputados.</p>
-<p>f) Dirigir la política de defensa y ejercer respecto de las Fuerzas Armadas las funciones previstas en la legislación reguladora de la defensa nacional y de la organización militar.</p>
-<p>g) Convocar, presidir y fijar el orden del día de las reuniones del Consejo de Ministros, sin perjuicio de lo previsto en el artículo 62.g) de la Constitución.</p>
-<p>h) Refrendar, en su caso, los actos del Rey y someterle, para su sanción, las leyes y demás normas con rango de ley, de acuerdo con lo establecido en los artículos 64 y 91 de la Constitución.</p>
-<p>i) Interponer el recurso de inconstitucionalidad.</p>
-<p>j) Crear, modificar y suprimir, por Real Decreto, los Departamentos Ministeriales, así como las Secretarías de Estado, Asimismo, le corresponde la aprobación de la estructura orgánica de la Presidencia del Gobierno.</p>
-<p>k) Proponer al Rey el nombramiento y separación de los Vicepresidentes y de los Ministros.</p>
-<p>l) Resolver los conflictos de atribuciones que puedan surgir entre los diferentes Ministerios.</p>
-<p>m) Impartir instrucciones a los demás miembros del Gobierno.</p>
-<p>n) Ejercer cuantas otras atribuciones le confieran la Constitución y las leyes.</p>
-</div><div class="articulo" id="art-3-ley-50-1997" tabindex="-1"><h4>Artículo 3 Ley 50/1997</h4>
-<p><em>Del Vicepresidente o Vicepresidentes del Gobierno.</em></p>
-<ol>
-<li>
-<p>Al Vicepresidente o Vicepresidentes, cuando existan, les corresponderá el ejercicio de las funciones que les encomiende el Presidente.</p>
-</li>
-<li>
-<p>El Vicepresidente que asuma la titularidad de un Departamento Ministerial, ostentará, además, la condición de Ministro.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-4-ley-50-1997" tabindex="-1"><h4>Artículo 4 Ley 50/1997</h4>
-<p><em>De los Ministros.</em></p>
-<ol>
-<li>Los Ministros, como titulares de sus Departamentos, tienen competencia y responsabilidad en la esfera específica de su actuación, y les corresponde el ejercicio de las siguientes funciones:</li>
-</ol>
-<p>a) Desarrollar la acción del Gobierno en el ámbito de su Departamento, de conformidad con los acuerdos adoptados en Consejo de Ministros o con las directrices del Presidente del Gobierno.</p>
-<p>b) Ejercer la potestad reglamentaria en las materias propias de su Departamento.</p>
-<p>c) Ejercer cuantas otras competencias les atribuyan las leyes, las normas de organización y funcionamiento del Gobierno y cualesquiera otras disposiciones.</p>
-<p>d) Refrendar, en su caso, los actos del Rey en materia de su competencia.</p>
-<ol start="2">
-<li>Además de los Ministros titulares de un Departamento, podrán existir Ministros sin cartera, a los que se les atribuirá la responsabilidad de determinadas funciones gubernamentales. En caso de que existan Ministros sin cartera, por Real Decreto se determinará el ámbito de sus competencias, la estructura administrativa, así como los medios materiales y personales que queden adscritos al mismo.</li>
-</ol>
-</div><div class="articulo" id="art-7-ley-50-1997" tabindex="-1"><h4>Artículo 7 Ley 50/1997</h4>
-<p><em>De los Secretarios de Estado.</em></p>
-<ol>
-<li>
-<p>Los Secretarios de Estado son órganos superiores de la Administración General del Estado, directamente responsables de la ejecución de la acción del Gobierno en un sector de actividad específica de un Departamento o de la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>Actúan bajo la dirección del titular del Departamento al que pertenezcan. Cuando estén adscritos a la Presidencia del Gobierno, actúan bajo la dirección del Presidente.</p>
-</li>
-<li>
-<p>Las competencias de los Secretarios de Estado son las que se determinan en la Ley de Organización y Funcionamiento de la Administración General del Estado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-10-ley-50-1997" tabindex="-1"><h4>Artículo 10 Ley 50/1997</h4>
-<p><em>De los Gabinetes.</em></p>
-<ol>
-<li>Los Gabinetes son órganos de apoyo político y técnico del Presidente del Gobierno, de los Vicepresidentes, de los Ministros y de los Secretarios de Estado. Los miembros de los Gabinetes realizan tareas de confianza y asesoramiento especial sin que en ningún caso puedan adoptar actos o resoluciones que correspondan legalmente a los órganos de la Administración General del Estado o de las organizaciones adscritas a ella, sin perjuicio de su asistencia o pertenencia a órganos colegiados que adopten decisiones administrativas. Asimismo, los directores de los gabinetes podrán dictar los actos administrativos propios de la jefatura de la unidad que dirigen.</li>
-</ol>
-<p>Particularmente, los Gabinetes prestan su apoyo a los miembros del Gobierno y Secretarios de Estado en el desarrollo de su labor política, en el cumplimiento de las tareas de carácter parlamentario y en sus relaciones con las instituciones y la organización administrativa.</p>
-<p>El Gabinete de la Presidencia del Gobierno se regulará por Real Decreto del Presidente en el que se determinará, entre otros aspectos, su estructura y funciones. El resto de Gabinetes se regulará por lo dispuesto en esta Ley.</p>
-<ol start="2">
-<li>
-<p>Los Directores de Gabinete tendrán el nivel orgánico que se determine reglamentariamente. El resto de miembros del Gabinete tendrán la situación y grado administrativo que les corresponda en virtud de la legislación correspondiente.</p>
-</li>
-<li>
-<p>Las retribuciones de los miembros de los Gabinetes se determinan por el Consejo de Ministros dentro de las consignaciones presupuestarias establecidas al efecto adecuándose, en todo caso, a las retribuciones de la Administración General del Estado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-11-ley-50-1997" tabindex="-1"><h4>Artículo 11 Ley 50/1997</h4>
-<p><em>De los requisitos de acceso al cargo.</em></p>
-<p>Para ser miembro del Gobierno se requiere ser español, mayor de edad, disfrutar de los derechos de sufragio activo y pasivo, así como no estar inhabilitado para ejercer empleo o cargo público por sentencia judicial firme y reunir el resto de requisitos de idoneidad previstos en la Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado.</p>
-</div><div class="articulo" id="art-12-ley-50-1997" tabindex="-1"><h4>Artículo 12 Ley 50/1997</h4>
-<p><em>Del nombramiento y cese.</em></p>
-<ol>
-<li>
-<p>El nombramiento y cese del Presidente del Gobierno se producirá en los términos previstos en la Constitución.</p>
-</li>
-<li>
-<p>Los Vicepresidentes y Ministros serán nombrados y separados por el Rey, a propuesta del Presidente del Gobierno. El nombramiento conllevará el cese en el puesto que, en su caso, se estuviera desempeñando, salvo cuando en el caso de los Vicepresidentes, se designe como tal a un Ministro que conserve la titularidad del Departamento. Cuando el cese en el anterior cargo correspondiera al Consejo de Ministros, se dejará constancia de esta circunstancia en el nombramiento del nuevo titular. La separación de los Ministros sin cartera llevará aparejada la extinción de dichos órganos.</p>
-</li>
-</ol>
-<p>2 bis. En el nombramiento de las personas titulares de las Vicepresidencias y los Ministerios se garantizará el principio de presencia equilibrada de mujeres y hombres, de forma que cada uno de los sexos suponga como mínimo el cuarenta por ciento en su conjunto.</p>
-<ol start="3">
-<li>
-<p>La separación de los Vicepresidentes del Gobierno llevará aparejada la extinción de dichos órganos, salvo el caso en que simultáneamente se designe otro vicepresidente en sustitución del separado.</p>
-</li>
-<li>
-<p>Por Real Decreto se regulará el estatuto que fuera aplicable a los Presidentes del Gobierno tras su cese.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 2 bis por el art. 7 de la Ley Orgánica 2/2024, de 1 de agosto. Ref. BOE-A-2024-15936#as-3</p>
-</blockquote>
-</div><div class="articulo" id="art-13-ley-50-1997" tabindex="-1"><h4>Artículo 13 Ley 50/1997</h4>
-<p><em>De la suplencia.</em></p>
-<ol>
-<li>
-<p>En los casos de vacante, ausencia o enfermedad, las funciones del Presidente del Gobierno serán asumidas por los Vicepresidentes, de acuerdo con el correspondiente orden de prelación, y, en defecto de ellos, por los Ministros, según el orden de precedencia de los Departamentos.</p>
-</li>
-<li>
-<p>La suplencia de los Ministros, para el despacho ordinario de los asuntos de su competencia, será determinada por Real Decreto del Presidente del Gobierno, debiendo recaer, en todo caso, en otro miembro del Gobierno. El Real Decreto expresará entre otras cuestiones la causa y el carácter de la suplencia.</p>
-</li>
-<li>
-<p>No se entenderá por ausencia la interrupción transitoria de la asistencia a la reunión de un órgano colegiado. En tales casos, las funciones que pudieran corresponder al miembro del gobierno durante esa situación serán ejercidas por la siguiente autoridad en rango presente.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-18-ley-50-1997" tabindex="-1"><h4>Artículo 18 Ley 50/1997</h4>
-<p><em>Del funcionamiento del Consejo de Ministros.</em></p>
-<ol>
-<li>
-<p>El Presidente del Gobierno convoca y preside las reuniones del Consejo de Ministros, actuando como Secretario el Ministro de la Presidencia.</p>
-</li>
-<li>
-<p>Las reuniones del Consejo de Ministros podrán tener carácter decisorio o deliberante.</p>
-</li>
-<li>
-<p>El orden del día de las reuniones del Consejo de Ministros se fijará por el Presidente del Gobierno.</p>
-</li>
-<li>
-<p>De las sesiones del Consejo de Ministros se levantará acta en la que figurarán, exclusivamente, las circunstancias relativas al tiempo y lugar de su celebración, la relación de asistentes, los acuerdos adoptados y los informes presentados.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-21-ley-50-1997" tabindex="-1"><h4>Artículo 21 Ley 50/1997</h4>
-<p><em>Del Gobierno en funciones.</em></p>
-<ol>
-<li>
-<p>El Gobierno cesa tras la celebración de elecciones generales, en los casos de pérdida de confianza parlamentaria previstos en la Constitución, o por dimisión o fallecimiento de su Presidente.</p>
-</li>
-<li>
-<p>El Gobierno cesante continúa en funciones hasta la toma de posesión del nuevo Gobierno, con las limitaciones establecidas en esta Ley.</p>
-</li>
-<li>
-<p>El Gobierno en funciones facilitará el normal desarrollo del proceso de formación del nuevo Gobierno y el traspaso de poderes al mismo y limitará su gestión al despacho ordinario de los asuntos públicos, absteniéndose de adoptar, salvo casos de urgencia debidamente acreditados o por razones de interés general cuya acreditación expresa así lo justifique, cualesquiera otras medidas.</p>
-</li>
-<li>
-<p>El Presidente del Gobierno en funciones no podrá ejercer las siguientes facultades:</p>
-</li>
-</ol>
-<p>a) Proponer al Rey la disolución de alguna de las Cámaras, o de las Cortes Generales.</p>
-<p>b) Plantear la cuestión de confianza.</p>
-<p>c) Proponer al Rey la convocatoria de un referéndum consultivo.</p>
-<ol start="5">
-<li>El Gobierno en funciones no podrá ejercer las siguientes facultades:</li>
-</ol>
-<p>a) Aprobar el Proyecto de Ley de Presupuestos Generales del Estado.</p>
-<p>b) Presentar proyectos de ley al Congreso de los Diputados o, en su caso, al Senado.</p>
-<ol start="6">
-<li>Las delegaciones legislativas otorgadas por las Cortes Generales quedarán en suspenso durante todo el tiempo que el Gobierno esté en funciones como consecuencia de la celebración de elecciones generales.</li>
-</ol>
-</div><h3 class="ley-grupo">Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio (artículos citados)</h3>
-<div class="articulo" id="art-4-lo-4-1981" tabindex="-1"><h4>Artículo 4 LO 4/1981</h4>
-<p>El Gobierno, en uso de las facultades que le otorga el artículo ciento dieciséis, dos, de la Constitución podrá declarar el estado de alarma, en todo o parte del territorio nacional, cuando se produzca alguna de las siguientes alteraciones graves de la normalidad.</p>
-<p>a) Catástrofes, calamidades o desgracias públicas, tales como terremotos, inundaciones, incendios urbanos y forestales o accidentes de gran magnitud.</p>
-<p>b) Crisis sanitarias, tales como epidemias y situaciones de contaminación graves.</p>
-<p>c) Paralización de servicios públicos esenciales para la comunidad, cuando no se garantice lo dispuesto en los artículos veintiocho, dos, y treinta y siete, dos, de la Constitución, y concurra alguna de las demás circunstancia o situaciones contenidas en este artículo.</p>
-<p>d) Situaciones de desabastecimiento de productos de primera necesidad.</p>
-</div><div class="articulo" id="art-5-lo-4-1981" tabindex="-1"><h4>Artículo 5 LO 4/1981</h4>
-<p>Cuando los supuestos a que se refiere el artículo anterior afecten exclusivamente a todo, o parte del ámbito territorial de una Comunidad Autónoma, el Presidente de la misma, podrá solicitar del Gobierno la declaración de estado de alarma.</p>
-</div><div class="articulo" id="art-6-lo-4-1981" tabindex="-1"><h4>Artículo 6 LO 4/1981</h4>
-<p>Uno. La declaración del estado de alarma se llevará a cabo mediante decreto acordado en Consejo de Ministros.</p>
-<p>Dos. En el decreto se determinará el ámbito territorial, la duración y los efectos del estado de alarma, que no podrá exceder de quince días. Sólo se podrá prorrogar con autorización expresa del Congreso de los Diputados, que en este caso podrá establecer el alcance y las condiciones vigentes durante la prórroga.</p>
-</div><div class="articulo" id="art-7-lo-4-1981" tabindex="-1"><h4>Artículo 7 LO 4/1981</h4>
-<p>A los efectos del estado de alarma la Autoridad competente será el Gobierno o, por delegación de éste, el Presidente de la Comunidad Autónoma cuando la declaración afecte exclusivamente a todo o parte del territorio de una Comunidad.</p>
-</div><div class="articulo" id="art-8-lo-4-1981" tabindex="-1"><h4>Artículo 8 LO 4/1981</h4>
-<p>Uno. El Gobierno dará cuenta al Congreso de los Diputados de la declaración del estado de alarma y le suministrará la información que le sea requerida.</p>
-<p>Dos. El Gobierno también dará cuenta al Congreso de los Diputados de los decretos que dicte durante la vigencia del estado de alarma en relación con éste.</p>
-</div><div class="articulo" id="art-9-lo-4-1981" tabindex="-1"><h4>Artículo 9 LO 4/1981</h4>
-<p>Uno. Por la declaración del estado de alarma todas las Autoridades civiles de la Administración Pública del territorio afectado por la declaración, los integrantes de los Cuerpos de Policía de las Comunidades Autónomas y de las Corporaciones Locales, y los demás funcionarios y trabajadores al servicio de las mismas, quedarán bajo las órdenes directas de la Autoridad competente en cuanto sea necesaria para la protección de personas, bienes y lugares, pudiendo imponerles servicios extraordinarios por su duración o por su naturaleza.</p>
-<p>Dos. Cuando la Autoridad competente sea el Presidente de una Comunidad Autónoma podrá requerir la colaboración de los Cuerpos y Fuerzas de Seguridad del Estado, que actuarán bajo la dirección de sus mandos naturales.</p>
-</div><div class="articulo" id="art-10-lo-4-1981" tabindex="-1"><h4>Artículo 10 LO 4/1981</h4>
-<p>Uno. El incumplimiento o la resistencia a las órdenes de la Autoridad competente en el estado de alarma será sancionado con arreglo a lo dispuesto en las leyes.</p>
-<p>Dos. Si estos actos fuesen cometidos por funcionarios, las Autoridades podrán suspenderlos de inmediato en el ejercicio de sus cargos, pasando, en su caso, el tanto de culpa al juez, y se notificará al superior jerárquico, a los efectos del oportuno expediente disciplinario.</p>
-<p>Tres. Si fuesen cometidos por Autoridades, las facultades de éstas que fuesen necesarias para el cumplimiento de las medidas acordadas en ejecución de la declaración de estado de alarma podrán ser asumidas por la Autoridad competente durante su vigencia.</p>
-</div><div class="articulo" id="art-11-lo-4-1981" tabindex="-1"><h4>Artículo 11 LO 4/1981</h4>
-<p>Con independencia de lo dispuesto en el artículo anterior, el decreto de declaración del estado de alarma, o los sucesivos que durante su vigencia se dicten, podrán acordar las medidas siguientes:</p>
-<p>a) Limitar la circulación o permanencia de personas o vehículos en horas y lugares determinados, o condicionarlas al cumplimiento de ciertos requisitos.</p>
-<p>b) Practicar requisas temporales de todo tipo de bienes e imponer prestaciones personales obligatorias.</p>
-<p>c) Intervenir y ocupar transitoriamente industrias, fábricas, talleres, explotaciones o locales de cualquier naturaleza, con excepción de domicilios privados, dando cuenta de ello a los Ministerios interesados.</p>
-<p>d) Limitar o racionar el uso de servicios o el consumo de artículos de primera necesidad.</p>
-<p>e) Impartir las órdenes necesarias para asegurar el abastecimiento de los mercados y el funcionamiento de los servicios de los centros de producción afectados por el apartado d) del artículo cuarto.</p>
-</div><div class="articulo" id="art-12-lo-4-1981" tabindex="-1"><h4>Artículo 12 LO 4/1981</h4>
-<p>Uno. En los supuestos previstos en los apartados a) y b) del artículo cuarto, la Autoridad competente podrá adoptar por sí, según los casos, además de las medidas previstas en los artículos anteriores, las establecidas en las normas para la lucha contra las enfermedades infecciosas, la protección del medio ambiente, en materia de aguas y sobre incendios forestales.</p>
-<p>Dos. En los casos previstos en los apartados c) y d) del artículo cuarto el Gobierno podrá acordar la intervención de empresas o servicios, así como la movilización de su personal, con el fin de asegurar su funcionamiento. Será de aplicación al personal movilizado la normativa vigente sobre movilización que, en todo caso, será supletoria respecto de lo dispuesto en el presente artículo.</p>
-</div><div class="articulo" id="art-13-lo-4-1981" tabindex="-1"><h4>Artículo 13 LO 4/1981</h4>
-<p>Uno. Cuando el libre ejercicio de los derechos y libertades de los ciudadanos, el normal funcionamiento de las instituciones democráticas, el de los servicios públicos esenciales para la comunidad, o cualquier otro aspecto del orden público, resulten tan gravemente alterados que el ejercicio de las potestades ordinarias fuera insuficiente para restablecerlo y mantenerlo, el Gobierno, de acuerdo con el apartado tres del artículo ciento dieciséis de la Constitución, podrá solicitar del Congreso de los Diputados autorización para declarar el estado de excepción.</p>
-<p>Dos. A los anteriores efectos, el Gobierno remitirá al Congreso de los Diputados una solicitud de autorización que deberá contener los siguientes extremos:</p>
-<p>a) Determinación de los efectos del estado de excepción, con mención expresa de los derechos cuya suspensión se solicita, que no podrán ser otros que los enumerados en el apartado uno del artículo cincuenta y cinco de la Constitución.</p>
-<p>b) Relación de las medidas a adoptar referidas a los derechos cuya suspensión específicamente se solicita.</p>
-<p>c) Ámbito territorial del estado de excepción, así como duración del mismo, que no podrá exceder de treinta días.</p>
-<p>d) La cuantía máxima de las sanciones pecuniarias que la Autoridad gubernativa esté autorizada para imponer, en su caso, a quienes contravengan las disposiciones que dicte durante el estado de excepción.</p>
-<p>Tres. El Congreso debatirá la solicitud de autorización remitida por el Gobierno, pudiendo aprobarla en sus propios términos o introducir modificaciones en la misma.</p>
-</div><div class="articulo" id="art-16-lo-4-1981" tabindex="-1"><h4>Artículo 16 LO 4/1981</h4>
-<p>Uno. La Autoridad gubernativa podrá detener a cualquier persona si lo considera necesario para la conservación del orden, siempre que, cuando menos, existan fundadas sospechas de que dicha persona vaya a provocar alteraciones del orden público. La detención no podrá exceder de diez días y los detenidos disfrutarán de los derechos que les reconoce el artículo diecisiete, tres, de la Constitución.</p>
-<p>Dos. La detención habrá de ser comunicada al juez competente en el plazo de veinticuatro horas. Durante la detención, el Juez podrá, en todo momento, requerir información y conocer personalmente, o mediante delegación en el Juez de Instrucción del partido o demarcación donde se encuentre el detenido la situación de éste.</p>
-</div><div class="articulo" id="art-32-lo-4-1981" tabindex="-1"><h4>Artículo 32 LO 4/1981</h4>
-<p>Uno. Cuando se produzca o amenace producirse una insurrección o acto de fuerza contra la soberanía o independencia de España, su integridad territorial o el ordenamiento constitucional, que no pueda resolverse por otros medios, el Gobierno, de conformidad con lo dispuesto en el apartado cuatro del artículo ciento dieciséis de la Constitución, podrá proponer al Congreso de los Diputados la declaración de estado de sitio.</p>
-<p>Dos. La correspondiente declaración determinará el ámbito territorial, duración y condiciones del estado de sitio.</p>
-<p>Tres. La declaración podrá autorizar, además de lo previsto para los estados de alarma y excepción, la suspensión temporal de las garantías jurídicas del detenido que se reconocen en el apartado tres del artículo diecisiete de la Constitución.</p>
-</div><div class="articulo" id="art-33-lo-4-1981" tabindex="-1"><h4>Artículo 33 LO 4/1981</h4>
-<p>Uno. En virtud de la declaración del estado de sitio, el Gobierno, que dirige la política militar y de la defensa, de acuerdo con el artículo noventa y siete de la Constitución, asumirá todas las facultades extraordinarias previstas en la misma y en la presente ley.</p>
-<p>Dos. A efectos de lo dispuesto en el párrafo anterior, el Gobierno designará la Autoridad militar que, bajo su dirección, haya de ejecutar las medidas que procedan en el territorio a que el estado de sitio se refiera.</p>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-162-loreg" tabindex="-1"><h4>Artículo 162 LOREG</h4>
-<ol>
-<li>
-<p>El Congreso está formado por trescientos cincuenta Diputados.</p>
-</li>
-<li>
-<p>A cada provincia le corresponde un mínimo inicial de dos Diputados. Las poblaciones de Ceuta y Melilla están representadas cada una de ellas por un Diputado.</p>
-</li>
-<li>
-<p>Los doscientos cuarenta y ocho Diputados restantes se distribuyen entre las provincias en proporción a su población, conforme al siguiente procedimiento:</p>
-</li>
-</ol>
-<p>a) Se obtiene una cuota de reparto resultante de dividir por doscientos cuarenta y ocho la cifra total de la población de derecho de las provincias peninsulares e insulares.</p>
-<p>b) Se adjudican a cada provincia tantos Diputados como resulten, en números enteros, de dividir la población de derecho provincial por la cuota de reparto.</p>
-<p>c) Los Diputados restantes se distribuyen asignando uno a cada una de las provincias cuyo cociente, obtenido conforme al apartado anterior, tenga una fracción decimal mayor.</p>
-<ol start="4">
-<li>El Decreto de convocatoria debe especificar el número de Diputados a elegir en cada circunscripción, de acuerdo con lo dispuesto en este artículo.</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-07/index.html"><small>Tema anterior · 7</small><strong>Defensor del Pueblo</strong></a><a class="siguiente" href="../unidad-09/index.html"><small>Tema siguiente · 9</small><strong>TREBEP: derechos, deberes, retribuciones y permisos (arts. 14–54)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2902,7 +2940,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2921,7 +2960,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2937,11 +2976,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

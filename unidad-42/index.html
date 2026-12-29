@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-tad-contrato-casa-camino-y-caja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TAD: contrato, casa, camino y caja</span></a></li><li><a href="#estructuras-lineales-vector-lista-pila-y-cola"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estructuras lineales: vector, lista, pila y cola</span></a></li><li><a href="#árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Árboles: términos, árboles binarios de búsqueda y recorridos</span></a></li><li><a href="#grafos-vértices-aristas-y-caminos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Grafos: vértices, aristas y caminos</span></a></li><li><a href="#tablas-de-dispersión-hash"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tablas de dispersión (hash)</span></a></li><li><a href="#organización-de-ficheros-y-índices"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Organización de ficheros y índices</span></a></li><li><a href="#algoritmos-y-su-coste"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Algoritmos y su coste</span></a></li><li><a href="#ordenación-de-la-burbuja-a-la-mezcla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Ordenación: de la burbuja a la mezcla</span></a></li><li><a href="#técnicas-de-diseño"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Técnicas de diseño</span></a></li><li><a href="#compresión-y-comprobación-de-integridad"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Compresión y comprobación de integridad</span></a></li><li><a href="#formatos-de-información-texto-y-datos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Formatos de información: texto y datos</span></a></li><li><a href="#documentos-imagen-audio-y-vídeo"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Documentos, imagen, audio y vídeo</span></a></li><li><a href="#elegir-bien-y-validar-antes-de-procesar"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Elegir bien y validar antes de procesar</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Tipos abstractos y estructuras de datos"><span>Bloque II</span><span>Tema oficial II.3</span><span>Tema 42</span></p>
 <h1>Tipos abstractos y estructuras de datos, organizaciones de ficheros, algoritmos y formatos de información</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-tad-contrato-casa-camino-y-caja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TAD: contrato, casa, camino y caja</span></a></li><li><a href="#estructuras-lineales-vector-lista-pila-y-cola"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estructuras lineales: vector, lista, pila y cola</span></a></li><li><a href="#árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Árboles: términos, árboles binarios de búsqueda y recorridos</span></a></li><li><a href="#grafos-vértices-aristas-y-caminos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Grafos: vértices, aristas y caminos</span></a></li><li><a href="#tablas-de-dispersión-hash"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tablas de dispersión (hash)</span></a></li><li><a href="#organización-de-ficheros-y-índices"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Organización de ficheros y índices</span></a></li><li><a href="#algoritmos-y-su-coste"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Algoritmos y su coste</span></a></li><li><a href="#ordenación-de-la-burbuja-a-la-mezcla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Ordenación: de la burbuja a la mezcla</span></a></li><li><a href="#técnicas-de-diseño"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Técnicas de diseño</span></a></li><li><a href="#compresión-y-comprobación-de-integridad"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Compresión y comprobación de integridad</span></a></li><li><a href="#formatos-de-información-texto-y-datos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Formatos de información: texto y datos</span></a></li><li><a href="#documentos-imagen-audio-y-vídeo"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Documentos, imagen, audio y vídeo</span></a></li><li><a href="#elegir-bien-y-validar-antes-de-procesar"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Elegir bien y validar antes de procesar</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-tad-contrato-casa-camino-y-caja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TAD: contrato, casa, camino y caja</span></a></li><li><a href="#estructuras-lineales-vector-lista-pila-y-cola"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estructuras lineales: vector, lista, pila y cola</span></a></li><li><a href="#árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Árboles: términos, árboles binarios de búsqueda y recorridos</span></a></li><li><a href="#grafos-vértices-aristas-y-caminos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Grafos: vértices, aristas y caminos</span></a></li><li><a href="#tablas-de-dispersión-hash"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tablas de dispersión (hash)</span></a></li><li><a href="#organización-de-ficheros-y-índices"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Organización de ficheros y índices</span></a></li><li><a href="#algoritmos-y-su-coste"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Algoritmos y su coste</span></a></li><li><a href="#ordenación-de-la-burbuja-a-la-mezcla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Ordenación: de la burbuja a la mezcla</span></a></li><li><a href="#técnicas-de-diseño"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Técnicas de diseño</span></a></li><li><a href="#compresión-y-comprobación-de-integridad"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Compresión y comprobación de integridad</span></a></li><li><a href="#formatos-de-información-texto-y-datos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Formatos de información: texto y datos</span></a></li><li><a href="#documentos-imagen-audio-y-vídeo"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Documentos, imagen, audio y vídeo</span></a></li><li><a href="#elegir-bien-y-validar-antes-de-procesar"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Elegir bien y validar antes de procesar</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues un TAD de la estructura que lo implementa, recorres a mano pilas, colas, árboles y grafos, calculas bloques e índices de un fichero, estimas el coste de una búsqueda o una ordenación y reconoces qué formato de información encaja en cada caso.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Pila (LIFO), cola (FIFO), listas, árboles binarios con sus recorridos, grafos y tablas de dispersión.</li>
 <li>Organizaciones de ficheros (secuencial, directa, dispersa, indexada) y su coste, y el orden O() de las búsquedas y ordenaciones.</li>
 <li>Formatos: CSV, JSON y XML, documentos (PDF, ODF, OOXML), imagen, audio, vídeo y compresión.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-tad-contrato-casa-camino-y-caja"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TAD: contrato, casa, camino y caja</span></a></li><li><a href="#estructuras-lineales-vector-lista-pila-y-cola"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Estructuras lineales: vector, lista, pila y cola</span></a></li><li><a href="#árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Árboles: términos, árboles binarios de búsqueda y recorridos</span></a></li><li><a href="#grafos-vértices-aristas-y-caminos"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Grafos: vértices, aristas y caminos</span></a></li><li><a href="#tablas-de-dispersión-hash"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Tablas de dispersión (hash)</span></a></li><li><a href="#organización-de-ficheros-y-índices"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Organización de ficheros y índices</span></a></li><li><a href="#algoritmos-y-su-coste"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Algoritmos y su coste</span></a></li><li><a href="#ordenación-de-la-burbuja-a-la-mezcla"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Ordenación: de la burbuja a la mezcla</span></a></li><li><a href="#técnicas-de-diseño"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Técnicas de diseño</span></a></li><li><a href="#compresión-y-comprobación-de-integridad"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Compresión y comprobación de integridad</span></a></li><li><a href="#formatos-de-información-texto-y-datos"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Formatos de información: texto y datos</span></a></li><li><a href="#documentos-imagen-audio-y-vídeo"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Documentos, imagen, audio y vídeo</span></a></li><li><a href="#elegir-bien-y-validar-antes-de-procesar"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Elegir bien y validar antes de procesar</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-tad-contrato-casa-camino-y-caja"><h2 id="el-tad-contrato-casa-camino-y-caja" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El TAD: contrato, casa, camino y caja</h2><p>Una máquina expendedora tiene botones, un precio y un producto que sale. Quien la usa no sabe qué engranaje mueve la lata. Un <strong>TAD</strong> (tipo abstracto de datos) funciona igual: se define por los valores que admite y por lo que hacen sus operaciones, no por cómo está hecho por dentro.</p>
+<section class="seccion apartado" aria-labelledby="el-tad-contrato-casa-camino-y-caja"><h3 id="el-tad-contrato-casa-camino-y-caja" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El TAD: contrato, casa, camino y caja</h3><p>Una máquina expendedora tiene botones, un precio y un producto que sale. Quien la usa no sabe qué engranaje mueve la lata. Un <strong>TAD</strong> (tipo abstracto de datos) funciona igual: se define por los valores que admite y por lo que hacen sus operaciones, no por cómo está hecho por dentro.</p>
 <figure class="figura"><a class="ampliar" href="img/42-capas.png"><img class="ampliable" width="1500" height="767" src="img/42-capas.png" alt="Cuatro columnas: TAD o contrato con las operaciones apilar, desapilar, cima y vacía; estructura de datos o casa con vector dinámico o lista enlazada; algoritmo o camino con mover un índice o reenlazar nodos; y formato o caja con JSON, CBOR o binario propio"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué capa estás?
 ? Un ayuntamiento guarda su cola de citas en un vector. El equipo la reescribe con una lista enlazada y todas las pruebas de comportamiento siguen pasando. ¿Qué ha cambiado?
@@ -912,7 +948,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Un TAD puede ser <strong>mutable</strong> (las operaciones cambian la instancia) o <strong>inmutable</strong> (cada cambio devuelve un valor nuevo). Es <strong>paramétrico</strong> cuando sirve para cualquier tipo de elemento, como una pila de números o de textos.</p>
 <p>Los TAD de colección más usados son cinco: la <strong>secuencia</strong> (conserva posición y orden), el <strong>conjunto</strong> (pertenencia, sin duplicados), el <strong>multiconjunto</strong> (cuenta cuántas veces está cada elemento), el <strong>mapa</strong> (asocia claves únicas con valores) y la <strong>cola de prioridad</strong> (entrega el elemento de prioridad extrema).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="estructuras-lineales-vector-lista-pila-y-cola"><h2 id="estructuras-lineales-vector-lista-pila-y-cola" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Estructuras lineales: vector, lista, pila y cola</h2><p>Son estructuras donde cada elemento tiene como mucho uno delante y uno detrás. El <strong>vector</strong> guarda los elementos en posiciones consecutivas de memoria y se accede por índice. La <strong>lista enlazada</strong> guarda nodos, cada uno con su dato y un enlace al siguiente.</p>
+<section class="seccion apartado" aria-labelledby="estructuras-lineales-vector-lista-pila-y-cola"><h3 id="estructuras-lineales-vector-lista-pila-y-cola" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Estructuras lineales: vector, lista, pila y cola</h3><p>Son estructuras donde cada elemento tiene como mucho uno delante y uno detrás. El <strong>vector</strong> guarda los elementos en posiciones consecutivas de memoria y se accede por índice. La <strong>lista enlazada</strong> guarda nodos, cada uno con su dato y un enlace al siguiente.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Una pila y una cola, operación a operación
 paso: Pila (LIFO, el último en entrar es el primero en salir). Apilas 5 y 8: la pila queda 5, 8 y la cima es el 8.
 paso: Desapilas: sale el 8 y la pila queda 5. Apilas 2 y 9: queda 5, 2, 9.
@@ -1000,7 +1036,7 @@ paso: Desencolas: sale B, no D. En la cola sale quien lleva más tiempo esperand
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> un vector tiene acceso por posición en O(1) y una lista no. Por eso «lista» y «vector» pueden implementar la misma secuencia pero con costes distintos: el coste no forma parte de la definición matemática del TAD.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><h2 id="árboles-términos-árboles-binarios-de-búsqueda-y-recorridos" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Árboles: términos, árboles binarios de búsqueda y recorridos</h2><p>Un <strong>árbol</strong> es una estructura no lineal y dinámica: un nodo puede tener varios hijos. Vocabulario: la <strong>raíz</strong> es el nodo de arriba, una <strong>hoja</strong> es un nodo sin hijos, el <strong>grado de un nodo</strong> es su número de hijos y el <strong>grado del árbol</strong> es el mayor grado de sus nodos. El <strong>nivel</strong> cuenta desde la raíz (en este curso, raíz = nivel 1).</p>
+<section class="seccion apartado" aria-labelledby="árboles-términos-árboles-binarios-de-búsqueda-y-recorridos"><h3 id="árboles-términos-árboles-binarios-de-búsqueda-y-recorridos" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Árboles: términos, árboles binarios de búsqueda y recorridos</h3><p>Un <strong>árbol</strong> es una estructura no lineal y dinámica: un nodo puede tener varios hijos. Vocabulario: la <strong>raíz</strong> es el nodo de arriba, una <strong>hoja</strong> es un nodo sin hijos, el <strong>grado de un nodo</strong> es su número de hijos y el <strong>grado del árbol</strong> es el mayor grado de sus nodos. El <strong>nivel</strong> cuenta desde la raíz (en este curso, raíz = nivel 1).</p>
 <p>Un <strong>árbol binario</strong> tiene grado 2 como máximo: cada nodo, un hijo izquierdo y uno derecho. Con h niveles caben como máximo 2^h − 1 nodos. Un <strong>árbol binario de búsqueda</strong> (ABB) cumple que en cada nodo todo lo de la izquierda es menor y todo lo de la derecha es mayor.</p>
 <figure class="figura"><a class="ampliar" href="img/42-arbol.png"><img loading="lazy" class="ampliable" width="1500" height="822" src="img/42-arbol.png" alt="Un árbol binario de búsqueda con raíz 50, hijos 30 y 70, nietos 20, 40, 60 y 80 y un bisnieto 35, con los resultados de los recorridos preorden, inorden, postorden y por anchura"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Los tres recorridos en profundidad se llaman por el momento en que visitan la raíz: <strong>pre</strong>orden (antes), <strong>in</strong>orden (en medio) y <strong>post</strong>orden (después). El recorrido por <strong>anchura</strong> visita nivel a nivel y usa una cola.</p>
@@ -1080,7 +1116,7 @@ paso: Comprobación: el inorden de un ABB sale siempre en orden creciente, y aqu
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> los textos no cuentan igual el nivel de la raíz (1 o 0). Fíjate en lo que dice el enunciado.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="grafos-vértices-aristas-y-caminos"><h2 id="grafos-vértices-aristas-y-caminos" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Grafos: vértices, aristas y caminos</h2><p>Un <strong>grafo</strong> es un conjunto de <strong>vértices</strong> (nodos) unidos por <strong>aristas</strong>. Es <strong>dirigido</strong> si cada arista tiene sentido y <strong>ponderado</strong> si cada arista lleva un peso (una distancia, un coste). El <strong>grado</strong> de un vértice es el número de aristas que inciden en él. En un grafo no dirigido, la suma de todos los grados es el doble del número de aristas. Un grafo es <strong>conexo</strong> si desde cualquier vértice se llega a cualquier otro, y <strong>completo</strong> si todos los vértices están unidos entre sí; un grafo completo de n vértices tiene n(n − 1) / 2 aristas. Un árbol es un grafo conexo sin ciclos.</p>
+<section class="seccion apartado" aria-labelledby="grafos-vértices-aristas-y-caminos"><h3 id="grafos-vértices-aristas-y-caminos" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Grafos: vértices, aristas y caminos</h3><p>Un <strong>grafo</strong> es un conjunto de <strong>vértices</strong> (nodos) unidos por <strong>aristas</strong>. Es <strong>dirigido</strong> si cada arista tiene sentido y <strong>ponderado</strong> si cada arista lleva un peso (una distancia, un coste). El <strong>grado</strong> de un vértice es el número de aristas que inciden en él. En un grafo no dirigido, la suma de todos los grados es el doble del número de aristas. Un grafo es <strong>conexo</strong> si desde cualquier vértice se llega a cualquier otro, y <strong>completo</strong> si todos los vértices están unidos entre sí; un grafo completo de n vértices tiene n(n − 1) / 2 aristas. Un árbol es un grafo conexo sin ciclos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1172,7 +1208,7 @@ paso: Kruskal: ordena las aristas por peso (1, 1, 2, 3, 4, 5) y las añade si no
 ~ Prueba los caminos que pasan por los vértices intermedios más baratos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="tablas-de-dispersión-hash"><h2 id="tablas-de-dispersión-hash" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Tablas de dispersión (hash)</h2><p>Una <strong>tabla de dispersión</strong> guarda cada elemento en una posición calculada a partir de su clave con una <strong>función de dispersión</strong>, por ejemplo <code>h(k) = k mod m</code>, donde m es el tamaño de la tabla. Así encuentra una clave exacta en O(1) esperado, pero puede degradarse a O(n). Dos claves distintas pueden dar la misma posición: es una <strong>colisión</strong>. Se resuelven con <strong>encadenamiento</strong> (cada posición guarda una lista) o con <strong>sondeo</strong> (se prueba la siguiente posición libre). El <strong>factor de carga</strong> es el número de elementos entre el tamaño de la tabla.</p>
+<section class="seccion apartado" aria-labelledby="tablas-de-dispersión-hash"><h3 id="tablas-de-dispersión-hash" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Tablas de dispersión (hash)</h3><p>Una <strong>tabla de dispersión</strong> guarda cada elemento en una posición calculada a partir de su clave con una <strong>función de dispersión</strong>, por ejemplo <code>h(k) = k mod m</code>, donde m es el tamaño de la tabla. Así encuentra una clave exacta en O(1) esperado, pero puede degradarse a O(n). Dos claves distintas pueden dar la misma posición: es una <strong>colisión</strong>. Se resuelven con <strong>encadenamiento</strong> (cada posición guarda una lista) o con <strong>sondeo</strong> (se prueba la siguiente posición libre). El <strong>factor de carga</strong> es el número de elementos entre el tamaño de la tabla.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Insertar en una tabla de 7 posiciones con h(k) = k mod 7 y sondeo lineal
 paso: Claves a insertar: 10, 22, 31, 4, 15, 28 y 17. Sus posiciones teóricas son 3, 1, 3, 4, 1, 0 y 3.
 paso: El 10 va a la 3, el 22 a la 1. El 31 también quiere la 3, que está ocupada: prueba la 4 y se queda allí.
@@ -1206,7 +1242,7 @@ paso: El 17 quiere la 3 y prueba la 3, 4, 5 y 6: se queda en la 6, la primera li
 ~ La dispersión mezcla el orden de las claves.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="organización-de-ficheros-y-índices"><h2 id="organización-de-ficheros-y-índices" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Organización de ficheros y índices</h2><p>Un fichero se ve en tres capas: la <strong>lógica</strong> (campos y registros), la <strong>física</strong> (bytes agrupados en <strong>bloques</strong> o páginas) y la de <strong>acceso</strong> (métodos e índices). Es como un archivo administrativo: cada expediente es un registro, la caja es el bloque y el catálogo es el índice. El disco lee bloques enteros, no registros sueltos.</p>
+<section class="seccion apartado" aria-labelledby="organización-de-ficheros-y-índices"><h3 id="organización-de-ficheros-y-índices" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Organización de ficheros y índices</h3><p>Un fichero se ve en tres capas: la <strong>lógica</strong> (campos y registros), la <strong>física</strong> (bytes agrupados en <strong>bloques</strong> o páginas) y la de <strong>acceso</strong> (métodos e índices). Es como un archivo administrativo: cada expediente es un registro, la caja es el bloque y el catálogo es el índice. El disco lee bloques enteros, no registros sueltos.</p>
 <p>Si el bloque mide B bytes y cada registro fijo mide R, el <strong>factor de bloqueo</strong> es bfr = ⌊B / R⌋ (la parte entera). Lo que sobra en cada bloque es <strong>fragmentación interna</strong>; los huecos sueltos entre unidades asignadas son <strong>fragmentación externa</strong>, y compactar los reúne. En la organización <strong>no expandida</strong> un registro no cruza el límite de bloque; en la <strong>expandida</strong> sí puede continuar en el siguiente.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cuántos bloques ocupa un fichero y cuánto cuesta buscar en él
 paso: Datos: bloque de 4 096 bytes, registros de 300 bytes y 10 000 registros. Factor de bloqueo: 4 096 / 300 = 13,65, así que caben 13 registros por bloque.
@@ -1296,7 +1332,7 @@ paso: Índice con entradas de 16 bytes: caben 4 096 / 16 = 256 por bloque. Denso
 ~ Hay a la vez procesos por lote y consultas por rango.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="algoritmos-y-su-coste"><h2 id="algoritmos-y-su-coste" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Algoritmos y su coste</h2><p>Un <strong>algoritmo</strong> es un procedimiento de pasos definidos que transforma unas entradas en una salida y termina. El <strong>programa</strong> es su realización en un lenguaje concreto: un mismo algoritmo puede tener varias implementaciones. Su <strong>corrección parcial</strong> garantiza que, si termina, la salida es la buena; la <strong>total</strong> añade que termina siempre. Un <strong>invariante de bucle</strong> es una propiedad que se cumple antes y después de cada vuelta.</p>
+<section class="seccion apartado" aria-labelledby="algoritmos-y-su-coste"><h3 id="algoritmos-y-su-coste" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Algoritmos y su coste</h3><p>Un <strong>algoritmo</strong> es un procedimiento de pasos definidos que transforma unas entradas en una salida y termina. El <strong>programa</strong> es su realización en un lenguaje concreto: un mismo algoritmo puede tener varias implementaciones. Su <strong>corrección parcial</strong> garantiza que, si termina, la salida es la buena; la <strong>total</strong> añade que termina siempre. Un <strong>invariante de bucle</strong> es una propiedad que se cumple antes y después de cada vuelta.</p>
 <p>El <strong>coste</strong> (de tiempo o de memoria) se expresa en función del tamaño n de la entrada. <strong>O</strong> da una cota por arriba, <strong>Ω</strong> por abajo y <strong>Θ</strong> una cota ajustada. Mejor caso, peor caso y caso medio son otra cosa: no equivalen a Ω, O y Θ. Se ignoran las constantes y los términos menores: 3n² + 5n + 2 es O(n²).</p>
 <figure class="figura"><a class="ampliar" href="img/42-coste.png"><img loading="lazy" class="ampliable" width="1500" height="733" src="img/42-coste.png" alt="Una tabla con cinco órdenes de coste y el número de operaciones que piden con un millón de elementos: O(1) una, O(log n) veinte, O(n) un millón, O(n log n) unos veinte millones y O(n²) un billón"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La <strong>búsqueda lineal</strong> recorre elemento a elemento: O(n), no pide orden. La <strong>búsqueda binaria</strong> compara con el elemento central y descarta la mitad cada vez: O(log n), pero necesita que los datos estén <strong>ordenados</strong> y que se pueda <strong>llegar al elemento central</strong> sin recorrer lo anterior. Con n elementos hace como mucho ⌊log₂ n⌋ + 1 comparaciones.</p>
@@ -1340,7 +1376,7 @@ paso: La posición 7 vale 47: encontrado con 4 comparaciones. El máximo para 11
 ~ Mira qué dos cotas juntas forman una Θ.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ordenación-de-la-burbuja-a-la-mezcla"><h2 id="ordenación-de-la-burbuja-a-la-mezcla" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Ordenación: de la burbuja a la mezcla</h2><p>Ordenar es colocar los elementos según una clave. Un algoritmo es <strong>estable</strong> si dos elementos con la misma clave conservan su orden relativo. La <strong>ordenación interna</strong> supone que todo cabe en memoria.</p>
+<section class="seccion apartado" aria-labelledby="ordenación-de-la-burbuja-a-la-mezcla"><h3 id="ordenación-de-la-burbuja-a-la-mezcla" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Ordenación: de la burbuja a la mezcla</h3><p>Ordenar es colocar los elementos según una clave. Un algoritmo es <strong>estable</strong> si dos elementos con la misma clave conservan su orden relativo. La <strong>ordenación interna</strong> supone que todo cabe en memoria.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1435,7 +1471,7 @@ paso: La mezcla final compara las cabezas de las dos listas y saca la menor cada
 ~ Piensa qué lado queda vacío cuando el pivote es el mayor.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="técnicas-de-diseño"><h2 id="técnicas-de-diseño" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Técnicas de diseño</h2><p>Un algoritmo no sale solo de un manual: se construye con una técnica.</p>
+<section class="seccion apartado" aria-labelledby="técnicas-de-diseño"><h3 id="técnicas-de-diseño" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Técnicas de diseño</h3><p>Un algoritmo no sale solo de un manual: se construye con una técnica.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1484,7 +1520,7 @@ paso: La mezcla final compara las cabezas de las dos listas y saca la menor cada
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/42-tecnicas-diseno.png"><img loading="lazy" class="ampliable" width="1500" height="845" src="img/42-tecnicas-diseno.png" alt="Cuatro técnicas de diseño de algoritmos: divide y vencerás con mezcla, quicksort y búsqueda binaria; voraz con Kruskal, Prim y Dijkstra; programación dinámica con la mochila 0/1; y vuelta atrás con las reinas en un tablero. Recurrencia T(n) igual a a·T(n/b) más f(n): la mezcla es Θ(n log n) y la búsqueda binaria O(log n); el teorema maestro clásico exige subproblemas del mismo tamaño. En naranja: un algoritmo voraz no siempre da el óptimo global."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="compresión-y-comprobación-de-integridad"><h2 id="compresión-y-comprobación-de-integridad" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Compresión y comprobación de integridad</h2><p>La <strong>compresión sin pérdida</strong> permite reconstruir exactamente los bytes originales. La <strong>compresión con pérdida</strong> sacrifica información según un modelo perceptual: se usa en fotografía, audio y vídeo. Tres ideas básicas:</p>
+<section class="seccion apartado" aria-labelledby="compresión-y-comprobación-de-integridad"><h3 id="compresión-y-comprobación-de-integridad" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Compresión y comprobación de integridad</h3><p>La <strong>compresión sin pérdida</strong> permite reconstruir exactamente los bytes originales. La <strong>compresión con pérdida</strong> sacrifica información según un modelo perceptual: se usa en fotografía, audio y vídeo. Tres ideas básicas:</p>
 <ul>
 <li><strong>RLE:</strong> sustituye repeticiones por un contador. AAAABBBCCD pasa a 4A3B2C1D.</li>
 <li><strong>Huffman:</strong> da códigos más cortos a los símbolos más frecuentes, y ningún código es prefijo de otro (códigos prefijo).</li>
@@ -1525,7 +1561,7 @@ paso: Bits totales: 5 × 1 + 2 × 3 + 2 × 3 + 1 × 3 + 1 × 3 = 23. Con 8 bits 
 ~ La extensión se lee de derecha a izquierda, capa por capa.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="formatos-de-información-texto-y-datos"><h2 id="formatos-de-información-texto-y-datos" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Formatos de información: texto y datos</h2><p>Un <strong>formato</strong> fija reglas para representar información: sintaxis, tipos, metadatos, orden de bytes, compresión. Seis palabras parecidas que no son sinónimos:</p>
+<section class="seccion apartado" aria-labelledby="formatos-de-información-texto-y-datos"><h3 id="formatos-de-información-texto-y-datos" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Formatos de información: texto y datos</h3><p>Un <strong>formato</strong> fija reglas para representar información: sintaxis, tipos, metadatos, orden de bytes, compresión. Seis palabras parecidas que no son sinónimos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1633,7 +1669,7 @@ línea2&quot;,9
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/42-csv-json-xml.png"><img loading="lazy" class="ampliable" width="1500" height="943" src="img/42-csv-json-xml.png" alt="Reglas de tres formatos: CSV según RFC 4180, con campos entre comillas dobles y registro lógico distinto de línea física; JSON según RFC 8259, con objetos sin orden, arrays con orden y sin comentarios; y XML, bien formado si tiene una raíz y etiquetas cerradas y válido si además cumple un esquema. Tres barreras de validación que no se sustituyen: sintáctica, de esquema y de negocio. Formas de leer XML: DOM en memoria, SAX por eventos y StAX en flujo controlado por la aplicación."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="documentos-imagen-audio-y-vídeo"><h2 id="documentos-imagen-audio-y-vídeo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Documentos, imagen, audio y vídeo</h2><p><strong>Documentos.</strong> El <strong>PDF</strong> busca conservar una presentación independiente del entorno (ISO 32000). <strong>PDF/A</strong> es la familia para conservación a largo plazo (ISO 19005); «guardar como PDF» no produce PDF/A automáticamente. <strong>PDF/UA</strong> es el de accesibilidad, <strong>PDF/X</strong> el de intercambio para imprenta y <strong>PDF/E</strong> el de ingeniería. <strong>ODF</strong> (OpenDocument, ISO/IEC 26300) usa <code>.odt</code> (texto), <code>.ods</code> (hoja) y <code>.odp</code> (presentación), normalmente como paquete ZIP de XML. <strong>OOXML</strong> (ISO/IEC 29500) usa <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code>, también paquetes ZIP. Editar sus partes sin respetar las relaciones puede corromper el documento.</p>
+<section class="seccion apartado" aria-labelledby="documentos-imagen-audio-y-vídeo"><h3 id="documentos-imagen-audio-y-vídeo" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Documentos, imagen, audio y vídeo</h3><p><strong>Documentos.</strong> El <strong>PDF</strong> busca conservar una presentación independiente del entorno (ISO 32000). <strong>PDF/A</strong> es la familia para conservación a largo plazo (ISO 19005); «guardar como PDF» no produce PDF/A automáticamente. <strong>PDF/UA</strong> es el de accesibilidad, <strong>PDF/X</strong> el de intercambio para imprenta y <strong>PDF/E</strong> el de ingeniería. <strong>ODF</strong> (OpenDocument, ISO/IEC 26300) usa <code>.odt</code> (texto), <code>.ods</code> (hoja) y <code>.odp</code> (presentación), normalmente como paquete ZIP de XML. <strong>OOXML</strong> (ISO/IEC 29500) usa <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code>, también paquetes ZIP. Editar sus partes sin respetar las relaciones puede corromper el documento.</p>
 <p><strong>Imagen.</strong> Una imagen <strong>ráster</strong> es una rejilla de píxeles; una <strong>vectorial</strong>, objetos geométricos que se escalan sin perder calidad. Con n bits por píxel hay 2^n colores: 1 bit son 2, 8 bits son 256 y 24 bits son 16 777 216. La resolución de una imagen digitalizada se mide en puntos por pulgada (ppp o ppi): más píxeles dan más resolución y ficheros más grandes.</p>
 <div class="tabla"><table>
 <thead>
@@ -1705,7 +1741,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 ~ Hay una familia de perfiles pensada para conservación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="elegir-bien-y-validar-antes-de-procesar"><h2 id="elegir-bien-y-validar-antes-de-procesar" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Elegir bien y validar antes de procesar</h2><p>Antes de elegir estructura, organización o formato, hazte cinco preguntas: qué operaciones dominarán, qué volumen cabe en memoria, si se necesita orden o consulta exacta, quién debe interoperar y cuánto tiempo se conservará. No existe un formato universalmente mejor.</p>
+<section class="seccion apartado" aria-labelledby="elegir-bien-y-validar-antes-de-procesar"><h3 id="elegir-bien-y-validar-antes-de-procesar" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Elegir bien y validar antes de procesar</h3><p>Antes de elegir estructura, organización o formato, hazte cinco preguntas: qué operaciones dominarán, qué volumen cabe en memoria, si se necesita orden o consulta exacta, quién debe interoperar y cuánto tiempo se conservará. No existe un formato universalmente mejor.</p>
 <p>Todo fichero externo se considera no fiable. Una <strong>bomba ZIP</strong> expande una entrada diminuta hasta agotar la memoria o el disco. Un archivo con rutas como <code>../</code> intenta escribir fuera del directorio de destino. Se limitan el tamaño total, el número de entradas y la profundidad, se normalizan las rutas y se rechazan las que escapen. En XML se desactivan las entidades externas si no se necesitan, y YAML se carga en modo seguro. Se conserva el original, se registra el algoritmo de huella y se compara el número de registros esperado.</p>
 <p>Con un CSV de entrada se usa un analizador conforme al dialecto pactado, se confirma UTF-8, cabecera y número de campos, se convierten los tipos con reglas explícitas y los errores se anotan con el número lógico del registro. Los registros válidos se agrupan en lotes, y el fichero completo se marca como procesado solo después de confirmar la transacción.</p>
 <p>Para que ningún lector vea medio fichero, se escribe la salida en un temporal <strong>en el mismo sistema de ficheros</strong> y se renombra solo cuando está completa. Para conservar, se guardan versión, metadatos y huellas; la <strong>migración</strong> pasa el contenido a un formato vigente y la <strong>emulación</strong> conserva el entorno de lectura. Toda migración compara las propiedades significativas (texto, estructura, metadatos), no solo que se haya creado un fichero nuevo.</p>
@@ -1736,8 +1772,42 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/42-elegir-validar.png"><img loading="lazy" class="ampliable" width="1500" height="816" src="img/42-elegir-validar.png" alt="Cinco preguntas antes de elegir formato: operaciones dominantes, volumen en memoria, orden o consulta exacta, quién debe interoperar y cuánto tiempo se conservará. Un CSV de entrada se procesa en cuatro pasos: analizar con el dialecto pactado, convertir con reglas explícitas, agrupar los registros válidos en lotes y marcar el fichero como procesado solo tras confirmar la transacción. Todo fichero externo es no fiable. Para conservar se usa migración o emulación."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por bloque del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-tad-colecciones-y-estructuras">1. TAD, colecciones y estructuras</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes TAD, estructura, algoritmo y formato</th>
+<td>Repite contrato, casa, camino y caja: qué hace, dónde se guarda, con qué pasos y en qué envoltorio viaja</td>
+</tr>
+<tr><th scope="row">Te lías con los recorridos de un árbol</th>
+<td>La palabra dice cuándo se visita la raíz: pre, antes; in, en medio; post, después. El inorden de un ABB sale ordenado</td>
+</tr>
+<tr><th scope="row">No sabes qué O() toca</th>
+<td>Cuenta cuántas veces se divide el problema (log n), cuántas se recorre (n) o cuántas se recorre dentro de otro recorrido (n²)</td>
+</tr>
+<tr><th scope="row">Dudas entre índice denso y disperso</th>
+<td>Denso: una entrada por registro. Disperso: una por bloque, y el fichero debe estar ordenado por esa clave</td>
+</tr>
+<tr><th scope="row">No sabes si un formato es contenedor o códec</th>
+<td>El contenedor reúne pistas (MP4, MKV, ZIP); el códec codifica un contenido (H.264, AV1, AAC)</td>
+</tr>
+<tr><th scope="row">Dudas entre bien formado y válido</th>
+<td>Bien formado es sintaxis; válido es además cumplir un esquema (DTD o XSD)</td>
+</tr>
+<tr><th scope="row">Una cifra no te sale</th>
+<td>Repite los pasos de la Sesión 1: bloques = ⌈registros / bfr⌉, comparaciones binarias = ⌊log₂ n⌋ + 1, bytes de una imagen = píxeles × bytes por píxel</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-tad-colecciones-y-estructuras">1. TAD, colecciones y estructuras</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 1: TAD, colecciones y estructuras
 ? ¿Qué significa que un TAD sea paramétrico, como una pila de elementos de tipo T?
 + Que el mismo comportamiento sirve para elementos de distintos tipos
@@ -1795,7 +1865,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 &gt; n(n − 1) / 2 = 5 × 4 / 2 = 10. 20 es n(n − 1) sin dividir (cada arista contada dos veces) y 25 es n², el tamaño de la matriz de adyacencia.
 ~ Cuenta las parejas distintas de vértices.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-ficheros-índices-y-organización">2. Ficheros, índices y organización</h3>
+<h4 class="n3" id="2-ficheros-índices-y-organización">2. Ficheros, índices y organización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 2: ficheros e índices
 ? Un fichero de organización relativa guarda registros de 200 bytes, numerados desde 1. ¿En qué byte empieza el registro 120, contando el primer byte del fichero como el 0?
 + 23 800
@@ -1845,7 +1915,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 &gt; Los huecos separados entre unidades son fragmentación externa, y compactar los reúne. La interna es el sobrante dentro de cada bloque. Un índice no mueve datos.
 ~ ¿Dónde está el hueco: dentro de una unidad o entre varias?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-algoritmos-ordenación-y-compresión">3. Algoritmos, ordenación y compresión</h3>
+<h4 class="n3" id="3-algoritmos-ordenación-y-compresión">3. Algoritmos, ordenación y compresión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 3: algoritmos y compresión
 ? Un algoritmo cumple T(n) = T(n/2) + 1. ¿Qué coste tiene?
 + O(log n)
@@ -1903,7 +1973,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 &gt; En el mejor caso cada elemento solo se compara con el anterior y se queda donde está: n − 1 comparaciones. El O(n²) es el peor caso (orden inverso).
 ~ Piensa en el mejor caso.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-formatos">4. Formatos</h3>
+<h4 class="n3" id="4-formatos">4. Formatos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Bloque 4: formatos
 ? Una API responde con Content-Type: application/json, pero el cuerpo no es JSON válido. ¿Qué indica?
 + Que el tipo declarado no prueba el contenido: hay que validarlo
@@ -1962,7 +2032,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 ~ El contenido no es de fiar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué cuatro capas distingue el tema, y qué pregunta responde cada una?</li>
@@ -1987,7 +2057,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 <li>Bien formado: sintaxis (un raíz, etiquetas anidadas…); válido: además cumple un esquema. CSV: registros separados por CRLF, campos con coma, comillas o salto entre comillas dobles y comilla interior duplicada.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra, sin unidades.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Cuántos nodos tiene como máximo un árbol binario de 6 niveles, con la raíz como nivel 1?
@@ -2062,7 +2132,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 &gt; Cada arista suma 2 a los grados: 22 / 2 = 11.
 ~ Cada arista tiene dos extremos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: TAD, listas, pilas y colas
 
@@ -2369,39 +2439,7 @@ paso: Con H.264 a 8 Mbit/s, el flujo se reduce 1 244 160 000 / 8 000 000 = 155,5
 ~ Ogg es libre.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes TAD, estructura, algoritmo y formato</th>
-<td>Repite contrato, casa, camino y caja: qué hace, dónde se guarda, con qué pasos y en qué envoltorio viaja</td>
-</tr>
-<tr><th scope="row">Te lías con los recorridos de un árbol</th>
-<td>La palabra dice cuándo se visita la raíz: pre, antes; in, en medio; post, después. El inorden de un ABB sale ordenado</td>
-</tr>
-<tr><th scope="row">No sabes qué O() toca</th>
-<td>Cuenta cuántas veces se divide el problema (log n), cuántas se recorre (n) o cuántas se recorre dentro de otro recorrido (n²)</td>
-</tr>
-<tr><th scope="row">Dudas entre índice denso y disperso</th>
-<td>Denso: una entrada por registro. Disperso: una por bloque, y el fichero debe estar ordenado por esa clave</td>
-</tr>
-<tr><th scope="row">No sabes si un formato es contenedor o códec</th>
-<td>El contenedor reúne pistas (MP4, MKV, ZIP); el códec codifica un contenido (H.264, AV1, AAC)</td>
-</tr>
-<tr><th scope="row">Dudas entre bien formado y válido</th>
-<td>Bien formado es sintaxis; válido es además cumplir un esquema (DTD o XSD)</td>
-</tr>
-<tr><th scope="row">Una cifra no te sale</th>
-<td>Repite los pasos de la Sesión 1: bloques = ⌈registros / bfr⌉, comparaciones binarias = ⌊log₂ n⌋ + 1, bytes de una imagen = píxeles × bytes por píxel</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 42
 examen: si
@@ -2565,7 +2603,7 @@ examen: si
 &gt; Dijkstra fija cada vértice cuando es el más cercano, y eso solo es cierto con pesos no negativos. Kruskal solo ordena y compara aristas, y los recorridos en anchura y profundidad no usan los pesos.
 ~ Hay una condición sobre los pesos en la tabla de algoritmos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2573,7 +2611,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-41/index.html"><small>Tema anterior · 41</small><strong>Periféricos: conectividad, impresión, almacenamiento, visualización, digitalización y videoconferencia</strong></a><a class="siguiente" href="../unidad-43/index.html"><small>Tema siguiente · 43</small><strong>Sistemas operativos: Windows, Unix/Linux y móviles</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2954,7 +2992,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2973,7 +3012,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2989,11 +3028,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

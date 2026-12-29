@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#nueve-artículos-un-solo-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Nueve artículos, un solo sistema</span></a></li><li><a href="#art-1-estado-valores-soberanía-y-forma-política"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Art. 1: Estado, valores, soberanía y forma política</span></a></li><li><a href="#art-2-unidad-autonomía-y-solidaridad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Art. 2: unidad, autonomía y solidaridad</span></a></li><li><a href="#arts-3-4-y-5-lenguas-bandera-y-capital"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Arts. 3, 4 y 5: lenguas, bandera y capital</span></a></li><li><a href="#arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</span></a></li><li><a href="#art-8-fuerzas-armadas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Art. 8: Fuerzas Armadas</span></a></li><li><a href="#art-9-sujeción-igualdad-real-y-garantías"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Art. 9: sujeción, igualdad real y garantías</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La Constitución Española de 1978"><span>Bloque I</span><span>Tema oficial I.1</span><span>Tema 2</span></p>
 <h1>Título Preliminar (arts. 1–9)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#nueve-artículos-un-solo-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Nueve artículos, un solo sistema</span></a></li><li><a href="#art-1-estado-valores-soberanía-y-forma-política"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Art. 1: Estado, valores, soberanía y forma política</span></a></li><li><a href="#art-2-unidad-autonomía-y-solidaridad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Art. 2: unidad, autonomía y solidaridad</span></a></li><li><a href="#arts-3-4-y-5-lenguas-bandera-y-capital"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Arts. 3, 4 y 5: lenguas, bandera y capital</span></a></li><li><a href="#arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</span></a></li><li><a href="#art-8-fuerzas-armadas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Art. 8: Fuerzas Armadas</span></a></li><li><a href="#art-9-sujeción-igualdad-real-y-garantías"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Art. 9: sujeción, igualdad real y garantías</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#nueve-artículos-un-solo-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Nueve artículos, un solo sistema</span></a></li><li><a href="#art-1-estado-valores-soberanía-y-forma-política"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Art. 1: Estado, valores, soberanía y forma política</span></a></li><li><a href="#art-2-unidad-autonomía-y-solidaridad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Art. 2: unidad, autonomía y solidaridad</span></a></li><li><a href="#arts-3-4-y-5-lenguas-bandera-y-capital"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Arts. 3, 4 y 5: lenguas, bandera y capital</span></a></li><li><a href="#arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</span></a></li><li><a href="#art-8-fuerzas-armadas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Art. 8: Fuerzas Armadas</span></a></li><li><a href="#art-9-sujeción-igualdad-real-y-garantías"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Art. 9: sujeción, igualdad real y garantías</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> dices qué regula cada uno de los arts. 1 a 9 con las palabras exactas de la Constitución y reconoces los siete principios del art. 9.3.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>La palabra exacta: «villa de Madrid», «Monarquía parlamentaria», «castellano», «instrumento fundamental», «ordenamiento constitucional».</li>
 <li>Las listas cerradas: 4 valores superiores, 3 ejércitos, 3 misiones y 7 principios del art. 9.3.</li>
 <li>Las mezclas entre artículos: valores con principios, autonomía con soberanía, partidos con sindicatos.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#nueve-artículos-un-solo-sistema"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Nueve artículos, un solo sistema</span></a></li><li><a href="#art-1-estado-valores-soberanía-y-forma-política"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Art. 1: Estado, valores, soberanía y forma política</span></a></li><li><a href="#art-2-unidad-autonomía-y-solidaridad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Art. 2: unidad, autonomía y solidaridad</span></a></li><li><a href="#arts-3-4-y-5-lenguas-bandera-y-capital"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Arts. 3, 4 y 5: lenguas, bandera y capital</span></a></li><li><a href="#arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</span></a></li><li><a href="#art-8-fuerzas-armadas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Art. 8: Fuerzas Armadas</span></a></li><li><a href="#art-9-sujeción-igualdad-real-y-garantías"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Art. 9: sujeción, igualdad real y garantías</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="nueve-artículos-un-solo-sistema"><h2 id="nueve-artículos-un-solo-sistema" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Nueve artículos, un solo sistema</h2><p>El Título Preliminar son los cimientos del edificio que viste en el tema 1. Mira cómo se ordenan sus nueve artículos.</p>
+<section class="seccion apartado" aria-labelledby="nueve-artículos-un-solo-sistema"><h3 id="nueve-artículos-un-solo-sistema" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Nueve artículos, un solo sistema</h3><p>El Título Preliminar son los cimientos del edificio que viste en el tema 1. Mira cómo se ordenan sus nueve artículos.</p>
 <figure class="figura"><a class="ampliar" href="img/01-nueve-articulos.png"><img class="ampliable" width="1500" height="793" src="img/01-nueve-articulos.png" alt="Los nueve artículos del Título Preliminar en cuatro tramos: fundamento, con el art. 1 sobre el Estado y el art. 2 sobre el territorio; referencias comunes, con el art. 3 de las lenguas, el 4 de la bandera y el 5 de la capital; participación y defensa, con el art. 6 de los partidos, el 7 de los sindicatos y asociaciones empresariales y el 8 de las Fuerzas Armadas; y cierre, con el art. 9 sobre sujeción y garantías"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el mapa del Título Preliminar
 ? Se quiere trasladar la capital del Estado a otra ciudad. ¿Qué haría falta?
@@ -877,7 +913,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el Título Preliminar son <strong>exactamente</strong> los arts. 1 a 9. El Preámbulo no forma parte de él, y el art. 10 (la dignidad de la persona) ya abre el Título I.</p>
 <p>Para situarlos en orden, la cadena <strong>1-9</strong>: Estado, Unidad, Lengua, Bandera, Madrid, Partidos, Sindicatos, Fuerzas Armadas y Legalidad.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="art-1-estado-valores-soberanía-y-forma-política"><h2 id="art-1-estado-valores-soberanía-y-forma-política" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Art. 1: Estado, valores, soberanía y forma política</h2><p>Contesta antes de leer el artículo.</p>
+<section class="seccion apartado" aria-labelledby="art-1-estado-valores-soberanía-y-forma-política"><h3 id="art-1-estado-valores-soberanía-y-forma-política" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Art. 1: Estado, valores, soberanía y forma política</h3><p>Contesta antes de leer el artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: la palabra exacta del art. 1
 ? Completa el art. 1.3: «La forma política del Estado español es la…»
 + Monarquía parlamentaria
@@ -932,7 +968,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>En la Monarquía parlamentaria, el Rey es el Jefe del Estado, pero no dirige la política: eso le corresponde al Gobierno (art. 97). Sus actos van refrendados (art. 64).</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="art-2-unidad-autonomía-y-solidaridad"><h2 id="art-2-unidad-autonomía-y-solidaridad" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Art. 2: unidad, autonomía y solidaridad</h2><p>Tres ideas en una sola frase. Prueba antes de leerla.</p>
+<section class="seccion apartado" aria-labelledby="art-2-unidad-autonomía-y-solidaridad"><h3 id="art-2-unidad-autonomía-y-solidaridad" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Art. 2: unidad, autonomía y solidaridad</h3><p>Tres ideas en una sola frase. Prueba antes de leerla.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el art. 2
 ? Según el art. 2, ¿de quién es el derecho a la autonomía?
 + De las nacionalidades y regiones
@@ -971,7 +1007,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>La unidad no es uniformidad: permite autogobierno político, que se reparte por competencias (Constitución, Estatutos y leyes), no por jerarquía.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="arts-3-4-y-5-lenguas-bandera-y-capital"><h2 id="arts-3-4-y-5-lenguas-bandera-y-capital" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Arts. 3, 4 y 5: lenguas, bandera y capital</h2><p>El art. 3 tiene tres apartados, y cada uno trata un tipo de lengua distinto. Míralos.</p>
+<section class="seccion apartado" aria-labelledby="arts-3-4-y-5-lenguas-bandera-y-capital"><h3 id="arts-3-4-y-5-lenguas-bandera-y-capital" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Arts. 3, 4 y 5: lenguas, bandera y capital</h3><p>El art. 3 tiene tres apartados, y cada uno trata un tipo de lengua distinto. Míralos.</p>
 <figure class="figura"><a class="ampliar" href="img/02-tres-niveles-lenguas.png"><img loading="lazy" class="ampliable" width="1500" height="769" src="img/02-tres-niveles-lenguas.png" alt="El art. 3 en tres niveles: el 3.1, el castellano, lengua española oficial del Estado, con el deber de conocerla y el derecho a usarla, oficial en todo el Estado; el 3.2, las demás lenguas españolas, también oficiales en su comunidad según su Estatuto; y el 3.3, las modalidades lingüísticas, patrimonio cultural con especial respeto y protección, sin oficialidad; debajo, un aviso de que una lengua cooficial se suma al castellano y no lo sustituye"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <blockquote>
 <p><strong>Art. 3.</strong> 1. El castellano es la lengua española oficial del Estado. Todos los españoles tienen el deber de conocerla y el derecho a usarla. 2. Las demás lenguas españolas serán también oficiales en las respectivas Comunidades Autónomas de acuerdo con sus Estatutos. 3. La riqueza de las distintas modalidades lingüísticas de España es un patrimonio cultural que será objeto de especial respeto y protección.</p>
@@ -1024,7 +1060,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><h2 id="arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</h2><p>Los dos artículos se parecen mucho en la forma. Mira en qué coinciden y en qué no.</p>
+<section class="seccion apartado" aria-labelledby="arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales"><h3 id="arts-6-y-7-partidos-sindicatos-y-asociaciones-empresariales" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Arts. 6 y 7: partidos, sindicatos y asociaciones empresariales</h3><p>Los dos artículos se parecen mucho en la forma. Mira en qué coinciden y en qué no.</p>
 <figure class="figura"><a class="ampliar" href="img/03-partidos-y-sindicatos.png"><img loading="lazy" class="ampliable" width="1500" height="773" src="img/03-partidos-y-sindicatos.png" alt="Comparación de los artículos 6 y 7: el art. 6, partidos políticos, en el plano político; el art. 7, sindicatos de trabajadores y asociaciones empresariales, en el plano económico y social; en verde, lo que tienen en común: se crean libremente, actúan libremente con límites y por dentro son democráticos; y un aviso de que comparten libertad y democracia interna, pero no la función"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p><strong>Regla «6 POLÍTICA, 7 SOCIAL»:</strong> el art. 6 es la participación política; el art. 7, los intereses económicos y sociales. Los dos exigen libertad y democracia interna.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el pluralismo político va con los partidos (arts. 1.1 y 6), no con los sindicatos. Si una opción dice que un sindicato «expresa el pluralismo político», es falsa.</p>
@@ -1060,7 +1096,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </blockquote>
 <p>El resto del art. 7 repite, palabra por palabra, las dos últimas frases del art. 6.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="art-8-fuerzas-armadas"><h2 id="art-8-fuerzas-armadas" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Art. 8: Fuerzas Armadas</h2><p>Tres componentes, tres misiones y una ley. Contesta antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="art-8-fuerzas-armadas"><h3 id="art-8-fuerzas-armadas" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Art. 8: Fuerzas Armadas</h3><p>Tres componentes, tres misiones y una ley. Contesta antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el art. 8
 ? ¿Qué tres componentes cita el art. 8.1?
 + Ejército de Tierra, Armada y Ejército del Aire
@@ -1100,7 +1136,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="art-9-sujeción-igualdad-real-y-garantías"><h2 id="art-9-sujeción-igualdad-real-y-garantías" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Art. 9: sujeción, igualdad real y garantías</h2><p>El último artículo del Título tiene tres apartados, y cada uno obliga a alguien distinto.</p>
+<section class="seccion apartado" aria-labelledby="art-9-sujeción-igualdad-real-y-garantías"><h3 id="art-9-sujeción-igualdad-real-y-garantías" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Art. 9: sujeción, igualdad real y garantías</h3><p>El último artículo del Título tiene tres apartados, y cada uno obliga a alguien distinto.</p>
 <figure class="figura"><a class="ampliar" href="img/04-tres-planos-art9.png"><img loading="lazy" class="ampliable" width="1500" height="749" src="img/04-tres-planos-art9.png" alt="El art. 9 en tres columnas: el 9.1, sujeción, obliga a ciudadanos y poderes públicos, todos sujetos a la Constitución y al resto del ordenamiento jurídico; el 9.2, igualdad real, obliga a los poderes públicos a promover las condiciones, remover los obstáculos y facilitar la participación; y el 9.3, garantías, siete principios con los que la Constitución pone límites al poder: normas publicadas, previsibles y razonadas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p><strong>Regla LE-JE-PU-IR-SE-RE-IN:</strong> los siete principios del art. 9.3, en su orden: Legalidad, Jerarquía, Publicidad, Irretroactividad, Seguridad jurídica, Responsabilidad e Interdicción de la arbitrariedad. Recórrelos en el paso a paso.</p>
 <p><strong>Regla P-R-F:</strong> Promover condiciones, Remover obstáculos y Facilitar participación. Las tres son tareas <strong>de los poderes públicos</strong>, no de los ciudadanos.</p>
@@ -1177,8 +1213,375 @@ marcar: B8
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de una palabra exacta. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-función-del-título-preliminar-y-arts-1-y-2">1. Función del Título Preliminar y arts. 1 y 2</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No recuerdas qué artículo regula qué</th>
+<td>Repite la cadena 1-9: Estado, Unidad, Lengua, Bandera, Madrid, Partidos, Sindicatos, Fuerzas Armadas y Legalidad</td>
+</tr>
+<tr><th scope="row">Dudas entre dos palabras casi iguales</th>
+<td>Busca el artículo en la pestaña «Texto de la ley» y léelo en voz alta: «villa», «parlamentaria», «castellano», «fundamental», «ordenamiento»</td>
+</tr>
+<tr><th scope="row">Mezclas valores y principios</th>
+<td>Valores, cuatro, en el art. 1.1 (LI-J-I-PLU); principios, siete, en el art. 9.3 (LE-JE-PU-IR-SE-RE-IN)</td>
+</tr>
+<tr><th scope="row">Confundes partidos y sindicatos</th>
+<td>«6 POLÍTICA, 7 SOCIAL»: comparten libertad y democracia interna, no la función</td>
+</tr>
+<tr><th scope="row">Crees que toda retroactividad está prohibida</th>
+<td>Lee el final del 9.3: solo las sancionadoras no favorables o restrictivas de derechos individuales</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de la Constitución copiado literal del BOE (texto consolidado, con la reforma del art. 69.3 de 2026): el Preámbulo, el Título Preliminar entero y los demás artículos que cita este tema. Si dudas de una palabra, búscala aquí con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la Ley 39/2015 (art. 35, motivación de los actos).</p>
+<details class="ley-todo"><summary>Ver los 30 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Preámbulo y Título Preliminar (arts. 1 a 9)</h4>
+<div class="articulo" id="preambulo" tabindex="-1"><h5 class="art-titulo">Preámbulo</h5>
+<p>La Nación española, deseando establecer la justicia, la libertad y la seguridad y promover el bien de cuantos la integran, en uso de su soberanía, proclama su voluntad de:</p>
+<p>Garantizar la convivencia democrática dentro de la Constitución y de las leyes conforme a un orden económico y social justo.</p>
+<p>Consolidar un Estado de Derecho que asegure el imperio de la ley como expresión de la voluntad popular.</p>
+<p>Proteger a todos los españoles y pueblos de España en el ejercicio de los derechos humanos, sus culturas y tradiciones, lenguas e instituciones.</p>
+<p>Promover el progreso de la cultura y de la economía para asegurar a todos una digna calidad de vida.</p>
+<p>Establecer una sociedad democrática avanzada, y</p>
+<p>Colaborar en el fortalecimiento de unas relaciones pacíficas y de eficaz cooperación entre todos los pueblos de la Tierra.</p>
+</div><div class="articulo" id="art-1" tabindex="-1"><h5 class="art-titulo">Artículo 1</h5>
+<ol>
+<li>
+<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
+</li>
+<li>
+<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
+</li>
+<li>
+<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2" tabindex="-1"><h5 class="art-titulo">Artículo 2</h5>
+<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
+</div><div class="articulo" id="art-3" tabindex="-1"><h5 class="art-titulo">Artículo 3</h5>
+<ol>
+<li>
+<p>El castellano es la lengua española oficial del Estado. Todos los españoles tienen el deber de conocerla y el derecho a usarla.</p>
+</li>
+<li>
+<p>Las demás lenguas españolas serán también oficiales en las respectivas Comunidades Autónomas de acuerdo con sus Estatutos.</p>
+</li>
+<li>
+<p>La riqueza de las distintas modalidades lingüísticas de España es un patrimonio cultural que será objeto de especial respeto y protección.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-4" tabindex="-1"><h5 class="art-titulo">Artículo 4</h5>
+<ol>
+<li>
+<p>La bandera de España está formada por tres franjas horizontales, roja, amarilla y roja, siendo la amarilla de doble anchura que cada una de las rojas.</p>
+</li>
+<li>
+<p>Los Estatutos podrán reconocer banderas y enseñas propias de las Comunidades Autónomas. Estas se utilizarán junto a la bandera de España en sus edificios públicos y en sus actos oficiales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-5" tabindex="-1"><h5 class="art-titulo">Artículo 5</h5>
+<p>La capital del Estado es la villa de Madrid.</p>
+</div><div class="articulo" id="art-6" tabindex="-1"><h5 class="art-titulo">Artículo 6</h5>
+<p>Los partidos políticos expresan el pluralismo político, concurren a la formación y manifestación de la voluntad popular y son instrumento fundamental para la participación política. Su creación y el ejercicio de su actividad son libres dentro del respeto a la Constitución y a la ley. Su estructura interna y funcionamiento deberán ser democráticos.</p>
+</div><div class="articulo" id="art-7" tabindex="-1"><h5 class="art-titulo">Artículo 7</h5>
+<p>Los sindicatos de trabajadores y las asociaciones empresariales contribuyen a la defensa y promoción de los intereses económicos y sociales que les son propios. Su creación y el ejercicio de su actividad son libres dentro del respeto a la Constitución y a la ley. Su estructura interna y funcionamiento deberán ser democráticos.</p>
+</div><div class="articulo" id="art-8" tabindex="-1"><h5 class="art-titulo">Artículo 8</h5>
+<ol>
+<li>
+<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
+</li>
+<li>
+<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-9" tabindex="-1"><h5 class="art-titulo">Artículo 9</h5>
+<ol>
+<li>
+<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
+</li>
+<li>
+<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
+</li>
+<li>
+<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título I (arts. 10, 13, 14, 23 y 49)</h4>
+<div class="articulo" id="art-10" tabindex="-1"><h5 class="art-titulo">Artículo 10</h5>
+<ol>
+<li>
+<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
+</li>
+<li>
+<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-13" tabindex="-1"><h5 class="art-titulo">Artículo 13</h5>
+<ol>
+<li>
+<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
+</li>
+<li>
+<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
+</li>
+<li>
+<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
+</li>
+<li>
+<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
+</blockquote>
+</div><div class="articulo" id="art-14" tabindex="-1"><h5 class="art-titulo">Artículo 14</h5>
+<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
+</div><div class="articulo" id="art-23" tabindex="-1"><h5 class="art-titulo">Artículo 23</h5>
+<ol>
+<li>
+<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
+</li>
+<li>
+<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-49" tabindex="-1"><h5 class="art-titulo">Artículo 49</h5>
+<ol>
+<li>
+<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
+</li>
+<li>
+<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
+</blockquote>
+</div><h4 class="ley-grupo">Título II (arts. 56 y 64)</h4>
+<div class="articulo" id="art-56" tabindex="-1"><h5 class="art-titulo">Artículo 56</h5>
+<ol>
+<li>
+<p>El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes.</p>
+</li>
+<li>
+<p>Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.</p>
+</li>
+<li>
+<p>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-64" tabindex="-1"><h5 class="art-titulo">Artículo 64</h5>
+<ol>
+<li>
+<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
+</li>
+<li>
+<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título III (arts. 66, 69, 81, 82 y 95)</h4>
+<div class="articulo" id="art-66" tabindex="-1"><h5 class="art-titulo">Artículo 66</h5>
+<ol>
+<li>
+<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
+</li>
+<li>
+<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
+</li>
+<li>
+<p>Las Cortes Generales son inviolables.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-69" tabindex="-1"><h5 class="art-titulo">Artículo 69</h5>
+<ol>
+<li>
+<p>El Senado es la Cámara de representación territorial.</p>
+</li>
+<li>
+<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
+</li>
+<li>
+<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
+</li>
+<li>
+<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
+</li>
+<li>
+<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
+</li>
+<li>
+<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
+</blockquote>
+</div><div class="articulo" id="art-81" tabindex="-1"><h5 class="art-titulo">Artículo 81</h5>
+<ol>
+<li>
+<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
+</li>
+<li>
+<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-82" tabindex="-1"><h5 class="art-titulo">Artículo 82</h5>
+<ol>
+<li>
+<p>Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley sobre materias determinadas no incluidas en el artículo anterior.</p>
+</li>
+<li>
+<p>La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo.</p>
+</li>
+<li>
+<p>La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Gobierno.</p>
+</li>
+<li>
+<p>Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio.</p>
+</li>
+<li>
+<p>La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos.</p>
+</li>
+<li>
+<p>Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-95" tabindex="-1"><h5 class="art-titulo">Artículo 95</h5>
+<ol>
+<li>
+<p>La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional.</p>
+</li>
+<li>
+<p>El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título IV (arts. 97, 104 y 106)</h4>
+<div class="articulo" id="art-97" tabindex="-1"><h5 class="art-titulo">Artículo 97</h5>
+<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
+</div><div class="articulo" id="art-104" tabindex="-1"><h5 class="art-titulo">Artículo 104</h5>
+<ol>
+<li>
+<p>Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana.</p>
+</li>
+<li>
+<p>Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-106" tabindex="-1"><h5 class="art-titulo">Artículo 106</h5>
+<ol>
+<li>
+<p>Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican.</p>
+</li>
+<li>
+<p>Los particulares, en los términos establecidos por la ley, tendrán derecho a ser indemnizados por toda lesión que sufran en cualquiera de sus bienes y derechos, salvo en los casos de fuerza mayor, siempre que la lesión sea consecuencia del funcionamiento de los servicios públicos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título VII (art. 135)</h4>
+<div class="articulo" id="art-135" tabindex="-1"><h5 class="art-titulo">Artículo 135</h5>
+<ol>
+<li>
+<p>Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria.</p>
+</li>
+<li>
+<p>El Estado y las Comunidades Autónomas no podrán incurrir en un déficit estructural que supere los márgenes establecidos, en su caso, por la Unión Europea para sus Estados Miembros.</p>
+</li>
+</ol>
+<p>Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.</p>
+<ol start="3">
+<li>El Estado y las Comunidades Autónomas habrán de estar autorizados por ley para emitir deuda pública o contraer crédito.</li>
+</ol>
+<p>Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y su pago gozará de prioridad absoluta. Estos créditos no podrán ser objeto de enmienda o modificación, mientras se ajusten a las condiciones de la ley de emisión.</p>
+<p>El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia establecido en el Tratado de Funcionamiento de la Unión Europea.</p>
+<ol start="4">
+<li>
+<p>Los límites de déficit estructural y de volumen de deuda pública sólo podrán superarse en caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera o la sostenibilidad económica o social del Estado, apreciadas por la mayoría absoluta de los miembros del Congreso de los Diputados.</p>
+</li>
+<li>
+<p>Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institucional entre las Administraciones Públicas en materia de política fiscal y financiera. En todo caso, regulará:</p>
+</li>
+</ol>
+<p>a) La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de corrección de las desviaciones que sobre uno y otro pudieran producirse.</p>
+<p>b) La metodología y el procedimiento para el cálculo del déficit estructural.</p>
+<p>c) La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria.</p>
+<ol start="6">
+<li>Las Comunidades Autónomas, de acuerdo con sus respectivos Estatutos y dentro de los límites a que se refiere este artículo, adoptarán las disposiciones que procedan para la aplicación efectiva del principio de estabilidad en sus normas y decisiones presupuestarias.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único de la Reforma de 27 de septiembre de 2011. Ref. BOE-A-2011-15210.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Los límites de déficit estructural establecidos en el apartado 2 entran en vigor a partir de 2020, según establece la disposición adicional única.3.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Título VIII (arts. 137 y 143)</h4>
+<div class="articulo" id="art-137" tabindex="-1"><h5 class="art-titulo">Artículo 137</h5>
+<p>El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses.</p>
+</div><div class="articulo" id="art-143" tabindex="-1"><h5 class="art-titulo">Artículo 143</h5>
+<ol>
+<li>
+<p>En el ejercicio del derecho a la autonomía reconocido en el artículo 2 de la Constitución, las provincias limítrofes con características históricas, culturales y económicas comunes, los territorios insulares y las provincias con entidad regional histórica podrán acceder a su autogobierno y constituirse en Comunidades Autónomas con arreglo a lo previsto en este Título y en los respectivos Estatutos.</p>
+</li>
+<li>
+<p>La iniciativa del proceso autonómico corresponde a todas las Diputaciones interesadas o al órgano interinsular correspondiente y a las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral de cada provincia o isla. Estos requisitos deberán ser cumplidos en el plazo de seis meses desde el primer acuerdo adoptado al respecto por alguna de las Corporaciones locales interesadas.</p>
+</li>
+<li>
+<p>La iniciativa, en caso de no prosperar, solamente podrá reiterarse pasados cinco años.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Título X (arts. 167 y 168)</h4>
+<div class="articulo" id="art-167" tabindex="-1"><h5 class="art-titulo">Artículo 167</h5>
+<ol>
+<li>
+<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
+</li>
+<li>
+<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-168" tabindex="-1"><h5 class="art-titulo">Artículo 168</h5>
+<ol>
+<li>
+<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
+</li>
+<li>
+<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
+</li>
+<li>
+<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Otras leyes que cita el tema</h4>
+<div class="articulo" id="art-35-ley-39-2015" tabindex="-1"><h5 class="art-titulo">Artículo 35 Ley 39/2015</h5>
+<p><em>Motivación.</em></p>
+<ol>
+<li>Serán motivados, con sucinta referencia de hechos y fundamentos de derecho:</li>
+</ol>
+<p>a) Los actos que limiten derechos subjetivos o intereses legítimos.</p>
+<p>b) Los actos que resuelvan procedimientos de revisión de oficio de disposiciones o actos administrativos, recursos administrativos y procedimientos de arbitraje y los que declaren su inadmisión.</p>
+<p>c) Los actos que se separen del criterio seguido en actuaciones precedentes o del dictamen de órganos consultivos.</p>
+<p>d) Los acuerdos de suspensión de actos, cualquiera que sea el motivo de ésta, así como la adopción de medidas provisionales previstas en el artículo 56.</p>
+<p>e) Los acuerdos de aplicación de la tramitación de urgencia, de ampliación de plazos y de realización de actuaciones complementarias.</p>
+<p>f) Los actos que rechacen pruebas propuestas por los interesados.</p>
+<p>g) Los actos que acuerden la terminación del procedimiento por la imposibilidad material de continuarlo por causas sobrevenidas, así como los que acuerden el desistimiento por la Administración en procedimientos iniciados de oficio.</p>
+<p>h) Las propuestas de resolución en los procedimientos de carácter sancionador, así como los actos que resuelvan procedimientos de carácter sancionador o de responsabilidad patrimonial.</p>
+<p>i) Los actos que se dicten en el ejercicio de potestades discrecionales, así como los que deban serlo en virtud de disposición legal o reglamentaria expresa.</p>
+<ol start="2">
+<li>La motivación de los actos que pongan fin a los procedimientos selectivos y de concurrencia competitiva se realizará de conformidad con lo que dispongan las normas que regulen sus convocatorias, debiendo, en todo caso, quedar acreditados en el procedimiento los fundamentos de la resolución que se adopte.</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-función-del-título-preliminar-y-arts-1-y-2">1. Función del Título Preliminar y arts. 1 y 2</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el Título Preliminar y los arts. 1 y 2
 ? ¿Qué comprende el Título Preliminar?
 + Los arts. 1 a 9
@@ -1228,7 +1631,7 @@ marcar: B8
 &gt; Art. 2: indisoluble unidad, derecho a la autonomía y solidaridad, las tres a la vez. Las soberanías territoriales y la separación chocan con la unidad; quitar las autonomías choca con el derecho que el art. 2 «reconoce y garantiza».
 ~ Art. 2: tres ideas a la vez.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-arts-3-4-y-5">2. Arts. 3, 4 y 5</h3>
+<h4 class="n3" id="2-arts-3-4-y-5">2. Arts. 3, 4 y 5</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: lenguas, bandera y capital
 ? En Cataluña, una persona se dirige a la Generalitat en castellano. ¿Qué dice la Constitución?
 + Puede: el castellano es oficial en todo el Estado
@@ -1278,7 +1681,7 @@ marcar: B8
 &gt; El Título Preliminar regula la bandera (art. 4) y la capital (art. 5), pero no el escudo ni el himno. Según el temario, el escudo está en la Ley 33/1981, de 5 de octubre. Las «enseñas» del 4.2 son de las comunidades autónomas.
 ~ No todos los símbolos están en la Constitución.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-arts-6-7-y-8">3. Arts. 6, 7 y 8</h3>
+<h4 class="n3" id="3-arts-6-7-y-8">3. Arts. 6, 7 y 8</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: partidos, sindicatos y Fuerzas Armadas
 ? Según la Constitución, ¿quién «expresa el pluralismo político»?
 + Los partidos políticos
@@ -1328,7 +1731,7 @@ marcar: B8
 &gt; El art. 8.2 pide una ley orgánica, y el art. 81.2 exige para ella «mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto». El Senado no necesita mayoría absoluta; los 3/5 son de la reforma del art. 167.
 ~ Arts. 8.2 y 81.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-art-9-y-las-relaciones-entre-artículos">4. Art. 9 y las relaciones entre artículos</h3>
+<h4 class="n3" id="4-art-9-y-las-relaciones-entre-artículos">4. Art. 9 y las relaciones entre artículos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: el art. 9
 ? Según el art. 9.1, ¿quiénes están sujetos a la Constitución y al resto del ordenamiento?
 + Los ciudadanos y los poderes públicos
@@ -1379,7 +1782,7 @@ marcar: B8
 ~ Art. 9.2: tres verbos seguidos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Recorre los nueve artículos: ¿qué regula cada uno?</li>
@@ -1404,7 +1807,7 @@ marcar: B8
 <li>9.1 sujeción de ciudadanos y poderes públicos; 9.2 igualdad real (promover, remover, facilitar); 9.3 legalidad, jerarquía normativa, publicidad de las normas, irretroactividad de las sancionadoras no favorables o restrictivas, seguridad jurídica, responsabilidad e interdicción de la arbitrariedad de los poderes públicos.</li>
 </ol>
 </details>
-<h3 id="2-palabras-exactas-y-cifras">2. Palabras exactas y cifras</h3>
+<h4 class="n3" id="2-palabras-exactas-y-cifras">2. Palabras exactas y cifras</h4>
 <p>Escribe la palabra que falta, tal como está en la Constitución. Da igual que pongas mayúsculas o tildes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Palabras exactas y cifras del Título Preliminar
 ? Art. 5: «La capital del Estado es la ___ de Madrid».
@@ -1503,7 +1906,7 @@ marcar: B8
 &gt; Art. 8, el penúltimo del Título Preliminar.
 ~ Cadena 1-9: …Partidos, Sindicatos, Fuerzas Armadas, Legalidad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Se indica en la Constitución española en el artículo 1, que España se constituye en un Estado: (TAI 2016, libre)
@@ -1531,33 +1934,7 @@ marcar: B8
 ~ Mira la lista de principios del art. 9.3 CE.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No recuerdas qué artículo regula qué</th>
-<td>Repite la cadena 1-9: Estado, Unidad, Lengua, Bandera, Madrid, Partidos, Sindicatos, Fuerzas Armadas y Legalidad</td>
-</tr>
-<tr><th scope="row">Dudas entre dos palabras casi iguales</th>
-<td>Busca el artículo en la pestaña «Texto de la ley» y léelo en voz alta: «villa», «parlamentaria», «castellano», «fundamental», «ordenamiento»</td>
-</tr>
-<tr><th scope="row">Mezclas valores y principios</th>
-<td>Valores, cuatro, en el art. 1.1 (LI-J-I-PLU); principios, siete, en el art. 9.3 (LE-JE-PU-IR-SE-RE-IN)</td>
-</tr>
-<tr><th scope="row">Confundes partidos y sindicatos</th>
-<td>«6 POLÍTICA, 7 SOCIAL»: comparten libertad y democracia interna, no la función</td>
-</tr>
-<tr><th scope="row">Crees que toda retroactividad está prohibida</th>
-<td>Lee el final del 9.3: solo las sancionadoras no favorables o restrictivas de derechos individuales</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 2
 examen: si
@@ -1721,7 +2098,7 @@ examen: si
 &gt; El art. 3 está en el Título Preliminar, protegido por el art. 168: 2/3 de cada Cámara, disolución, Cortes nuevas que aprueban por 2/3 y referéndum obligatorio. Los 3/5 son del 167 y la mayoría absoluta del Congreso, de las leyes orgánicas (art. 81.2).
 ~ Art. 168.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1729,346 +2106,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ce"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de la Constitución copiado literal del BOE (texto consolidado, con la reforma del art. 69.3 de 2026): el Preámbulo, el Título Preliminar entero y los demás artículos que cita este tema. Si dudas de una palabra, búscala aquí con Ctrl + F. Al final, en «Otras leyes que cita el tema», tienes también la Ley 39/2015 (art. 35, motivación de los actos).</p>
-<details class="ley-todo"><summary>Ver los 30 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Preámbulo y Título Preliminar (arts. 1 a 9)</h3>
-<div class="articulo" id="preambulo" tabindex="-1"><h4>Preámbulo</h4>
-<p>La Nación española, deseando establecer la justicia, la libertad y la seguridad y promover el bien de cuantos la integran, en uso de su soberanía, proclama su voluntad de:</p>
-<p>Garantizar la convivencia democrática dentro de la Constitución y de las leyes conforme a un orden económico y social justo.</p>
-<p>Consolidar un Estado de Derecho que asegure el imperio de la ley como expresión de la voluntad popular.</p>
-<p>Proteger a todos los españoles y pueblos de España en el ejercicio de los derechos humanos, sus culturas y tradiciones, lenguas e instituciones.</p>
-<p>Promover el progreso de la cultura y de la economía para asegurar a todos una digna calidad de vida.</p>
-<p>Establecer una sociedad democrática avanzada, y</p>
-<p>Colaborar en el fortalecimiento de unas relaciones pacíficas y de eficaz cooperación entre todos los pueblos de la Tierra.</p>
-</div><div class="articulo" id="art-1" tabindex="-1"><h4>Artículo 1</h4>
-<ol>
-<li>
-<p>España se constituye en un Estado social y democrático de Derecho, que propugna como valores superiores de su ordenamiento jurídico la libertad, la justicia, la igualdad y el pluralismo político.</p>
-</li>
-<li>
-<p>La soberanía nacional reside en el pueblo español, del que emanan los poderes del Estado.</p>
-</li>
-<li>
-<p>La forma política del Estado español es la Monarquía parlamentaria.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2" tabindex="-1"><h4>Artículo 2</h4>
-<p>La Constitución se fundamenta en la indisoluble unidad de la Nación española, patria común e indivisible de todos los españoles, y reconoce y garantiza el derecho a la autonomía de las nacionalidades y regiones que la integran y la solidaridad entre todas ellas.</p>
-</div><div class="articulo" id="art-3" tabindex="-1"><h4>Artículo 3</h4>
-<ol>
-<li>
-<p>El castellano es la lengua española oficial del Estado. Todos los españoles tienen el deber de conocerla y el derecho a usarla.</p>
-</li>
-<li>
-<p>Las demás lenguas españolas serán también oficiales en las respectivas Comunidades Autónomas de acuerdo con sus Estatutos.</p>
-</li>
-<li>
-<p>La riqueza de las distintas modalidades lingüísticas de España es un patrimonio cultural que será objeto de especial respeto y protección.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-4" tabindex="-1"><h4>Artículo 4</h4>
-<ol>
-<li>
-<p>La bandera de España está formada por tres franjas horizontales, roja, amarilla y roja, siendo la amarilla de doble anchura que cada una de las rojas.</p>
-</li>
-<li>
-<p>Los Estatutos podrán reconocer banderas y enseñas propias de las Comunidades Autónomas. Estas se utilizarán junto a la bandera de España en sus edificios públicos y en sus actos oficiales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-5" tabindex="-1"><h4>Artículo 5</h4>
-<p>La capital del Estado es la villa de Madrid.</p>
-</div><div class="articulo" id="art-6" tabindex="-1"><h4>Artículo 6</h4>
-<p>Los partidos políticos expresan el pluralismo político, concurren a la formación y manifestación de la voluntad popular y son instrumento fundamental para la participación política. Su creación y el ejercicio de su actividad son libres dentro del respeto a la Constitución y a la ley. Su estructura interna y funcionamiento deberán ser democráticos.</p>
-</div><div class="articulo" id="art-7" tabindex="-1"><h4>Artículo 7</h4>
-<p>Los sindicatos de trabajadores y las asociaciones empresariales contribuyen a la defensa y promoción de los intereses económicos y sociales que les son propios. Su creación y el ejercicio de su actividad son libres dentro del respeto a la Constitución y a la ley. Su estructura interna y funcionamiento deberán ser democráticos.</p>
-</div><div class="articulo" id="art-8" tabindex="-1"><h4>Artículo 8</h4>
-<ol>
-<li>
-<p>Las Fuerzas Armadas, constituidas por el Ejército de Tierra, la Armada y el Ejército del Aire, tienen como misión garantizar la soberanía e independencia de España, defender su integridad territorial y el ordenamiento constitucional.</p>
-</li>
-<li>
-<p>Una ley orgánica regulará las bases de la organización militar conforme a los principios de la presente Constitución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-9" tabindex="-1"><h4>Artículo 9</h4>
-<ol>
-<li>
-<p>Los ciudadanos y los poderes públicos están sujetos a la Constitución y al resto del ordenamiento jurídico.</p>
-</li>
-<li>
-<p>Corresponde a los poderes públicos promover las condiciones para que la libertad y la igualdad del individuo y de los grupos en que se integra sean reales y efectivas; remover los obstáculos que impidan o dificulten su plenitud y facilitar la participación de todos los ciudadanos en la vida política, económica, cultural y social.</p>
-</li>
-<li>
-<p>La Constitución garantiza el principio de legalidad, la jerarquía normativa, la publicidad de las normas, la irretroactividad de las disposiciones sancionadoras no favorables o restrictivas de derechos individuales, la seguridad jurídica, la responsabilidad y la interdicción de la arbitrariedad de los poderes públicos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título I (arts. 10, 13, 14, 23 y 49)</h3>
-<div class="articulo" id="art-10" tabindex="-1"><h4>Artículo 10</h4>
-<ol>
-<li>
-<p>La dignidad de la persona, los derechos inviolables que le son inherentes, el libre desarrollo de la personalidad, el respeto a la ley y a los derechos de los demás son fundamento del orden político y de la paz social.</p>
-</li>
-<li>
-<p>Las normas relativas a los derechos fundamentales y a las libertades que la Constitución reconoce se interpretarán de conformidad con la Declaración Universal de Derechos Humanos y los tratados y acuerdos internacionales sobre las mismas materias ratificados por España.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-13" tabindex="-1"><h4>Artículo 13</h4>
-<ol>
-<li>
-<p>Los extranjeros gozarán en España de las libertades públicas que garantiza el presente Título en los términos que establezcan los tratados y la ley.</p>
-</li>
-<li>
-<p>Solamente los españoles serán titulares de los derechos reconocidos en el artículo 23, salvo lo que, atendiendo a criterios de reciprocidad, pueda establecerse por tratado o ley para el derecho de sufragio activo y pasivo en las elecciones municipales.</p>
-</li>
-<li>
-<p>La extradición sólo se concederá en cumplimiento de un tratado o de la ley, atendiendo al principio de reciprocidad. Quedan excluidos de la extradición los delitos políticos, no considerándose como tales los actos de terrorismo.</p>
-</li>
-<li>
-<p>La ley establecerá los términos en que los ciudadanos de otros países y los apátridas podrán gozar del derecho de asilo en España.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por el art. único de la Reforma de 27 de agosto de 1992. Ref. BOE-A-1992-20403</p>
-</blockquote>
-</div><div class="articulo" id="art-14" tabindex="-1"><h4>Artículo 14</h4>
-<p>Los españoles son iguales ante la ley, sin que pueda prevalecer discriminación alguna por razón de nacimiento, raza, sexo, religión, opinión o cualquier otra condición o circunstancia personal o social.</p>
-</div><div class="articulo" id="art-23" tabindex="-1"><h4>Artículo 23</h4>
-<ol>
-<li>
-<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
-</li>
-<li>
-<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-49" tabindex="-1"><h4>Artículo 49</h4>
-<ol>
-<li>
-<p>Las personas con discapacidad ejercen los derechos previstos en este Título en condiciones de libertad e igualdad reales y efectivas. Se regulará por ley la protección especial que sea necesaria para dicho ejercicio.</p>
-</li>
-<li>
-<p>Los poderes públicos impulsarán las políticas que garanticen la plena autonomía personal y la inclusión social de las personas con discapacidad, en entornos universalmente accesibles. Asimismo, fomentarán la participación de sus organizaciones, en los términos que la ley establezca. Se atenderán particularmente las necesidades específicas de las mujeres y los menores con discapacidad.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único de la Reforma de 15 de febrero de 2024. Ref. BOE-A-2024-3099</p>
-</blockquote>
-</div><h3 class="ley-grupo">Título II (arts. 56 y 64)</h3>
-<div class="articulo" id="art-56" tabindex="-1"><h4>Artículo 56</h4>
-<ol>
-<li>
-<p>El Rey es el Jefe del Estado, símbolo de su unidad y permanencia, arbitra y modera el funcionamiento regular de las instituciones, asume la más alta representación del Estado español en las relaciones internacionales, especialmente con las naciones de su comunidad histórica, y ejerce las funciones que le atribuyen expresamente la Constitución y las leyes.</p>
-</li>
-<li>
-<p>Su título es el de Rey de España y podrá utilizar los demás que correspondan a la Corona.</p>
-</li>
-<li>
-<p>La persona del Rey es inviolable y no está sujeta a responsabilidad. Sus actos estarán siempre refrendados en la forma establecida en el artículo 64, careciendo de validez sin dicho refrendo, salvo lo dispuesto en el artículo 65, 2.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-64" tabindex="-1"><h4>Artículo 64</h4>
-<ol>
-<li>
-<p>Los actos del Rey serán refrendados por el Presidente del Gobierno y, en su caso, por los Ministros competentes. La propuesta y el nombramiento del Presidente del Gobierno, y la disolución prevista en el artículo 99, serán refrendados por el Presidente del Congreso.</p>
-</li>
-<li>
-<p>De los actos del Rey serán responsables las personas que los refrenden.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título III (arts. 66, 69, 81, 82 y 95)</h3>
-<div class="articulo" id="art-66" tabindex="-1"><h4>Artículo 66</h4>
-<ol>
-<li>
-<p>Las Cortes Generales representan al pueblo español y están formadas por el Congreso de los Diputados y el Senado.</p>
-</li>
-<li>
-<p>Las Cortes Generales ejercen la potestad legislativa del Estado, aprueban sus Presupuestos, controlan la acción del Gobierno y tienen las demás competencias que les atribuya la Constitución.</p>
-</li>
-<li>
-<p>Las Cortes Generales son inviolables.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-69" tabindex="-1"><h4>Artículo 69</h4>
-<ol>
-<li>
-<p>El Senado es la Cámara de representación territorial.</p>
-</li>
-<li>
-<p>En cada provincia se elegirán cuatro Senadores por sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas, en los términos que señale una ley orgánica.</p>
-</li>
-<li>
-<p>En las provincias insulares, cada isla con Cabildo o Consejo Insular constituirá una circunscripción a efectos de elección de Senadores, correspondiendo tres a cada una de las islas mayores −Gran Canaria, Mallorca y Tenerife− y uno a cada una de las siguientes islas: Ibiza, Formentera, Menorca, Fuerteventura, La Gomera, El Hierro, Lanzarote y La Palma.</p>
-</li>
-<li>
-<p>Las poblaciones de Ceuta y Melilla elegirán cada una de ellas dos Senadores.</p>
-</li>
-<li>
-<p>Las Comunidades Autónomas designarán además un Senador y otro más por cada millón de habitantes de su respectivo territorio. La designación corresponderá a la Asamblea legislativa o, en su defecto, al órgano colegiado superior de la Comunidad Autónoma, de acuerdo con lo que establezcan los Estatutos, que asegurarán, en todo caso, la adecuada representación proporcional.</p>
-</li>
-<li>
-<p>El Senado es elegido por cuatro años. El mandato de los Senadores termina cuatro años después de su elección o el día de la disolución de la Cámara.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 3 por el art. único de la Reforma de 19 de mayo de 2026. Ref. BOE-A-2026-10881</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: La eficacia de la creación de las circunscripciones electorales de Ibiza y Formentera quedará pospuesta hasta la convocatoria de las primeras elecciones al Senado que se celebren tras la entrada en vigor de la citada Reforma, según establece su disposición transitoria única.</p>
-</blockquote>
-</div><div class="articulo" id="art-81" tabindex="-1"><h4>Artículo 81</h4>
-<ol>
-<li>
-<p>Son leyes orgánicas las relativas al desarrollo de los derechos fundamentales y de las libertades públicas, las que aprueben los Estatutos de Autonomía y el régimen electoral general y las demás previstas en la Constitución.</p>
-</li>
-<li>
-<p>La aprobación, modificación o derogación de las leyes orgánicas exigirá mayoría absoluta del Congreso, en una votación final sobre el conjunto del proyecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-82" tabindex="-1"><h4>Artículo 82</h4>
-<ol>
-<li>
-<p>Las Cortes Generales podrán delegar en el Gobierno la potestad de dictar normas con rango de ley sobre materias determinadas no incluidas en el artículo anterior.</p>
-</li>
-<li>
-<p>La delegación legislativa deberá otorgarse mediante una ley de bases cuando su objeto sea la formación de textos articulados o por una ley ordinaria cuando se trate de refundir varios textos legales en uno solo.</p>
-</li>
-<li>
-<p>La delegación legislativa habrá de otorgarse al Gobierno de forma expresa para materia concreta y con fijación del plazo para su ejercicio. La delegación se agota por el uso que de ella haga el Gobierno mediante la publicación de la norma correspondiente. No podrá entenderse concedida de modo implícito o por tiempo indeterminado. Tampoco podrá permitir la subdelegación a autoridades distintas del propio Gobierno.</p>
-</li>
-<li>
-<p>Las leyes de bases delimitarán con precisión el objeto y alcance de la delegación legislativa y los principios y criterios que han de seguirse en su ejercicio.</p>
-</li>
-<li>
-<p>La autorización para refundir textos legales determinará el ámbito normativo a que se refiere el contenido de la delegación, especificando si se circunscribe a la mera formulación de un texto único o si se incluye la de regularizar, aclarar y armonizar los textos legales que han de ser refundidos.</p>
-</li>
-<li>
-<p>Sin perjuicio de la competencia propia de los Tribunales, las leyes de delegación podrán establecer en cada caso fórmulas adicionales de control.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-95" tabindex="-1"><h4>Artículo 95</h4>
-<ol>
-<li>
-<p>La celebración de un tratado internacional que contenga estipulaciones contrarias a la Constitución exigirá la previa revisión constitucional.</p>
-</li>
-<li>
-<p>El Gobierno o cualquiera de las Cámaras puede requerir al Tribunal Constitucional para que declare si existe o no esa contradicción.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título IV (arts. 97, 104 y 106)</h3>
-<div class="articulo" id="art-97" tabindex="-1"><h4>Artículo 97</h4>
-<p>El Gobierno dirige la política interior y exterior, la Administración civil y militar y la defensa del Estado. Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes.</p>
-</div><div class="articulo" id="art-104" tabindex="-1"><h4>Artículo 104</h4>
-<ol>
-<li>
-<p>Las Fuerzas y Cuerpos de seguridad, bajo la dependencia del Gobierno, tendrán como misión proteger el libre ejercicio de los derechos y libertades y garantizar la seguridad ciudadana.</p>
-</li>
-<li>
-<p>Una ley orgánica determinará las funciones, principios básicos de actuación y estatutos de las Fuerzas y Cuerpos de seguridad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-106" tabindex="-1"><h4>Artículo 106</h4>
-<ol>
-<li>
-<p>Los Tribunales controlan la potestad reglamentaria y la legalidad de la actuación administrativa, así como el sometimiento de ésta a los fines que la justifican.</p>
-</li>
-<li>
-<p>Los particulares, en los términos establecidos por la ley, tendrán derecho a ser indemnizados por toda lesión que sufran en cualquiera de sus bienes y derechos, salvo en los casos de fuerza mayor, siempre que la lesión sea consecuencia del funcionamiento de los servicios públicos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título VII (art. 135)</h3>
-<div class="articulo" id="art-135" tabindex="-1"><h4>Artículo 135</h4>
-<ol>
-<li>
-<p>Todas las Administraciones Públicas adecuarán sus actuaciones al principio de estabilidad presupuestaria.</p>
-</li>
-<li>
-<p>El Estado y las Comunidades Autónomas no podrán incurrir en un déficit estructural que supere los márgenes establecidos, en su caso, por la Unión Europea para sus Estados Miembros.</p>
-</li>
-</ol>
-<p>Una ley orgánica fijará el déficit estructural máximo permitido al Estado y a las Comunidades Autónomas, en relación con su producto interior bruto. Las Entidades Locales deberán presentar equilibrio presupuestario.</p>
-<ol start="3">
-<li>El Estado y las Comunidades Autónomas habrán de estar autorizados por ley para emitir deuda pública o contraer crédito.</li>
-</ol>
-<p>Los créditos para satisfacer los intereses y el capital de la deuda pública de las Administraciones se entenderán siempre incluidos en el estado de gastos de sus presupuestos y su pago gozará de prioridad absoluta. Estos créditos no podrán ser objeto de enmienda o modificación, mientras se ajusten a las condiciones de la ley de emisión.</p>
-<p>El volumen de deuda pública del conjunto de las Administraciones Públicas en relación con el producto interior bruto del Estado no podrá superar el valor de referencia establecido en el Tratado de Funcionamiento de la Unión Europea.</p>
-<ol start="4">
-<li>
-<p>Los límites de déficit estructural y de volumen de deuda pública sólo podrán superarse en caso de catástrofes naturales, recesión económica o situaciones de emergencia extraordinaria que escapen al control del Estado y perjudiquen considerablemente la situación financiera o la sostenibilidad económica o social del Estado, apreciadas por la mayoría absoluta de los miembros del Congreso de los Diputados.</p>
-</li>
-<li>
-<p>Una ley orgánica desarrollará los principios a que se refiere este artículo, así como la participación, en los procedimientos respectivos, de los órganos de coordinación institucional entre las Administraciones Públicas en materia de política fiscal y financiera. En todo caso, regulará:</p>
-</li>
-</ol>
-<p>a) La distribución de los límites de déficit y de deuda entre las distintas Administraciones Públicas, los supuestos excepcionales de superación de los mismos y la forma y plazo de corrección de las desviaciones que sobre uno y otro pudieran producirse.</p>
-<p>b) La metodología y el procedimiento para el cálculo del déficit estructural.</p>
-<p>c) La responsabilidad de cada Administración Pública en caso de incumplimiento de los objetivos de estabilidad presupuestaria.</p>
-<ol start="6">
-<li>Las Comunidades Autónomas, de acuerdo con sus respectivos Estatutos y dentro de los límites a que se refiere este artículo, adoptarán las disposiciones que procedan para la aplicación efectiva del principio de estabilidad en sus normas y decisiones presupuestarias.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único de la Reforma de 27 de septiembre de 2011. Ref. BOE-A-2011-15210.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Los límites de déficit estructural establecidos en el apartado 2 entran en vigor a partir de 2020, según establece la disposición adicional única.3.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Título VIII (arts. 137 y 143)</h3>
-<div class="articulo" id="art-137" tabindex="-1"><h4>Artículo 137</h4>
-<p>El Estado se organiza territorialmente en municipios, en provincias y en las Comunidades Autónomas que se constituyan. Todas estas entidades gozan de autonomía para la gestión de sus respectivos intereses.</p>
-</div><div class="articulo" id="art-143" tabindex="-1"><h4>Artículo 143</h4>
-<ol>
-<li>
-<p>En el ejercicio del derecho a la autonomía reconocido en el artículo 2 de la Constitución, las provincias limítrofes con características históricas, culturales y económicas comunes, los territorios insulares y las provincias con entidad regional histórica podrán acceder a su autogobierno y constituirse en Comunidades Autónomas con arreglo a lo previsto en este Título y en los respectivos Estatutos.</p>
-</li>
-<li>
-<p>La iniciativa del proceso autonómico corresponde a todas las Diputaciones interesadas o al órgano interinsular correspondiente y a las dos terceras partes de los municipios cuya población represente, al menos, la mayoría del censo electoral de cada provincia o isla. Estos requisitos deberán ser cumplidos en el plazo de seis meses desde el primer acuerdo adoptado al respecto por alguna de las Corporaciones locales interesadas.</p>
-</li>
-<li>
-<p>La iniciativa, en caso de no prosperar, solamente podrá reiterarse pasados cinco años.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Título X (arts. 167 y 168)</h3>
-<div class="articulo" id="art-167" tabindex="-1"><h4>Artículo 167</h4>
-<ol>
-<li>
-<p>Los proyectos de reforma constitucional deberán ser aprobados por una mayoría de tres quintos de cada una de las Cámaras. Si no hubiera acuerdo entre ambas, se intentará obtenerlo mediante la creación de una Comisión de composición paritaria de Diputados y Senadores, que presentará un texto que será votado por el Congreso y el Senado.</p>
-</li>
-<li>
-<p>De no lograrse la aprobación mediante el procedimiento del apartado anterior, y siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta del Senado, el Congreso, por mayoría de dos tercios, podrá aprobar la reforma.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación cuando así lo soliciten, dentro de los quince días siguientes a su aprobación, una décima parte de los miembros de cualquiera de las Cámaras.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-168" tabindex="-1"><h4>Artículo 168</h4>
-<ol>
-<li>
-<p>Cuando se propusiere la revisión total de la Constitución o una parcial que afecte al Título preliminar, al Capítulo segundo, Sección primera del Título I, o al Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes.</p>
-</li>
-<li>
-<p>Las Cámaras elegidas deberán ratificar la decisión y proceder al estudio del nuevo texto constitucional, que deberá ser aprobado por mayoría de dos tercios de ambas Cámaras.</p>
-</li>
-<li>
-<p>Aprobada la reforma por las Cortes Generales, será sometida a referéndum para su ratificación.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Otras leyes que cita el tema</h3>
-<div class="articulo" id="art-35-ley-39-2015" tabindex="-1"><h4>Artículo 35 Ley 39/2015</h4>
-<p><em>Motivación.</em></p>
-<ol>
-<li>Serán motivados, con sucinta referencia de hechos y fundamentos de derecho:</li>
-</ol>
-<p>a) Los actos que limiten derechos subjetivos o intereses legítimos.</p>
-<p>b) Los actos que resuelvan procedimientos de revisión de oficio de disposiciones o actos administrativos, recursos administrativos y procedimientos de arbitraje y los que declaren su inadmisión.</p>
-<p>c) Los actos que se separen del criterio seguido en actuaciones precedentes o del dictamen de órganos consultivos.</p>
-<p>d) Los acuerdos de suspensión de actos, cualquiera que sea el motivo de ésta, así como la adopción de medidas provisionales previstas en el artículo 56.</p>
-<p>e) Los acuerdos de aplicación de la tramitación de urgencia, de ampliación de plazos y de realización de actuaciones complementarias.</p>
-<p>f) Los actos que rechacen pruebas propuestas por los interesados.</p>
-<p>g) Los actos que acuerden la terminación del procedimiento por la imposibilidad material de continuarlo por causas sobrevenidas, así como los que acuerden el desistimiento por la Administración en procedimientos iniciados de oficio.</p>
-<p>h) Las propuestas de resolución en los procedimientos de carácter sancionador, así como los actos que resuelvan procedimientos de carácter sancionador o de responsabilidad patrimonial.</p>
-<p>i) Los actos que se dicten en el ejercicio de potestades discrecionales, así como los que deban serlo en virtud de disposición legal o reglamentaria expresa.</p>
-<ol start="2">
-<li>La motivación de los actos que pongan fin a los procedimientos selectivos y de concurrencia competitiva se realizará de conformidad con lo que dispongan las normas que regulen sus convocatorias, debiendo, en todo caso, quedar acreditados en el procedimiento los fundamentos de la resolución que se adopte.</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-01/index.html"><small>Tema anterior · 1</small><strong>Introducción: historia, estructura y reformas</strong></a><a class="siguiente" href="../unidad-03/index.html"><small>Tema siguiente · 3</small><strong>Derechos y deberes (arts. 10–55)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2449,7 +2487,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2468,7 +2507,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2484,11 +2523,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#redes-por-su-alcance-pan-lan-man-y-wan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Redes por su alcance: PAN, LAN, MAN y WAN</span></a></li><li><a href="#topologías-cómo-se-conectan-los-nodos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías: cómo se conectan los nodos</span></a></li><li><a href="#sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Sentido de la comunicación: simplex, half-duplex y full-duplex</span></a></li><li><a href="#cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</span></a></li><li><a href="#la-señal-y-cuánto-cabe-en-un-canal"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La señal y cuánto cabe en un canal</span></a></li><li><a href="#multiplexación-varias-señales-por-un-mismo-canal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Multiplexación: varias señales por un mismo canal</span></a></li><li><a href="#medios-guiados-1-el-cobre"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Medios guiados (1): el cobre</span></a></li><li><a href="#medios-guiados-2-y-no-guiados-fibra-y-radio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Medios guiados (2) y no guiados: fibra y radio</span></a></li><li><a href="#equipos-terminales-de-interconexión-y-de-terminación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Equipos terminales, de interconexión y de terminación</span></a></li><li><a href="#redes-de-conmutación-circuitos-mensajes-y-paquetes"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Redes de conmutación: circuitos, mensajes y paquetes</span></a></li><li><a href="#redes-de-difusión-y-destinatarios"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Redes de difusión y destinatarios</span></a></li><li><a href="#comunicaciones-móviles-celdas-traspaso-y-roaming"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Comunicaciones móviles: celdas, traspaso y roaming</span></a></li><li><a href="#generaciones-móviles-y-acceso-radio"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generaciones móviles y acceso radio</span></a></li><li><a href="#wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Wi-Fi, Bluetooth y otras tecnologías inalámbricas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Comunicaciones"><span>Bloque IV</span><span>Tema oficial IV.6</span><span>Tema 63</span></p>
 <h1>Comunicaciones: medios de transmisión, modos, equipos, redes de conmutación y de difusión, móviles e inalámbricas</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#redes-por-su-alcance-pan-lan-man-y-wan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Redes por su alcance: PAN, LAN, MAN y WAN</span></a></li><li><a href="#topologías-cómo-se-conectan-los-nodos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías: cómo se conectan los nodos</span></a></li><li><a href="#sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Sentido de la comunicación: simplex, half-duplex y full-duplex</span></a></li><li><a href="#cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</span></a></li><li><a href="#la-señal-y-cuánto-cabe-en-un-canal"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La señal y cuánto cabe en un canal</span></a></li><li><a href="#multiplexación-varias-señales-por-un-mismo-canal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Multiplexación: varias señales por un mismo canal</span></a></li><li><a href="#medios-guiados-1-el-cobre"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Medios guiados (1): el cobre</span></a></li><li><a href="#medios-guiados-2-y-no-guiados-fibra-y-radio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Medios guiados (2) y no guiados: fibra y radio</span></a></li><li><a href="#equipos-terminales-de-interconexión-y-de-terminación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Equipos terminales, de interconexión y de terminación</span></a></li><li><a href="#redes-de-conmutación-circuitos-mensajes-y-paquetes"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Redes de conmutación: circuitos, mensajes y paquetes</span></a></li><li><a href="#redes-de-difusión-y-destinatarios"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Redes de difusión y destinatarios</span></a></li><li><a href="#comunicaciones-móviles-celdas-traspaso-y-roaming"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Comunicaciones móviles: celdas, traspaso y roaming</span></a></li><li><a href="#generaciones-móviles-y-acceso-radio"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generaciones móviles y acceso radio</span></a></li><li><a href="#wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Wi-Fi, Bluetooth y otras tecnologías inalámbricas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#redes-por-su-alcance-pan-lan-man-y-wan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Redes por su alcance: PAN, LAN, MAN y WAN</span></a></li><li><a href="#topologías-cómo-se-conectan-los-nodos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías: cómo se conectan los nodos</span></a></li><li><a href="#sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Sentido de la comunicación: simplex, half-duplex y full-duplex</span></a></li><li><a href="#cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</span></a></li><li><a href="#la-señal-y-cuánto-cabe-en-un-canal"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La señal y cuánto cabe en un canal</span></a></li><li><a href="#multiplexación-varias-señales-por-un-mismo-canal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Multiplexación: varias señales por un mismo canal</span></a></li><li><a href="#medios-guiados-1-el-cobre"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Medios guiados (1): el cobre</span></a></li><li><a href="#medios-guiados-2-y-no-guiados-fibra-y-radio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Medios guiados (2) y no guiados: fibra y radio</span></a></li><li><a href="#equipos-terminales-de-interconexión-y-de-terminación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Equipos terminales, de interconexión y de terminación</span></a></li><li><a href="#redes-de-conmutación-circuitos-mensajes-y-paquetes"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Redes de conmutación: circuitos, mensajes y paquetes</span></a></li><li><a href="#redes-de-difusión-y-destinatarios"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Redes de difusión y destinatarios</span></a></li><li><a href="#comunicaciones-móviles-celdas-traspaso-y-roaming"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Comunicaciones móviles: celdas, traspaso y roaming</span></a></li><li><a href="#generaciones-móviles-y-acceso-radio"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generaciones móviles y acceso radio</span></a></li><li><a href="#wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Wi-Fi, Bluetooth y otras tecnologías inalámbricas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> clasificas una red por su alcance y su topología, eliges el medio de transmisión (cobre, fibra o radio) para cada caso, distingues los modos de comunicación y los tipos de conmutación con sus cálculos, y sitúas cada generación móvil, cada Wi-Fi y cada tecnología inalámbrica.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Parejas que se confunden: half-duplex y full-duplex, circuito y paquete, datagrama y circuito virtual, handover y roaming, WLAN y SAN.</li>
 <li>Cifras de los medios: categorías de par trenzado, 100 m por tramo, monomodo frente a multimodo, bandas y velocidades de Wi-Fi.</li>
 <li>Las generaciones móviles, en orden y con su tecnología (GSM, UMTS, LTE, 5G NR).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Casi todas las trampas numéricas mezclan bits con bytes: 1 byte son 8 bits, la «b» minúscula es bit y la «B» mayúscula es byte.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#redes-por-su-alcance-pan-lan-man-y-wan"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Redes por su alcance: PAN, LAN, MAN y WAN</span></a></li><li><a href="#topologías-cómo-se-conectan-los-nodos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Topologías: cómo se conectan los nodos</span></a></li><li><a href="#sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Sentido de la comunicación: simplex, half-duplex y full-duplex</span></a></li><li><a href="#cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</span></a></li><li><a href="#la-señal-y-cuánto-cabe-en-un-canal"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La señal y cuánto cabe en un canal</span></a></li><li><a href="#multiplexación-varias-señales-por-un-mismo-canal"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Multiplexación: varias señales por un mismo canal</span></a></li><li><a href="#medios-guiados-1-el-cobre"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Medios guiados (1): el cobre</span></a></li><li><a href="#medios-guiados-2-y-no-guiados-fibra-y-radio"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Medios guiados (2) y no guiados: fibra y radio</span></a></li><li><a href="#equipos-terminales-de-interconexión-y-de-terminación"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Equipos terminales, de interconexión y de terminación</span></a></li><li><a href="#redes-de-conmutación-circuitos-mensajes-y-paquetes"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Redes de conmutación: circuitos, mensajes y paquetes</span></a></li><li><a href="#redes-de-difusión-y-destinatarios"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Redes de difusión y destinatarios</span></a></li><li><a href="#comunicaciones-móviles-celdas-traspaso-y-roaming"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Comunicaciones móviles: celdas, traspaso y roaming</span></a></li><li><a href="#generaciones-móviles-y-acceso-radio"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Generaciones móviles y acceso radio</span></a></li><li><a href="#wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Wi-Fi, Bluetooth y otras tecnologías inalámbricas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="redes-por-su-alcance-pan-lan-man-y-wan"><h2 id="redes-por-su-alcance-pan-lan-man-y-wan" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Redes por su alcance: PAN, LAN, MAN y WAN</h2><p>Una <strong>red de comunicaciones</strong> es un conjunto de dispositivos (nodos) conectados para compartir recursos e información. Existe por dos razones: compartir cosas caras (impresoras, servidores, la salida a Internet) y seguir funcionando aunque algo falle.</p>
+<section class="seccion apartado" aria-labelledby="redes-por-su-alcance-pan-lan-man-y-wan"><h3 id="redes-por-su-alcance-pan-lan-man-y-wan" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Redes por su alcance: PAN, LAN, MAN y WAN</h3><p>Una <strong>red de comunicaciones</strong> es un conjunto de dispositivos (nodos) conectados para compartir recursos e información. Existe por dos razones: compartir cosas caras (impresoras, servidores, la salida a Internet) y seguir funcionando aunque algo falle.</p>
 <p>La clasificación más usada mira el <strong>alcance</strong>: cuánto territorio cubre la red. Fíjate en que los números son órdenes de magnitud, no límites.</p>
 <figure class="figura"><a class="ampliar" href="img/63-alcance-redes.png"><img class="ampliable" width="1500" height="778" src="img/63-alcance-redes.png" alt="Cuatro barras que crecen: PAN de 1 a 10 metros, LAN de edificio o campus hasta un kilómetro, MAN de una ciudad entre 10 y 50 kilómetros y WAN de un país, continente o el planeta; debajo, un aviso verde con el orden de menor a mayor alcance y otro naranja que dice que las distancias son órdenes de magnitud"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿qué escalón es?
@@ -933,7 +969,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> PAN, LAN, MAN y WAN se ordenan de menor a mayor alcance. WLAN, SAN y VPN se clasifican por otro criterio (medio, función y construcción lógica).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="topologías-cómo-se-conectan-los-nodos"><h2 id="topologías-cómo-se-conectan-los-nodos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Topologías: cómo se conectan los nodos</h2><p>La <strong>topología física</strong> dice cómo se tienden los cables. La <strong>topología lógica</strong> dice cómo circulan los datos y quién puede hablar en cada momento. No siempre coinciden: una red con hub se cablea en estrella, pero todos los equipos comparten un mismo medio y compiten por él, como en un bus.</p>
+<section class="seccion apartado" aria-labelledby="topologías-cómo-se-conectan-los-nodos"><h3 id="topologías-cómo-se-conectan-los-nodos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Topologías: cómo se conectan los nodos</h3><p>La <strong>topología física</strong> dice cómo se tienden los cables. La <strong>topología lógica</strong> dice cómo circulan los datos y quién puede hablar en cada momento. No siempre coinciden: una red con hub se cablea en estrella, pero todos los equipos comparten un mismo medio y compiten por él, como en un bus.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1005,7 +1041,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/63-topologias.png"><img loading="lazy" class="ampliable" width="1500" height="715" src="img/63-topologias.png" alt="Cinco dibujos de topologías de red: bus con todos los nodos en un cable, estrella con un nodo central, anillo, malla con varios caminos entre nodos y árbol de estrellas en jerarquía, cada una con su ventaja o su riesgo; debajo, la diferencia entre topología física y lógica y una nota sobre la híbrida"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> no identifiques el cableado con el flujo lógico. Una red cableada en estrella con switch puede describirse según cómo circulan las tramas o se controla el acceso al medio.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><h2 id="sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Sentido de la comunicación: simplex, half-duplex y full-duplex</h2><p>Un enlace entre dos extremos puede dejar pasar los datos en un sentido, en los dos por turnos o en los dos a la vez. Mira el dibujo y fíjate en qué cambia entre los tres.</p>
+<section class="seccion apartado" aria-labelledby="sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex"><h3 id="sentido-de-la-comunicación-simplex-half-duplex-y-full-duplex" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Sentido de la comunicación: simplex, half-duplex y full-duplex</h3><p>Un enlace entre dos extremos puede dejar pasar los datos en un sentido, en los dos por turnos o en los dos a la vez. Mira el dibujo y fíjate en qué cambia entre los tres.</p>
 <figure class="figura"><a class="ampliar" href="img/63-modos-transmision.png"><img loading="lazy" class="ampliable" width="1500" height="812" src="img/63-modos-transmision.png" alt="Tres filas con dos nodos A y B: simplex con una flecha de A a B, half-duplex con dos flechas de las que solo una está activa y full-duplex con dos flechas activas en verde; cada fila lleva su ejemplo y debajo un aviso naranja sobre la diferencia entre half y full"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Una Ethernet clásica con hub trabaja en half-duplex; con switch y tarjetas full-duplex, cada puerto envía y recibe a la vez. Para recordarlos: <strong>S-H-F</strong> = Solo un sentido, Habla uno cada vez, Flujo simultáneo en ambos sentidos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué modo va cada caso?
@@ -1034,7 +1070,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Los dos extremos envían y reciben a la vez.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><h2 id="cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</h2><p>Hay dos preguntas distintas. La primera: ¿los bits van <strong>uno tras otro</strong> por un solo hilo (serie) o <strong>varios a la vez</strong> por varios hilos (paralelo)? Son serie, por ejemplo, USB, SATA y PCIe; eran paralelo el puerto de impresora LPT, el disco PATA (IDE) y el SCSI clásico. En distancias largas gana la serie: con varios hilos, los bits llegan con retrasos distintos (el llamado <em>skew</em>) y los hilos vecinos se interfieren entre sí.</p>
+<section class="seccion apartado" aria-labelledby="cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono"><h3 id="cómo-viajan-los-bits-serie-o-paralelo-síncrono-o-asíncrono" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo viajan los bits: serie o paralelo, síncrono o asíncrono</h3><p>Hay dos preguntas distintas. La primera: ¿los bits van <strong>uno tras otro</strong> por un solo hilo (serie) o <strong>varios a la vez</strong> por varios hilos (paralelo)? Son serie, por ejemplo, USB, SATA y PCIe; eran paralelo el puerto de impresora LPT, el disco PATA (IDE) y el SCSI clásico. En distancias largas gana la serie: con varios hilos, los bits llegan con retrasos distintos (el llamado <em>skew</em>) y los hilos vecinos se interfieren entre sí.</p>
 <p>La segunda: ¿cómo sabe el receptor cuándo empieza cada bit? En la transmisión <strong>síncrona</strong> emisor y receptor comparten un reloj (o lo recuperan de la señal) y los datos viajan en bloques seguidos. En la <strong>asíncrona</strong> no hay reloj común: cada carácter lleva un <strong>bit de inicio</strong> y uno o más <strong>bits de parada</strong>.</p>
 <p>Ejemplo resuelto, el formato 8N1 (8 bits de datos, sin paridad, 1 de parada): cada carácter ocupa 1 (inicio) + 8 (datos) + 1 (parada) = 10 bits. De cada 10 bits, 8 son útiles: un 80 % de eficiencia. A 9600 bit/s salen 9600 / 10 = 960 caracteres por segundo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: serie, paralelo, síncrono, asíncrono
@@ -1064,7 +1100,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/63-serie-asincrona.png"><img loading="lazy" class="ampliable" width="1500" height="1007" src="img/63-serie-asincrona.png" alt="A la izquierda, transmisión serie con los bits uno tras otro por un hilo y transmisión paralelo con varios hilos y bits con retrasos distintos; debajo, un carácter en formato 8N1 formado por 1 bit de inicio, 8 de datos y 1 de parada, 10 bits en total, 80 por ciento útiles y 960 caracteres por segundo a 9600 bit/s"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="la-señal-y-cuánto-cabe-en-un-canal"><h2 id="la-señal-y-cuánto-cabe-en-un-canal" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La señal y cuánto cabe en un canal</h2><p>Una señal es <strong>analógica</strong> si puede tomar cualquier valor dentro de un rango (la voz en un hilo de teléfono antiguo) y <strong>digital</strong> si toma valores discretos (unos y ceros). Un <strong>módem</strong> convierte datos digitales en una señal analógica apta para el canal (se llama <em>modulación</em>) y hace el camino inverso (<em>demodulación</em>).</p>
+<section class="seccion apartado" aria-labelledby="la-señal-y-cuánto-cabe-en-un-canal"><h3 id="la-señal-y-cuánto-cabe-en-un-canal" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La señal y cuánto cabe en un canal</h3><p>Una señal es <strong>analógica</strong> si puede tomar cualquier valor dentro de un rango (la voz en un hilo de teléfono antiguo) y <strong>digital</strong> si toma valores discretos (unos y ceros). Un <strong>módem</strong> convierte datos digitales en una señal analógica apta para el canal (se llama <em>modulación</em>) y hace el camino inverso (<em>demodulación</em>).</p>
 <p>Hay que separar tres velocidades. La <strong>velocidad de modulación</strong> se mide en <strong>baudios</strong>: símbolos por segundo. La <strong>velocidad de transmisión</strong> se mide en <strong>bit/s</strong>. Y el <strong>ancho de banda</strong> se mide en <strong>hercios (Hz)</strong>: el intervalo de frecuencias que deja pasar el canal. Se relacionan así:</p>
 <p>velocidad (bit/s) = baudios × bits por símbolo</p>
 <p>Con una modulación 16-QAM cada símbolo lleva 4 bits (2⁴ = 16). Si va a 2400 baudios: 2400 × 4 = 9600 bit/s.</p>
@@ -1105,7 +1141,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/63-baudios-shannon.png"><img loading="lazy" class="ampliable" width="1500" height="818" src="img/63-baudios-shannon.png" alt="Fórmula baudios por bits por símbolo igual a bit/s, con el ejemplo 2400 por 4 igual a 9600 bit/s en 16-QAM; debajo, los techos de Nyquist con 8000 bit/s y de Shannon con unos 30,9 kbit/s, y tres tarjetas sobre ancho de banda, decibelio y diafonía"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="multiplexación-varias-señales-por-un-mismo-canal"><h2 id="multiplexación-varias-señales-por-un-mismo-canal" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Multiplexación: varias señales por un mismo canal</h2><p><strong>Multiplexar</strong> es meter varias comunicaciones en un único medio. Cada técnica reparte una cosa distinta.</p>
+<section class="seccion apartado" aria-labelledby="multiplexación-varias-señales-por-un-mismo-canal"><h3 id="multiplexación-varias-señales-por-un-mismo-canal" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Multiplexación: varias señales por un mismo canal</h3><p><strong>Multiplexar</strong> es meter varias comunicaciones en un único medio. Cada técnica reparte una cosa distinta.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1160,7 +1196,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/63-multiplexacion.png"><img loading="lazy" class="ampliable" width="1500" height="917" src="img/63-multiplexacion.png" alt="Cuatro técnicas de multiplexación con una banda de color que muestra qué reparte cada una: FDM bandas de frecuencia como las emisoras de FM, TDM intervalos de tiempo por turnos, WDM colores de luz en una fibra y CDM o CDMA códigos como en la telefonía móvil 3G"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="medios-guiados-1-el-cobre"><h2 id="medios-guiados-1-el-cobre" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Medios guiados (1): el cobre</h2><p>Un <strong>medio guiado</strong> lleva la señal por un cable. El más usado es el <strong>par trenzado</strong>: dos hilos de cobre se trenzan para que el ruido externo afecte a los dos por igual y se cancele. Cuanto mejor es la categoría, más apretado el trenzado y más frecuencia soporta. Es barato y fácil de instalar, pero es el más sensible al ruido y se degrada con la distancia: de ahí el límite práctico de <strong>100 m por tramo</strong>. Se conecta con <strong>RJ45</strong>.</p>
+<section class="seccion apartado" aria-labelledby="medios-guiados-1-el-cobre"><h3 id="medios-guiados-1-el-cobre" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Medios guiados (1): el cobre</h3><p>Un <strong>medio guiado</strong> lleva la señal por un cable. El más usado es el <strong>par trenzado</strong>: dos hilos de cobre se trenzan para que el ruido externo afecte a los dos por igual y se cancele. Cuanto mejor es la categoría, más apretado el trenzado y más frecuencia soporta. Es barato y fácil de instalar, pero es el más sensible al ruido y se degrada con la distancia: de ahí el límite práctico de <strong>100 m por tramo</strong>. Se conecta con <strong>RJ45</strong>.</p>
 <p>Variantes: <strong>UTP</strong> (sin apantallar) y <strong>STP/FTP</strong> (con malla o lámina). El apantallado protege la calidad de la señal en sitios con motores o cables de potencia, pero <strong>no aumenta</strong> la distancia máxima. El <strong>coaxial</strong> tiene un conductor central rodeado de malla: protege mejor del ruido, pero es menos flexible; ahora se usa en la televisión por cable y en el acceso DOCSIS, y se conecta con <strong>BNC</strong>. El coaxial de la Ethernet histórica (10BASE5) llegaba a 500 m por segmento.</p>
 <div class="tabla"><table>
 <thead>
@@ -1239,7 +1275,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/63-categorias-cobre.png"><img loading="lazy" class="ampliable" width="1500" height="825" src="img/63-categorias-cobre.png" alt="Barras horizontales proporcionales al ancho de banda de las categorías de par trenzado, de Cat 5 con 100 MHz a Cat 8 con 2000 MHz, con velocidad y uso de cada una y Cat 6a resaltada como recomendada en instalaciones nuevas; debajo, tarjetas del par trenzado con límite de 100 metros y del coaxial"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="medios-guiados-2-y-no-guiados-fibra-y-radio"><h2 id="medios-guiados-2-y-no-guiados-fibra-y-radio" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Medios guiados (2) y no guiados: fibra y radio</h2><p>La <strong>fibra óptica</strong> transmite <strong>luz</strong>, no electricidad: no le afectan las interferencias electromagnéticas, se atenúa muy poco y alcanza anchos de banda enormes. Hay dos tipos.</p>
+<section class="seccion apartado" aria-labelledby="medios-guiados-2-y-no-guiados-fibra-y-radio"><h3 id="medios-guiados-2-y-no-guiados-fibra-y-radio" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Medios guiados (2) y no guiados: fibra y radio</h3><p>La <strong>fibra óptica</strong> transmite <strong>luz</strong>, no electricidad: no le afectan las interferencias electromagnéticas, se atenúa muy poco y alcanza anchos de banda enormes. Hay dos tipos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1300,7 +1336,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/63-fibra-radio.png"><img loading="lazy" class="ampliable" width="1500" height="948" src="img/63-fibra-radio.png" alt="Dibujo de la fibra monomodo, con núcleo de unos 9 micrómetros y luz casi recta para largas distancias, frente a la multimodo, con núcleo de 50 micrómetros y luz que rebota para distancias cortas; debajo, fibra frente a medios por aire y tres tarjetas de órbitas de satélite LEO, MEO y GEO con su retardo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="equipos-terminales-de-interconexión-y-de-terminación"><h2 id="equipos-terminales-de-interconexión-y-de-terminación" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Equipos terminales, de interconexión y de terminación</h2><p>Los <strong>equipos terminales</strong> originan o consumen la información: un ordenador, un teléfono, un sensor. Los <strong>equipos de interconexión</strong> prolongan el medio, unen segmentos o encaminan entre redes. La tabla las separa por la unidad con la que trabajan; cada dispositivo lo verás con detalle en el tema 69.</p>
+<section class="seccion apartado" aria-labelledby="equipos-terminales-de-interconexión-y-de-terminación"><h3 id="equipos-terminales-de-interconexión-y-de-terminación" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Equipos terminales, de interconexión y de terminación</h3><p>Los <strong>equipos terminales</strong> originan o consumen la información: un ordenador, un teléfono, un sensor. Los <strong>equipos de interconexión</strong> prolongan el medio, unen segmentos o encaminan entre redes. La tabla las separa por la unidad con la que trabajan; cada dispositivo lo verás con detalle en el tema 69.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1386,7 +1422,7 @@ marcar: C4
 ~ Es la terminación de red óptica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="redes-de-conmutación-circuitos-mensajes-y-paquetes"><h2 id="redes-de-conmutación-circuitos-mensajes-y-paquetes" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Redes de conmutación: circuitos, mensajes y paquetes</h2><p>La <strong>conmutación</strong> deja que muchos extremos compartan una infraestructura: sus nodos eligen caminos o recursos. Las técnicas se distinguen por la unidad que manejan y por si reservan recursos.</p>
+<section class="seccion apartado" aria-labelledby="redes-de-conmutación-circuitos-mensajes-y-paquetes"><h3 id="redes-de-conmutación-circuitos-mensajes-y-paquetes" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Redes de conmutación: circuitos, mensajes y paquetes</h3><p>La <strong>conmutación</strong> deja que muchos extremos compartan una infraestructura: sus nodos eligen caminos o recursos. Las técnicas se distinguen por la unidad que manejan y por si reservan recursos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1451,7 +1487,7 @@ marcar: C4
 ~ Piensa en lo que retiene un nodo antes de seguir.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="redes-de-difusión-y-destinatarios"><h2 id="redes-de-difusión-y-destinatarios" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Redes de difusión y destinatarios</h2><p>En una <strong>red de difusión</strong>, varias estaciones comparten un medio y una transmisión puede ser recibida físicamente por muchas. Un campo de dirección y un método de acceso deciden quién la acepta y quién puede transmitir. Ejemplos: la radio, un bus compartido o una WLAN. En una red <strong>punto a punto conmutada</strong>, en cambio, los enlaces unen pares de nodos. Un switch envía por los puertos de la VLAN una trama de broadcast y, mientras no conoce el destino, también una trama unicast desconocida: son causas distintas (la primera va dirigida a todos a propósito; la segunda tiene un destinatario cuya ubicación aún no ha aprendido). IPv6 no tiene broadcast IP y usa multicast (lo ves en el tema 65). La frontera no es absoluta: una Ethernet con switches usa enlaces punto a punto, pero mantiene un dominio de difusión por cada VLAN.</p>
+<section class="seccion apartado" aria-labelledby="redes-de-difusión-y-destinatarios"><h3 id="redes-de-difusión-y-destinatarios" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Redes de difusión y destinatarios</h3><p>En una <strong>red de difusión</strong>, varias estaciones comparten un medio y una transmisión puede ser recibida físicamente por muchas. Un campo de dirección y un método de acceso deciden quién la acepta y quién puede transmitir. Ejemplos: la radio, un bus compartido o una WLAN. En una red <strong>punto a punto conmutada</strong>, en cambio, los enlaces unen pares de nodos. Un switch envía por los puertos de la VLAN una trama de broadcast y, mientras no conoce el destino, también una trama unicast desconocida: son causas distintas (la primera va dirigida a todos a propósito; la segunda tiene un destinatario cuya ubicación aún no ha aprendido). IPv6 no tiene broadcast IP y usa multicast (lo ves en el tema 65). La frontera no es absoluta: una Ethernet con switches usa enlaces punto a punto, pero mantiene un dominio de difusión por cada VLAN.</p>
 <p>Otra cosa distinta es <strong>a quién va dirigida</strong> la comunicación:</p>
 <div class="tabla"><table>
 <thead>
@@ -1508,7 +1544,7 @@ marcar: C4
 <figure class="figura"><a class="ampliar" href="img/63-destinatarios.png"><img loading="lazy" class="ampliable" width="1500" height="890" src="img/63-destinatarios.png" alt="Cuatro esquemas de nodos que muestran unicast uno a uno, broadcast uno a todos, multicast a los que se han unido a un grupo y anycast al más cercano de varios con la misma dirección; debajo, la diferencia entre red de difusión y punto a punto conmutada"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> conmutación y difusión no son categorías excluyentes en todas las capas. Una LAN conmutada puede transportar broadcast y multicast dentro de una VLAN.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="comunicaciones-móviles-celdas-traspaso-y-roaming"><h2 id="comunicaciones-móviles-celdas-traspaso-y-roaming" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Comunicaciones móviles: celdas, traspaso y roaming</h2><p><strong>Inalámbrico</strong> quiere decir que usa un medio no guiado (radio, microondas, infrarrojos). <strong>Móvil</strong> añade que puedes cambiar de sitio sin perder el servicio. Un enlace fijo por radio es inalámbrico, pero no móvil.</p>
+<section class="seccion apartado" aria-labelledby="comunicaciones-móviles-celdas-traspaso-y-roaming"><h3 id="comunicaciones-móviles-celdas-traspaso-y-roaming" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Comunicaciones móviles: celdas, traspaso y roaming</h3><p><strong>Inalámbrico</strong> quiere decir que usa un medio no guiado (radio, microondas, infrarrojos). <strong>Móvil</strong> añade que puedes cambiar de sitio sin perder el servicio. Un enlace fijo por radio es inalámbrico, pero no móvil.</p>
 <p>Una red <strong>celular</strong> divide el territorio en <strong>celdas</strong>, cada una servida por una <strong>estación base</strong>. El dibujo hexagonal es una simplificación: la cobertura real depende de la potencia, las antenas, el relieve y la interferencia, y las celdas se solapan.</p>
 <div class="tabla"><table>
 <thead>
@@ -1589,7 +1625,7 @@ marcar: C5
 ~ Es un enlace entre dos partes de la red.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="generaciones-móviles-y-acceso-radio"><h2 id="generaciones-móviles-y-acceso-radio" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Generaciones móviles y acceso radio</h2><p>Las generaciones expresan un cambio de capacidades y arquitectura, no una velocidad. Mira primero la línea completa.</p>
+<section class="seccion apartado" aria-labelledby="generaciones-móviles-y-acceso-radio"><h3 id="generaciones-móviles-y-acceso-radio" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Generaciones móviles y acceso radio</h3><p>Las generaciones expresan un cambio de capacidades y arquitectura, no una velocidad. Mira primero la línea completa.</p>
 <figure class="figura"><a class="ampliar" href="img/63-generaciones-moviles.png"><img loading="lazy" class="ampliable" width="1500" height="707" src="img/63-generaciones-moviles.png" alt="Cinco tarjetas de 1G a 5G: 1G años 80 telefonía celular analógica de solo voz; 2G años 90 radio digital con voz y mensajes cortos, GSM y luego GPRS y EDGE; 3G años 2000 datos móviles y multimedia, UMTS y luego HSPA; 4G años 2010 banda ancha y núcleo basado en IP, LTE y LTE-Advanced; 5G desde 2019 con más banda, baja latencia y muchos dispositivos, 5G NR"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El <strong>acceso radio</strong> reparte un medio compartido entre muchos usuarios. Cada sigla reparte una cosa:</p>
 <div class="tabla"><table>
@@ -1654,7 +1690,7 @@ marcar: C5
 ~ Una generación no es una cifra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><h2 id="wi-fi-bluetooth-y-otras-tecnologías-inalámbricas" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Wi-Fi, Bluetooth y otras tecnologías inalámbricas</h2><p><strong>Wi-Fi</strong> es la tecnología inalámbrica de red local más extendida y se basa en los estándares <strong>IEEE 802.11</strong>. Al elegir banda hay que equilibrar alcance, velocidad e interferencias. <strong>2,4 GHz</strong>: atraviesa mejor los obstáculos y llega más lejos, pero tiene pocos canales y comparte espectro con muchos aparatos. <strong>5 GHz</strong>: más capacidad y menos saturación, pero pierde más señal con las paredes. <strong>6 GHz</strong>: más espectro, pero exige equipos compatibles y también se resiente con la distancia y los obstáculos.</p>
+<section class="seccion apartado" aria-labelledby="wi-fi-bluetooth-y-otras-tecnologías-inalámbricas"><h3 id="wi-fi-bluetooth-y-otras-tecnologías-inalámbricas" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Wi-Fi, Bluetooth y otras tecnologías inalámbricas</h3><p><strong>Wi-Fi</strong> es la tecnología inalámbrica de red local más extendida y se basa en los estándares <strong>IEEE 802.11</strong>. Al elegir banda hay que equilibrar alcance, velocidad e interferencias. <strong>2,4 GHz</strong>: atraviesa mejor los obstáculos y llega más lejos, pero tiene pocos canales y comparte espectro con muchos aparatos. <strong>5 GHz</strong>: más capacidad y menos saturación, pero pierde más señal con las paredes. <strong>6 GHz</strong>: más espectro, pero exige equipos compatibles y también se resiente con la distancia y los obstáculos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1748,8 +1784,36 @@ marcar: C5
 <figure class="figura"><a class="ampliar" href="img/63-wifi-bandas.png"><img loading="lazy" class="ampliable" width="1500" height="990" src="img/63-wifi-bandas.png" alt="Tres tarjetas con las bandas de Wi-Fi 2,4, 5 y 6 GHz con su ventaja y su limitación; una fila con la evolución de Wi-Fi 4 a Wi-Fi 7 con velocidades máximas teóricas; y fichas de Bluetooth y de NFC, 802.15.4 y LPWAN"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la velocidad de la tabla de Wi-Fi es un máximo teórico, no el caudal real. Bluetooth es una PAN; Wi-Fi, una WLAN.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-redes-alcance-y-topologías">1. Redes: alcance y topologías</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes half-duplex y full-duplex</th>
+<td>Pregúntate si los dos pueden hablar a la vez. Si hay que esperar turno, es half; si no, full. Regla S-H-F</td>
+</tr>
+<tr><th scope="row">Mezclas baudios y bit/s</th>
+<td>Escribe bit/s = baudios × bits por símbolo y sustituye los números antes de mirar las opciones</td>
+</tr>
+<tr><th scope="row">No sabes si es datagrama o circuito virtual</th>
+<td>Pregúntate si hay un camino previo y un identificador. Si cada paquete lleva su destino y va por libre, es datagrama</td>
+</tr>
+<tr><th scope="row">Confundes handover y roaming</th>
+<td>Handover es cambiar de celda con la comunicación en curso. Roaming es usar la red de otro operador por un acuerdo</td>
+</tr>
+<tr><th scope="row">Dudas entre generaciones móviles</th>
+<td>Recita GSM, GPRS, UMTS, HSPA, LTE, 5G NR y asocia cada una con 2G, 2,5G, 3G, 3,5G, 4G y 5G</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-redes-alcance-y-topologías">1. Redes: alcance y topologías</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: alcance y topologías
 ? ¿Cuál es el orden correcto de menor a mayor alcance?
 + PAN, LAN, MAN, WAN
@@ -1799,7 +1863,7 @@ marcar: C5
 &gt; La lógica mira el flujo de los datos y el acceso al medio, con independencia del cableado. Los cables y los metros son de la topología física, y las marcas no son topología.
 ~ No es lo mismo que el plano de cables.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-modos-de-comunicación-y-la-señal">2. Modos de comunicación y la señal</h3>
+<h4 class="n3" id="2-modos-de-comunicación-y-la-señal">2. Modos de comunicación y la señal</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: modos y señal
 ? En un enlace half-duplex, si el equipo A está transmitiendo, ¿qué debe hacer B?
 + Esperar a que A termine para poder transmitir
@@ -1849,7 +1913,7 @@ marcar: C5
 &gt; El ancho de banda en Hz es el rango de frecuencias del canal. Los bits por segundo son la velocidad de transmisión; los símbolos por segundo, los baudios; y la pérdida por kilómetro es la atenuación.
 ~ No es una velocidad: piensa en la unidad, los hercios.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-medios-de-transmisión">3. Medios de transmisión</h3>
+<h4 class="n3" id="3-medios-de-transmisión">3. Medios de transmisión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: medios
 ? Un edificio tiene cableado Cat 5e instalado. ¿Qué velocidad máxima soporta por cada tramo de hasta 100 m?
 + 1 Gbit/s
@@ -1907,7 +1971,7 @@ marcar: C5
 &gt; Los infrarrojos (el mando a distancia) son de corto alcance y se bloquean con obstáculos. No llegan a kilómetros, no usan satélite y no necesitan fibra.
 ~ Piensa en el mando de un televisor.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-equipos-terminales-y-de-interconexión">4. Equipos terminales y de interconexión</h3>
+<h4 class="n3" id="4-equipos-terminales-y-de-interconexión">4. Equipos terminales y de interconexión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: equipos
 ? Un puente o un switch de nivel 2, ¿según qué criterio reenvía las tramas?
 + La dirección MAC de destino
@@ -1949,7 +2013,7 @@ marcar: C5
 &gt; El DCE es el equipo de terminación del circuito de datos. El módem es uno de los posibles, junto con CSU/DSU y ONT; no es «cualquier equipo» ni es el que origina los datos (ese es el DTE).
 ~ Es un rol, no un solo aparato.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-conmutación-y-difusión">5. Conmutación y difusión</h3>
+<h4 class="n3" id="5-conmutación-y-difusión">5. Conmutación y difusión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: conmutación y difusión
 ? ¿Cuál de estas es una referencia clásica de red de circuitos virtuales?
 + X.25, Frame Relay o ATM
@@ -2007,7 +2071,7 @@ marcar: C5
 &gt; En una WLAN varias estaciones comparten el medio y una transmisión puede ser recibida por todas. Un enlace entre dos routers, una línea dedicada y un circuito telefónico unen pares de nodos.
 ~ Varias estaciones comparten el aire.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-comunicaciones-móviles">6. Comunicaciones móviles</h3>
+<h4 class="n3" id="6-comunicaciones-móviles">6. Comunicaciones móviles</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: móviles
 ? ¿Qué problema aparece si dos celdas que reutilizan la misma frecuencia están demasiado cerca?
 + Interferencia cocanal
@@ -2057,7 +2121,7 @@ marcar: C5
 &gt; Inalámbrico es usar un medio no guiado; móvil añade cambiar de sitio sin perder servicio. Un enlace fijo por radio cumple lo primero y no lo segundo.
 ~ Moverse es otra propiedad distinta de usar radio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-tecnologías-inalámbricas">7. Tecnologías inalámbricas</h3>
+<h4 class="n3" id="7-tecnologías-inalámbricas">7. Tecnologías inalámbricas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: Wi-Fi y Bluetooth
 ? ¿Cuál de estos estándares de Wi-Fi funciona únicamente en la banda de 5 GHz?
 + 802.11ac
@@ -2100,7 +2164,7 @@ marcar: C5
 ~ Bluetooth opera en la banda de 2,4 GHz.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di los cuatro escalones de alcance, de menor a mayor, y por qué WLAN, SAN y VPN no son uno más.</li>
@@ -2129,7 +2193,7 @@ marcar: C5
 <li>b 2,4 GHz 11 Mbit/s; g 2,4 GHz 54; n 2,4 y 5 GHz 600; ac 5 GHz 6,93 Gbit/s; ax 2,4, 5 y 6 GHz 9,6 Gbit/s; be 2,4, 5 y 6 GHz ≈ 46 Gbit/s. Bluetooth: 2,4 GHz, 10 m (100 m clase 1), perfiles y emparejamiento.</li>
 </ol>
 </details>
-<h3 id="2-cifras">2. Cifras</h3>
+<h4 class="n3" id="2-cifras">2. Cifras</h4>
 <p>Escribe la cifra o la sigla.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Cuántos metros mide, como máximo habitual, un tramo de par trenzado en una LAN?
@@ -2230,7 +2294,7 @@ marcar: C5
 &gt; 10 · log₁₀(0,5) ≈ −3 dB: queda aproximadamente la mitad.
 ~ Piensa en la mitad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 
@@ -2411,33 +2475,7 @@ marcar: C5
 ~ Pon cada nombre comercial con su sigla.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes half-duplex y full-duplex</th>
-<td>Pregúntate si los dos pueden hablar a la vez. Si hay que esperar turno, es half; si no, full. Regla S-H-F</td>
-</tr>
-<tr><th scope="row">Mezclas baudios y bit/s</th>
-<td>Escribe bit/s = baudios × bits por símbolo y sustituye los números antes de mirar las opciones</td>
-</tr>
-<tr><th scope="row">No sabes si es datagrama o circuito virtual</th>
-<td>Pregúntate si hay un camino previo y un identificador. Si cada paquete lleva su destino y va por libre, es datagrama</td>
-</tr>
-<tr><th scope="row">Confundes handover y roaming</th>
-<td>Handover es cambiar de celda con la comunicación en curso. Roaming es usar la red de otro operador por un acuerdo</td>
-</tr>
-<tr><th scope="row">Dudas entre generaciones móviles</th>
-<td>Recita GSM, GPRS, UMTS, HSPA, LTE, 5G NR y asocia cada una con 2G, 2,5G, 3G, 3,5G, 4G y 5G</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 63
 examen: si
@@ -2601,7 +2639,7 @@ examen: si
 &gt; C = 4000 × log₂(1 + 255) = 4000 × 8 = 32 000 bit/s. El 4000 es el ancho de banda; el 1 020 000 multiplica por 255 en vez de por el logaritmo; y el 8000 es el resultado de Nyquist con 2 niveles.
 ~ C = B · log₂(1 + S/N).
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2609,7 +2647,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-62/index.html"><small>Tema anterior · 62</small><strong>Seguridad de los sistemas de información: amenazas, criptografía, firma digital, CPD e incidencias</strong></a><a class="siguiente" href="../unidad-64/index.html"><small>Tema siguiente · 64</small><strong>Modelos OSI y TCP/IP: capas, encapsulación y protocolos</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2990,7 +3028,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3009,7 +3048,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3025,11 +3064,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -15,13 +15,21 @@ function abrir(x, tocar) {
   D.pregs = D.seg.map((s, i) => ({ s, i })).filter(o => o.s.k === 'preg').map(({ s, i }, n) => ({ ...s, n, exp: D.seg[i + 1], cap: D.caps.findLastIndex(c => c[0] <= s.i) }));
   document.querySelectorAll('.modo').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === x));
   au.src = x + '.mp3'; au.playbackRate = vel; $('#panel').hidden = true; $('#cine').dataset.f = x;
-  $('#gente').innerHTML = `<g class="per" data-v="P">${MUNECOS.muneco('profesora')}</g>` + (x === 'b' ? `<g class="per" data-v="A">${MUNECOS.muneco('alumno')}</g>` : ''); $('#parar').hidden = x !== 'a'; $('.m').hidden = !D.pregs.length; $('.barra').hidden = $('#atras').hidden = x === 'c'; $('aside').hidden = x === 'c';
-  $('#caps').replaceChildren(...D.caps.map(([t, n], i) => { const li = el('li'), b = el('button', '', n); b.onclick = () => ir(t, true); li.append(b); return li; }));
+  $('#gente').innerHTML = `<g class="per" data-v="P">${MUNECOS.muneco('profesora')}</g>` + (x === 'b' ? `<g class="per" data-v="A">${MUNECOS.muneco('alumno')}</g>` : ''); $('#parar').hidden = x !== 'a'; $('.m').hidden = !D.pregs.length; $('.barra').hidden = $('#atras').hidden = $('#adelante').hidden = x === 'c'; $('aside').hidden = x === 'c';
+  $('#caps').replaceChildren(...D.caps.map(([t, n], i) => { const li = el('li'), b = el('button', '', n); b.onclick = () => { portada(false); ir(t, true); seguia = false; $('#ajustes').close(); }; li.append(b); return li; }));
   $('#texto').replaceChildren(...D.seg.map(s => { const p = el('p'), q = el('b', '', NOM[s.v] + ': '); if (x === 'b') p.append(q); p.append(s.subs.map(u => u[1]).join(' ')); return p; }));
+  $('.p-titulo').textContent = $('h1').textContent; $('.p-formato').textContent = $(`.modo[data-f="${x}"]`).textContent; portada(x !== 'c');
   const g = x === 'c' ? 0 : leer('pos:' + x, 0); $('#sigue').hidden = true;
   if (x === 'c') return menuRetos();
   const ini = g > 5 && g < D.dur - 8 ? g : 0; $('#sigue').hidden = !ini;
   ir(ini, tocar);
+}
+// La portada de «Primera vez» y «Repaso»: mientras está, el botón de reproducir es el grande del centro
+function portada(on) {
+  const b = $('#play'), foco = document.activeElement === b;
+  $('#portada').hidden = !on; $('.cine').classList.toggle('inicio', on);
+  if (on) $('.p-ver').append(b); else $('.centro').insertBefore(b, $('#adelante'));
+  if (foco) b.focus();
 }
 const poner = t => { if (au.readyState) au.currentTime = t; else au.addEventListener('loadedmetadata', () => { au.currentTime = t; }, { once: true }); };
 function ir(t, tocar) { espera = null; icono(); $('#panel').hidden = true; ultimo = t; poner(t); pintar(t); if (tocar) au.play(); }
@@ -139,10 +147,10 @@ function paso() {
 function menuRetos() {
   $('#pal').textContent = gr = '';
   const P = $('#panel'), m = leer('fallos:c', []).filter(n => D.pregs[n]); cola = null; pintar(0);
-  P.className = 'panel'; P.hidden = false; P._p = -1;
-  const a = el('button', 'b', `Todos los retos, mezclados (${D.pregs.length})`); a.onclick = () => lanza(D.pregs);
-  const b = el('button', 'b', `Solo los que fallaste (${m.length})`); b.onclick = () => lanza(m.map(n => D.pregs[n])); b.hidden = !m.length;
-  const d = el('div', 'fila'); d.append(a, b); P.replaceChildren(el('h2', '', 'Solo retos'), el('p', '', 'Cada vez salen en otro orden. Contesta sin prisa: te espera.'), d);
+  P.className = 'panel menu'; P.hidden = false; P._p = -1;
+  const a = el('button', 'b fuerte', `Todos los retos (${D.pregs.length})`); a.onclick = () => lanza(D.pregs);
+  const b = el('button', 'b', `Los que fallaste (${m.length})`); b.onclick = () => lanza(m.map(n => D.pregs[n])); b.hidden = !m.length;
+  const d = el('div', 'fila'); d.append(a, b); P.replaceChildren(el('h2', '', $('h1').textContent), d);
 }
 function lanza(l) { cola = mezcla(l); pos = 0; hechas = {}; espera = null; reto(); }
 function reto() {
@@ -165,7 +173,7 @@ au.addEventListener('ended', final);
 // En la app: la pantalla no se apaga mientras suena o espera respuesta, y al salir se calla todo
 const pantalla = () => { try { window.Pantalla?.postMessage(!au.paused || espera ? '1' : '0'); } catch {} };
 ['play', 'pause', 'ended'].forEach(e => au.addEventListener(e, () => setTimeout(pantalla, 60)));
-window.addEventListener('tai-pausa', () => { au.pause(); setTimeout(() => mus.pause(), 100); });
+window.addEventListener('tai-pausa', () => { seguia = false; au.pause(); setTimeout(() => mus.pause(), 100); });
 const icono = () => { $('#play').textContent = espera ? 'Te toca' : au.paused ? '▶ Ver' : '❚❚ Pausa'; }; au.addEventListener('play', icono); au.addEventListener('pause', icono);
 // Música de fondo: acompaña mientras suena la voz y mientras piensas la respuesta; se calla en pausa y al final
 const mus = new Audio('../../herramientas/videos/musica.mp3'); mus.loop = true; let conMus = leer('musica', true);
@@ -180,16 +188,25 @@ function alternar() {
   au.paused ? au.play() : au.pause();
 }
 $('#play').onclick = alternar;
-$('#atras').onclick = () => ir(Math.max(0, au.currentTime - 10), !au.paused);
+$('#atras').onclick = () => { portada(false); ir(Math.max(0, au.currentTime - 10), !au.paused); };
+$('#adelante').onclick = () => { portada(false); ir(Math.min(D.dur - .5, au.currentTime + 10), !au.paused); };
+au.addEventListener('play', () => { if (!$('#portada').hidden) portada(false); });
 $('#sigue').onclick = () => { $('#sigue').hidden = true; ir(0, true); };
-$('#pos').oninput = e => ir(+e.target.value, !au.paused);
+$('#pos').oninput = e => { portada(false); ir(+e.target.value, !au.paused); };
+// Ajustes: al abrirlos se para el vídeo y al cerrarlos sigue donde estaba
+const aj = $('#ajustes'); var seguia = false;
+$('#abre').onclick = () => { seguia = !au.paused; au.pause(); aj.showModal(); };
+$('#cierra').onclick = () => aj.close();
+aj.onclick = e => { if (e.target === aj) aj.close(); };
+aj.onclose = () => { if (seguia && au.paused && !espera) au.play(); seguia = false; };
+function velocidad() { const t = String(vel).replace('.', ',') + '×'; $('#vel').textContent = t; $('#vel').setAttribute('aria-label', 'Velocidad ' + t); }
 const B = (id, on) => $(id).setAttribute('aria-pressed', on);
 $('#subs').onclick = () => { subs = !subs; guardar('subs2', subs); B('#subs', subs); pintar(au.currentTime); };
 $('#parar').onclick = () => { parar = !parar; B('#parar', parar); if (!parar && espera) { const p = espera; seguir(); if (!p.exp?.dib) $('#panel').hidden = true; } };
-$('#vel').onclick = () => { const l = [1, 1.25, 1.5, .85]; vel = l[(l.indexOf(vel) + 1) % 4]; au.defaultPlaybackRate = au.playbackRate = vel; guardar('vel', vel); $('#vel').textContent = String(vel).replace('.', ',') + '×'; };
-document.addEventListener('keydown', e => { if (e.key === ' ' && !e.target.closest('button,a,summary,input')) { e.preventDefault(); alternar(); } });
+$('#vel').onclick = () => { const l = [1, 1.25, 1.5, .85]; vel = l[(l.indexOf(vel) + 1) % 4]; au.defaultPlaybackRate = au.playbackRate = vel; guardar('vel', vel); velocidad(); };
+document.addEventListener('keydown', e => { if (e.key === ' ' && !aj.open && !e.target.closest('button,a,summary,input')) { e.preventDefault(); alternar(); } });
 document.querySelectorAll('.modo').forEach(b => b.onclick = () => { history.replaceState(0, '', '#' + b.dataset.f); abrir(b.dataset.f); });
-B('#subs', subs); $('#vel').textContent = String(vel).replace('.', ',') + '×'; au.defaultPlaybackRate = vel;
+B('#subs', subs); velocidad(); au.defaultPlaybackRate = vel;
 Promise.all(['600 20px Plex', '700 20px Lit', '20px Mono'].map(x => document.fonts.load(x))).then(() => { iEv = -2; $('svg.esc').dataset.n = ''; pintar(au.currentTime); document.body.dataset.listo = 1; }).catch(() => {});
 abrir({ '#b': 'b', '#c': 'c' }[location.hash] || 'a');
 })();

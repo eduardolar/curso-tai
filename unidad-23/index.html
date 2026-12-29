@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#dos-normas-el-reglamento-eidas-y-la-ley-62020"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dos normas: el Reglamento eIDAS y la Ley 6/2020</span></a></li><li><a href="#tres-niveles-de-firma-electrónica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tres niveles de firma electrónica</span></a></li><li><a href="#el-certificado-cómo-nace-y-cómo-deja-de-valer"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El certificado: cómo nace y cómo deja de valer</span></a></li><li><a href="#prestadores-cualificados-y-no-cualificados"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Prestadores cualificados y no cualificados</span></a></li><li><a href="#supervisión-infracciones-y-sanciones"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Supervisión, infracciones y sanciones</span></a></li><li><a href="#el-dni-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El DNI electrónico</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La sociedad de la información"><span>Bloque I</span><span>Tema oficial I.6</span><span>Tema 23</span></p>
 <h1>Identidad y firma electrónica (Ley 6/2020, eIDAS y DNI electrónico)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#dos-normas-el-reglamento-eidas-y-la-ley-62020"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dos normas: el Reglamento eIDAS y la Ley 6/2020</span></a></li><li><a href="#tres-niveles-de-firma-electrónica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tres niveles de firma electrónica</span></a></li><li><a href="#el-certificado-cómo-nace-y-cómo-deja-de-valer"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El certificado: cómo nace y cómo deja de valer</span></a></li><li><a href="#prestadores-cualificados-y-no-cualificados"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Prestadores cualificados y no cualificados</span></a></li><li><a href="#supervisión-infracciones-y-sanciones"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Supervisión, infracciones y sanciones</span></a></li><li><a href="#el-dni-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El DNI electrónico</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#dos-normas-el-reglamento-eidas-y-la-ley-62020"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dos normas: el Reglamento eIDAS y la Ley 6/2020</span></a></li><li><a href="#tres-niveles-de-firma-electrónica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tres niveles de firma electrónica</span></a></li><li><a href="#el-certificado-cómo-nace-y-cómo-deja-de-valer"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El certificado: cómo nace y cómo deja de valer</span></a></li><li><a href="#prestadores-cualificados-y-no-cualificados"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Prestadores cualificados y no cualificados</span></a></li><li><a href="#supervisión-infracciones-y-sanciones"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Supervisión, infracciones y sanciones</span></a></li><li><a href="#el-dni-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El DNI electrónico</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues los tres niveles de firma electrónica y sus efectos, sigues la vida de un certificado desde que se expide hasta que deja de valer, y sabes qué controla España sobre los prestadores y qué hace el DNI electrónico.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Firma simple, avanzada y cualificada: requisitos (arts. 3 y 26 EIDAS) y efectos (art. 25 EIDAS).</li>
 <li>Las cifras de la Ley 6/2020: 5 años de vigencia, 15 de conservación, 3 meses, 1 mes, 6 meses, el 1 de febrero y las multas.</li>
 <li>El DNI: validez según la edad, certificados de autenticación y de firma, y su plazo propio.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>En las citas, el Reglamento eIDAS se abrevia <strong>EIDAS</strong> («art. 25 EIDAS») y el reglamento del DNI, <strong>RD 255/2025</strong>. Si una cita no lleva nombre de norma, es de la Ley 6/2020.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#dos-normas-el-reglamento-eidas-y-la-ley-62020"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dos normas: el Reglamento eIDAS y la Ley 6/2020</span></a></li><li><a href="#tres-niveles-de-firma-electrónica"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Tres niveles de firma electrónica</span></a></li><li><a href="#el-certificado-cómo-nace-y-cómo-deja-de-valer"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El certificado: cómo nace y cómo deja de valer</span></a></li><li><a href="#prestadores-cualificados-y-no-cualificados"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Prestadores cualificados y no cualificados</span></a></li><li><a href="#supervisión-infracciones-y-sanciones"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Supervisión, infracciones y sanciones</span></a></li><li><a href="#el-dni-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El DNI electrónico</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="dos-normas-el-reglamento-eidas-y-la-ley-62020"><h2 id="dos-normas-el-reglamento-eidas-y-la-ley-62020" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Dos normas: el Reglamento eIDAS y la Ley 6/2020</h2><p>La firma electrónica la regula sobre todo una norma europea. La ley española solo completa lo que esa norma deja a cada Estado.</p>
+<section class="seccion apartado" aria-labelledby="dos-normas-el-reglamento-eidas-y-la-ley-62020"><h3 id="dos-normas-el-reglamento-eidas-y-la-ley-62020" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Dos normas: el Reglamento eIDAS y la Ley 6/2020</h3><p>La firma electrónica la regula sobre todo una norma europea. La ley española solo completa lo que esa norma deja a cada Estado.</p>
 <figure class="figura"><a class="ampliar" href="img/23-dos-normas.png"><img class="ampliable" width="1500" height="953" src="img/23-dos-normas.png" alt="Dos normas que se leen juntas: a la izquierda, el Reglamento UE 910/2014, eIDAS, reformado en 2024 por el Reglamento UE 2024/1183, eIDAS 2, que se aplica directamente en toda la Unión, regula la identificación electrónica, la cartera europea de identidad digital y los servicios de confianza y fija las categorías comunes; a la derecha, la Ley 6/2020, de 11 de noviembre, que se aplica a los prestadores establecidos en España y regula lo que el Reglamento no armoniza, más las infracciones, las multas y el DNI electrónico; abajo, en verde, que la ley complementa al Reglamento, y en naranja, que la Ley 6/2020 sustituyó a la antigua Ley 59/2003"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: dos normas, un sistema
 ? Un prestador de servicios de confianza con sede en Francia, supervisado por la autoridad francesa, abre una oficina permanente en Madrid. ¿Se le aplica la Ley 6/2020?
@@ -889,7 +925,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="tres-niveles-de-firma-electrónica"><h2 id="tres-niveles-de-firma-electrónica" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Tres niveles de firma electrónica</h2><p>El Reglamento no tiene una sola firma electrónica, sino tres escalones. Cada uno suma requisitos al anterior.</p>
+<section class="seccion apartado" aria-labelledby="tres-niveles-de-firma-electrónica"><h3 id="tres-niveles-de-firma-electrónica" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Tres niveles de firma electrónica</h3><p>El Reglamento no tiene una sola firma electrónica, sino tres escalones. Cada uno suma requisitos al anterior.</p>
 <figure class="figura"><a class="ampliar" href="img/23-escalera-firmas.png"><img loading="lazy" class="ampliable" width="1500" height="908" src="img/23-escalera-firmas.png" alt="Tres niveles de firma electrónica en escalera: 1, la firma electrónica del artículo 3.10 EIDAS, datos electrónicos unidos o asociados a otros que el firmante usa para firmar; 2, la avanzada de los artículos 3.11 y 26 EIDAS, que además está vinculada al firmante de manera única, permite identificarlo, se crea con datos que controla él solo con un alto nivel de confianza y detecta cualquier cambio posterior; 3, la cualificada del artículo 3.12 EIDAS, que es avanzada y además se crea con un dispositivo cualificado de creación de firma y se basa en un certificado cualificado de firma electrónica; abajo, en verde, que toda cualificada es avanzada pero no al revés, y en naranja, que el certificado no es la firma"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: efectos de las firmas
 ? Un juez rechaza como prueba una firma electrónica simple solo porque no cumple los requisitos de la firma cualificada. ¿Puede hacerlo?
@@ -944,7 +980,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-certificado-cómo-nace-y-cómo-deja-de-valer"><h2 id="el-certificado-cómo-nace-y-cómo-deja-de-valer" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El certificado: cómo nace y cómo deja de valer</h2><p>El certificado es una declaración electrónica que une los datos de validación de la firma con una persona (art. 3.14 EIDAS). Lo expide un prestador y tiene una fecha de fin.</p>
+<section class="seccion apartado" aria-labelledby="el-certificado-cómo-nace-y-cómo-deja-de-valer"><h3 id="el-certificado-cómo-nace-y-cómo-deja-de-valer" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El certificado: cómo nace y cómo deja de valer</h3><p>El certificado es una declaración electrónica que une los datos de validación de la firma con una persona (art. 3.14 EIDAS). Lo expide un prestador y tiene una fecha de fin.</p>
 <figure class="figura"><a class="ampliar" href="img/23-vida-certificado.png"><img loading="lazy" class="ampliable" width="1500" height="842" src="img/23-vida-certificado.png" alt="Cómo deja de valer un certificado, regla CA-RE-SU de los artículos 4 y 5 de la Ley 6/2020: el prestador lo expide con un período de vigencia; tres salidas: CA, caducidad del artículo 4 Ley 6/2020, llega el final del período sin necesidad de causa, definitiva; RE, revocación del artículo 5.1, el prestador lo extingue antes de tiempo por una causa de la lista y no vuelve a valer, definitiva; SU, suspensión del artículo 5.2, pierde la eficacia durante un tiempo y puede recuperarla, pero si nadie la levanta al acabar su plazo el certificado se extingue, temporal; abajo, en verde, que los documentos ya firmados no desaparecen, y en naranja, que solo se puede suspender si la declaración de prácticas lo prevé"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las causas de revocación están tasadas en el art. 5.1:</p>
 <div class="tabla"><table>
@@ -1074,7 +1110,7 @@ marcar: C6
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="prestadores-cualificados-y-no-cualificados"><h2 id="prestadores-cualificados-y-no-cualificados" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Prestadores cualificados y no cualificados</h2><p>Un prestador no cualificado no es ilegal: presta servicios lícitos con menos requisitos. La diferencia está en el control previo y en los efectos.</p>
+<section class="seccion apartado" aria-labelledby="prestadores-cualificados-y-no-cualificados"><h3 id="prestadores-cualificados-y-no-cualificados" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Prestadores cualificados y no cualificados</h3><p>Un prestador no cualificado no es ilegal: presta servicios lícitos con menos requisitos. La diferencia está en el control previo y en los efectos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1147,7 +1183,7 @@ marcar: C6
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="supervisión-infracciones-y-sanciones"><h2 id="supervisión-infracciones-y-sanciones" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Supervisión, infracciones y sanciones</h2><p>España vigila a los prestadores a través de un Ministerio. La Ley 6/2020 lo llama «Ministerio de Asuntos Económicos y Transformación Digital», el nombre que tenía en 2020.</p>
+<section class="seccion apartado" aria-labelledby="supervisión-infracciones-y-sanciones"><h3 id="supervisión-infracciones-y-sanciones" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Supervisión, infracciones y sanciones</h3><p>España vigila a los prestadores a través de un Ministerio. La Ley 6/2020 lo llama «Ministerio de Asuntos Económicos y Transformación Digital», el nombre que tenía en 2020.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1245,7 +1281,7 @@ marcar: C6
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-dni-electrónico"><h2 id="el-dni-electrónico" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El DNI electrónico</h2><p>El DNI es a la vez una tarjeta que se enseña y un chip que firma. La Ley 6/2020 lo trata en su disposición adicional tercera; el detalle está en el Real Decreto 255/2025.</p>
+<section class="seccion apartado" aria-labelledby="el-dni-electrónico"><h3 id="el-dni-electrónico" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El DNI electrónico</h3><p>El DNI es a la vez una tarjeta que se enseña y un chip que firma. La Ley 6/2020 lo trata en su disposición adicional tercera; el detalle está en el Real Decreto 255/2025.</p>
 <figure class="figura"><a class="ampliar" href="img/23-dnie.png"><img loading="lazy" class="ampliable" width="1500" height="830" src="img/23-dnie.png" alt="El DNI electrónico, una tarjeta y un chip, según la disposición adicional tercera de la Ley 6/2020 y el Real Decreto 255/2025: 1, la tarjeta, documento físico con datos de identidad, fotografía, firma manuscrita digitalizada y elementos de seguridad, que se enseña para identificarse en persona y cuya validez depende de la edad del titular, artículo 7 RD 255/2025; 2, el chip, dispositivo criptográfico del artículo 11 RD 255/2025, con el certificado de autenticación, que responde a quién está entrando en una sede o servicio en línea, y el certificado de firma, que responde a quién firma el documento y si sigue intacto; las claves privadas no salen nunca del chip y los certificados tienen su propio plazo, artículo 11.3 RD 255/2025; abajo, en verde, que entrar con el certificado de autenticación no es firmar, y en naranja, que tarjeta y certificados caducan en fechas distintas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1342,417 +1378,7 @@ marcar: C6
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-las-normas-y-los-tipos-de-firma">1. Las normas y los tipos de firma</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: normas y firmas
-? Para aceptar una compra, un banco envía un código por SMS y el cliente lo teclea en la web. Según el Reglamento, eso puede funcionar como…
-+ una firma electrónica simple
-- una firma avanzada, porque identifica al cliente
-- una firma cualificada, porque llega a su móvil
-- nada: sin certificado no hay firma electrónica
-&gt; Art. 3.10 EIDAS: firma electrónica son los datos electrónicos unidos o asociados a otros que el firmante usa para firmar. Para ser avanzada tendría que cumplir los cuatro requisitos del art. 26 EIDAS (por ejemplo, detectar cualquier cambio posterior), y la cualificada exige dispositivo y certificado cualificados. La firma simple no exige certificado.
-~ Art. 3.10 EIDAS.
-
-? Un empleado firma con un certificado cualificado guardado en un programa de su ordenador, que no es un dispositivo cualificado de creación de firma. La firma cumple el art. 26 EIDAS. ¿Qué firma es?
-+ Avanzada con certificado cualificado
-- Cualificada, porque el certificado es cualificado
-- Simple, porque no usa una tarjeta
-- Cualificada, si el programa es de un prestador cualificado
-&gt; Art. 3.12 EIDAS: la cualificada es una avanzada que se crea con un dispositivo cualificado **y** se basa en un certificado cualificado. Falta el dispositivo, así que es avanzada basada en certificado cualificado. No baja a simple: cumple el art. 26 EIDAS.
-~ Art. 3.12 EIDAS: cuenta las piezas.
-
-? Un grupo de empresas usa un servicio de firma solo entre ellas, por un acuerdo privado cerrado. ¿Se les aplica el Reglamento eIDAS?
-+ No: quedan fuera los sistemas cerrados
-- Sí: se aplica a cualquier firma electrónica
-- Sí, si alguna empresa es pública
-- No, salvo que usen la etiqueta «UE»
-&gt; Art. 2.2 EIDAS: el Reglamento no se aplica a los servicios de confianza usados exclusivamente dentro de sistemas cerrados resultantes del Derecho nacional o de acuerdos entre un conjunto definido de participantes.
-~ Art. 2.2 EIDAS.
-
-? Según el Reglamento, ¿qué le pasa a un documento por el mero hecho de estar en formato electrónico?
-+ No pierde efectos por ese solo motivo
-- Tiene el mismo valor que un documento público
-- Solo vale si lleva una firma cualificada
-- Vale solo en el Estado donde se creó
-&gt; Art. 46 EIDAS: «No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a un documento electrónico por el mero hecho de estar en formato electrónico». Eso no lo convierte en documento público ni exige firma cualificada.
-~ Art. 46 EIDAS.
-
-? ¿Qué dice la Ley 6/2020 sobre los notarios y demás funcionarios con fe pública?
-+ Que la ley no sustituye ni modifica sus normas
-- Que sus funciones pasan a los prestadores cualificados
-- Que solo pueden firmar con el DNI electrónico
-- Que deben inscribirse en la lista de confianza
-&gt; Disposición adicional primera: lo dispuesto en la ley «no sustituye ni modifica» las normas sobre los funcionarios que tienen legalmente atribuida la facultad de dar fe en documentos.
-~ Disposición adicional primera.
-
-? Un prestador no cualificado causa daños a un cliente al incumplir el Reglamento. ¿Quién tiene que probar que hubo intención o negligencia?
-+ El cliente que alega los daños
-- El prestador, que debe probar que no la hubo
-- El órgano de supervisión, de oficio
-- Nadie: responde aunque no haya culpa
-&gt; Art. 13.1 EIDAS: si el prestador es no cualificado, la carga de la prueba de la intención o la negligencia corresponde a quien alega los perjuicios. Si es cualificado, se presume, salvo que el prestador demuestre lo contrario.
-~ Art. 13.1 EIDAS: carga de la prueba según el prestador sea cualificado o no.
-
-? En un juicio se aporta un contrato privado electrónico en el que se usó un servicio de confianza no cualificado. ¿Por qué regla se rige su prueba?
-+ Por el art. 326.3 de la Ley de Enjuiciamiento Civil
-- Por el art. 326.4 de la Ley de Enjuiciamiento Civil
-- Por el art. 25.2 del Reglamento eIDAS
-- No vale como prueba por no ser cualificado
-&gt; Art. 3.2 Ley 6/2020: con un servicio no cualificado se aplica el apartado 3 del art. 326 de la Ley 1/2000, de Enjuiciamiento Civil; si el servicio fuese cualificado, el apartado 4. El art. 25.2 EIDAS habla de la firma cualificada, y un servicio no cualificado no deja el documento sin valor.
-~ Art. 3.2 Ley 6/2020.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-certificados-e-identidad">2. Certificados e identidad</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: certificados e identidad
-? Una empresa revoca los poderes de su apoderado, que tenía un certificado con atributo de representante. ¿Quién debe pedir la revocación del certificado?
-+ Los dos: representante y empresa
-- Solo el representante, que es el titular
-- Solo la empresa representada
-- Nadie: el certificado caduca solo
-&gt; Art. 5.1.e: la terminación de la representación es causa de revocación, y «tanto el representante como la persona o entidad representada están obligados a solicitar la revocación» en cuanto se produce.
-~ Art. 5.1, letra e).
-
-? Un prestador cesa en su actividad, pero transfiere la gestión de sus certificados a otro prestador. ¿Qué pasa con los certificados que había expedido?
-+ No hace falta revocarlos
-- Se revocan todos de forma automática
-- Se suspenden hasta que el titular los confirme
-- Caducan el día del cese
-&gt; Art. 5.1.f: el cese del prestador es causa de revocación «salvo que la gestión de los certificados electrónicos expedidos por aquel sea transferida a otro prestador».
-~ Art. 5.1, letra f).
-
-? Un prestador revoca un certificado. ¿Cuándo tiene que comunicárselo al titular?
-+ Antes de indicarla en la consulta, o a la vez
-- En el mes siguiente a la revocación, por escrito
-- Solo si el titular lo pide por escrito
-- No tiene que comunicarlo: basta con publicarlo
-&gt; Art. 5.3: de manera previa o simultánea a indicar la revocación o la suspensión en el servicio de consulta, el prestador lo comunica al titular, por un medio que acredite la entrega siempre que sea factible, con los motivos y la fecha y la hora en que quedará sin efecto.
-~ Art. 5.3 Ley 6/2020: comunicación de la revocación al titular.
-
-? Se descubre que los algoritmos criptográficos con los que se generaron unos certificados ya no cumplen los estándares mínimos de seguridad. ¿Qué dice la Ley 6/2020?
-+ Es causa de revocación
-- Es causa de caducidad anticipada
-- Solo obliga a avisar al Ministerio
-- No afecta: los certificados siguen hasta su fecha
-&gt; Art. 5.1.h: es causa de revocación que se advierta que los mecanismos criptográficos usados no cumplen los estándares mínimos de seguridad. La caducidad no tiene causas: es el fin del plazo (art. 4.1 Ley 6/2020).
-~ Art. 5.1, letra h).
-
-? Para un certificado cualificado con atributo de representante, ¿cómo puede comprobar el prestador las facultades del solicitante?
-+ Con documentos o consultando el registro
-- Solo con una declaración jurada del solicitante
-- Solo con un certificado notarial en papel
-- No las comprueba: responde el representado
-&gt; Art. 7.4 Ley 6/2020: comprueba la extensión y vigencia de las facultades con los documentos, públicos si son exigibles, y su inscripción registral; también puede consultar el registro público por medios telemáticos.
-~ Art. 7.4 Ley 6/2020.
-
-? Un solicitante de un certificado cualificado no tiene DNI, NIE ni NIF por una causa lícita. ¿Cómo se consigna su identidad?
-+ Con otro código unívoco y permanente
-- No puede obtener un certificado cualificado
-- Solo con su nombre y sus apellidos
-- Siempre con el número de su pasaporte
-&gt; Art. 6.1.a Ley 6/2020: esos números «podrán sustituirse por otro código o número identificativo únicamente en caso de que el titular carezca de todos ellos por causa lícita, siempre que le identifique de forma unívoca y permanente en el tiempo». La ley no le cierra el certificado ni nombra el pasaporte para esto.
-~ Art. 6.1.a Ley 6/2020: identidad de quien no tiene DNI, NIE ni NIF.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-prestadores-supervisión-y-sanciones">3. Prestadores, supervisión y sanciones</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: supervisión y sanciones
-? ¿Qué prestadores supervisa el Ministerio según el art. 14 de la Ley 6/2020?
-+ Cualificados y no cualificados que sirven al público
-- Solo los cualificados que figuran en la lista de confianza
-- Solo los no cualificados: a los cualificados los vigila la UE
-- Todos los de la Unión que tengan clientes en España
-&gt; Art. 14.1: el Ministerio, como órgano de supervisión, controla a los prestadores cualificados y no cualificados que ofrezcan sus servicios al público. No solo a los de la lista, y no a todos los de la Unión: la ley se aplica a los del art. 2 Ley 6/2020.
-~ Art. 14.1.
-
-? Un prestador pide la verificación previa para entrar en la lista de confianza y pasan seis meses sin resolución. ¿Qué puede entender?
-+ Que su solicitud está desestimada
-- Que su solicitud está estimada
-- Que el plazo se amplía otros seis meses
-- Que ya puede usar la etiqueta «UE»
-&gt; Art. 16.2 Ley 6/2020: el plazo máximo para resolver y notificar la verificación previa es de seis meses, «transcurridos los cuales se podrá entender desestimada la solicitud». El silencio es negativo, así que tampoco puede usar la etiqueta «UE».
-~ Art. 16.2 Ley 6/2020.
-
-? Además de los prestadores, ¿quién está obligado a dar al Ministerio la información y colaboración que necesite?
-+ La entidad nacional de acreditación, entre otros
-- Solo los prestadores cualificados de servicios de confianza
-- Solo los clientes de los prestadores, si se les requiere
-- Solo la Agencia Española de Protección de Datos
-&gt; Art. 17.1: los prestadores, la entidad nacional de acreditación, los organismos de evaluación de la conformidad, los de certificación y cualquier otra persona o entidad relacionada con el prestador.
-~ Art. 17.1.
-
-? Un prestador cualificado no envía el informe anual de actividad antes del 1 de febrero. ¿Qué infracción comete?
-+ Leve
-- Grave
-- Muy grave
-- Ninguna: el informe es voluntario
-&gt; Art. 18.4.d: es leve que el prestador cualificado incumpla su obligación de remitir el informe anual de actividad antes del 1 de febrero de cada año (art. 17.3).
-~ Art. 18.4.
-
-? El Ministerio pide información a un prestador para una inspección. El prestador no contesta al primer requerimiento ni al segundo. ¿Cómo se califica a partir del segundo?
-+ Grave
-- Leve
-- Muy grave
-- Sigue siendo leve
-&gt; Art. 18.3.k: es grave la falta o deficiente presentación de la información pedida «a partir del segundo requerimiento». Sin ese matiz, la misma conducta es leve (art. 18.4.f).
-~ Compara los arts. 18.3.k y 18.4.f.
-
-? Un prestador sufre un incidente de seguridad en sus sistemas y no adopta medidas para resolverlo. ¿En qué plazo, contado desde el incidente, deja de cumplir y comete infracción grave?
-+ Diez días
-- Un mes
-- Veinticuatro horas
-- Tres meses
-&gt; Art. 18.3.i: es grave no adoptar medidas, o adoptar medidas insuficientes, para resolver los incidentes de seguridad «en el plazo de diez días desde que aquellos se hubieren producido». El mes es para ampliar la información (art. 13.3 Ley 6/2020); las 24 horas, el plazo de notificación del Reglamento (art. 24 EIDAS, apartado 2.f ter).
-~ Art. 18.3.i.
-
-? Un prestador cualificado privado presta tres tipos de servicio cualificado. ¿Qué seguro de responsabilidad civil necesita, como mínimo?
-+ 2.500.000 euros
-- 3.000.000 euros
-- 1.500.000 euros
-- 2.000.000 euros
-&gt; Art. 9.3.b Ley 6/2020: importe mínimo de 1.500.000 euros, y 500.000 euros más por cada tipo de servicio cualificado más allá del primero: 1.500.000 + 2 × 500.000 = 2.500.000. Los 3.000.000 salen de sumar 500.000 también por el primero.
-~ Art. 9.3.b Ley 6/2020.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-el-dni-electrónico">4. El DNI electrónico</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: DNI electrónico
-? ¿Desde qué edad es obligatorio tener DNI para quien reside en España?
-+ Desde los 14 años
-- Desde los 18 años
-- Desde los 16 años
-- Desde el nacimiento
-&gt; Art. 4.2 RD 255/2025: su obtención es obligatoria para los mayores de catorce años residentes en España (y para los de esa edad que, viviendo fuera, se trasladen a España por seis meses o más). Cualquier español tiene derecho a que se le expida antes (art. 4.1 RD 255/2025).
-~ Art. 4.2 RD 255/2025.
-
-? A una persona le roban el DNI, al que le quedan dos años de validez. ¿Qué validez tendrá el duplicado?
-+ La misma que tenía el robado
-- La de una renovación, según su edad
-- Un año, como validez excepcional
-- Diez años desde la expedición
-&gt; Art. 9.1 RD 255/2025: el duplicado tiene la misma validez que el documento sustituido, salvo que este esté dentro de sus últimos 90 días de vigencia: entonces se expide como una renovación. Con dos años por delante, no es el caso.
-~ Art. 9.1 RD 255/2025.
-
-? Ana entra en la sede de un ministerio con su DNI electrónico y después presenta y firma una solicitud. ¿Qué certificados ha usado?
-+ Autenticación al entrar y firma al firmar
-- El de firma para las dos operaciones
-- El de autenticación para las dos operaciones
-- Ninguno: el PIN basta para las dos cosas
-&gt; Son dos operaciones sucesivas: el certificado de autenticación acredita quién accede y el de firma vincula a la titular con el contenido y su integridad. El PIN autoriza el uso de las claves, pero no sustituye a los certificados.
-~ Mira la «Trampa» del apartado 6.
-
-? ¿Qué requisito pone el RD 255/2025 para generar la versión digital del DNI en el móvil?
-+ Tener vigente el DNI físico
-- Ser mayor de dieciocho años
-- Renovar antes los certificados del chip
-- Pedir cita en la comisaría
-&gt; Art. 13.3 RD 255/2025: la versión digital se genera siempre que la persona titular disponga de su documento físico vigente, y tiene los mismos plazos de validez que el físico.
-~ Art. 13.3 RD 255/2025.
-
-? ¿Quién supervisa a la Dirección General de la Policía como emisora de los certificados del DNI, según el RD 255/2025?
-+ El Ministerio para la Transformación Digital
-- La propia Dirección General de la Policía
-- La Agencia Española de Protección de Datos
-- La Comisión Europea, desde la lista de confianza
-&gt; Art. 11 RD 255/2025, apartado 2.a: ese Ministerio es el órgano de supervisión del cumplimiento de las obligaciones de la Dirección General de la Policía. Además, los órganos del Ministerio del Interior que expiden el DNI cumplen las obligaciones de un prestador cualificado (disposición adicional tercera, apartado 3, Ley 6/2020).
-~ Art. 11 RD 255/2025, apartado 2.a.
-
-? Según el temario, ¿dónde se cambia el PIN del DNI electrónico?
-+ En un Punto de Actualización, en persona
-- Por Internet, en la sede electrónica de la Policía
-- En cualquier cajero de una entidad bancaria
-- Por teléfono, tras identificarse
-&gt; Según el temario, el PIN se cambia, o se restablece si se olvida o se bloquea, en los Puntos de Actualización del DNI (PAD) de las oficinas de expedición. Exige presencia física, aunque no cita previa. El RD 255/2025 no regula el PIN.
-~ Repasa el apartado 6.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-</section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
-<p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
-<ol>
-<li>¿Qué relación hay entre el Reglamento eIDAS y la Ley 6/2020? ¿A quién se aplica la ley?</li>
-<li>Di los cuatro requisitos de la firma avanzada y las dos piezas que añade la cualificada.</li>
-<li>¿Qué dicen los dos apartados del art. 25 EIDAS?</li>
-<li>Explica la regla CA-RE-SU con su artículo. ¿Cuándo se puede suspender un certificado?</li>
-<li>¿Cómo se identifica al solicitante de un certificado cualificado según el art. 7 de la Ley 6/2020?</li>
-<li>Di las cuatro diferencias principales entre un prestador cualificado y uno no cualificado.</li>
-<li>¿Cuáles son las tres franjas de multas y quién sanciona cada una? ¿Cuándo cabe el apercibimiento?</li>
-<li>¿Cuánto vale un DNI según la edad, y cuánto sus certificados?</li>
-</ol>
-<details class="respuesta">
-<summary>Mira las respuestas</summary>
-<ol>
-<li>El Reglamento se aplica directamente y fija las categorías comunes; la Ley 6/2020 lo complementa (art. 1). Se aplica a los prestadores públicos y privados establecidos en España, y a los de otro Estado con establecimiento permanente en España si sus servicios no los supervisa otro país de la Unión (art. 2 Ley 6/2020).</li>
-<li>Avanzada (art. 26 EIDAS): vinculada al firmante de manera única, permite identificarlo, creada con datos que controla él solo con un alto nivel de confianza y vinculada a los datos de modo que se detecte cualquier cambio. La cualificada añade un dispositivo cualificado de creación de firma y un certificado cualificado (art. 3.12 EIDAS).</li>
-<li>Apartado 1: no se niegan efectos ni admisibilidad como prueba a una firma por ser electrónica o por no ser cualificada. Apartado 2: la cualificada tiene un efecto equivalente al de la manuscrita.</li>
-<li>Caducidad: fin del período de vigencia (art. 4 Ley 6/2020). Revocación: extinción anticipada y definitiva por las causas del art. 5.1. Suspensión: pausa temporal (art. 5.2), en los casos de las letras a), c) y h) o de duda sobre las b) y g), solo si la declaración de prácticas lo prevé.</li>
-<li>Personación con DNI, pasaporte u otro medio; sin personación si la firma de la solicitud está legitimada ante notario; a distancia con métodos de seguridad equivalente; y sin repetir si hubo personación ante ese prestador hace menos de cinco años (art. 7.6 Ley 6/2020). El art. 24.1 bis EIDAS añade la cartera europea y otros métodos de nivel alto.</li>
-<li>El no cualificado empieza sin verificación previa y comunica su actividad en tres meses (art. 12 Ley 6/2020); el cualificado necesita la cualificación y figurar en la lista de confianza (art. 21.3 EIDAS). El cualificado conserva la información 15 años, tiene seguro, avisa del cese y envía el informe anual. Y si causa daños, se presume su culpa (art. 13.1 EIDAS).</li>
-<li>Muy graves: 150.001 a 300.000 €, las sanciona el titular del Ministerio. Graves: 50.001 a 150.000 €; leves: hasta 50.000 €, las dos el titular de la Secretaría de Estado de Digitalización e IA. El apercibimiento solo cabe en leves y graves (art. 19 bis Ley 6/2020).</li>
-<li>Menor de 5 años: 2 años; de 5 a 29: 5 años; de 30 a 69: 10 años; desde 70: más de 10, con fecha (art. 7.1 RD 255/2025). Sus certificados: 2 años (art. 11.3 RD 255/2025).</li>
-</ol>
-</details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
-<p>Escribe la cifra, la fecha o el número de artículo.</p>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
-? ¿Cuántos años puede durar, como máximo, un certificado cualificado?
-= 5
-= cinco
-! 2 | Ese es el plazo de los certificados del DNI (art. 11.3 RD 255/2025).
-! 15 | Esos son los años que se conserva la información (art. 9.3.a Ley 6/2020).
-&gt; Art. 4.2 Ley 6/2020: la vigencia de los certificados cualificados «no será superior a cinco años».
-~ Art. 4.2 Ley 6/2020.
-
-? ¿Durante cuántos años conserva el prestador cualificado la información de sus servicios?
-= 15
-= quince
-! 5 | Ese es el máximo de vigencia del certificado cualificado (art. 4.2 Ley 6/2020).
-! 10 | Es más.
-&gt; Art. 9.3.a Ley 6/2020: 15 años desde la extinción del certificado o la finalización del servicio.
-~ Art. 9.3.a Ley 6/2020.
-
-? ¿Cuál es el importe mínimo, en euros, del seguro de responsabilidad civil de un prestador cualificado privado con un solo tipo de servicio?
-= 1.500.000
-! 500.000 | Esa es la cantidad que se añade por cada tipo de servicio más.
-! 300.000 | Ese es el tope de las multas muy graves (art. 19.1.a Ley 6/2020).
-&gt; Art. 9.3.b Ley 6/2020: 1.500.000 euros, más 500.000 por cada tipo de servicio cualificado adicional.
-~ Art. 9.3.b Ley 6/2020.
-
-? ¿En cuántos meses comunica su actividad un prestador no cualificado, desde que la inicia?
-= 3
-= tres
-! 6 | Seis meses es el plazo para resolver la verificación previa (art. 16.2 Ley 6/2020).
-! 1 | Un mes es el plazo para ampliar la información de un incidente (art. 13.3 Ley 6/2020).
-&gt; Art. 12 Ley 6/2020: «en el plazo de tres meses desde que la inicien».
-~ Art. 12 Ley 6/2020.
-
-? ¿Qué día es el último para que los prestadores cualificados envíen su informe anual de actividad? Escribe el día y el mes.
-= 1 de febrero
-= 1/2
-= 01/02
-! 31 de enero | Casi: la ley dice «a más tardar el 1 de febrero».
-! 1 de marzo | Es un mes antes.
-&gt; Art. 17.3: «A más tardar el 1 de febrero de cada año», sobre el año civil anterior.
-~ Art. 17.3.
-
-? ¿Cuál es el importe mínimo, en euros, de la multa por una infracción muy grave?
-= 150001
-! 150000 | Ese es el tope de las graves: las muy graves empiezan un euro por encima.
-! 50001 | Ese es el mínimo de las graves.
-&gt; Art. 19.1.a Ley 6/2020: de 150.001 hasta 300.000 euros.
-~ Art. 19.1.a Ley 6/2020.
-
-? ¿Y el importe máximo, en euros, de la multa por una infracción leve?
-= 50000
-! 50001 | Ese es el mínimo de las graves.
-! 150000 | Ese es el tope de las graves.
-&gt; Art. 19.1.c Ley 6/2020: «hasta 50.000 euros».
-~ Art. 19.1.c Ley 6/2020.
-
-? ¿En cuántos años, como máximo, desde la sanción firme por una grave, otra grave de la misma naturaleza pasa a ser muy grave?
-= 2
-= dos
-! 1 | Un año es el de la reincidencia para graduar la multa (art. 19.2.d Ley 6/2020).
-! 3 | Es menos.
-&gt; Art. 18.2.a: «en el plazo de dos años desde que hubiese sido sancionado».
-~ Art. 18.2.a.
-
-? ¿En cuántos días hay que adoptar medidas para resolver un incidente de seguridad para no cometer la infracción grave del art. 18.3.i?
-= 10
-= diez
-! 30 | Es menos.
-! 1 | El plazo se cuenta en días.
-&gt; Art. 18.3.i: «en el plazo de diez días desde que aquellos se hubieren producido».
-~ Art. 18.3.i.
-
-? ¿Dentro de cuántos días antes de caducar se puede renovar el DNI?
-= 180
-! 90 | Esos son los días del duplicado (art. 9.1 RD 255/2025).
-! 60 | Es más.
-&gt; Art. 8.2 RD 255/2025: dentro de los últimos 180 días de su vigencia.
-~ Art. 8.2 RD 255/2025.
-
-? ¿Qué artículo del Reglamento eIDAS fija los requisitos de la firma electrónica avanzada?
-= artículo 26
-= art 26
-= 26
-! 25 | El art. 25 EIDAS trata de los efectos jurídicos de las firmas.
-! 3 | El art. 3 EIDAS trae las definiciones; los requisitos van aparte.
-&gt; Art. 26 EIDAS, letras a) a d).
-~ Repasa la escalera del apartado 2.
-
-? ¿Qué artículo de la Ley 6/2020 regula la revocación y la suspensión de los certificados?
-= artículo 5
-= art 5
-= 5
-! 4 | El art. 4 Ley 6/2020 es la vigencia y la caducidad.
-! 7 | El art. 7 Ley 6/2020 es la comprobación de la identidad.
-&gt; Art. 5: causas de revocación (apartado 1) y supuestos de suspensión (apartado 2).
-~ Está en el título II, «Certificados electrónicos».
-
-? ¿Qué disposición adicional de la Ley 6/2020 regula el DNI electrónico? Escribe su ordinal.
-= tercera
-= 3
-= 3.ª
-! segunda | La segunda da plenos efectos a los sistemas de las Leyes 39/2015 y 40/2015.
-! primera | La primera trata de la fe pública.
-&gt; Disposición adicional tercera: «Documento Nacional de Identidad y sus certificados electrónicos».
-~ Repasa el apartado 6.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
-<p>Estas son las preguntas reales del INAP de este tema, en los exámenes TAI de acceso libre, que siguen valiendo con la norma vigente, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
-? En relación al DNIe v3.0, indique la respuesta correcta: (TAI 2019, libre)
-- Contiene dos certificados electrónicos de componentes: uno de Autenticación y otro de Firma.
-- La renovación de los certificados incluidos en la tarjeta del DNI electrónico puede realizarse en los Puntos de Actualización del DNIe y a través de Internet.
-+ Actualmente, los certificados electrónicos de Autenticación y de Firma Electrónica que contiene tienen un plazo de validez de 24 meses.
-- El PIN debe tener un mínimo de 8 caracteres y un máximo de 12.
-&gt; Ahora lo fija una norma: el art. 11.3 RD 255/2025 da a los certificados del DNI un plazo de dos años, es decir, 24 meses. Los de autenticación y firma son certificados del ciudadano, no «de componente» (el chip lleva además un certificado de componente para sus comunicaciones seguras). La renovación de los certificados se hace en un Punto de Actualización (así lo dice el temario), no por Internet. Y, según la información técnica oficial del DNIe, el PIN admite de 8 a 16 caracteres, no hasta 12.
-~ Art. 11.3 RD 255/2025.
-
-? Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de: (TAI 2020-22, libre)
-+ Dos años cuando el solicitante no haya cumplido los cinco años de edad.
-- Cuatro años, cuando el titular haya cumplido los cinco años de edad y no haya alcanzado los treinta al momento de la expedición o renovación.
-- Nueve años, cuando el titular haya cumplido los treinta y no haya alcanzado los setenta.
-- Permanente cuando el titular haya cumplido los sesenta años.
-&gt; La respuesta sigue valiendo con el RD 255/2025: dos años si no ha cumplido cinco (art. 7.1.a RD 255/2025). De cinco a treinta son cinco años, no cuatro; de treinta a setenta, diez, no nueve; y desde los setenta, más de diez años con una fecha. Ya no se expiden DNI permanentes, y el corte nunca fue a los sesenta.
-~ Art. 7.1 RD 255/2025.
-
-? De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados: (TAI 2020-22, libre)
-+ No será superior a 5 años.
-- No será superior a 3 años.
-- Es ilimitado.
-- No será superior a 6 años.
-&gt; Art. 4.2 Ley 6/2020: «El período de vigencia de los certificados cualificados no será superior a cinco años». La misma pregunta salió en la promoción interna de esa convocatoria.
-~ Art. 4.2 Ley 6/2020.
-
-? ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe? (TAI 2025, libre)
-- El certificado de Firma (No Repudio).
-- El certificado de Autenticación (Digital Signature).
-- El certificado CA intermedia emisora.
-+ La imagen de la fotografía.
-&gt; Según la información técnica oficial del DNIe (no lo dicen ni la ley ni el temario): el chip tiene una zona pública (con el certificado de la CA intermedia emisora), una zona privada (con los certificados de autenticación y de firma, que se usan con el PIN) y una zona de seguridad, que el ciudadano solo puede leer en los Puntos de Actualización, con sus datos de filiación, la imagen de la fotografía y la de la firma manuscrita.
-~ Repasa las zonas del chip del apartado 6.
-
-? De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por la que se deroga la Directiva 1999/93/CE, los certificados cualificados de sello electrónico contendrán: (TAI 2025, libre)
-- El nombre o los nombres de dominio explotados por la persona física o jurídica a la que se expida el certificado.
-+ Al menos, el nombre del creador del sello y, cuando proceda, el número de registro, tal como se recojan en los registros oficiales.
-- Los elementos de la dirección, incluyendo al menos la ciudad y el Estado de la persona física o jurídica a quien se expida el certificado, y, cuando proceda, según figure en los registros oficiales.
-- Para personas físicas: al menos el nombre de la persona a la que se expida el certificado, o un seudónimo; si se usara un seudónimo, se indicará claramente.
-&gt; Anexo III, letra c) EIDAS: «al menos, el nombre del creador del sello y, cuando proceda, el número de registro». Las otras tres opciones copian el anexo IV, el del certificado de autenticación de sitio web: el nombre de dominio es su letra e), la dirección su letra d) y el nombre o seudónimo de la persona física su letra c). El sello es de personas jurídicas.
-~ Anexo III EIDAS.
-
-? En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que: (TAI 2025, libre)
-- Está prohibido el uso de pseudónimos para garantizar la transparencia y la gestión del proceso administrativo.
-- El prestador debe revelar la identidad real del titular únicamente si este lo autoriza expresamente.
-+ El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
-- Solo los certificados de sello electrónico de persona jurídica admiten pseudónimo.
-&gt; Art. 8.3 Ley 6/2020: el prestador revela la identidad cuando la solicitan los órganos judiciales y otras autoridades públicas en el ejercicio de funciones legalmente atribuidas. El pseudónimo está admitido (art. 6.1.a Ley 6/2020), y precisamente en los certificados de persona física; no depende de que el titular lo autorice.
-~ Art. 8.3 Ley 6/2020.
-
-? De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad: (TAI 2025, libre, llamamiento extraordinario)
-- Inseguro, seguro y muy seguro.
-- Básico, medio y avanzado.
-+ Bajo, sustancial y alto.
-- Nivel 1, nivel 2 y nivel 3.
-&gt; Art. 8.1 EIDAS: «bajo, sustancial y alto». El reconocimiento mutuo entre Estados se exige para los niveles sustancial y alto (art. 6.1 EIDAS), y la cartera europea funciona con nivel alto (art. 5 bis EIDAS, apartado 11).
-~ Art. 8.1 EIDAS.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-</section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Si te pasa…</th>
@@ -1778,186 +1404,14 @@ marcar: C6
 </tbody>
 </table></div>
 </section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
-<p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
-<div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 23
-examen: si
-? La Ley 6/2020, de 11 de noviembre, entró en vigor…
-+ al día siguiente de su publicación en el BOE
-- a los veinte días de su publicación en el BOE
-- el 1 de julio de 2016, con el Reglamento eIDAS
-- a los tres meses de su publicación en el BOE
-&gt; Disposición final séptima: entra en vigor «al día siguiente al de su publicación». Se publicó el 12 de noviembre de 2020, así que rige desde el 13. Los veinte días son la regla general del Código Civil cuando la norma no dice nada.
-~ Disposición final séptima.
-
-? ¿Cuál de estas actividades NO es un servicio de confianza según el art. 3.16 del Reglamento eIDAS?
-+ La custodia de contraseñas de correo electrónico
-- La creación de sellos de tiempo electrónicos
-- El archivo electrónico de documentos
-- La prestación de entrega electrónica certificada
-&gt; Art. 3.16 EIDAS: entre los servicios de confianza están los sellos de tiempo (letra i), la entrega electrónica certificada (letra k) y el archivo electrónico (letra m). Guardar contraseñas no está en la lista.
-~ Art. 3.16 EIDAS.
-
-? Según el Reglamento eIDAS, el sello electrónico sirve para garantizar…
-+ el origen y la integridad de otros datos
-- la fecha y la hora exactas en que existían unos datos
-- la identidad de la persona física que firma
-- la confidencialidad de los datos que acompaña
-&gt; Art. 3.25 EIDAS: datos electrónicos anejos a otros o asociados con ellos «para garantizar el origen y la integridad de estos últimos». La prueba de que unos datos existían en un instante concreto la da el sello de tiempo (art. 3.33 EIDAS); la persona física firma, no sella; y el sello no cifra los datos.
-~ Art. 3.25 EIDAS.
-
-? ¿Cuál de estos NO es un requisito de la firma electrónica avanzada?
-+ Basarse en un certificado cualificado
-- Permitir identificar al firmante
-- Detectar cualquier modificación posterior de los datos
-- Estar vinculada al firmante de manera única
-&gt; Art. 26 EIDAS: vinculación única, identificación del firmante, control exclusivo de los datos de creación y detección de cambios. Basarse en un certificado cualificado es una de las piezas de la firma cualificada (art. 3.12 EIDAS).
-~ Art. 26 EIDAS.
-
-? Tras la reforma de 2024, ¿qué artículo del Reglamento eIDAS reconoce en todos los Estados la firma cualificada basada en un certificado cualificado expedido en otro Estado?
-+ El art. 24 bis
-- El art. 25, apartado 3
-- El art. 27, apartado 1
-- El art. 26, letra a)
-&gt; Art. 24 bis.1 EIDAS, añadido por el Reglamento (UE) 2024/1183, que suprimió a la vez el art. 25.3 EIDAS, donde estaba antes esta regla. El art. 27.1 EIDAS trata de las firmas que exige un servicio público en línea, y el art. 26 EIDAS, de los requisitos de la firma avanzada.
-~ Busca la regla de reconocimiento que añadió la reforma de 2024.
-
-? Los funcionarios del Ministerio que inspeccionan a un prestador de servicios de confianza, en el desempeño de esos cometidos, tienen la consideración de…
-+ autoridad pública en esa tarea
-- agentes de la Policía Judicial
-- colaboradores de la entidad de acreditación
-- peritos al servicio de los tribunales
-&gt; Art. 15.1: «tendrán la consideración de autoridad pública en el desempeño de sus cometidos». Para las labores técnicas, el Ministerio puede apoyarse en entidades independientes y técnicamente cualificadas (art. 15.2), y las pruebas de laboratorio las paga el prestador (art. 15.3).
-~ Art. 15.1.
-
-? Un prestador cualificado decide revocar un certificado a petición de su titular. ¿En qué plazo tiene que publicar la revocación?
-+ 24 horas desde que recibe la solicitud
-- 48 horas desde que recibe la solicitud
-- 3 días hábiles desde que la decide
-- 1 mes desde que recibe la solicitud
-&gt; Art. 24.3 EIDAS: registra la revocación y publica el estado oportunamente y, en todo caso, en un plazo de 24 horas desde la recepción de la solicitud. La revocación es efectiva inmediatamente después de publicarse.
-~ Art. 24.3 EIDAS.
-
-? ¿Puede un prestador guardar una copia de los datos de creación de firma de un cliente al que ha expedido un certificado?
-+ Solo si los gestiona en nombre del titular
-- Sí, siempre que lo apunte en su registro interno
-- Sí, si los guarda cifrados con una clave propia
-- No: lo impide siempre, aunque los gestione
-&gt; Art. 9.1.b Ley 6/2020: los prestadores no almacenan ni copian, por sí o por un tercero, los datos de creación de firma, sello o autenticación de sitio web de sus clientes, «salvo en caso de su gestión en nombre del titular», y entonces con sistemas fiables y bajo el control exclusivo del titular. Hacerlo fuera de ese caso es infracción grave (art. 18.3.c).
-~ Art. 9.1.b Ley 6/2020.
-
-? Según el art. 7.1 de la Ley 6/2020, la identidad de la persona física que pide un certificado cualificado se acredita…
-+ con el DNI, el pasaporte u otro medio admitido
-- solo con el DNI electrónico y su PIN
-- con una declaración responsable firmada por el solicitante
-- con el certificado de empadronamiento y una fotografía
-&gt; Art. 7.1 Ley 6/2020: la identificación exige la personación del solicitante ante los encargados de verificarla «y se acreditará mediante el Documento Nacional de Identidad, pasaporte u otros medios admitidos en Derecho».
-~ Art. 7.1 Ley 6/2020.
-
-? ¿Qué servicio deben tener todos los prestadores que expiden certificados electrónicos, sean o no cualificados?
-+ Un servicio público de consulta de su estado
-- Un seguro de responsabilidad civil de 1.500.000 euros
-- Un informe de evaluación de la conformidad
-- Una oficina abierta al público en España
-&gt; Art. 9.2 Ley 6/2020: los prestadores que expidan certificados deben disponer de un servicio de consulta sobre el estado de validez o revocación accesible al público. El seguro y el informe de evaluación son obligaciones solo de los cualificados (art. 9.3 Ley 6/2020).
-~ Art. 9.2 Ley 6/2020.
-
-? Un prestador cualificado pertenece al sector público. ¿Qué dice la Ley 6/2020 sobre su seguro de responsabilidad civil?
-+ No tiene obligación de constituirlo
-- Necesita el doble del importe mínimo
-- Lo sustituye por un aval de 500.000 euros
-- Lo constituye igual que un prestador privado
-&gt; Art. 9.3.b Ley 6/2020: seguro por importe mínimo de 1.500.000 euros «excepto si el prestador pertenece al sector público». El aval bancario o el seguro de caución son formas de sustituirlo para quien sí lo necesita.
-~ Art. 9.3.b Ley 6/2020.
-
-? Quien recibe un documento firmado no comprueba que el certificado del firmante estaba suspendido. ¿Responde el prestador de los daños?
-+ No: el destinatario ha actuado de forma negligente
-- Sí: responde siempre de lo que certifica
-- Sí, salvo que el firmante sea una persona jurídica
-- Solo si el certificado no era cualificado
-&gt; Art. 11.2 Ley 6/2020: el prestador no responde si el destinatario actúa con negligencia, y lo es cuando no tiene en cuenta la suspensión o pérdida de vigencia del certificado o no verifica la firma.
-~ Art. 11.2 Ley 6/2020.
-
-? El Ministerio pide unas pruebas de laboratorio para acreditar que un prestador cumple ciertos requisitos. ¿Quién paga esa evaluación?
-+ El prestador
-- El Ministerio
-- La entidad nacional de acreditación
-- Se reparte entre el Ministerio y el prestador
-&gt; Art. 15.3: puede requerirse la realización de pruebas en laboratorios o entidades especializadas, y «los prestadores de servicios correrán con los gastos que ocasione esta evaluación».
-~ Art. 15.3.
-
-? Se retira a un prestador su cualificación sacándolo de la lista de confianza. ¿Qué relación tiene con el régimen sancionador?
-+ Es independiente: puede haber además sanción
-- Sustituye a la sanción: no se le puede multar
-- Solo cabe después de una sanción firme por muy grave
-- Es la sanción propia de las infracciones graves
-&gt; Art. 16.3 Ley 6/2020: la revocación de la cualificación mediante su retirada de la lista de confianza «es independiente de la aplicación del régimen sancionador». Las sanciones del art. 19 Ley 6/2020 son multas.
-~ Art. 16.3 Ley 6/2020.
-
-? Un prestador ha expedido sin todas las comprobaciones de identidad la mayoría de los certificados cualificados del año anterior al procedimiento. ¿Qué infracción es?
-+ Muy grave
-- Grave
-- Leve
-- Grave, que pasa a muy grave si reincide
-&gt; Art. 18.2.b: es muy grave expedir certificados cualificados sin todas las comprobaciones previas cuando afecta a la mayoría de los expedidos en el año anterior al inicio del procedimiento. Si no llega a ese alcance, es grave (art. 18.3.h).
-~ Art. 18.2.b.
-
-? ¿Cuál de estos NO es uno de los criterios del art. 19.2 Ley 6/2020 para graduar la cuantía de una multa?
-+ La antigüedad del prestador en el mercado
-- El volumen de facturación del prestador
-- El número de personas afectadas
-- Las acciones del prestador para paliar los efectos
-&gt; Art. 19.2 Ley 6/2020: el grado de culpabilidad o la intencionalidad, la continuidad de la conducta, los perjuicios causados, la reincidencia, el volumen de facturación, el número de afectados, la gravedad del riesgo y las acciones para paliar los efectos. La antigüedad del prestador no está en la lista.
-~ Art. 19.2 Ley 6/2020.
-
-? ¿Qué resoluciones sancionadoras se publican en el sitio de Internet del Ministerio, según la Ley 6/2020?
-+ Las de infracciones muy graves
-- Todas las resoluciones sancionadoras
-- Las de infracciones graves y muy graves
-- Ninguna: son confidenciales
-&gt; Art. 19.3 Ley 6/2020: las resoluciones por infracciones muy graves se publican en el sitio de Internet del Ministerio, con indicación, en su caso, de los recursos interpuestos.
-~ Art. 19.3 Ley 6/2020.
-
-? Según el art. 20.2 de la Ley 6/2020, ¿cuánto puede durar como máximo el procedimiento sancionador ordinario?
-+ Nueve meses desde el acuerdo de iniciación
-- Seis meses desde el acuerdo de iniciación
-- Tres meses desde la comisión de la infracción
-- Un año desde que se conocen los hechos
-&gt; Art. 20.2: «El procedimiento tendrá una duración máxima de nueve meses a contar desde la fecha del acuerdo de iniciación». Los tres meses son el máximo del procedimiento simplificado; los seis, el de la verificación previa (art. 16.2 Ley 6/2020).
-~ Art. 20.2.
-
-? Según el RD 255/2025, el DNI es…
-+ el único que acredita por sí solo la identidad
-- uno de varios documentos con el mismo valor de identidad
-- un documento que solo identifica en formato digital
-- un documento privado del titular, que expide la Policía
-&gt; Art. 3.1 RD 255/2025: «es el único documento con suficiente valor por sí solo para la acreditación, a todos los efectos, de la identidad y los datos personales de su titular». Además, es un documento «personal e intransferible emitido por el Ministerio del Interior, a través de la Dirección General de la Policía, que goza de la protección que a los documentos públicos y oficiales otorgan las leyes» (art. 2.1 RD 255/2025).
-~ Art. 3.1 RD 255/2025.
-
-? ¿Cuál de estos datos figura en el reverso del DNI, según el RD 255/2025?
-+ El domicilio
-- La fecha de nacimiento
-- El sexo
-- El número de soporte
-&gt; Art. 12 RD 255/2025, letra b: en el reverso van el domicilio, el lugar de nacimiento, el nombre de los progenitores, el número de equipo, las tres líneas MRZ y el chip. La fecha de nacimiento, el sexo y el número de soporte van en el anverso (art. 12 RD 255/2025, letra a).
-~ Art. 12 RD 255/2025.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
-<p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
-<p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
-<details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
-<p>Si contestas al azar entre 4 opciones, de media ni ganas ni pierdes: aciertas 1 de cada 4 (+1) y fallas 3 (−3 × 1/3 = −1). Si descartas una opción, ya ganas de media al contestar; si descartas dos, todavía más.</p>
-<p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
-</details>
-</section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado de las fuentes oficiales, el texto vigente de todo lo que cita el tema: la Ley 6/2020 entera en lo que importa (arts. 1 a 20, las disposiciones adicionales primera a tercera, la transitoria segunda, la derogatoria y la final séptima), con las notas del BOE sobre las reformas de 2023; los artículos citados del Reglamento eIDAS en su texto consolidado en español (versión de 18 de octubre de 2024, con la reforma del Reglamento (UE) 2024/1183 y la de la Directiva NIS2); y los artículos citados del Real Decreto 255/2025, que regula el DNI. El texto consolidado de la Unión Europea es un instrumento de documentación: la versión auténtica es la del Diario Oficial de la UE.</p>
-<details class="ley-todo"><summary>Ver los 50 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Ley 6/2020: disposiciones generales y certificados (arts. 1 a 7)</h3>
-<div class="articulo" id="art-1-ley-6-2020" tabindex="-1"><h4>Artículo 1 Ley 6/2020</h4>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado de las fuentes oficiales, el texto vigente de todo lo que cita el tema: la Ley 6/2020 entera en lo que importa (arts. 1 a 20, las disposiciones adicionales primera a tercera, la transitoria segunda, la derogatoria y la final séptima), con las notas del BOE sobre las reformas de 2023; los artículos citados del Reglamento eIDAS en su texto consolidado en español (versión de 18 de octubre de 2024, con la reforma del Reglamento (UE) 2024/1183 y la de la Directiva NIS2); y los artículos citados del Real Decreto 255/2025, que regula el DNI. El texto consolidado de la Unión Europea es un instrumento de documentación: la versión auténtica es la del Diario Oficial de la UE.</p>
+<details class="ley-todo"><summary>Ver los 50 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Ley 6/2020: disposiciones generales y certificados (arts. 1 a 7)</h4>
+<div class="articulo" id="art-1-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 6/2020</h5>
 <p>La presente Ley tiene por objeto regular determinados aspectos de los servicios electrónicos de confianza, como complemento del Reglamento (UE) n.º 910/2014 del Parlamento Europeo y del Consejo, de 23 de julio de 2014, relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por el que se deroga la Directiva 1999/93/CE.</p>
-</div><div class="articulo" id="art-2-ley-6-2020" tabindex="-1"><h4>Artículo 2 Ley 6/2020</h4>
+</div><div class="articulo" id="art-2-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 6/2020</h5>
 <p>Esta Ley se aplicará a los prestadores públicos y privados de servicios electrónicos de confianza establecidos en España.</p>
 <p>Así mismo, se aplicará a los prestadores residentes o domiciliados en otro Estado que tengan un establecimiento permanente situado en España, siempre que ofrezcan servicios no supervisados por la autoridad competente de otro país de la Unión Europea.</p>
-</div><div class="articulo" id="art-3-ley-6-2020" tabindex="-1"><h4>Artículo 3 Ley 6/2020</h4>
+</div><div class="articulo" id="art-3-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 3 Ley 6/2020</h5>
 <ol>
 <li>
 <p>Los documentos electrónicos públicos, administrativos y privados, tienen el valor y la eficacia jurídica que corresponda a su respectiva naturaleza, de conformidad con la legislación que les resulte aplicable.</p>
@@ -1966,7 +1420,7 @@ examen: si
 <p>La prueba de los documentos electrónicos privados en los que se hubiese utilizado un servicio de confianza no cualificado se regirá por lo dispuesto en el apartado 3 del artículo 326 de la Ley 1/2000, de 7 de enero, de Enjuiciamiento Civil. Si el servicio fuese cualificado, se estará a lo previsto en el apartado 4 del mismo precepto.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-4-ley-6-2020" tabindex="-1"><h4>Artículo 4 Ley 6/2020</h4>
+</div><div class="articulo" id="art-4-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 4 Ley 6/2020</h5>
 <ol>
 <li>
 <p>Los certificados electrónicos se extinguen por caducidad a la expiración de su período de vigencia, o mediante revocación por los prestadores de servicios electrónicos de confianza en los supuestos previstos en el artículo siguiente.</p>
@@ -1976,7 +1430,7 @@ examen: si
 </li>
 </ol>
 <p>Dicho período se fijará en atención a las características y tecnología empleada para generar los datos de creación de firma, sello, o autenticación de sitio web.</p>
-</div><div class="articulo" id="art-5-ley-6-2020" tabindex="-1"><h4>Artículo 5 Ley 6/2020</h4>
+</div><div class="articulo" id="art-5-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 5 Ley 6/2020</h5>
 <ol>
 <li>Los prestadores de servicios electrónicos de confianza extinguirán la vigencia de los certificados electrónicos mediante revocación en los siguientes supuestos:</li>
 </ol>
@@ -1998,7 +1452,7 @@ examen: si
 </li>
 </ol>
 <p>En los casos de suspensión, la vigencia del certificado se extinguirá si transcurrido el plazo de duración de la suspensión, el prestador no la hubiera levantado.</p>
-</div><div class="articulo" id="art-6-ley-6-2020" tabindex="-1"><h4>Artículo 6 Ley 6/2020</h4>
+</div><div class="articulo" id="art-6-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 6 Ley 6/2020</h5>
 <ol>
 <li>La identidad del titular en los certificados cualificados se consignará de la siguiente forma:</li>
 </ol>
@@ -2007,7 +1461,7 @@ examen: si
 <ol start="2">
 <li>Si los certificados admiten una relación de representación incluirán la identidad de la persona física o jurídica representada en las formas previstas en el apartado anterior, así como una indicación del documento, público si resulta exigible, que acredite de forma fehaciente las facultades del firmante para actuar en nombre de la persona o entidad a la que represente y, en caso de ser obligatoria la inscripción, de los datos registrales.</li>
 </ol>
-</div><div class="articulo" id="art-7-ley-6-2020" tabindex="-1"><h4>Artículo 7 Ley 6/2020</h4>
+</div><div class="articulo" id="art-7-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 7 Ley 6/2020</h5>
 <ol>
 <li>
 <p>La identificación de la persona física que solicite un certificado cualificado exigirá su personación ante los encargados de verificarla y se acreditará mediante el Documento Nacional de Identidad, pasaporte u otros medios admitidos en Derecho. Podrá prescindirse de la personación de la persona física que solicite un certificado cualificado si su firma en la solicitud de expedición de un certificado cualificado ha sido legitimada en presencia notarial.</p>
@@ -2034,8 +1488,8 @@ examen: si
 <p>El Ministerio de Asuntos Económicos y Transformación Digital velará por que los prestadores cualificados de servicios electrónicos de confianza puedan contribuir a la elaboración de la norma reglamentaria prevista en el apartado 2 del presente artículo, de acuerdo con lo previsto en el artículo 26.6 de la Ley 50/1997, de 27 de noviembre, del Gobierno.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Ley 6/2020: obligaciones y responsabilidad de los prestadores (arts. 8 a 13)</h3>
-<div class="articulo" id="art-8-ley-6-2020" tabindex="-1"><h4>Artículo 8 Ley 6/2020</h4>
+</div><h4 class="ley-grupo">Ley 6/2020: obligaciones y responsabilidad de los prestadores (arts. 8 a 13)</h4>
+<div class="articulo" id="art-8-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 8 Ley 6/2020</h5>
 <ol>
 <li>
 <p>El tratamiento de los datos personales que precisen los prestadores de servicios electrónicos de confianza para el desarrollo de su actividad y los órganos administrativos para el ejercicio de las funciones atribuidas por esta Ley se sujetará a lo dispuesto en la legislación aplicable en materia de protección de datos de carácter personal.</p>
@@ -2047,7 +1501,7 @@ examen: si
 <p>Dichos prestadores de servicios de confianza estarán obligados a revelar la citada identidad cuando lo soliciten los órganos judiciales y otras autoridades públicas en el ejercicio de funciones legalmente atribuidas, con sujeción a lo dispuesto en la legislación aplicable en materia de protección de datos personales.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-9-ley-6-2020" tabindex="-1"><h4>Artículo 9 Ley 6/2020</h4>
+</div><div class="articulo" id="art-9-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 9 Ley 6/2020</h5>
 <ol>
 <li>Los prestadores de servicios electrónicos de confianza deberán:</li>
 </ol>
@@ -2070,9 +1524,9 @@ examen: si
 <p>c) El prestador cualificado que vaya a cesar en su actividad deberá comunicarlo a los clientes a los que preste sus servicios y al órgano de supervisión con una antelación mínima de dos meses al cese efectivo de la actividad, por un medio que acredite la entrega y recepción efectiva siempre que sea factible. El plan de cese del prestador de servicios puede incluir la transferencia de clientes, una vez acreditada la ausencia de oposición de los mismos, a otro prestador cualificado, el cual podrá conservar la información relativa a los servicios prestados hasta entonces.</p>
 <p>Igualmente, comunicará al órgano de supervisión cualquier otra circunstancia relevante que pueda impedir la continuación de su actividad. En especial, deberá comunicar, en cuanto tenga conocimiento de ello, la apertura de cualquier proceso concursal que se siga contra él.</p>
 <p>d) Enviar el informe de evaluación de la conformidad al Ministerio de Asuntos Económicos y Transformación Digital en los términos previstos en el artículo 20.1 del Reglamento (UE) 910/2014. El incumplimiento de esta obligación conllevará la retirada de la cualificación al prestador y al servicio que este presta, y su eliminación de la lista de confianza prevista en el artículo 22 del citado Reglamento, previo requerimiento al prestador del servicio para que cese en el citado incumplimiento.</p>
-</div><div class="articulo" id="art-10-ley-6-2020" tabindex="-1"><h4>Artículo 10 Ley 6/2020</h4>
+</div><div class="articulo" id="art-10-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 10 Ley 6/2020</h5>
 <p>Los prestadores de servicios electrónicos de confianza asumirán toda la responsabilidad frente a terceros por la actuación de las personas u otros prestadores en los que deleguen la ejecución de alguna o algunas de las funciones necesarias para la prestación de servicios electrónicos de confianza, incluyendo las actuaciones de comprobación de identidad previas a la expedición de un certificado cualificado.</p>
-</div><div class="articulo" id="art-11-ley-6-2020" tabindex="-1"><h4>Artículo 11 Ley 6/2020</h4>
+</div><div class="articulo" id="art-11-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 11 Ley 6/2020</h5>
 <ol>
 <li>El prestador de servicios electrónicos de confianza no será responsable de los daños y perjuicios ocasionados a la persona a la que ha prestado sus servicios o a terceros de buena fe, si esta incurre en alguno de los supuestos previstos en el Reglamento (UE) 910/2014 o en los siguientes:</li>
 </ol>
@@ -2089,10 +1543,10 @@ examen: si
 <p>El prestador de servicios de confianza no será responsable por los daños y perjuicios en caso de inexactitud de los datos que consten en el certificado electrónico si estos le han sido acreditados mediante documento público u oficial, inscrito en un registro público si así resulta exigible.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-12-ley-6-2020" tabindex="-1"><h4>Artículo 12 Ley 6/2020</h4>
+</div><div class="articulo" id="art-12-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 12 Ley 6/2020</h5>
 <p>Los prestadores de servicios de confianza no cualificados no necesitan verificación administrativa previa de cumplimiento de requisitos para iniciar su actividad, pero deberán comunicar su actividad al Ministerio de Asuntos Económicos y Transformación Digital en el plazo de tres meses desde que la inicien, que publicará en su página web el listado de prestadores de servicios de confianza no cualificados en una lista diferente a la de los prestadores de servicios de confianza cualificados, con la descripción detallada y clara de las características propias y diferenciales de los prestadores cualificados y de los prestadores no cualificados.</p>
 <p>En el mismo plazo deberán comunicar la modificación de los datos inicialmente transmitidos y el cese de su actividad.</p>
-</div><div class="articulo" id="art-13-ley-6-2020" tabindex="-1"><h4>Artículo 13 Ley 6/2020</h4>
+</div><div class="articulo" id="art-13-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 13 Ley 6/2020</h5>
 <ol>
 <li>
 <p>Los prestadores cualificados y no cualificados de servicios electrónicos de confianza notificarán al Ministerio de Asuntos Económicos y Transformación Digital las violaciones de seguridad o pérdidas de la integridad señaladas en el artículo 19.2 del Reglamento (UE) 910/2014, sin perjuicio de su notificación a la Agencia Española de Protección de Datos, a otros organismos relevantes o a las personas afectadas.</p>
@@ -2104,8 +1558,8 @@ examen: si
 <p>Los prestadores de servicios ampliarán, en un plazo máximo de un mes tras la notificación del incidente y, de haber tenido lugar, tras su resolución, la información suministrada en la notificación inicial con arreglo a las directrices y formularios que pueda establecer el Ministerio de Asuntos Económicos y Transformación Digital.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Ley 6/2020: supervisión y control (arts. 14 a 17)</h3>
-<div class="articulo" id="art-14-ley-6-2020" tabindex="-1"><h4>Artículo 14 Ley 6/2020</h4>
+</div><h4 class="ley-grupo">Ley 6/2020: supervisión y control (arts. 14 a 17)</h4>
+<div class="articulo" id="art-14-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 14 Ley 6/2020</h5>
 <ol>
 <li>
 <p>El Ministerio de Asuntos Económicos y Transformación Digital, como órgano de supervisión, controlará el cumplimiento por los prestadores de servicios electrónicos de confianza cualificados y no cualificados que ofrezcan sus servicios al público de las obligaciones establecidas en el Reglamento (UE) 910/2014 y en esta Ley.</p>
@@ -2115,7 +1569,7 @@ examen: si
 </li>
 </ol>
 <p>En particular, podrá dictar directrices para la elaboración y comunicación de informes y documentos, así como recomendaciones para el cumplimiento de las obligaciones técnicas y de seguridad exigibles a los servicios de confianza, así como sobre requisitos y normas técnicas de auditoría y certificación para la evaluación de la conformidad de los prestadores cualificados de servicios de confianza. Al efecto, se tendrán en consideración las normas, instrucciones, guías y recomendaciones emitidas por el Centro Criptológico Nacional en el marco de sus competencias, así como informes, especificaciones o normas elaboradas por la Agencia de Seguridad de las Redes y de la Información de la Unión Europea (ENISA) o por organismos de estandarización europeos e internacionales.</p>
-</div><div class="articulo" id="art-15-ley-6-2020" tabindex="-1"><h4>Artículo 15 Ley 6/2020</h4>
+</div><div class="articulo" id="art-15-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 15 Ley 6/2020</h5>
 <ol>
 <li>
 <p>El Ministerio de Asuntos Económicos y Transformación Digital realizará las actuaciones inspectoras que sean precisas para el ejercicio de su función de supervisión y control. Los funcionarios adscritos al Ministerio de Asuntos Económicos y Transformación Digital que realicen la inspección tendrán la consideración de autoridad pública en el desempeño de sus cometidos.</p>
@@ -2127,7 +1581,7 @@ examen: si
 <p>Podrá requerirse la realización de pruebas en laboratorios o entidades especializadas para acreditar el cumplimiento de determinados requisitos. En este caso, los prestadores de servicios correrán con los gastos que ocasione esta evaluación.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-16-ley-6-2020" tabindex="-1"><h4>Artículo 16 Ley 6/2020</h4>
+</div><div class="articulo" id="art-16-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 16 Ley 6/2020</h5>
 <ol>
 <li>
 <p>El Ministerio de Asuntos Económicos y Transformación Digital establecerá, mantendrá y publicará la lista de confianza con información relativa a los prestadores cualificados de servicios de confianza sujetos a esta Ley, junto con la información relacionada con los servicios de confianza cualificados prestados por ellos, según lo previsto en el artículo 22 del Reglamento (UE) 910/2014.</p>
@@ -2139,7 +1593,7 @@ examen: si
 <p>La revocación de la cualificación a un prestador o a un servicio mediante su retirada de la lista de confianza es independiente de la aplicación del régimen sancionador.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-17-ley-6-2020" tabindex="-1"><h4>Artículo 17 Ley 6/2020</h4>
+</div><div class="articulo" id="art-17-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 17 Ley 6/2020</h5>
 <ol>
 <li>Los prestadores de servicios de confianza, la entidad nacional de acreditación, los organismos de evaluación de la conformidad, los organismos de certificación y cualquier otra persona o entidad relacionada con el prestador de servicios de confianza, tienen la obligación de facilitar al Ministerio de Asuntos Económicos y Transformación Digital toda la información y colaboración precisas para el ejercicio de sus funciones.</li>
 </ol>
@@ -2156,8 +1610,8 @@ examen: si
 <p>El Ministerio de Asuntos Económicos y Transformación Digital informará a la Agencia Española de Protección de Datos en caso de resultar infringidas las normas sobre protección de datos de carácter personal, así como sobre los incidentes en materia de seguridad que impliquen violaciones de los datos de carácter personal.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Ley 6/2020: infracciones y sanciones (arts. 18 a 20)</h3>
-<div class="articulo" id="art-18-ley-6-2020" tabindex="-1"><h4>Artículo 18 Ley 6/2020</h4>
+</div><h4 class="ley-grupo">Ley 6/2020: infracciones y sanciones (arts. 18 a 20)</h4>
+<div class="articulo" id="art-18-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 18 Ley 6/2020</h5>
 <ol>
 <li>
 <p>Las infracciones de los preceptos del Reglamento (UE) 910/2014 y de esta Ley se clasifican en muy graves, graves y leves.</p>
@@ -2195,7 +1649,7 @@ examen: si
 <p>d) El incumplimiento por los prestadores cualificados de servicios de confianza de su obligación de remitir un informe anual de actividad al Ministerio de Asuntos Económicos y Transformación Digital antes del 1 de febrero de cada año.</p>
 <p>e) El incumplimiento del deber de comunicación establecido en el artículo 9.3.c) de esta Ley.</p>
 <p>f) La falta o deficiente presentación de información solicitada por parte del Ministerio de Asuntos Económicos y Transformación Digital en su función de inspección y control.</p>
-</div><div class="articulo" id="art-19-ley-6-2020" tabindex="-1"><h4>Artículo 19 Ley 6/2020</h4>
+</div><div class="articulo" id="art-19-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 19 Ley 6/2020</h5>
 <ol>
 <li>Por la comisión de infracciones recogidas en el artículo anterior, se impondrán al infractor las siguientes sanciones:</li>
 </ol>
@@ -2216,7 +1670,7 @@ examen: si
 <ol start="3">
 <li>Las resoluciones sancionadoras por la comisión de infracciones muy graves serán publicadas en el sitio de Internet del Ministerio de Asuntos Económicos y Transformación Digital, con indicación, en su caso, de los recursos interpuestos contra ellas.</li>
 </ol>
-</div><div class="articulo" id="art-19-bis-ley-6-2020" tabindex="-1"><h4>Artículo 19 bis Ley 6/2020</h4>
+</div><div class="articulo" id="art-19-bis-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 19 bis Ley 6/2020</h5>
 <ol>
 <li>
 <p>Los órganos con competencia sancionadora, atendida la naturaleza de los hechos y la concurrencia significativa de los criterios establecidos en el artículo anterior, podrán acordar no iniciar la apertura del procedimiento sancionador y, en su lugar, apercibir al sujeto responsable, a fin de que en el plazo que el órgano sancionador determine, acredite la adopción de las medidas correctoras que, en cada caso, resulten pertinentes, siempre que los hechos fuesen constitutivos de infracción leve o grave conforme a lo dispuesto en esta ley.</p>
@@ -2228,7 +1682,7 @@ examen: si
 <blockquote>
 <p>Nota del BOE: Se añade por la disposición final 10.1 de la Ley 11/2023, de 8 de mayo. Ref. BOE-A-2023-11022#df-10</p>
 </blockquote>
-</div><div class="articulo" id="art-20-ley-6-2020" tabindex="-1"><h4>Artículo 20 Ley 6/2020</h4>
+</div><div class="articulo" id="art-20-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Artículo 20 Ley 6/2020</h5>
 <ol>
 <li>
 <p>La imposición de sanciones por el incumplimiento de lo previsto en esta ley corresponderá, en el caso de infracciones muy graves, a la persona titular del Ministerio de Asuntos Económicos y Transformación Digital, y en el de infracciones graves y leves, a la persona titular de la Secretaría de Estado de Digitalización e Inteligencia Artificial.</p>
@@ -2240,12 +1694,12 @@ examen: si
 <blockquote>
 <p>Nota del BOE: Se modifica por la disposición final 10.2 de la Ley 11/2023, de 8 de mayo. Ref. BOE-A-2023-11022#df-10</p>
 </blockquote>
-</div><h3 class="ley-grupo">Ley 6/2020: disposiciones adicionales, transitoria, derogatoria y final</h3>
-<div class="articulo" id="disposicion-adicional-primera-ley-6-2020" tabindex="-1"><h4>Disposición adicional primera Ley 6/2020</h4>
+</div><h4 class="ley-grupo">Ley 6/2020: disposiciones adicionales, transitoria, derogatoria y final</h4>
+<div class="articulo" id="disposicion-adicional-primera-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición adicional primera Ley 6/2020</h5>
 <p>Lo dispuesto en esta Ley no sustituye ni modifica las normas que regulan las funciones que corresponden a los funcionarios que tengan legalmente atribuida la facultad de dar fe en documentos en lo que se refiere al ámbito de sus competencias.</p>
-</div><div class="articulo" id="disposicion-adicional-segunda-ley-6-2020" tabindex="-1"><h4>Disposición adicional segunda Ley 6/2020</h4>
+</div><div class="articulo" id="disposicion-adicional-segunda-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición adicional segunda Ley 6/2020</h5>
 <p>Todos los sistemas de identificación, firma y sello electrónico previstos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, y en la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, tendrán plenos efectos jurídicos.</p>
-</div><div class="articulo" id="disposicion-adicional-tercera-ley-6-2020" tabindex="-1"><h4>Disposición adicional tercera Ley 6/2020</h4>
+</div><div class="articulo" id="disposicion-adicional-tercera-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera Ley 6/2020</h5>
 <ol>
 <li>
 <p>El Documento Nacional de Identidad electrónico es el Documento Nacional de Identidad que permite acreditar electrónicamente la identidad personal de su titular, en los términos establecidos en el artículo 8 de la Ley Orgánica 4/2015, de 30 de marzo, de protección de la seguridad ciudadana, así como la firma electrónica de documentos.</p>
@@ -2260,17 +1714,17 @@ examen: si
 <p>Sin perjuicio de la aplicación de la normativa vigente en materia del Documento Nacional de Identidad en todo aquello que se adecúe a sus características particulares, el Documento Nacional de Identidad se regirá por su normativa específica.</p>
 </li>
 </ol>
-</div><div class="articulo" id="disposicion-transitoria-segunda-ley-6-2020" tabindex="-1"><h4>Disposición transitoria segunda Ley 6/2020</h4>
+</div><div class="articulo" id="disposicion-transitoria-segunda-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición transitoria segunda Ley 6/2020</h5>
 <p>Hasta que se desarrolle reglamentariamente el Documento Nacional de Identidad, se mantendrá en vigor el Real Decreto 1553/2005, de 23 de diciembre, por el que se regula la expedición del Documento Nacional de Identidad y sus certificados de firma electrónica.</p>
-</div><div class="articulo" id="disposicion-derogatoria-ley-6-2020" tabindex="-1"><h4>Disposición derogatoria Ley 6/2020</h4>
+</div><div class="articulo" id="disposicion-derogatoria-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición derogatoria Ley 6/2020</h5>
 <p>Quedan derogadas cuantas disposiciones de igual o inferior rango se opongan a lo dispuesto en esta Ley, y en particular:</p>
 <p>a) La Ley 59/2003, de 19 de diciembre, de firma electrónica.</p>
 <p>b) El artículo 25 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico.</p>
 <p>c) La Orden del Ministerio de Fomento de 21 de febrero de 2000 por la que se aprueba el Reglamento de acreditación de prestadores de servicios de certificación y de certificación de determinados productos de firma electrónica.</p>
-</div><div class="articulo" id="disposicion-final-septima-ley-6-2020" tabindex="-1"><h4>Disposición final séptima Ley 6/2020</h4>
+</div><div class="articulo" id="disposicion-final-septima-ley-6-2020" tabindex="-1"><h5 class="art-titulo">Disposición final séptima Ley 6/2020</h5>
 <p>La presente Ley entrará en vigor al día siguiente al de su publicación en el «Boletín Oficial del Estado».</p>
-</div><h3 class="ley-grupo">Reglamento eIDAS: disposiciones generales (arts. 2 y 3)</h3>
-<div class="articulo" id="art-2-eidas" tabindex="-1"><h4>Artículo 2 EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: disposiciones generales (arts. 2 y 3)</h4>
+<div class="articulo" id="art-2-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 2 EIDAS</h5>
 <ol>
 <li>
 <p>El presente Reglamento se aplica a los sistemas de identificación electrónica notificados por los Estados miembros, a las carteras europeas de identidad digital proporcionadas por los Estados miembros y a los prestadores de servicios de confianza establecidos en la Unión.</p>
@@ -2285,7 +1739,7 @@ examen: si
 <p>El presente Reglamento se entiende sin perjuicio del Reglamento (UE) 2016/679 del Parlamento Europeo y del Consejo.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-3-eidas" tabindex="-1"><h4>Artículo 3 EIDAS</h4>
+</div><div class="articulo" id="art-3-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 3 EIDAS</h5>
 <p>A efectos del presente Reglamento, se aplicarán las siguientes definiciones:</p>
 <ol>
 <li>
@@ -2483,8 +1937,8 @@ examen: si
 <p>«modo fuera de línea», en lo que respecta al uso de las carteras europeas de identidad digital, interacción entre un usuario y un tercero que tiene lugar en una ubicación física utilizando tecnologías de proximidad inmediata, sin necesidad de que la cartera europea de identidad digital acceda a sistemas a distancia a través de redes de comunicaciones electrónicas a efectos de la interacción.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Reglamento eIDAS: cartera europea e identificación electrónica (arts. 5 bis, 6 y 8)</h3>
-<div class="articulo" id="art-5-bis-eidas" tabindex="-1"><h4>Artículo 5 bis EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: cartera europea e identificación electrónica (arts. 5 bis, 6 y 8)</h4>
+<div class="articulo" id="art-5-bis-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 5 bis EIDAS</h5>
 <ol>
 <li>
 <p>A los efectos de garantizar que todas las personas físicas y jurídicas dispongan de un acceso transfronterizo seguro, de confianza y sin incidencias a servicios públicos y privados en la Unión, manteniendo al mismo tiempo el pleno control sobre sus datos, cada Estado miembro proporcionará al menos una cartera europea de identidad digital en los veinticuatro meses siguientes a la entrada en vigor de los actos de ejecución a que se refieren el apartado 23 del presente artículo y el artículo 5 quater, apartado 6.</p>
@@ -2614,7 +2068,7 @@ examen: si
 <p>La Comisión establecerá, mediante actos de ejecución, una lista de normas de referencia y, cuando proceda, especificaciones y procedimientos, con el fin de facilitar la incorporación de los usuarios a la cartera europea de identidad digital utilizando bien medios de identificación electrónica conformes con el nivel de seguridad alto, bien medios de identificación electrónica conformes con el nivel de seguridad sustancial junto con procedimientos adicionales de incorporación a distancia, de modo que, en conjunto, cumplan los requisitos del nivel de seguridad alto. Dichos actos de ejecución se adoptarán de conformidad con el procedimiento de examen a que se refiere el artículo 48, apartado 2.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-6-eidas" tabindex="-1"><h4>Artículo 6 EIDAS</h4>
+</div><div class="articulo" id="art-6-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 6 EIDAS</h5>
 <ol>
 <li>Cuando sea necesaria una identificación electrónica utilizando un medio de identificación electrónica y una autenticación en virtud de la normativa o la práctica administrativa nacionales para acceder a un servicio prestado en línea por un organismo del sector público en un Estado miembro, se reconocerá en dicho Estado miembro, a efectos de la autenticación transfronteriza en dicho servicio en línea, el medio de identificación electrónica expedido en otro Estado miembro, siempre que:</li>
 </ol>
@@ -2625,7 +2079,7 @@ examen: si
 <ol start="2">
 <li>Un medio de identificación electrónica expedido por un sistema de identificación electrónica incluido en la lista publicada por la Comisión de conformidad con el artículo 9 y que corresponda al nivel de seguridad bajo podrá ser reconocido por los órganos del sector público a efectos de la autenticación transfronteriza del servicio prestado en línea por dichos órganos.</li>
 </ol>
-</div><div class="articulo" id="art-8-eidas" tabindex="-1"><h4>Artículo 8 EIDAS</h4>
+</div><div class="articulo" id="art-8-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 8 EIDAS</h5>
 <ol>
 <li>
 <p>Un sistema de identificación electrónica notificado en virtud del artículo 9, apartado 1, deberá especificar los niveles de seguridad bajo, sustancial y alto para los medios de identificación electrónica expedidos en virtud del mismo.</p>
@@ -2648,8 +2102,8 @@ examen: si
 <p>e) cualquier otro organismo que intervenga en la solicitud de expedición de los medios de identificación electrónica, y</p>
 <p>f) las especificaciones técnicas y de seguridad de los medios de identificación electrónica.</p>
 <p>Estos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</p>
-</div><h3 class="ley-grupo">Reglamento eIDAS: servicios de confianza y prestadores (arts. 13, 16, 19 bis y 21 a 24 bis)</h3>
-<div class="articulo" id="art-13-eidas" tabindex="-1"><h4>Artículo 13 EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: servicios de confianza y prestadores (arts. 13, 16, 19 bis y 21 a 24 bis)</h4>
+<div class="articulo" id="art-13-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 13 EIDAS</h5>
 <ol>
 <li>No obstante lo dispuesto en el apartado 2 del presente artículo y sin perjuicio del Reglamento (UE) 2016/679, los prestadores de servicios de confianza serán responsables de los perjuicios causados de forma intencional o por negligencia a cualquier persona física o jurídica debido al incumplimiento de las obligaciones establecidas en el presente Reglamento. Toda persona física o jurídica que haya sufrido perjuicios materiales o inmateriales como consecuencia de una infracción del presente Reglamento por parte de un prestador de servicios de confianza tendrá derecho a solicitar una indemnización de conformidad con el Derecho de la Unión y nacional.</li>
 </ol>
@@ -2663,7 +2117,7 @@ examen: si
 <p>Los apartados 1 y 2 se aplicarán con arreglo a las normas nacionales sobre responsabilidad.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-16-eidas" tabindex="-1"><h4>Artículo 16 EIDAS</h4>
+</div><div class="articulo" id="art-16-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 16 EIDAS</h5>
 <ol>
 <li>
 <p>Sin perjuicio de lo dispuesto en el artículo 31 de la Directiva (UE) 2022/2555 del Parlamento Europeo y del Consejo, los Estados miembros establecerán el régimen de sanciones aplicables a las infracciones del presente Reglamento. Dichas sanciones serán efectivas, proporcionadas y disuasorias.</p>
@@ -2677,7 +2131,7 @@ examen: si
 <ol start="3">
 <li>En función del ordenamiento jurídico de los Estados miembros, las normas relativas a las multas administrativas podrán aplicarse de tal modo que la incoación de la multa corresponda al organismo de supervisión competente, y su imposición a los órganos jurisdiccionales nacionales competentes. La aplicación de tales normas en estos Estados miembros garantizará que estas vías de recurso sean efectivas y tengan un efecto equivalente a las multas administrativas impuestas directamente por las autoridades de control.</li>
 </ol>
-</div><div class="articulo" id="art-19-bis-eidas" tabindex="-1"><h4>Artículo 19 bis EIDAS</h4>
+</div><div class="articulo" id="art-19-bis-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 19 bis EIDAS</h5>
 <ol>
 <li>Los prestadores no cualificados de servicios de confianza que prestan servicios de confianza no cualificados:</li>
 </ol>
@@ -2689,7 +2143,7 @@ examen: si
 <ol start="2">
 <li>A más tardar el 21 de mayo de 2025, la Comisión establecerá, mediante actos de ejecución, una lista de normas de referencia y, en su caso, establecerá las especificaciones y los procedimientos para el apartado 1, letra a), del presente artículo. Se presumirá el cumplimiento de los requisitos establecidos en el presente artículo cuando se observen dichos procedimientos, especificaciones y normas. Los actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</li>
 </ol>
-</div><div class="articulo" id="art-21-eidas" tabindex="-1"><h4>Artículo 21 EIDAS</h4>
+</div><div class="articulo" id="art-21-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 21 EIDAS</h5>
 <ol>
 <li>
 <p>Cuando los prestadores de servicios de confianza tengan intención de iniciar la prestación de un servicio de confianza cualificado, notificarán al organismo de supervisión su intención junto con un informe de evaluación de la conformidad expedido por un organismo de evaluación de la conformidad que confirme el cumplimiento de los requisitos establecidos en el presente Reglamento y en el artículo 21 de la Directiva (UE) 2022/2555.</p>
@@ -2709,7 +2163,7 @@ examen: si
 <p>A más tardar el 21 de mayo de 2025, la Comisión establecerá, mediante actos de ejecución, los formatos y procedimientos de la notificación y la verificación a efectos de lo dispuesto en los apartados 1 y 2 del presente artículo. Los actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-22-eidas" tabindex="-1"><h4>Artículo 22 EIDAS</h4>
+</div><div class="articulo" id="art-22-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 22 EIDAS</h5>
 <ol>
 <li>
 <p>Cada Estado miembro establecerá, mantendrá y publicará listas de confianza con información relativa a los prestadores cualificados de servicios de confianza con respecto a los cuales sea responsable, junto con la información relacionada con los servicios de confianza cualificados prestados por ellos.</p>
@@ -2727,7 +2181,7 @@ examen: si
 <p>A más tardar el 18 de septiembre de 2015 la Comisión, mediante actos de ejecución, especificará la información a que se refiere el apartado 1 y definirá las especificaciones técnicas y formatos de las listas de confianza, aplicables a efectos de los apartados 1 a 4. Estos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-23-eidas" tabindex="-1"><h4>Artículo 23 EIDAS</h4>
+</div><div class="articulo" id="art-23-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 23 EIDAS</h5>
 <ol>
 <li>
 <p>Una vez que la cualificación a que se refiere el artículo 21, apartado 2, párrafo segundo, se haya incluido en la lista de confianza a que se refiere el artículo 22, apartado 1, los prestadores cualificados de los servicios de confianza podrán usar la etiqueta de confianza «UE» para indicar de manera simple, reconocible y clara los servicios de confianza cualificados que prestan.</p>
@@ -2739,7 +2193,7 @@ examen: si
 <p>A más tardar el 1 de julio de 2015 la Comisión, por medio de actos de ejecución, elaborará especificaciones relativas a la forma y en particular la presentación, composición, tamaño y diseño de la etiqueta de confianza «UE» para servicios de confianza cualificados. Estos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-24-eidas" tabindex="-1"><h4>Artículo 24 EIDAS</h4>
+</div><div class="articulo" id="art-24-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 24 EIDAS</h5>
 <ol>
 <li>Al expedir un certificado cualificado o una declaración electrónica cualificada de atributos, el prestador cualificado de servicios de confianza verificará la identidad y, si procede, cualquier atributo específico de la persona física o jurídica a la que se expida el certificado cualificado o la declaración electrónica cualificada de atributos.</li>
 </ol>
@@ -2790,7 +2244,7 @@ examen: si
 <ol start="5">
 <li>A más tardar el 21 de mayo de 2025, la Comisión establecerá, mediante actos de ejecución, una lista de normas de referencia y, en su caso, establecerá las especificaciones y los procedimientos aplicables a los requisitos a que se refiere el apartado 2, del presente artículo. Se presumirá el cumplimiento de los requisitos establecidos en el presente apartado cuando se observen dichas normas, especificaciones y procedimientos. Dichos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</li>
 </ol>
-</div><div class="articulo" id="art-24-bis-eidas" tabindex="-1"><h4>Artículo 24 bis EIDAS</h4>
+</div><div class="articulo" id="art-24-bis-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 24 bis EIDAS</h5>
 <ol>
 <li>
 <p>Las firmas electrónicas cualificadas basadas en un certificado cualificado expedido en un Estado miembro y los sellos electrónicos cualificados basados en un certificado cualificado expedido en un Estado miembro serán reconocidos, respectivamente, como firmas electrónicas cualificadas y sellos electrónicos cualificados en todos los demás Estados miembros.</p>
@@ -2826,8 +2280,8 @@ examen: si
 <p>Un libro mayor electrónico cualificado proporcionado en un Estado miembro será reconocido como libro mayor electrónico cualificado en todos los demás Estados miembros.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Reglamento eIDAS: firma electrónica (arts. 25 a 30)</h3>
-<div class="articulo" id="art-25-eidas" tabindex="-1"><h4>Artículo 25 EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: firma electrónica (arts. 25 a 30)</h4>
+<div class="articulo" id="art-25-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 25 EIDAS</h5>
 <ol>
 <li>
 <p>No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a una firma electrónica por el mero hecho de ser una firma electrónica o porque no cumpla los requisitos de la firma electrónica cualificada.</p>
@@ -2836,7 +2290,7 @@ examen: si
 <p>Una firma electrónica cualificada tendrá un efecto jurídico equivalente al de una firma manuscrita.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-26-eidas" tabindex="-1"><h4>Artículo 26 EIDAS</h4>
+</div><div class="articulo" id="art-26-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 26 EIDAS</h5>
 <p>Una firma electrónica avanzada cumplirá los requisitos siguientes:</p>
 <p>a) estar vinculada al firmante de manera única;</p>
 <p>b) permitir la identificación del firmante;</p>
@@ -2845,7 +2299,7 @@ examen: si
 <ol start="2">
 <li>A más tardar el 21 de mayo de 2026, la Comisión evaluará sobre si es necesario adoptar actos de ejecución para establecer una lista de normas de referencia y, en su caso, establecer especificaciones y procedimientos para firmas electrónicas avanzadas. Sobre la base de dicha evaluación, la Comisión puede adoptar tales actos de ejecución. Se presumirá el cumplimiento de los requisitos aplicables a las firmas electrónicas avanzadas cuando la firma electrónica avanzada sea conforme a dichos procedimientos, especificaciones y normas. Los actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</li>
 </ol>
-</div><div class="articulo" id="art-27-eidas" tabindex="-1"><h4>Artículo 27 EIDAS</h4>
+</div><div class="articulo" id="art-27-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 27 EIDAS</h5>
 <ol>
 <li>
 <p>Si un Estado miembro requiere una firma electrónica avanzada con el fin de utilizar un servicio en línea ofrecido por un organismo del sector público, o en nombre del mismo, dicho Estado miembro reconocerá las firmas electrónicas avanzadas, las firmas electrónicas avanzadas basadas en un certificado cualificado de firma electrónica y las firmas electrónicas cualificadas por lo menos en los formatos o con los métodos definidos en los actos de ejecución contemplados en el apartado 5.</p>
@@ -2858,7 +2312,7 @@ examen: si
 </li>
 </ol>
 <p>5. A más tardar el 18 de septiembre de 2015, y teniendo en cuenta las prácticas, normas y actos jurídicos de la Unión existentes, la Comisión, mediante actos de ejecución, definirá los formatos de referencia de las firmas electrónicas avanzadas o métodos de referencia cuando se utilicen formatos alternativos. Estos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</p>
-</div><div class="articulo" id="art-28-eidas" tabindex="-1"><h4>Artículo 28 EIDAS</h4>
+</div><div class="articulo" id="art-28-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 28 EIDAS</h5>
 <ol>
 <li>
 <p>Los certificados cualificados de firma electrónica cumplirán los requisitos establecidos en el anexo I.</p>
@@ -2881,7 +2335,7 @@ examen: si
 <ol start="6">
 <li>A más tardar el 21 de mayo de 2025, la Comisión establecerá, mediante actos de ejecución, una lista de normas de referencia y, en su caso, establecerá las especificaciones y los procedimientos para los certificados cualificados de firma electrónica. Se presumirá el cumplimiento de los requisitos establecidos en el anexo I cuando el certificado cualificado de firma electrónica sea conforme a dichos procedimientos, especificaciones y normas. Los actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</li>
 </ol>
-</div><div class="articulo" id="art-29-eidas" tabindex="-1"><h4>Artículo 29 EIDAS</h4>
+</div><div class="articulo" id="art-29-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 29 EIDAS</h5>
 <ol>
 <li>Los dispositivos cualificados de creación de firmas electrónicas cumplirán los requisitos establecidos en el anexo II.</li>
 </ol>
@@ -2889,7 +2343,7 @@ examen: si
 <ol start="2">
 <li>La Comisión podrá, mediante actos de ejecución, establecer números de referencia de normas relativas a los dispositivos cualificados de creación de firmas electrónicas. Se presumirá el cumplimiento de los requisitos establecidos en el anexo II cuando un dispositivo cualificado de creación de firmas electrónicas se ajuste a dichas normas. Estos actos de ejecución se adoptarán con arreglo al procedimiento de examen contemplado en el artículo 48, apartado 2.</li>
 </ol>
-</div><div class="articulo" id="art-30-eidas" tabindex="-1"><h4>Artículo 30 EIDAS</h4>
+</div><div class="articulo" id="art-30-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 30 EIDAS</h5>
 <ol>
 <li>
 <p>La conformidad de los dispositivos cualificados de creación de firmas electrónicas con los requisitos que figuran en el anexo II será certificada por los organismos públicos o privados adecuados designados por los Estados miembros.</p>
@@ -2908,11 +2362,11 @@ examen: si
 <ol start="4">
 <li>La Comisión estará facultada para adoptar actos delegados, de conformidad con el artículo 47, en lo que respecta al establecimiento de criterios específicos que deben satisfacer los organismos designados a que se refiere el apartado 1 del presente artículo.</li>
 </ol>
-</div><h3 class="ley-grupo">Reglamento eIDAS: documentos electrónicos (art. 46)</h3>
-<div class="articulo" id="art-46-eidas" tabindex="-1"><h4>Artículo 46 EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: documentos electrónicos (art. 46)</h4>
+<div class="articulo" id="art-46-eidas" tabindex="-1"><h5 class="art-titulo">Artículo 46 EIDAS</h5>
 <p>No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a un documento electrónico por el mero hecho de estar en formato electrónico.</p>
-</div><h3 class="ley-grupo">Reglamento eIDAS: anexos I a IV</h3>
-<div class="articulo" id="anexo-i-eidas" tabindex="-1"><h4>Anexo I EIDAS</h4>
+</div><h4 class="ley-grupo">Reglamento eIDAS: anexos I a IV</h4>
+<div class="articulo" id="anexo-i-eidas" tabindex="-1"><h5 class="art-titulo">Anexo I EIDAS</h5>
 <p><strong>REQUISITOS DE LOS CERTIFICADOS CUALIFICADOS DE FIRMA ELECTRÓNICA</strong></p>
 <p>Los certificados cualificados de firma electrónica contendrán:</p>
 <p>a) una indicación, al menos en un formato adecuado para el procesamiento automático, de que el certificado ha sido expedido como certificado cualificado de firma electrónica;</p>
@@ -2927,7 +2381,7 @@ examen: si
 <p>h) el lugar en que está disponible gratuitamente el certificado que respalda la firma electrónica avanzada o el sello electrónico avanzado a que se hace referencia en la letra g);</p>
 <p>i) la información o la localización de los servicios que pueden utilizarse para consultar el estado de validez del certificado cualificado;</p>
 <p>j) cuando los datos de creación de firma electrónica relacionados con los datos de validación de firma electrónica se encuentren en un dispositivo cualificado de creación de firma electrónica, una indicación adecuada de esto, al menos en una forma apta para el procesamiento automático.</p>
-</div><div class="articulo" id="anexo-ii-eidas" tabindex="-1"><h4>Anexo II EIDAS</h4>
+</div><div class="articulo" id="anexo-ii-eidas" tabindex="-1"><h5 class="art-titulo">Anexo II EIDAS</h5>
 <p><strong>REQUISITOS DE LOS DISPOSITIVOS CUALIFICADOS DE CREACIÓN DE FIRMA ELECTRÓNICA</strong></p>
 <ol>
 <li>Los dispositivos cualificados de creación de firma electrónica garantizarán como mínimo, por medios técnicos y de procedimiento adecuados, que:</li>
@@ -2939,7 +2393,7 @@ examen: si
 <ol start="2">
 <li>Los dispositivos cualificados de creación de firmas electrónicas no alterarán los datos que deben firmarse ni impedirán que dichos datos se muestren al firmante antes de firmar.</li>
 </ol>
-</div><div class="articulo" id="anexo-iii-eidas" tabindex="-1"><h4>Anexo III EIDAS</h4>
+</div><div class="articulo" id="anexo-iii-eidas" tabindex="-1"><h5 class="art-titulo">Anexo III EIDAS</h5>
 <p><strong>REQUISITOS DE LOS CERTIFICADOS CUALIFICADOS DE SELLO ELECTRÓNICO</strong></p>
 <p>Los certificados cualificados de sello electrónico contendrán:</p>
 <p>a) una indicación, al menos en un formato adecuado para el procesamiento automático, de que el certificado ha sido expedido como certificado cualificado de sello electrónico;</p>
@@ -2954,7 +2408,7 @@ examen: si
 <p>h) el lugar en que está disponible gratuitamente el certificado que respalda la firma electrónica avanzada o el sello electrónico avanzado a que se hace referencia en la letra g);</p>
 <p>i) la información o la localización de los servicios que pueden utilizarse para consultar el estado de validez del certificado cualificado;</p>
 <p>j) cuando los datos de creación del sello electrónico relacionados con los datos de validación del sello electrónico se encuentren en un dispositivo cualificado de creación de sellos electrónicos, una indicación adecuada de esto, al menos en una forma apta para el procesamiento automático.</p>
-</div><div class="articulo" id="anexo-iv-eidas" tabindex="-1"><h4>Anexo IV EIDAS</h4>
+</div><div class="articulo" id="anexo-iv-eidas" tabindex="-1"><h5 class="art-titulo">Anexo IV EIDAS</h5>
 <p><strong>REQUISITOS DE LOS CERTIFICADOS CUALIFICADOS DE AUTENTICACIÓN DE SITIOS WEB</strong></p>
 <p>Los certificados cualificados de autenticación de sitios web contendrán:</p>
 <p>a) una indicación, al menos en un formato adecuado para el procesamiento automático, de que el certificado ha sido expedido como certificado cualificado de autenticación de sitio web;</p>
@@ -2970,8 +2424,8 @@ examen: si
 <p>h) la firma electrónica avanzada o el sello electrónico avanzado del prestador de servicios de confianza expedidor;</p>
 <p>i) el lugar en que está disponible gratuitamente el certificado que respalda la firma electrónica avanzada o el sello electrónico avanzado a que se hace referencia en la letra h);</p>
 <p>j) la información o la localización de los servicios de estado de validez del certificado que pueden utilizarse para consultar el estado de validez del certificado cualificado.</p>
-</div><h3 class="ley-grupo">Real Decreto 255/2025, que regula el DNI</h3>
-<div class="articulo" id="art-2-rd-255-2025" tabindex="-1"><h4>Artículo 2 RD 255/2025</h4>
+</div><h4 class="ley-grupo">Real Decreto 255/2025, que regula el DNI</h4>
+<div class="articulo" id="art-2-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 2 RD 255/2025</h5>
 <ol>
 <li>
 <p>El Documento Nacional de Identidad es un documento personal e intransferible emitido por el Ministerio del Interior, a través de la Dirección General de la Policía, que goza de la protección que a los documentos públicos y oficiales otorgan las leyes.</p>
@@ -2983,7 +2437,7 @@ examen: si
 <p>El Documento Nacional de Identidad consiste en una tarjeta inteligente certificada que permite a la ciudadanía la identificación física mediante la exhibición del documento y la identificación digital, por un procedimiento seguro a través de un dispositivo móvil para acreditar electrónicamente la identidad de las personas, ya sea de manera presencial o remota.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-3-rd-255-2025" tabindex="-1"><h4>Artículo 3 RD 255/2025</h4>
+</div><div class="articulo" id="art-3-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 3 RD 255/2025</h5>
 <ol>
 <li>
 <p>El Documento Nacional de Identidad es el único documento con suficiente valor por sí solo para la acreditación, a todos los efectos, de la identidad y los datos personales de su titular. Permite la identificación electrónica de su titular, así como la firma electrónica de documentos, en los términos previstos en la legislación específica.</p>
@@ -2992,7 +2446,7 @@ examen: si
 <p>Todas las personas físicas o jurídicas, públicas o privadas, reconocerán la eficacia del Documento Nacional de Identidad, a los efectos de acreditar la identidad y los demás datos personales del titular que consten en el mismo, así como su firma y la integridad de los documentos firmados con sus certificados electrónicos.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-4-rd-255-2025" tabindex="-1"><h4>Artículo 4 RD 255/2025</h4>
+</div><div class="articulo" id="art-4-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 4 RD 255/2025</h5>
 <ol>
 <li>
 <p>Todas las personas con nacionalidad española tienen derecho a que se les expida el Documento Nacional de Identidad.</p>
@@ -3010,7 +2464,7 @@ examen: si
 <p>Todas las personas obligadas a obtener el Documento Nacional de Identidad lo están también a exhibirlo cuando fueren requeridas para ello por la autoridad, sus agentes y funcionarios públicos en el desempeño de sus funciones, para permitir comprobar los datos contenidos en él, independientemente de su formato físico o digital, así como las condiciones de calidad e inalterabilidad del mismo. De su sustracción o extravío deberá darse cuenta, tan pronto como sea posible, a la comisaría de Policía o puesto de las Fuerzas y Cuerpos de Seguridad más próximo. La denuncia policial o administrativa, será requisito necesario en la obtención de un duplicado, de conformidad con lo expuesto en el artículo 9.1.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-7-rd-255-2025" tabindex="-1"><h4>Artículo 7 RD 255/2025</h4>
+</div><div class="articulo" id="art-7-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 7 RD 255/2025</h5>
 <ol>
 <li>Con carácter general el Documento Nacional de Identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de:</li>
 </ol>
@@ -3023,7 +2477,7 @@ examen: si
 </ol>
 <p>a) Cuando sea físicamente imposible, con carácter temporal, tomar las impresiones dactilares de cualquier dedo de la persona solicitante.</p>
 <p>b) En los supuestos del artículo 6.2.e), una vez aportada y verificada la documentación necesaria se le modificará la validez a la vigencia correspondiente según su edad.</p>
-</div><div class="articulo" id="art-8-rd-255-2025" tabindex="-1"><h4>Artículo 8 RD 255/2025</h4>
+</div><div class="articulo" id="art-8-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 8 RD 255/2025</h5>
 <ol>
 <li>
 <p>Transcurrido el período de validez del Documento Nacional de Identidad se considerará caducado, revocándose las atribuciones y efectos que le reconoce el ordenamiento jurídico. Su titular estará obligado a proceder a su renovación.</p>
@@ -3035,7 +2489,7 @@ examen: si
 <p>También se deberá proceder a la renovación del Documento Nacional de Identidad en los supuestos de variación de los datos que se recogen en el mismo, en cuyo caso será preciso recabar los documentos justificativos que acrediten dicha variación.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-9-rd-255-2025" tabindex="-1"><h4>Artículo 9 RD 255/2025</h4>
+</div><div class="articulo" id="art-9-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 9 RD 255/2025</h5>
 <ol>
 <li>
 <p>El extravío, sustracción, destrucción o deterioro del Documento Nacional de Identidad, conllevará la obligación de su titular de proveerse inmediatamente de un duplicado, que será expedido de forma que se garantice la seguridad jurídica del titular, debiendo presentar denuncia policial o administrativa en caso de extravío y sustracción. La validez de estos duplicados será la misma que tenían los documentos de identidad a los que sustituyen, salvo que estos se hallen dentro de los últimos 90 días de su vigencia, en cuyo caso se expedirán con la misma validez que si se tratara de una renovación.</p>
@@ -3044,7 +2498,7 @@ examen: si
 <p>Los documentos sustituidos perderán el carácter de Documento Nacional de Identidad, así como los efectos que el ordenamiento jurídico atribuye a este con respecto a su titular.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-11-rd-255-2025" tabindex="-1"><h4>Artículo 11 RD 255/2025</h4>
+</div><div class="articulo" id="art-11-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 11 RD 255/2025</h5>
 <ol>
 <li>
 <p>El material, formato y diseño de la tarjeta soporte del Documento Nacional de Identidad se determinará por orden de la persona titular del Ministerio del Interior, teniendo en cuenta en su elaboración la utilización de procedimientos y productos tendentes a la consecución de condiciones de calidad, inalterabilidad y máximas garantías para impedir su falsificación y manipulaciones fraudulentas de que pueda ser objeto, conforme al Reglamento (UE) 2019/1157 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, sobre el refuerzo de la seguridad de los documentos de identidad de los ciudadanos de la Unión y de los documentos de residencia expedidos a los ciudadanos de la Unión y a sus familiares que ejercen su derecho a la libre circulación.</p>
@@ -3063,7 +2517,7 @@ examen: si
 <p>El Ministro de Interior, a través de la Dirección General de la Policía, formulará una Declaración de Prácticas y Políticas de Certificación, que podrán ser consultadas de manera pública en la web de la Policía Nacional, de conformidad con la legislación vigente en materia de accesibilidad universal.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-12-rd-255-2025" tabindex="-1"><h4>Artículo 12 RD 255/2025</h4>
+</div><div class="articulo" id="art-12-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 12 RD 255/2025</h5>
 <p>El Documento Nacional de Identidad, además de lo específicamente dispuesto por el Reglamento (UE) 2019/1157 del Parlamento Europeo y del Consejo, de 20 de junio de 2019, contendrá la siguiente información:</p>
 <p>a) En el anverso:</p>
 <p>Número y carácter de verificación personal e intransferible del Documento Nacional de Identidad.</p>
@@ -3083,7 +2537,7 @@ examen: si
 <p>Número de Equipo de la Unidad de Documentación.</p>
 <p>Tres líneas MRZ que contienen 30 caracteres OCR-B cada una.</p>
 <p>Chip electrónico.</p>
-</div><div class="articulo" id="art-13-rd-255-2025" tabindex="-1"><h4>Artículo 13 RD 255/2025</h4>
+</div><div class="articulo" id="art-13-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Artículo 13 RD 255/2025</h5>
 <ol>
 <li>
 <p>El Ministerio del Interior, a través de la Dirección General de la Policía, será el responsable de la versión digital del Documento Nacional de Identidad, que se realizará a través de una infraestructura de identificación electrónica con un dispositivo móvil.</p>
@@ -3101,9 +2555,9 @@ examen: si
 <p>El funcionamiento de la versión digital consiste en virtualizar el Documento Nacional de Identidad en el dispositivo móvil, a través de una comunicación segura, sin que se comprometa la garantía de la identidad segura que la legislación vigente atribuye al Documento Nacional de Identidad.</p>
 </li>
 </ol>
-</div><div class="articulo" id="disposicion-transitoria-primera-rd-255-2025" tabindex="-1"><h4>Disposición transitoria primera RD 255/2025</h4>
+</div><div class="articulo" id="disposicion-transitoria-primera-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Disposición transitoria primera RD 255/2025</h5>
 <p>Los Documentos Nacionales de Identidad emitidos con anterioridad a la entrada en vigor de este real decreto seguirán siendo válidos y eficaces, de conformidad con la normativa aplicable en el momento de su expedición o renovación.</p>
-</div><div class="articulo" id="disposicion-derogatoria-unica-rd-255-2025" tabindex="-1"><h4>Disposición derogatoria única RD 255/2025</h4>
+</div><div class="articulo" id="disposicion-derogatoria-unica-rd-255-2025" tabindex="-1"><h5 class="art-titulo">Disposición derogatoria única RD 255/2025</h5>
 <ol>
 <li>
 <p>Queda derogado el Real Decreto 1553/2005, de 23 de diciembre, por el que se regula la expedición del documento nacional de identidad y sus certificados de firma electrónica.</p>
@@ -3113,6 +2567,590 @@ examen: si
 </li>
 </ol>
 </div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-las-normas-y-los-tipos-de-firma">1. Las normas y los tipos de firma</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: normas y firmas
+? Para aceptar una compra, un banco envía un código por SMS y el cliente lo teclea en la web. Según el Reglamento, eso puede funcionar como…
++ una firma electrónica simple
+- una firma avanzada, porque identifica al cliente
+- una firma cualificada, porque llega a su móvil
+- nada: sin certificado no hay firma electrónica
+&gt; Art. 3.10 EIDAS: firma electrónica son los datos electrónicos unidos o asociados a otros que el firmante usa para firmar. Para ser avanzada tendría que cumplir los cuatro requisitos del art. 26 EIDAS (por ejemplo, detectar cualquier cambio posterior), y la cualificada exige dispositivo y certificado cualificados. La firma simple no exige certificado.
+~ Art. 3.10 EIDAS.
+
+? Un empleado firma con un certificado cualificado guardado en un programa de su ordenador, que no es un dispositivo cualificado de creación de firma. La firma cumple el art. 26 EIDAS. ¿Qué firma es?
++ Avanzada con certificado cualificado
+- Cualificada, porque el certificado es cualificado
+- Simple, porque no usa una tarjeta
+- Cualificada, si el programa es de un prestador cualificado
+&gt; Art. 3.12 EIDAS: la cualificada es una avanzada que se crea con un dispositivo cualificado **y** se basa en un certificado cualificado. Falta el dispositivo, así que es avanzada basada en certificado cualificado. No baja a simple: cumple el art. 26 EIDAS.
+~ Art. 3.12 EIDAS: cuenta las piezas.
+
+? Un grupo de empresas usa un servicio de firma solo entre ellas, por un acuerdo privado cerrado. ¿Se les aplica el Reglamento eIDAS?
++ No: quedan fuera los sistemas cerrados
+- Sí: se aplica a cualquier firma electrónica
+- Sí, si alguna empresa es pública
+- No, salvo que usen la etiqueta «UE»
+&gt; Art. 2.2 EIDAS: el Reglamento no se aplica a los servicios de confianza usados exclusivamente dentro de sistemas cerrados resultantes del Derecho nacional o de acuerdos entre un conjunto definido de participantes.
+~ Art. 2.2 EIDAS.
+
+? Según el Reglamento, ¿qué le pasa a un documento por el mero hecho de estar en formato electrónico?
++ No pierde efectos por ese solo motivo
+- Tiene el mismo valor que un documento público
+- Solo vale si lleva una firma cualificada
+- Vale solo en el Estado donde se creó
+&gt; Art. 46 EIDAS: «No se denegarán efectos jurídicos ni admisibilidad como prueba en procedimientos judiciales a un documento electrónico por el mero hecho de estar en formato electrónico». Eso no lo convierte en documento público ni exige firma cualificada.
+~ Art. 46 EIDAS.
+
+? ¿Qué dice la Ley 6/2020 sobre los notarios y demás funcionarios con fe pública?
++ Que la ley no sustituye ni modifica sus normas
+- Que sus funciones pasan a los prestadores cualificados
+- Que solo pueden firmar con el DNI electrónico
+- Que deben inscribirse en la lista de confianza
+&gt; Disposición adicional primera: lo dispuesto en la ley «no sustituye ni modifica» las normas sobre los funcionarios que tienen legalmente atribuida la facultad de dar fe en documentos.
+~ Disposición adicional primera.
+
+? Un prestador no cualificado causa daños a un cliente al incumplir el Reglamento. ¿Quién tiene que probar que hubo intención o negligencia?
++ El cliente que alega los daños
+- El prestador, que debe probar que no la hubo
+- El órgano de supervisión, de oficio
+- Nadie: responde aunque no haya culpa
+&gt; Art. 13.1 EIDAS: si el prestador es no cualificado, la carga de la prueba de la intención o la negligencia corresponde a quien alega los perjuicios. Si es cualificado, se presume, salvo que el prestador demuestre lo contrario.
+~ Art. 13.1 EIDAS: carga de la prueba según el prestador sea cualificado o no.
+
+? En un juicio se aporta un contrato privado electrónico en el que se usó un servicio de confianza no cualificado. ¿Por qué regla se rige su prueba?
++ Por el art. 326.3 de la Ley de Enjuiciamiento Civil
+- Por el art. 326.4 de la Ley de Enjuiciamiento Civil
+- Por el art. 25.2 del Reglamento eIDAS
+- No vale como prueba por no ser cualificado
+&gt; Art. 3.2 Ley 6/2020: con un servicio no cualificado se aplica el apartado 3 del art. 326 de la Ley 1/2000, de Enjuiciamiento Civil; si el servicio fuese cualificado, el apartado 4. El art. 25.2 EIDAS habla de la firma cualificada, y un servicio no cualificado no deja el documento sin valor.
+~ Art. 3.2 Ley 6/2020.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="2-certificados-e-identidad">2. Certificados e identidad</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: certificados e identidad
+? Una empresa revoca los poderes de su apoderado, que tenía un certificado con atributo de representante. ¿Quién debe pedir la revocación del certificado?
++ Los dos: representante y empresa
+- Solo el representante, que es el titular
+- Solo la empresa representada
+- Nadie: el certificado caduca solo
+&gt; Art. 5.1.e: la terminación de la representación es causa de revocación, y «tanto el representante como la persona o entidad representada están obligados a solicitar la revocación» en cuanto se produce.
+~ Art. 5.1, letra e).
+
+? Un prestador cesa en su actividad, pero transfiere la gestión de sus certificados a otro prestador. ¿Qué pasa con los certificados que había expedido?
++ No hace falta revocarlos
+- Se revocan todos de forma automática
+- Se suspenden hasta que el titular los confirme
+- Caducan el día del cese
+&gt; Art. 5.1.f: el cese del prestador es causa de revocación «salvo que la gestión de los certificados electrónicos expedidos por aquel sea transferida a otro prestador».
+~ Art. 5.1, letra f).
+
+? Un prestador revoca un certificado. ¿Cuándo tiene que comunicárselo al titular?
++ Antes de indicarla en la consulta, o a la vez
+- En el mes siguiente a la revocación, por escrito
+- Solo si el titular lo pide por escrito
+- No tiene que comunicarlo: basta con publicarlo
+&gt; Art. 5.3: de manera previa o simultánea a indicar la revocación o la suspensión en el servicio de consulta, el prestador lo comunica al titular, por un medio que acredite la entrega siempre que sea factible, con los motivos y la fecha y la hora en que quedará sin efecto.
+~ Art. 5.3 Ley 6/2020: comunicación de la revocación al titular.
+
+? Se descubre que los algoritmos criptográficos con los que se generaron unos certificados ya no cumplen los estándares mínimos de seguridad. ¿Qué dice la Ley 6/2020?
++ Es causa de revocación
+- Es causa de caducidad anticipada
+- Solo obliga a avisar al Ministerio
+- No afecta: los certificados siguen hasta su fecha
+&gt; Art. 5.1.h: es causa de revocación que se advierta que los mecanismos criptográficos usados no cumplen los estándares mínimos de seguridad. La caducidad no tiene causas: es el fin del plazo (art. 4.1 Ley 6/2020).
+~ Art. 5.1, letra h).
+
+? Para un certificado cualificado con atributo de representante, ¿cómo puede comprobar el prestador las facultades del solicitante?
++ Con documentos o consultando el registro
+- Solo con una declaración jurada del solicitante
+- Solo con un certificado notarial en papel
+- No las comprueba: responde el representado
+&gt; Art. 7.4 Ley 6/2020: comprueba la extensión y vigencia de las facultades con los documentos, públicos si son exigibles, y su inscripción registral; también puede consultar el registro público por medios telemáticos.
+~ Art. 7.4 Ley 6/2020.
+
+? Un solicitante de un certificado cualificado no tiene DNI, NIE ni NIF por una causa lícita. ¿Cómo se consigna su identidad?
++ Con otro código unívoco y permanente
+- No puede obtener un certificado cualificado
+- Solo con su nombre y sus apellidos
+- Siempre con el número de su pasaporte
+&gt; Art. 6.1.a Ley 6/2020: esos números «podrán sustituirse por otro código o número identificativo únicamente en caso de que el titular carezca de todos ellos por causa lícita, siempre que le identifique de forma unívoca y permanente en el tiempo». La ley no le cierra el certificado ni nombra el pasaporte para esto.
+~ Art. 6.1.a Ley 6/2020: identidad de quien no tiene DNI, NIE ni NIF.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="3-prestadores-supervisión-y-sanciones">3. Prestadores, supervisión y sanciones</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: supervisión y sanciones
+? ¿Qué prestadores supervisa el Ministerio según el art. 14 de la Ley 6/2020?
++ Cualificados y no cualificados que sirven al público
+- Solo los cualificados que figuran en la lista de confianza
+- Solo los no cualificados: a los cualificados los vigila la UE
+- Todos los de la Unión que tengan clientes en España
+&gt; Art. 14.1: el Ministerio, como órgano de supervisión, controla a los prestadores cualificados y no cualificados que ofrezcan sus servicios al público. No solo a los de la lista, y no a todos los de la Unión: la ley se aplica a los del art. 2 Ley 6/2020.
+~ Art. 14.1.
+
+? Un prestador pide la verificación previa para entrar en la lista de confianza y pasan seis meses sin resolución. ¿Qué puede entender?
++ Que su solicitud está desestimada
+- Que su solicitud está estimada
+- Que el plazo se amplía otros seis meses
+- Que ya puede usar la etiqueta «UE»
+&gt; Art. 16.2 Ley 6/2020: el plazo máximo para resolver y notificar la verificación previa es de seis meses, «transcurridos los cuales se podrá entender desestimada la solicitud». El silencio es negativo, así que tampoco puede usar la etiqueta «UE».
+~ Art. 16.2 Ley 6/2020.
+
+? Además de los prestadores, ¿quién está obligado a dar al Ministerio la información y colaboración que necesite?
++ La entidad nacional de acreditación, entre otros
+- Solo los prestadores cualificados de servicios de confianza
+- Solo los clientes de los prestadores, si se les requiere
+- Solo la Agencia Española de Protección de Datos
+&gt; Art. 17.1: los prestadores, la entidad nacional de acreditación, los organismos de evaluación de la conformidad, los de certificación y cualquier otra persona o entidad relacionada con el prestador.
+~ Art. 17.1.
+
+? Un prestador cualificado no envía el informe anual de actividad antes del 1 de febrero. ¿Qué infracción comete?
++ Leve
+- Grave
+- Muy grave
+- Ninguna: el informe es voluntario
+&gt; Art. 18.4.d: es leve que el prestador cualificado incumpla su obligación de remitir el informe anual de actividad antes del 1 de febrero de cada año (art. 17.3).
+~ Art. 18.4.
+
+? El Ministerio pide información a un prestador para una inspección. El prestador no contesta al primer requerimiento ni al segundo. ¿Cómo se califica a partir del segundo?
++ Grave
+- Leve
+- Muy grave
+- Sigue siendo leve
+&gt; Art. 18.3.k: es grave la falta o deficiente presentación de la información pedida «a partir del segundo requerimiento». Sin ese matiz, la misma conducta es leve (art. 18.4.f).
+~ Compara los arts. 18.3.k y 18.4.f.
+
+? Un prestador sufre un incidente de seguridad en sus sistemas y no adopta medidas para resolverlo. ¿En qué plazo, contado desde el incidente, deja de cumplir y comete infracción grave?
++ Diez días
+- Un mes
+- Veinticuatro horas
+- Tres meses
+&gt; Art. 18.3.i: es grave no adoptar medidas, o adoptar medidas insuficientes, para resolver los incidentes de seguridad «en el plazo de diez días desde que aquellos se hubieren producido». El mes es para ampliar la información (art. 13.3 Ley 6/2020); las 24 horas, el plazo de notificación del Reglamento (art. 24 EIDAS, apartado 2.f ter).
+~ Art. 18.3.i.
+
+? Un prestador cualificado privado presta tres tipos de servicio cualificado. ¿Qué seguro de responsabilidad civil necesita, como mínimo?
++ 2.500.000 euros
+- 3.000.000 euros
+- 1.500.000 euros
+- 2.000.000 euros
+&gt; Art. 9.3.b Ley 6/2020: importe mínimo de 1.500.000 euros, y 500.000 euros más por cada tipo de servicio cualificado más allá del primero: 1.500.000 + 2 × 500.000 = 2.500.000. Los 3.000.000 salen de sumar 500.000 también por el primero.
+~ Art. 9.3.b Ley 6/2020.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="4-el-dni-electrónico">4. El DNI electrónico</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: DNI electrónico
+? ¿Desde qué edad es obligatorio tener DNI para quien reside en España?
++ Desde los 14 años
+- Desde los 18 años
+- Desde los 16 años
+- Desde el nacimiento
+&gt; Art. 4.2 RD 255/2025: su obtención es obligatoria para los mayores de catorce años residentes en España (y para los de esa edad que, viviendo fuera, se trasladen a España por seis meses o más). Cualquier español tiene derecho a que se le expida antes (art. 4.1 RD 255/2025).
+~ Art. 4.2 RD 255/2025.
+
+? A una persona le roban el DNI, al que le quedan dos años de validez. ¿Qué validez tendrá el duplicado?
++ La misma que tenía el robado
+- La de una renovación, según su edad
+- Un año, como validez excepcional
+- Diez años desde la expedición
+&gt; Art. 9.1 RD 255/2025: el duplicado tiene la misma validez que el documento sustituido, salvo que este esté dentro de sus últimos 90 días de vigencia: entonces se expide como una renovación. Con dos años por delante, no es el caso.
+~ Art. 9.1 RD 255/2025.
+
+? Ana entra en la sede de un ministerio con su DNI electrónico y después presenta y firma una solicitud. ¿Qué certificados ha usado?
++ Autenticación al entrar y firma al firmar
+- El de firma para las dos operaciones
+- El de autenticación para las dos operaciones
+- Ninguno: el PIN basta para las dos cosas
+&gt; Son dos operaciones sucesivas: el certificado de autenticación acredita quién accede y el de firma vincula a la titular con el contenido y su integridad. El PIN autoriza el uso de las claves, pero no sustituye a los certificados.
+~ Mira la «Trampa» del apartado 6.
+
+? ¿Qué requisito pone el RD 255/2025 para generar la versión digital del DNI en el móvil?
++ Tener vigente el DNI físico
+- Ser mayor de dieciocho años
+- Renovar antes los certificados del chip
+- Pedir cita en la comisaría
+&gt; Art. 13.3 RD 255/2025: la versión digital se genera siempre que la persona titular disponga de su documento físico vigente, y tiene los mismos plazos de validez que el físico.
+~ Art. 13.3 RD 255/2025.
+
+? ¿Quién supervisa a la Dirección General de la Policía como emisora de los certificados del DNI, según el RD 255/2025?
++ El Ministerio para la Transformación Digital
+- La propia Dirección General de la Policía
+- La Agencia Española de Protección de Datos
+- La Comisión Europea, desde la lista de confianza
+&gt; Art. 11 RD 255/2025, apartado 2.a: ese Ministerio es el órgano de supervisión del cumplimiento de las obligaciones de la Dirección General de la Policía. Además, los órganos del Ministerio del Interior que expiden el DNI cumplen las obligaciones de un prestador cualificado (disposición adicional tercera, apartado 3, Ley 6/2020).
+~ Art. 11 RD 255/2025, apartado 2.a.
+
+? Según el temario, ¿dónde se cambia el PIN del DNI electrónico?
++ En un Punto de Actualización, en persona
+- Por Internet, en la sede electrónica de la Policía
+- En cualquier cajero de una entidad bancaria
+- Por teléfono, tras identificarse
+&gt; Según el temario, el PIN se cambia, o se restablece si se olvida o se bloquea, en los Puntos de Actualización del DNI (PAD) de las oficinas de expedición. Exige presencia física, aunque no cita previa. El RD 255/2025 no regula el PIN.
+~ Repasa el apartado 6.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+</section>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
+<p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
+<ol>
+<li>¿Qué relación hay entre el Reglamento eIDAS y la Ley 6/2020? ¿A quién se aplica la ley?</li>
+<li>Di los cuatro requisitos de la firma avanzada y las dos piezas que añade la cualificada.</li>
+<li>¿Qué dicen los dos apartados del art. 25 EIDAS?</li>
+<li>Explica la regla CA-RE-SU con su artículo. ¿Cuándo se puede suspender un certificado?</li>
+<li>¿Cómo se identifica al solicitante de un certificado cualificado según el art. 7 de la Ley 6/2020?</li>
+<li>Di las cuatro diferencias principales entre un prestador cualificado y uno no cualificado.</li>
+<li>¿Cuáles son las tres franjas de multas y quién sanciona cada una? ¿Cuándo cabe el apercibimiento?</li>
+<li>¿Cuánto vale un DNI según la edad, y cuánto sus certificados?</li>
+</ol>
+<details class="respuesta">
+<summary>Mira las respuestas</summary>
+<ol>
+<li>El Reglamento se aplica directamente y fija las categorías comunes; la Ley 6/2020 lo complementa (art. 1). Se aplica a los prestadores públicos y privados establecidos en España, y a los de otro Estado con establecimiento permanente en España si sus servicios no los supervisa otro país de la Unión (art. 2 Ley 6/2020).</li>
+<li>Avanzada (art. 26 EIDAS): vinculada al firmante de manera única, permite identificarlo, creada con datos que controla él solo con un alto nivel de confianza y vinculada a los datos de modo que se detecte cualquier cambio. La cualificada añade un dispositivo cualificado de creación de firma y un certificado cualificado (art. 3.12 EIDAS).</li>
+<li>Apartado 1: no se niegan efectos ni admisibilidad como prueba a una firma por ser electrónica o por no ser cualificada. Apartado 2: la cualificada tiene un efecto equivalente al de la manuscrita.</li>
+<li>Caducidad: fin del período de vigencia (art. 4 Ley 6/2020). Revocación: extinción anticipada y definitiva por las causas del art. 5.1. Suspensión: pausa temporal (art. 5.2), en los casos de las letras a), c) y h) o de duda sobre las b) y g), solo si la declaración de prácticas lo prevé.</li>
+<li>Personación con DNI, pasaporte u otro medio; sin personación si la firma de la solicitud está legitimada ante notario; a distancia con métodos de seguridad equivalente; y sin repetir si hubo personación ante ese prestador hace menos de cinco años (art. 7.6 Ley 6/2020). El art. 24.1 bis EIDAS añade la cartera europea y otros métodos de nivel alto.</li>
+<li>El no cualificado empieza sin verificación previa y comunica su actividad en tres meses (art. 12 Ley 6/2020); el cualificado necesita la cualificación y figurar en la lista de confianza (art. 21.3 EIDAS). El cualificado conserva la información 15 años, tiene seguro, avisa del cese y envía el informe anual. Y si causa daños, se presume su culpa (art. 13.1 EIDAS).</li>
+<li>Muy graves: 150.001 a 300.000 €, las sanciona el titular del Ministerio. Graves: 50.001 a 150.000 €; leves: hasta 50.000 €, las dos el titular de la Secretaría de Estado de Digitalización e IA. El apercibimiento solo cabe en leves y graves (art. 19 bis Ley 6/2020).</li>
+<li>Menor de 5 años: 2 años; de 5 a 29: 5 años; de 30 a 69: 10 años; desde 70: más de 10, con fecha (art. 7.1 RD 255/2025). Sus certificados: 2 años (art. 11.3 RD 255/2025).</li>
+</ol>
+</details>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
+<p>Escribe la cifra, la fecha o el número de artículo.</p>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
+? ¿Cuántos años puede durar, como máximo, un certificado cualificado?
+= 5
+= cinco
+! 2 | Ese es el plazo de los certificados del DNI (art. 11.3 RD 255/2025).
+! 15 | Esos son los años que se conserva la información (art. 9.3.a Ley 6/2020).
+&gt; Art. 4.2 Ley 6/2020: la vigencia de los certificados cualificados «no será superior a cinco años».
+~ Art. 4.2 Ley 6/2020.
+
+? ¿Durante cuántos años conserva el prestador cualificado la información de sus servicios?
+= 15
+= quince
+! 5 | Ese es el máximo de vigencia del certificado cualificado (art. 4.2 Ley 6/2020).
+! 10 | Es más.
+&gt; Art. 9.3.a Ley 6/2020: 15 años desde la extinción del certificado o la finalización del servicio.
+~ Art. 9.3.a Ley 6/2020.
+
+? ¿Cuál es el importe mínimo, en euros, del seguro de responsabilidad civil de un prestador cualificado privado con un solo tipo de servicio?
+= 1.500.000
+! 500.000 | Esa es la cantidad que se añade por cada tipo de servicio más.
+! 300.000 | Ese es el tope de las multas muy graves (art. 19.1.a Ley 6/2020).
+&gt; Art. 9.3.b Ley 6/2020: 1.500.000 euros, más 500.000 por cada tipo de servicio cualificado adicional.
+~ Art. 9.3.b Ley 6/2020.
+
+? ¿En cuántos meses comunica su actividad un prestador no cualificado, desde que la inicia?
+= 3
+= tres
+! 6 | Seis meses es el plazo para resolver la verificación previa (art. 16.2 Ley 6/2020).
+! 1 | Un mes es el plazo para ampliar la información de un incidente (art. 13.3 Ley 6/2020).
+&gt; Art. 12 Ley 6/2020: «en el plazo de tres meses desde que la inicien».
+~ Art. 12 Ley 6/2020.
+
+? ¿Qué día es el último para que los prestadores cualificados envíen su informe anual de actividad? Escribe el día y el mes.
+= 1 de febrero
+= 1/2
+= 01/02
+! 31 de enero | Casi: la ley dice «a más tardar el 1 de febrero».
+! 1 de marzo | Es un mes antes.
+&gt; Art. 17.3: «A más tardar el 1 de febrero de cada año», sobre el año civil anterior.
+~ Art. 17.3.
+
+? ¿Cuál es el importe mínimo, en euros, de la multa por una infracción muy grave?
+= 150001
+! 150000 | Ese es el tope de las graves: las muy graves empiezan un euro por encima.
+! 50001 | Ese es el mínimo de las graves.
+&gt; Art. 19.1.a Ley 6/2020: de 150.001 hasta 300.000 euros.
+~ Art. 19.1.a Ley 6/2020.
+
+? ¿Y el importe máximo, en euros, de la multa por una infracción leve?
+= 50000
+! 50001 | Ese es el mínimo de las graves.
+! 150000 | Ese es el tope de las graves.
+&gt; Art. 19.1.c Ley 6/2020: «hasta 50.000 euros».
+~ Art. 19.1.c Ley 6/2020.
+
+? ¿En cuántos años, como máximo, desde la sanción firme por una grave, otra grave de la misma naturaleza pasa a ser muy grave?
+= 2
+= dos
+! 1 | Un año es el de la reincidencia para graduar la multa (art. 19.2.d Ley 6/2020).
+! 3 | Es menos.
+&gt; Art. 18.2.a: «en el plazo de dos años desde que hubiese sido sancionado».
+~ Art. 18.2.a.
+
+? ¿En cuántos días hay que adoptar medidas para resolver un incidente de seguridad para no cometer la infracción grave del art. 18.3.i?
+= 10
+= diez
+! 30 | Es menos.
+! 1 | El plazo se cuenta en días.
+&gt; Art. 18.3.i: «en el plazo de diez días desde que aquellos se hubieren producido».
+~ Art. 18.3.i.
+
+? ¿Dentro de cuántos días antes de caducar se puede renovar el DNI?
+= 180
+! 90 | Esos son los días del duplicado (art. 9.1 RD 255/2025).
+! 60 | Es más.
+&gt; Art. 8.2 RD 255/2025: dentro de los últimos 180 días de su vigencia.
+~ Art. 8.2 RD 255/2025.
+
+? ¿Qué artículo del Reglamento eIDAS fija los requisitos de la firma electrónica avanzada?
+= artículo 26
+= art 26
+= 26
+! 25 | El art. 25 EIDAS trata de los efectos jurídicos de las firmas.
+! 3 | El art. 3 EIDAS trae las definiciones; los requisitos van aparte.
+&gt; Art. 26 EIDAS, letras a) a d).
+~ Repasa la escalera del apartado 2.
+
+? ¿Qué artículo de la Ley 6/2020 regula la revocación y la suspensión de los certificados?
+= artículo 5
+= art 5
+= 5
+! 4 | El art. 4 Ley 6/2020 es la vigencia y la caducidad.
+! 7 | El art. 7 Ley 6/2020 es la comprobación de la identidad.
+&gt; Art. 5: causas de revocación (apartado 1) y supuestos de suspensión (apartado 2).
+~ Está en el título II, «Certificados electrónicos».
+
+? ¿Qué disposición adicional de la Ley 6/2020 regula el DNI electrónico? Escribe su ordinal.
+= tercera
+= 3
+= 3.ª
+! segunda | La segunda da plenos efectos a los sistemas de las Leyes 39/2015 y 40/2015.
+! primera | La primera trata de la fe pública.
+&gt; Disposición adicional tercera: «Documento Nacional de Identidad y sus certificados electrónicos».
+~ Repasa el apartado 6.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
+<p>Estas son las preguntas reales del INAP de este tema, en los exámenes TAI de acceso libre, que siguen valiendo con la norma vigente, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
+? En relación al DNIe v3.0, indique la respuesta correcta: (TAI 2019, libre)
+- Contiene dos certificados electrónicos de componentes: uno de Autenticación y otro de Firma.
+- La renovación de los certificados incluidos en la tarjeta del DNI electrónico puede realizarse en los Puntos de Actualización del DNIe y a través de Internet.
++ Actualmente, los certificados electrónicos de Autenticación y de Firma Electrónica que contiene tienen un plazo de validez de 24 meses.
+- El PIN debe tener un mínimo de 8 caracteres y un máximo de 12.
+&gt; Ahora lo fija una norma: el art. 11.3 RD 255/2025 da a los certificados del DNI un plazo de dos años, es decir, 24 meses. Los de autenticación y firma son certificados del ciudadano, no «de componente» (el chip lleva además un certificado de componente para sus comunicaciones seguras). La renovación de los certificados se hace en un Punto de Actualización (así lo dice el temario), no por Internet. Y, según la información técnica oficial del DNIe, el PIN admite de 8 a 16 caracteres, no hasta 12.
+~ Art. 11.3 RD 255/2025.
+
+? Con carácter general el documento nacional de identidad tendrá un período de validez, a contar desde la fecha de la expedición o de cada una de sus renovaciones, de: (TAI 2020-22, libre)
++ Dos años cuando el solicitante no haya cumplido los cinco años de edad.
+- Cuatro años, cuando el titular haya cumplido los cinco años de edad y no haya alcanzado los treinta al momento de la expedición o renovación.
+- Nueve años, cuando el titular haya cumplido los treinta y no haya alcanzado los setenta.
+- Permanente cuando el titular haya cumplido los sesenta años.
+&gt; La respuesta sigue valiendo con el RD 255/2025: dos años si no ha cumplido cinco (art. 7.1.a RD 255/2025). De cinco a treinta son cinco años, no cuatro; de treinta a setenta, diez, no nueve; y desde los setenta, más de diez años con una fecha. Ya no se expiden DNI permanentes, y el corte nunca fue a los sesenta.
+~ Art. 7.1 RD 255/2025.
+
+? De acuerdo con el artículo 4 de la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, el periodo de vigencia de los certificados cualificados: (TAI 2020-22, libre)
++ No será superior a 5 años.
+- No será superior a 3 años.
+- Es ilimitado.
+- No será superior a 6 años.
+&gt; Art. 4.2 Ley 6/2020: «El período de vigencia de los certificados cualificados no será superior a cinco años». La misma pregunta salió en la promoción interna de esa convocatoria.
+~ Art. 4.2 Ley 6/2020.
+
+? ¿Qué información está almacenada en la zona de seguridad del DNI electrónico, accesible en lectura por el ciudadano en los Puntos de Actualización del DNIe? (TAI 2025, libre)
+- El certificado de Firma (No Repudio).
+- El certificado de Autenticación (Digital Signature).
+- El certificado CA intermedia emisora.
++ La imagen de la fotografía.
+&gt; Según la información técnica oficial del DNIe (no lo dicen ni la ley ni el temario): el chip tiene una zona pública (con el certificado de la CA intermedia emisora), una zona privada (con los certificados de autenticación y de firma, que se usan con el PIN) y una zona de seguridad, que el ciudadano solo puede leer en los Puntos de Actualización, con sus datos de filiación, la imagen de la fotografía y la de la firma manuscrita.
+~ Repasa las zonas del chip del apartado 6.
+
+? De conformidad con el Anexo III del Reglamento 910/2014 del Parlamento Europeo y del Consejo de 23 de julio de 2014 relativo a la identificación electrónica y los servicios de confianza para las transacciones electrónicas en el mercado interior y por la que se deroga la Directiva 1999/93/CE, los certificados cualificados de sello electrónico contendrán: (TAI 2025, libre)
+- El nombre o los nombres de dominio explotados por la persona física o jurídica a la que se expida el certificado.
++ Al menos, el nombre del creador del sello y, cuando proceda, el número de registro, tal como se recojan en los registros oficiales.
+- Los elementos de la dirección, incluyendo al menos la ciudad y el Estado de la persona física o jurídica a quien se expida el certificado, y, cuando proceda, según figure en los registros oficiales.
+- Para personas físicas: al menos el nombre de la persona a la que se expida el certificado, o un seudónimo; si se usara un seudónimo, se indicará claramente.
+&gt; Anexo III, letra c) EIDAS: «al menos, el nombre del creador del sello y, cuando proceda, el número de registro». Las otras tres opciones copian el anexo IV, el del certificado de autenticación de sitio web: el nombre de dominio es su letra e), la dirección su letra d) y el nombre o seudónimo de la persona física su letra c). El sello es de personas jurídicas.
+~ Anexo III EIDAS.
+
+? En relación con el uso de pseudónimos en los certificados cualificados, la Ley 6/2020, de 11 de noviembre, reguladora de determinados aspectos de los servicios electrónicos de confianza, establece que: (TAI 2025, libre)
+- Está prohibido el uso de pseudónimos para garantizar la transparencia y la gestión del proceso administrativo.
+- El prestador debe revelar la identidad real del titular únicamente si este lo autoriza expresamente.
++ El prestador está obligado a revelar la identidad real a solicitud de los órganos judiciales y otras autoridades públicas en el ejercicio de sus funciones.
+- Solo los certificados de sello electrónico de persona jurídica admiten pseudónimo.
+&gt; Art. 8.3 Ley 6/2020: el prestador revela la identidad cuando la solicitan los órganos judiciales y otras autoridades públicas en el ejercicio de funciones legalmente atribuidas. El pseudónimo está admitido (art. 6.1.a Ley 6/2020), y precisamente en los certificados de persona física; no depende de que el titular lo autorice.
+~ Art. 8.3 Ley 6/2020.
+
+? De acuerdo con el artículo 8 del Reglamento (UE) 910/2014 (eIDAS), un sistema de identificación electrónica notificado, para los medios de identificación electrónica expedidos en virtud del mismo, deberá especificar los niveles de seguridad: (TAI 2025, libre, llamamiento extraordinario)
+- Inseguro, seguro y muy seguro.
+- Básico, medio y avanzado.
++ Bajo, sustancial y alto.
+- Nivel 1, nivel 2 y nivel 3.
+&gt; Art. 8.1 EIDAS: «bajo, sustancial y alto». El reconocimiento mutuo entre Estados se exige para los niveles sustancial y alto (art. 6.1 EIDAS), y la cartera europea funciona con nivel alto (art. 5 bis EIDAS, apartado 11).
+~ Art. 8.1 EIDAS.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+</section>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
+<p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
+<div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 23
+examen: si
+? La Ley 6/2020, de 11 de noviembre, entró en vigor…
++ al día siguiente de su publicación en el BOE
+- a los veinte días de su publicación en el BOE
+- el 1 de julio de 2016, con el Reglamento eIDAS
+- a los tres meses de su publicación en el BOE
+&gt; Disposición final séptima: entra en vigor «al día siguiente al de su publicación». Se publicó el 12 de noviembre de 2020, así que rige desde el 13. Los veinte días son la regla general del Código Civil cuando la norma no dice nada.
+~ Disposición final séptima.
+
+? ¿Cuál de estas actividades NO es un servicio de confianza según el art. 3.16 del Reglamento eIDAS?
++ La custodia de contraseñas de correo electrónico
+- La creación de sellos de tiempo electrónicos
+- El archivo electrónico de documentos
+- La prestación de entrega electrónica certificada
+&gt; Art. 3.16 EIDAS: entre los servicios de confianza están los sellos de tiempo (letra i), la entrega electrónica certificada (letra k) y el archivo electrónico (letra m). Guardar contraseñas no está en la lista.
+~ Art. 3.16 EIDAS.
+
+? Según el Reglamento eIDAS, el sello electrónico sirve para garantizar…
++ el origen y la integridad de otros datos
+- la fecha y la hora exactas en que existían unos datos
+- la identidad de la persona física que firma
+- la confidencialidad de los datos que acompaña
+&gt; Art. 3.25 EIDAS: datos electrónicos anejos a otros o asociados con ellos «para garantizar el origen y la integridad de estos últimos». La prueba de que unos datos existían en un instante concreto la da el sello de tiempo (art. 3.33 EIDAS); la persona física firma, no sella; y el sello no cifra los datos.
+~ Art. 3.25 EIDAS.
+
+? ¿Cuál de estos NO es un requisito de la firma electrónica avanzada?
++ Basarse en un certificado cualificado
+- Permitir identificar al firmante
+- Detectar cualquier modificación posterior de los datos
+- Estar vinculada al firmante de manera única
+&gt; Art. 26 EIDAS: vinculación única, identificación del firmante, control exclusivo de los datos de creación y detección de cambios. Basarse en un certificado cualificado es una de las piezas de la firma cualificada (art. 3.12 EIDAS).
+~ Art. 26 EIDAS.
+
+? Tras la reforma de 2024, ¿qué artículo del Reglamento eIDAS reconoce en todos los Estados la firma cualificada basada en un certificado cualificado expedido en otro Estado?
++ El art. 24 bis
+- El art. 25, apartado 3
+- El art. 27, apartado 1
+- El art. 26, letra a)
+&gt; Art. 24 bis.1 EIDAS, añadido por el Reglamento (UE) 2024/1183, que suprimió a la vez el art. 25.3 EIDAS, donde estaba antes esta regla. El art. 27.1 EIDAS trata de las firmas que exige un servicio público en línea, y el art. 26 EIDAS, de los requisitos de la firma avanzada.
+~ Busca la regla de reconocimiento que añadió la reforma de 2024.
+
+? Los funcionarios del Ministerio que inspeccionan a un prestador de servicios de confianza, en el desempeño de esos cometidos, tienen la consideración de…
++ autoridad pública en esa tarea
+- agentes de la Policía Judicial
+- colaboradores de la entidad de acreditación
+- peritos al servicio de los tribunales
+&gt; Art. 15.1: «tendrán la consideración de autoridad pública en el desempeño de sus cometidos». Para las labores técnicas, el Ministerio puede apoyarse en entidades independientes y técnicamente cualificadas (art. 15.2), y las pruebas de laboratorio las paga el prestador (art. 15.3).
+~ Art. 15.1.
+
+? Un prestador cualificado decide revocar un certificado a petición de su titular. ¿En qué plazo tiene que publicar la revocación?
++ 24 horas desde que recibe la solicitud
+- 48 horas desde que recibe la solicitud
+- 3 días hábiles desde que la decide
+- 1 mes desde que recibe la solicitud
+&gt; Art. 24.3 EIDAS: registra la revocación y publica el estado oportunamente y, en todo caso, en un plazo de 24 horas desde la recepción de la solicitud. La revocación es efectiva inmediatamente después de publicarse.
+~ Art. 24.3 EIDAS.
+
+? ¿Puede un prestador guardar una copia de los datos de creación de firma de un cliente al que ha expedido un certificado?
++ Solo si los gestiona en nombre del titular
+- Sí, siempre que lo apunte en su registro interno
+- Sí, si los guarda cifrados con una clave propia
+- No: lo impide siempre, aunque los gestione
+&gt; Art. 9.1.b Ley 6/2020: los prestadores no almacenan ni copian, por sí o por un tercero, los datos de creación de firma, sello o autenticación de sitio web de sus clientes, «salvo en caso de su gestión en nombre del titular», y entonces con sistemas fiables y bajo el control exclusivo del titular. Hacerlo fuera de ese caso es infracción grave (art. 18.3.c).
+~ Art. 9.1.b Ley 6/2020.
+
+? Según el art. 7.1 de la Ley 6/2020, la identidad de la persona física que pide un certificado cualificado se acredita…
++ con el DNI, el pasaporte u otro medio admitido
+- solo con el DNI electrónico y su PIN
+- con una declaración responsable firmada por el solicitante
+- con el certificado de empadronamiento y una fotografía
+&gt; Art. 7.1 Ley 6/2020: la identificación exige la personación del solicitante ante los encargados de verificarla «y se acreditará mediante el Documento Nacional de Identidad, pasaporte u otros medios admitidos en Derecho».
+~ Art. 7.1 Ley 6/2020.
+
+? ¿Qué servicio deben tener todos los prestadores que expiden certificados electrónicos, sean o no cualificados?
++ Un servicio público de consulta de su estado
+- Un seguro de responsabilidad civil de 1.500.000 euros
+- Un informe de evaluación de la conformidad
+- Una oficina abierta al público en España
+&gt; Art. 9.2 Ley 6/2020: los prestadores que expidan certificados deben disponer de un servicio de consulta sobre el estado de validez o revocación accesible al público. El seguro y el informe de evaluación son obligaciones solo de los cualificados (art. 9.3 Ley 6/2020).
+~ Art. 9.2 Ley 6/2020.
+
+? Un prestador cualificado pertenece al sector público. ¿Qué dice la Ley 6/2020 sobre su seguro de responsabilidad civil?
++ No tiene obligación de constituirlo
+- Necesita el doble del importe mínimo
+- Lo sustituye por un aval de 500.000 euros
+- Lo constituye igual que un prestador privado
+&gt; Art. 9.3.b Ley 6/2020: seguro por importe mínimo de 1.500.000 euros «excepto si el prestador pertenece al sector público». El aval bancario o el seguro de caución son formas de sustituirlo para quien sí lo necesita.
+~ Art. 9.3.b Ley 6/2020.
+
+? Quien recibe un documento firmado no comprueba que el certificado del firmante estaba suspendido. ¿Responde el prestador de los daños?
++ No: el destinatario ha actuado de forma negligente
+- Sí: responde siempre de lo que certifica
+- Sí, salvo que el firmante sea una persona jurídica
+- Solo si el certificado no era cualificado
+&gt; Art. 11.2 Ley 6/2020: el prestador no responde si el destinatario actúa con negligencia, y lo es cuando no tiene en cuenta la suspensión o pérdida de vigencia del certificado o no verifica la firma.
+~ Art. 11.2 Ley 6/2020.
+
+? El Ministerio pide unas pruebas de laboratorio para acreditar que un prestador cumple ciertos requisitos. ¿Quién paga esa evaluación?
++ El prestador
+- El Ministerio
+- La entidad nacional de acreditación
+- Se reparte entre el Ministerio y el prestador
+&gt; Art. 15.3: puede requerirse la realización de pruebas en laboratorios o entidades especializadas, y «los prestadores de servicios correrán con los gastos que ocasione esta evaluación».
+~ Art. 15.3.
+
+? Se retira a un prestador su cualificación sacándolo de la lista de confianza. ¿Qué relación tiene con el régimen sancionador?
++ Es independiente: puede haber además sanción
+- Sustituye a la sanción: no se le puede multar
+- Solo cabe después de una sanción firme por muy grave
+- Es la sanción propia de las infracciones graves
+&gt; Art. 16.3 Ley 6/2020: la revocación de la cualificación mediante su retirada de la lista de confianza «es independiente de la aplicación del régimen sancionador». Las sanciones del art. 19 Ley 6/2020 son multas.
+~ Art. 16.3 Ley 6/2020.
+
+? Un prestador ha expedido sin todas las comprobaciones de identidad la mayoría de los certificados cualificados del año anterior al procedimiento. ¿Qué infracción es?
++ Muy grave
+- Grave
+- Leve
+- Grave, que pasa a muy grave si reincide
+&gt; Art. 18.2.b: es muy grave expedir certificados cualificados sin todas las comprobaciones previas cuando afecta a la mayoría de los expedidos en el año anterior al inicio del procedimiento. Si no llega a ese alcance, es grave (art. 18.3.h).
+~ Art. 18.2.b.
+
+? ¿Cuál de estos NO es uno de los criterios del art. 19.2 Ley 6/2020 para graduar la cuantía de una multa?
++ La antigüedad del prestador en el mercado
+- El volumen de facturación del prestador
+- El número de personas afectadas
+- Las acciones del prestador para paliar los efectos
+&gt; Art. 19.2 Ley 6/2020: el grado de culpabilidad o la intencionalidad, la continuidad de la conducta, los perjuicios causados, la reincidencia, el volumen de facturación, el número de afectados, la gravedad del riesgo y las acciones para paliar los efectos. La antigüedad del prestador no está en la lista.
+~ Art. 19.2 Ley 6/2020.
+
+? ¿Qué resoluciones sancionadoras se publican en el sitio de Internet del Ministerio, según la Ley 6/2020?
++ Las de infracciones muy graves
+- Todas las resoluciones sancionadoras
+- Las de infracciones graves y muy graves
+- Ninguna: son confidenciales
+&gt; Art. 19.3 Ley 6/2020: las resoluciones por infracciones muy graves se publican en el sitio de Internet del Ministerio, con indicación, en su caso, de los recursos interpuestos.
+~ Art. 19.3 Ley 6/2020.
+
+? Según el art. 20.2 de la Ley 6/2020, ¿cuánto puede durar como máximo el procedimiento sancionador ordinario?
++ Nueve meses desde el acuerdo de iniciación
+- Seis meses desde el acuerdo de iniciación
+- Tres meses desde la comisión de la infracción
+- Un año desde que se conocen los hechos
+&gt; Art. 20.2: «El procedimiento tendrá una duración máxima de nueve meses a contar desde la fecha del acuerdo de iniciación». Los tres meses son el máximo del procedimiento simplificado; los seis, el de la verificación previa (art. 16.2 Ley 6/2020).
+~ Art. 20.2.
+
+? Según el RD 255/2025, el DNI es…
++ el único que acredita por sí solo la identidad
+- uno de varios documentos con el mismo valor de identidad
+- un documento que solo identifica en formato digital
+- un documento privado del titular, que expide la Policía
+&gt; Art. 3.1 RD 255/2025: «es el único documento con suficiente valor por sí solo para la acreditación, a todos los efectos, de la identidad y los datos personales de su titular». Además, es un documento «personal e intransferible emitido por el Ministerio del Interior, a través de la Dirección General de la Policía, que goza de la protección que a los documentos públicos y oficiales otorgan las leyes» (art. 2.1 RD 255/2025).
+~ Art. 3.1 RD 255/2025.
+
+? ¿Cuál de estos datos figura en el reverso del DNI, según el RD 255/2025?
++ El domicilio
+- La fecha de nacimiento
+- El sexo
+- El número de soporte
+&gt; Art. 12 RD 255/2025, letra b: en el reverso van el domicilio, el lugar de nacimiento, el nombre de los progenitores, el número de equipo, las tres líneas MRZ y el chip. La fecha de nacimiento, el sexo y el número de soporte van en el anverso (art. 12 RD 255/2025, letra a).
+~ Art. 12 RD 255/2025.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
+<p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
+<p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
+<details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
+<p>Si contestas al azar entre 4 opciones, de media ni ganas ni pierdes: aciertas 1 de cada 4 (+1) y fallas 3 (−3 × 1/3 = −1). Si descartas una opción, ya ganas de media al contestar; si descartas dos, todavía más.</p>
+<p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
+</details>
+</section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-22/index.html"><small>Tema anterior · 22</small><strong>Dependencia y discapacidad (Ley 39/2006 y RDL 1/2013)</strong></a><a class="siguiente" href="../unidad-24/index.html"><small>Tema siguiente · 24</small><strong>La sociedad de la información y la Agenda Digital para España</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3493,7 +3531,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3512,7 +3551,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3528,11 +3567,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

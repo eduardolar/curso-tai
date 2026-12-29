@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-la-agenda-2030-y-qué-fuerza-tiene"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la Agenda 2030 y qué fuerza tiene</span></a></li><li><a href="#la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</span></a></li><li><a href="#los-17-ods"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los 17 ODS</span></a></li><li><a href="#cómo-se-interpreta-los-principios"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo se interpreta: los principios</span></a></li><li><a href="#españa-del-alto-comisionado-al-ministerio"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">España: del Alto Comisionado al Ministerio</span></a></li><li><a href="#tres-cauces-coordina-coopera-participa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tres cauces: coordina, coopera, participa</span></a></li><li><a href="#de-la-agenda-a-la-actuación-administrativa"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">De la Agenda a la actuación administrativa</span></a></li><li><a href="#el-ods-16-el-nexo-con-el-gobierno-abierto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El ODS 16: el nexo con el Gobierno Abierto</span></a></li><li><a href="#el-seguimiento-mundial"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El seguimiento mundial</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 18</span></p>
 <h1>La Agenda 2030, los ODS y el Gobierno Abierto</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-la-agenda-2030-y-qué-fuerza-tiene"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la Agenda 2030 y qué fuerza tiene</span></a></li><li><a href="#la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</span></a></li><li><a href="#los-17-ods"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los 17 ODS</span></a></li><li><a href="#cómo-se-interpreta-los-principios"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo se interpreta: los principios</span></a></li><li><a href="#españa-del-alto-comisionado-al-ministerio"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">España: del Alto Comisionado al Ministerio</span></a></li><li><a href="#tres-cauces-coordina-coopera-participa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tres cauces: coordina, coopera, participa</span></a></li><li><a href="#de-la-agenda-a-la-actuación-administrativa"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">De la Agenda a la actuación administrativa</span></a></li><li><a href="#el-ods-16-el-nexo-con-el-gobierno-abierto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El ODS 16: el nexo con el Gobierno Abierto</span></a></li><li><a href="#el-seguimiento-mundial"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El seguimiento mundial</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-la-agenda-2030-y-qué-fuerza-tiene"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la Agenda 2030 y qué fuerza tiene</span></a></li><li><a href="#la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</span></a></li><li><a href="#los-17-ods"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los 17 ODS</span></a></li><li><a href="#cómo-se-interpreta-los-principios"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo se interpreta: los principios</span></a></li><li><a href="#españa-del-alto-comisionado-al-ministerio"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">España: del Alto Comisionado al Ministerio</span></a></li><li><a href="#tres-cauces-coordina-coopera-participa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tres cauces: coordina, coopera, participa</span></a></li><li><a href="#de-la-agenda-a-la-actuación-administrativa"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">De la Agenda a la actuación administrativa</span></a></li><li><a href="#el-ods-16-el-nexo-con-el-gobierno-abierto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El ODS 16: el nexo con el Gobierno Abierto</span></a></li><li><a href="#el-seguimiento-mundial"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El seguimiento mundial</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> explicas qué es la Agenda 2030 y qué fuerza tiene, reconoces los 17 ODS por su número y su nombre, y sabes qué órgano español coordina, coopera o da voz a la sociedad, y qué metas del ODS 16 enlazan con el Gobierno Abierto.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>El número y el nombre exacto de cada ODS: sale casi todas las convocatorias.</li>
 <li>Las cifras: 25 de septiembre de 2015, 5 P, 17 ODS y 169 metas, y que es una resolución, no un tratado.</li>
 <li>Quién hace qué en España (Ministerio, Comisión Delegada, Conferencia Sectorial y Consejo) y cómo se sigue en la ONU (Foro Político de Alto Nivel y exámenes voluntarios).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-la-agenda-2030-y-qué-fuerza-tiene"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la Agenda 2030 y qué fuerza tiene</span></a></li><li><a href="#la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</span></a></li><li><a href="#los-17-ods"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los 17 ODS</span></a></li><li><a href="#cómo-se-interpreta-los-principios"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo se interpreta: los principios</span></a></li><li><a href="#españa-del-alto-comisionado-al-ministerio"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">España: del Alto Comisionado al Ministerio</span></a></li><li><a href="#tres-cauces-coordina-coopera-participa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tres cauces: coordina, coopera, participa</span></a></li><li><a href="#de-la-agenda-a-la-actuación-administrativa"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">De la Agenda a la actuación administrativa</span></a></li><li><a href="#el-ods-16-el-nexo-con-el-gobierno-abierto"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El ODS 16: el nexo con el Gobierno Abierto</span></a></li><li><a href="#el-seguimiento-mundial"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">El seguimiento mundial</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-la-agenda-2030-y-qué-fuerza-tiene"><h2 id="qué-es-la-agenda-2030-y-qué-fuerza-tiene" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es la Agenda 2030 y qué fuerza tiene</h2><p>Empieza por la ficha: quién la aprobó, cuándo, con qué documento y de qué plan anterior viene.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-la-agenda-2030-y-qué-fuerza-tiene"><h3 id="qué-es-la-agenda-2030-y-qué-fuerza-tiene" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es la Agenda 2030 y qué fuerza tiene</h3><p>Empieza por la ficha: quién la aprobó, cuándo, con qué documento y de qué plan anterior viene.</p>
 <figure class="figura"><a class="ampliar" href="img/18-ficha-agenda.png"><img class="ampliable" width="1500" height="918" src="img/18-ficha-agenda.png" alt="Ficha de la Agenda 2030: la aprobó la Asamblea General de las Naciones Unidas, con sus 193 Estados miembros, el 25 de septiembre de 2015 en la cumbre de Nueva York, mediante la Resolución A/RES/70/1, Transformar nuestro mundo; en verde, que es una resolución y no un tratado, un compromiso político que orienta pero no crea sanciones; debajo, el paso de los Objetivos de Desarrollo del Milenio, de 2000 a 2015 con 8 objetivos y 21 metas, a los Objetivos de Desarrollo Sostenible, de 2015 a 2030 con 17 objetivos y 169 metas para todos los países; y un aviso en naranja de que el horizonte 2030 no significa que todas las metas venzan ese año"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La Agenda 2030 la aprobó la <strong>Asamblea General de las Naciones Unidas</strong> el <strong>25 de septiembre de 2015</strong>, con la <strong>Resolución A/RES/70/1</strong>, «Transformar nuestro mundo: la Agenda 2030 para el Desarrollo Sostenible». Se adoptó <strong>sin votación</strong> (acta A/70/PV.4). Proclama <strong>17 Objetivos de Desarrollo Sostenible (ODS)</strong> y <strong>169 metas</strong> (párrs. 1 y 18).</p>
 <p>Es una resolución, no un tratado: por eso se dice que es <em>soft law</em> o Derecho «blando». Orienta las políticas, pero no crea obligaciones que se puedan exigir con sanciones. Su seguimiento es <strong>voluntario y lo dirige cada país</strong> (párrs. 72 y 74.a).</p>
@@ -914,7 +950,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>La Agenda dice que retoma los ODM y quiere completar lo que estos no lograron (preámbulo y párr. 16). Los ODM nacieron de la Declaración del Milenio del año 2000. Las cifras de 8 objetivos y 21 metas son las del marco oficial de indicadores de los ODM de la ONU, según el temario.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><h2 id="la-arquitectura-5-p-17-ods-169-metas-e-indicadores" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</h2><p>La Agenda se lee de lo general a lo concreto. Sigue los niveles de arriba abajo.</p>
+<section class="seccion apartado" aria-labelledby="la-arquitectura-5-p-17-ods-169-metas-e-indicadores"><h3 id="la-arquitectura-5-p-17-ods-169-metas-e-indicadores" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>La arquitectura: 5 P, 17 ODS, 169 metas e indicadores</h3><p>La Agenda se lee de lo general a lo concreto. Sigue los niveles de arriba abajo.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De las 5 P al indicador
 tabla agenda:
 Nivel;Qué hace;Cuántos;Ejemplo
@@ -968,7 +1004,7 @@ marcar: C5
 <p>Retén el orden <strong>17 ODS → 169 metas → indicadores</strong>. Como en una ruta: el objetivo dice adónde vas, la meta marca cada parada y el indicador te dice cuánto llevas.</p>
 <p><strong>Regla de las 5 P:</strong> las <strong>P</strong>ersonas viven en un <strong>P</strong>laneta, aspiran a la <strong>P</strong>rosperidad, necesitan <strong>P</strong>az y avanzan con Alianzas (<em><strong>P</strong>artnership</em>). La frase guarda el orden oficial.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-17-ods"><h2 id="los-17-ods" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los 17 ODS</h2><p>El examen pregunta el número y el nombre exacto. Aprende el orden como una historia de cinco tramos.</p>
+<section class="seccion apartado" aria-labelledby="los-17-ods"><h3 id="los-17-ods" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los 17 ODS</h3><p>El examen pregunta el número y el nombre exacto. Aprende el orden como una historia de cinco tramos.</p>
 <figure class="figura"><a class="ampliar" href="img/18-diecisiete-ods.png"><img loading="lazy" class="ampliable" width="1500" height="1010" src="img/18-diecisiete-ods.png" alt="Los 17 ODS en cinco tramos de colores: ODS 1 a 5, las personas: fin de la pobreza, hambre cero, salud y bienestar, educación de calidad, igualdad de género; ODS 6 y 7, agua y energía: agua limpia y saneamiento, energía asequible y no contaminante; ODS 8 a 11, economía y ciudades: trabajo decente y crecimiento económico, industria, innovación e infraestructura, reducción de las desigualdades, ciudades y comunidades sostenibles; ODS 12 a 15, con la regla PRO CLI MAR TIE: producción y consumo responsables, acción por el clima, vida submarina, vida de ecosistemas terrestres; ODS 16 y 17, instituciones y alianzas: paz, justicia e instituciones sólidas, alianzas para lograr los objetivos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De la formulación completa al número
 ? «Garantizar modalidades de consumo y producción sostenibles». ¿Qué objetivo es?
@@ -1071,7 +1107,7 @@ marcar: C5
 </table></div>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-interpreta-los-principios"><h2 id="cómo-se-interpreta-los-principios" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo se interpreta: los principios</h2><p>La Agenda no es una lista de diecisiete cajones. Estos son los principios con los que se lee.</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-interpreta-los-principios"><h3 id="cómo-se-interpreta-los-principios" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo se interpreta: los principios</h3><p>La Agenda no es una lista de diecisiete cajones. Estos son los principios con los que se lee.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1132,7 +1168,7 @@ marcar: C5
 <p><strong>Regla UNI-LID-PAR:</strong> <strong>UNI</strong>versal e integrado: ¿quién entra? <strong>LID</strong>erazgo nacional: ¿quién aplica? <strong>PAR</strong>ticipación y transparencia: ¿cómo se revisa? «No dejar a nadie atrás» cruza las tres respuestas.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> las tres dimensiones del desarrollo sostenible son la <strong>económica, la social y la ambiental</strong> (párrs. 5 y 55). La promesa de llegar primero a los más rezagados está en el párr. 4.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="españa-del-alto-comisionado-al-ministerio"><h2 id="españa-del-alto-comisionado-al-ministerio" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>España: del Alto Comisionado al Ministerio</h2><p>Primero hubo un órgano junto al Presidente; después, una estructura ministerial estable. Sigue la línea del tiempo.</p>
+<section class="seccion apartado" aria-labelledby="españa-del-alto-comisionado-al-ministerio"><h3 id="españa-del-alto-comisionado-al-ministerio" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>España: del Alto Comisionado al Ministerio</h3><p>Primero hubo un órgano junto al Presidente; después, una estructura ministerial estable. Sigue la línea del tiempo.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Quién ha llevado la Agenda 2030 en España
 tabla espana:
 Año;Norma;Qué hace
@@ -1177,7 +1213,7 @@ marcar: C5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> creación, art. 11 RD 419/2018. Nombramiento, RD 819/2018. Supresión, RD 136/2020, disposición adicional tercera, letras k y l.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="tres-cauces-coordina-coopera-participa"><h2 id="tres-cauces-coordina-coopera-participa" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tres cauces: coordina, coopera, participa</h2><p>Cada plano tiene su órgano. Fíjate en el verbo.</p>
+<section class="seccion apartado" aria-labelledby="tres-cauces-coordina-coopera-participa"><h3 id="tres-cauces-coordina-coopera-participa" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tres cauces: coordina, coopera, participa</h3><p>Cada plano tiene su órgano. Fíjate en el verbo.</p>
 <figure class="figura"><a class="ampliar" href="img/18-tres-cauces.png"><img loading="lazy" class="ampliable" width="1500" height="773" src="img/18-tres-cauces.png" alt="Esquema de la gobernanza de la Agenda 2030 en España: arriba, el Ministerio de Derechos Sociales, Consumo y Agenda 2030 y su Dirección General de Agenda 2030, que impulsa, hace el seguimiento y conecta los tres cauces; debajo, tres columnas: coordina, el Gobierno entre sus ministerios, con la Comisión Delegada del Gobierno para la Agenda 2030, plano interministerial; coopera, el Estado con las demás Administraciones, con la Conferencia Sectorial para la Agenda 2030, plano territorial; participa, la sociedad civil, con el Consejo de Desarrollo Sostenible, plano social; y un aviso en naranja de que Conferencia y Consejo suenan parecido pero en uno se sientan Administraciones y en el otro la sociedad civil"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿Qué órgano toca?
 ? La FEMP lleva a una reunión las propuestas de los ayuntamientos para aplicar la Agenda. ¿Dónde se sientan con el Estado y las comunidades autónomas?
@@ -1237,7 +1273,7 @@ marcar: C5
 <p>En la estructura del RD 209/2024 la pieza especializada es la Dirección General de Agenda 2030. Si una pregunta te habla de la Secretaría de Estado para la Agenda 2030, piensa en la etapa de 2020.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="de-la-agenda-a-la-actuación-administrativa"><h2 id="de-la-agenda-a-la-actuación-administrativa" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>De la Agenda a la actuación administrativa</h2><p>La Agenda se vuelve práctica cuando entra en las herramientas de la Administración.</p>
+<section class="seccion apartado" aria-labelledby="de-la-agenda-a-la-actuación-administrativa"><h3 id="de-la-agenda-a-la-actuación-administrativa" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>De la Agenda a la actuación administrativa</h3><p>La Agenda se vuelve práctica cuando entra en las herramientas de la Administración.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1298,7 +1334,7 @@ marcar: C5
 <p>La Estrategia de Desarrollo Sostenible 2030 se aprobó en 2021 con ocho retos país. Según el Ministerio, en febrero de 2026 el Consejo de Ministros aprobó su revisión, que los concentra en cuatro y mantiene la gobernanza como dimensión transversal.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el art. 11.1.j RD 209/2024 junta dos cosas en una letra: el análisis del impacto de los proyectos normativos (con el Ministerio de la Presidencia) y el enfoque Agenda 2030 en los presupuestos (con el Ministerio para la Transformación Digital y de la Función Pública).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-ods-16-el-nexo-con-el-gobierno-abierto"><h2 id="el-ods-16-el-nexo-con-el-gobierno-abierto" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El ODS 16: el nexo con el Gobierno Abierto</h2><p>El Gobierno Abierto se apoya en transparencia, participación, integridad y rendición de cuentas. En la Agenda, eso está en el ODS 16. Mira qué meta lleva cada pieza.</p>
+<section class="seccion apartado" aria-labelledby="el-ods-16-el-nexo-con-el-gobierno-abierto"><h3 id="el-ods-16-el-nexo-con-el-gobierno-abierto" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El ODS 16: el nexo con el Gobierno Abierto</h3><p>El Gobierno Abierto se apoya en transparencia, participación, integridad y rendición de cuentas. En la Agenda, eso está en el ODS 16. Mira qué meta lleva cada pieza.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Las metas del ODS 16 que tocan la Administración
 tabla ods16:
 Meta;Qué pide;Pieza del Gobierno Abierto
@@ -1349,7 +1385,7 @@ marcar: A3:A6
 <p>La Alianza para el Gobierno Abierto (<em>Open Government Partnership</em>) y los Planes de Gobierno Abierto de España se estudian en el Tema 17, junto con la Ley 19/2013. Aquí basta con el puente: el ODS 16 es el lugar de la Agenda donde encajan esas políticas.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-seguimiento-mundial"><h2 id="el-seguimiento-mundial" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>El seguimiento mundial</h2><p>La Agenda es voluntaria, pero tiene una cadena de seguimiento. Recórrela de izquierda a derecha.</p>
+<section class="seccion apartado" aria-labelledby="el-seguimiento-mundial"><h3 id="el-seguimiento-mundial" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>El seguimiento mundial</h3><p>La Agenda es voluntaria, pero tiene una cadena de seguimiento. Recórrela de izquierda a derecha.</p>
 <figure class="figura"><a class="ampliar" href="img/18-cadena-seguimiento.png"><img loading="lazy" class="ampliable" width="1500" height="667" src="img/18-cadena-seguimiento.png" alt="Cadena de seguimiento de la Agenda 2030 en cinco pasos: el ODS orienta, es el destino; la meta concreta, es el hito; el indicador mide, es el marcador de lo recorrido; el informe anual agrega los datos de todo el mundo; y el Foro Político de Alto Nivel examina, en una revisión política que no es un tribunal; debajo, en verde, el Examen Nacional Voluntario, que dirige el propio Estado con la sociedad civil y el sector privado y presenta en el Foro; y en naranja, que voluntario no es sin control, porque hay metas, indicadores, informes y exámenes, pero no un juez ni una sanción"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1413,8 +1449,434 @@ marcar: A3:A6
 <p>Según La Moncloa, en julio de 2024 España presentó por tercera vez su Examen Nacional Voluntario ante la ONU. La Dirección General de Agenda 2030 lidera, con el Ministerio de Asuntos Exteriores, la representación de España en la rendición de cuentas de la Agenda (art. 11.1.c RD 209/2024).</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-qué-es-la-agenda-y-de-dónde-viene">1. Qué es la Agenda y de dónde viene</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes los números de los ODS</th>
+<td>Recita los cinco tramos de la Sesión 1: personas (1 a 5), agua y energía (6 y 7), economía y ciudades (8 a 11), PRO-CLI-MAR-TIE (12 a 15), instituciones y alianzas (16 y 17)</td>
+</tr>
+<tr><th scope="row">Dudas con el nombre exacto</th>
+<td>Fíjate en las palabras que se cambian en el examen: «desigualdades» en plural, «Producción y consumo», «Vida submarina» y «Agua limpia», no «aguas residuales»</td>
+</tr>
+<tr><th scope="row">Mezclas Conferencia, Consejo y Comisión</th>
+<td>Piensa en el verbo: la Comisión coordina ministerios, la Conferencia coopera con otras Administraciones y el Consejo da voz a la sociedad civil</td>
+</tr>
+<tr><th scope="row">No recuerdas qué real decreto hizo qué con el Alto Comisionado</th>
+<td>419 crea (2018), 819 nombra (2018) y 136 suprime (2020)</td>
+</tr>
+<tr><th scope="row">Te lías con el Foro</th>
+<td>Regla 1-4: cada año con el ECOSOC, cada cuatro con la Asamblea General y Jefes de Estado</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto de las normas españolas que cita el tema: los artículos del RD 209/2024 (Ministerio y Dirección General de Agenda 2030), del RD 1/2024 (Comisión Delegada), de la Orden DSA/819/2020 (Consejo de Desarrollo Sostenible), del Reglamento de la Conferencia Sectorial, de la Ley 9/2017 (contratación) y de las Leyes 40/2015 y 50/1997. Es el texto consolidado vigente, salvo el Reglamento de la Conferencia Sectorial, que el BOE solo publica en su versión original. Al final van, como antecedente, el RD 419/2018 y el RD 136/2020, ya derogados.</p>
+<p>La Agenda 2030 no está aquí porque no es una norma del BOE: es la Resolución A/RES/70/1 de la Asamblea General de la ONU. Sus datos van en el tema con su párrafo o su meta.</p>
+<details class="ley-todo"><summary>Ver los 18 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">RD 209/2024: Ministerio de Derechos Sociales, Consumo y Agenda 2030 (arts. 1 y 11)</h4>
+<div class="articulo" id="art-1-rd-209-2024" tabindex="-1"><h5 class="art-titulo">Artículo 1 RD 209/2024</h5>
+<ol>
+<li>
+<p>Corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de derechos sociales y bienestar social, de familia y de su diversidad, de cohesión social, de atención a las personas dependientes o con discapacidad, así como de protección de los derechos y del bienestar de los animales.</p>
+</li>
+<li>
+<p>Igualmente, corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de consumo, protección de las personas consumidoras y regulación del juego.</p>
+</li>
+<li>
+<p>Asimismo, corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de impulso, seguimiento y cooperación para la implementación de la Agenda 2030 y el cumplimiento de los Objetivos de Desarrollo Sostenible.</p>
+</li>
+<li>
+<p>Las competencias atribuidas en este real decreto se entenderán sin perjuicio y en coordinación con aquellas que corresponden a otros Departamentos ministeriales.</p>
+</li>
+<li>
+<p>Bajo la superior dirección de la persona titular del Departamento, el Ministerio de Derechos Sociales, Consumo y Agenda 2030 desarrolla las funciones que legal y reglamentariamente le corresponden a través de los órganos superiores y directivos siguientes:</p>
+</li>
+</ol>
+<p>a) La Secretaría de Estado de Derechos Sociales, de la que dependen los siguientes órganos directivos:</p>
+<p>1.º La Dirección General de Derechos de las Personas con Discapacidad.</p>
+<p>2.º La Dirección General de Diversidad Familiar y Servicios Sociales.</p>
+<p>3.º La Dirección General de Derechos de los Animales.</p>
+<p>b) La Secretaría General de Consumo y Juego, de la que dependen los siguientes órganos directivos:</p>
+<p>1.º La Dirección General de Consumo.</p>
+<p>2.º La Dirección General de Ordenación del Juego.</p>
+<p>c) La Subsecretaría de Derechos Sociales, Consumo y Agenda 2030, de la que depende la Secretaría General Técnica.</p>
+<p>d) La Dirección General de Agenda 2030, adscrita directamente a la persona titular del Ministerio de Derechos Sociales, Consumo y Agenda 2030.</p>
+<ol start="6">
+<li>
+<p>Queda adscrito al Ministerio de Derechos Sociales, Consumo y Agenda 2030, a través de su titular, el organismo autónomo Real Patronato sobre Discapacidad, que ejercerá las competencias que le atribuye su Estatuto, aprobado por el Real Decreto 946/2001, de 3 de agosto.</p>
+</li>
+<li>
+<p>Como órgano de apoyo inmediato a la persona titular del Departamento existirá un gabinete con el nivel orgánico y la composición establecidos en el artículo 23.2 del Real Decreto 1009/2023, de 5 de diciembre, por el que se establece la estructura orgánica básica de los departamentos ministeriales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-11-rd-209-2024" tabindex="-1"><h5 class="art-titulo">Artículo 11 RD 209/2024</h5>
+<ol>
+<li>Corresponde a la Dirección General de Agenda 2030, adscrita directamente a la persona titular del Ministerio de Derechos Sociales, Consumo y Agenda 2030, la propuesta y ejecución de la política del Gobierno en materia de impulso, seguimiento y cooperación para la implementación de la Agenda 2030 para el Desarrollo Sostenible, así como la gestión y coordinación de las relaciones internacionales en las materias competencia del Ministerio, y, en concreto, las siguientes funciones:</li>
+</ol>
+<p>a) La gestión y coordinación de las relaciones internacionales, en las materias competencia del Departamento, y de la representación de este en instituciones internacionales, especialmente la Unión Europea, en colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación.</p>
+<p>b) La preparación y negociación de los proyectos de acuerdos e instrumentos internacionales en las materias que competen al Departamento.</p>
+<p>c) Liderar, en coordinación y colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación en la interlocución y representación internacional de España en materia de implantación y de rendición de cuentas del grado de cumplimiento de la Agenda 2030 en España.</p>
+<p>d) El seguimiento, en colaboración con los órganos competentes del Departamento, de los procedimientos de elaboración de la legislación de la Unión Europea que afecte a las materias respecto de las cuales sea competente el Ministerio.</p>
+<p>e) Los trámites previos a la legalización por el Departamento competente de los documentos que puedan surtir efecto en el extranjero.</p>
+<p>f) Colaborar con los órganos competentes de la Administración General del Estado y con todas las administraciones públicas para el cumplimiento de los Objetivos de Desarrollo Sostenible.</p>
+<p>g) Garantizar el buen funcionamiento de los diferentes mecanismos de gobernanza, coordinación, diálogo y articulación de la implementación de la Agenda 2030.</p>
+<p>h) Impulsar y apoyar la preparación y ejecución de las políticas, planes y actuaciones necesarias para el cumplimiento por parte de España de la Agenda 2030 y, en concreto, de la Estrategia de Desarrollo Sostenible 2030, respetando el principio de lealtad institucional y en colaboración con los órganos competentes de la Administración General del Estado, con el resto de las administraciones públicas competentes, con la sociedad civil organizada, el sector privado, las instituciones académicas y la sociedad en su conjunto, sin perjuicio de las competencias de la Subsecretaría en la materia.</p>
+<p>i) Impulsar la implementación de actuaciones para garantizar la Coherencia de Políticas para el Desarrollo Sostenible, como principio fundamental para el logro de la Agenda 2030 y sus Objetivos de Desarrollo Sostenible, conforme a las recomendaciones de la Organización de las Naciones Unidas y de la Organización para la Cooperación y el Desarrollo Económico, en estrecha colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación a los efectos de integrar la dimensión internacional de la Coherencia de Políticas para el Desarrollo Sostenible.</p>
+<p>j) Promover el análisis del impacto en el cumplimiento de la Agenda 2030 de los proyectos normativos de la Administración General del Estado, en coordinación con el Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, así como promover la incorporación del enfoque de Agenda 2030 a la elaboración, ejecución y evaluación presupuestaria, en coordinación con el Ministerio para la Transformación Digital y de la Función Pública.</p>
+<p>k) Promover la implementación de la Agenda 2030 en España a través del impulso a la actividad y contribución de la sociedad civil organizada, el sector privado y otros actores comprometidos con ella.</p>
+<p>l) Evaluar, verificar y difundir el grado de avance en el cumplimiento de los objetivos de la Agenda 2030.</p>
+<p>m) Colaborar con el Instituto Nacional de Estadística, así como con otras administraciones competentes en la elaboración de sistemas de información y estadística necesarios para acreditar los avances en la consecución de los Objetivos de Desarrollo Sostenible de la Agenda 2030 y hacer efectiva la rendición de cuentas.</p>
+<p>n) Difundir de la forma más eficaz posible los avances y retos pendientes en materia de cumplimiento de la Agenda 2030 y sensibilizar a la ciudadanía para que conozca la Agenda 2030.</p>
+<p>ñ) La iniciativa normativa en materia de Agenda 2030, sin perjuicio de las competencias atribuidas a otros órganos.</p>
+<p>o) La convocatoria y gestión de subvenciones y de actuaciones de reconocimiento para la realización de actividades relacionadas con la promoción e implementación de la Agenda 2030 para el desarrollo sostenible en España, así como aquellas destinadas a acciones para el impulso de la Agenda 2030 en las entidades locales.</p>
+<ol start="2">
+<li>De la Dirección General dependen los siguientes órganos:</li>
+</ol>
+<p>a) La Subdirección General de Relaciones Internacionales, a la que corresponde el ejercicio de las funciones enumeradas en las letras a) a e) del apartado anterior.</p>
+<p>b) La Subdirección General de Análisis y Estrategia de Agenda 2030, a la que corresponde el ejercicio de las funciones enumeradas en los párrafos f) a o) del apartado anterior.</p>
+</div><h4 class="ley-grupo">RD 1/2024: Comisión Delegada del Gobierno para la Agenda 2030 (arts. 1 y 6)</h4>
+<div class="articulo" id="art-1-rd-1-2024" tabindex="-1"><h5 class="art-titulo">Artículo 1 RD 1/2024</h5>
+<ol>
+<li>De conformidad con lo previsto en el artículo 6.1 de la Ley 50/1997, de 27 de noviembre, del Gobierno, los órganos colegiados del Gobierno con categoría de Comisión Delegada del Gobierno serán los siguientes:</li>
+</ol>
+<p>a) Comisión Delegada del Gobierno para Asuntos Económicos.</p>
+<p>b) Consejo de Seguridad Nacional, en su condición de Comisión Delegada del Gobierno para la Seguridad Nacional.</p>
+<p>c) Comisión Delegada del Gobierno para Asuntos de Inteligencia.</p>
+<p>d) Comisión Delegada del Gobierno para el Reto Demográfico.</p>
+<p>e) Comisión Delegada del Gobierno para la Agenda 2030.</p>
+<ol start="2">
+<li>Corresponde a las Comisiones Delegadas del Gobierno el ejercicio de las funciones previstas en el artículo 6.4 de la Ley 50/1997, de 27 de noviembre, en relación con los asuntos atribuidos a cada una de ellas.</li>
+</ol>
+</div><div class="articulo" id="art-6-rd-1-2024" tabindex="-1"><h5 class="art-titulo">Artículo 6 RD 1/2024</h5>
+<ol>
+<li>La Comisión Delegada del Gobierno para la Agenda 2030 tendrá la siguiente composición:</li>
+</ol>
+<p>a) La Vicepresidenta Segunda del Gobierno y Ministra de Trabajo y Economía Social, que la presidirá.</p>
+<p>b) La persona titular del Ministerio de Asuntos Exteriores, Unión Europea y Cooperación, que ostentará la Vicepresidencia de la Comisión Delegada.</p>
+<p>c) El Vicepresidente Primero del Gobierno y Ministro de Economía, Comercio y Empresa; la Vicepresidenta Tercera del Gobierno y Ministra para la Transición Ecológica y el Reto Demográfico; y las personas titulares de los Ministerios de Hacienda; del Interior; de Transportes y Movilidad Sostenible; de Educación, Formación Profesional y Deportes; de Industria y Turismo; de Agricultura, Pesca y Alimentación; de Vivienda y Agenda Urbana; de Cultura; de Sanidad; de Derechos Sociales, Consumo y Agenda 2030; de Ciencia, Innovación y Universidades; de Igualdad; de Inclusión, Seguridad Social y Migraciones; para la Transformación Digital y de la Función Pública; y de Juventud e Infancia.</p>
+<p>d) Las personas titulares de las Secretarías de Estado de Asuntos Exteriores y Globales, de Cooperación Internacional, de Presupuestos y Gastos, de Economía y Apoyo a la Empresa, y de Derechos Sociales.</p>
+<ol start="2">
+<li>
+<p>En caso de ausencia, vacante o enfermedad de quien ostenta la Presidencia de la Comisión Delegada esta será asumida por la persona titular de la Vicepresidencia.</p>
+</li>
+<li>
+<p>La persona titular de la Secretaría de Estado de Derechos Sociales ejercerá las funciones de Secretaría de la Comisión Delegada del Gobierno para la Agenda 2030. En su ausencia actuará como tal la persona titular de la Secretaría de Estado de Asuntos Exteriores y Globales.</p>
+</li>
+<li>
+<p>Corresponden a la Comisión Delegada del Gobierno para la Agenda 2030, además de las competencias atribuidas por el artículo 6.4 de la Ley 50/1997, de 27 de noviembre, las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) Estudiar las actuaciones de los órganos competentes de la Administración General del Estado para el cumplimiento de los objetivos de desarrollo sostenible y la Agenda 2030.</p>
+<p>b) Impulsar, coordinar y participar en el diseño, elaboración, implementación y evaluación de los planes y estrategias para el cumplimiento por España de la Agenda 2030.</p>
+<p>c) Elevar al Gobierno los informes de seguimiento que se elaboren con la finalidad de evaluar, verificar y difundir el grado de avance de los compromisos de España para el cumplimiento de la Agenda 2030 para su aprobación y posterior remisión a las Cortes Generales.</p>
+<p>d) Acordar las políticas aceleradoras del desarrollo sostenible y las medidas de transformación que aceleren en mayor grado el cumplimiento de la Agenda 2030 en nuestro país, así como realizar el seguimiento de su implementación correspondiente.</p>
+<p>e) Acordar y promover los mecanismos de análisis de impacto en el cumplimiento de la Agenda 2030 de los proyectos normativos en marcha.</p>
+<p>f) Proceder al estudio de las materias relativas a los grandes desafíos y necesidades de la Agenda 2030 en su implementación.</p>
+<p>g) Aquellas otras tareas que le atribuya el ordenamiento jurídico.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra c) del apartado 1 por el art. único.5 del Real Decreto 260/2026, de 31 de marzo. Ref. BOE-A-2026-7343</p>
+</blockquote>
+</div><h4 class="ley-grupo">Orden DSA/819/2020: Consejo de Desarrollo Sostenible (apartados primero y segundo)</h4>
+<div class="articulo" id="apartado-primero-orden-dsa-819-2020" tabindex="-1"><h5 class="art-titulo">Apartado primero Orden DSA/819/2020</h5>
+<ol>
+<li>
+<p>El Consejo de Desarrollo Sostenible (en adelante, el Consejo) es un órgano colegiado de los previstos en el artículo 22.3 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, que se constituye con la finalidad de ser un órgano asesor, de colaboración y cauce de la participación de la sociedad civil para el cumplimiento de los Objetivos de Desarrollo Sostenible de la Agenda 2030.</p>
+</li>
+<li>
+<p>El Consejo está adscrito al Ministerio de Derechos Sociales y Agenda 2030 a través de la Secretaría de Estado para la Agenda 2030.</p>
+</li>
+</ol>
+</div><div class="articulo" id="apartado-segundo-orden-dsa-819-2020" tabindex="-1"><h5 class="art-titulo">Apartado segundo Orden DSA/819/2020</h5>
+<p>El Consejo de Desarrollo Sostenible tendrá las siguientes funciones:</p>
+<p>a) Asesorar a la Secretaría de Estado para la Agenda 2030 en la elaboración e implementación de los planes y estrategias necesarios para el cumplimiento de la Agenda 2030.</p>
+<p>b) Generar documentos y análisis sobre aspectos de la implementación para la consecución de la Agenda 2030.</p>
+<p>c) Contribuir a la divulgación y comunicación de la Agenda 2030 al conjunto de la ciudadanía española.</p>
+<p>d) Impulsar el diálogo y coordinación entre todos los agentes sociales, económicos, medioambientales y culturales para contribuir a la consecución de los Objetivos de Desarrollo Sostenible.</p>
+</div><h4 class="ley-grupo">Reglamento de la Conferencia Sectorial para la Agenda 2030 (arts. 1 a 3)</h4>
+<blockquote>
+<p>Nota: Resolución de 19 de enero de 2021, de la Secretaría de Estado para la Agenda 2030 (BOE de 3 de febrero de 2021). Texto original publicado en el BOE.</p>
+</blockquote>
+<div class="articulo" id="art-1-reglamento-conferencia-sectorial" tabindex="-1"><h5 class="art-titulo">Artículo 1 Reglamento Conferencia Sectorial</h5>
+<ol>
+<li>
+<p>La Conferencia Sectorial para la Agenda 2030, en el marco de lo establecido en los artículos 147 a 152 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, es el órgano de cooperación entre la Administración General del Estado, las Comunidades Autónomas, las Ciudades Autónomas de Ceuta y Melilla y la Administración Local, a través de la Federación Española de Municipios y Provincias, en la implementación de la Agenda 2030.</p>
+</li>
+<li>
+<p>La Conferencia Sectorial tiene por finalidad el desarrollo de una actuación coordinada en materias relacionadas con el cumplimiento de la Agenda 2030 y la consecución de los Objetivos de Desarrollo Sostenible, de acuerdo con los principios de lealtad institucional, cooperación y respeto recíproco en el ejercicio de las competencias atribuidas en la Constitución y los Estatutos de Autonomía, y ello sin perjuicio de la labor desarrollada por otras Conferencias Sectoriales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-2-reglamento-conferencia-sectorial" tabindex="-1"><h5 class="art-titulo">Artículo 2 Reglamento Conferencia Sectorial</h5>
+<ol>
+<li>
+<p>La Conferencia Sectorial para la Agenda 2030 realizará sus funciones y ajustará su actuación a lo establecido en el presente Reglamento y conforme a lo dispuesto en la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.</p>
+</li>
+<li>
+<p>Para la reforma de este Reglamento de organización y funcionamiento de la Conferencia Sectorial se requerirá el acuerdo adoptado en sesión plenaria por mayoría absoluta de sus miembros.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-3-reglamento-conferencia-sectorial" tabindex="-1"><h5 class="art-titulo">Artículo 3 Reglamento Conferencia Sectorial</h5>
+<p>La Conferencia Sectorial para la Agenda 2030 puede ejercer funciones consultivas, decisorias o de cooperación orientadas a alcanzar acuerdos y recomendaciones sobre materias comunes, como las siguientes:</p>
+<ol>
+<li>
+<p>La articulación y cooperación en torno a las medidas y políticas autonómicas y locales para implementar la Agenda 2030 y su contribución al cumplimiento de los Objetivos de Desarrollo Sostenible en España.</p>
+</li>
+<li>
+<p>El tratamiento y debate de los avances y desafíos en la implementación de la Agenda 2030, así como en sus planes y estrategias, en el marco de las respectivas competencias estatutarias autonómicas.</p>
+</li>
+<li>
+<p>El intercambio de información y buenas prácticas en relación con la implantación de la Agenda 2030 en los distintos niveles de Gobierno.</p>
+</li>
+<li>
+<p>Ser informada sobre los anteproyectos de leyes y los proyectos de reglamentos del Gobierno de la Nación o de los Consejos de Gobierno de las Comunidades Autónomas cuando afecten de manera directa al ámbito competencial de las otras Administraciones Públicas o cuando así esté previsto en la normativa sectorial aplicable, bien a través de su pleno o bien a través de la Comisión Sectorial o el grupo de trabajo mandatado al efecto.</p>
+</li>
+<li>
+<p>Establecer planes específicos de cooperación entre Comunidades Autónomas en la materia sectorial correspondiente, procurando la supresión de duplicidades, y la consecución de una mejor eficiencia de los servicios públicos.</p>
+</li>
+<li>
+<p>Intercambiar información sobre las actuaciones programadas por las distintas Administraciones Públicas, en ejercicio de sus competencias, y que puedan afectar a las otras Administraciones.</p>
+</li>
+<li>
+<p>Establecer mecanismos de intercambio de información, especialmente de contenido estadístico.</p>
+</li>
+<li>
+<p>Cualesquiera otras que contribuyan a asegurar la necesaria cooperación y, en su caso, la articulación de la actividad de los diferentes niveles administrativos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 9/2017, de Contratos del Sector Público (arts. 1 y 202)</h4>
+<div class="articulo" id="art-1-ley-9-2017" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 9/2017</h5>
+<ol>
+<li>
+<p>La presente Ley tiene por objeto regular la contratación del sector público, a fin de garantizar que la misma se ajusta a los principios de libertad de acceso a las licitaciones, publicidad y transparencia de los procedimientos, y no discriminación e igualdad de trato entre los licitadores; y de asegurar, en conexión con el objetivo de estabilidad presupuestaria y control del gasto, y el principio de integridad, una eficiente utilización de los fondos destinados a la realización de obras, la adquisición de bienes y la contratación de servicios mediante la exigencia de la definición previa de las necesidades a satisfacer, la salvaguarda de la libre competencia y la selección de la oferta económicamente más ventajosa.</p>
+</li>
+<li>
+<p>Es igualmente objeto de esta Ley la regulación del régimen jurídico aplicable a los efectos, cumplimiento y extinción de los contratos administrativos, en atención a los fines institucionales de carácter público que a través de los mismos se tratan de realizar.</p>
+</li>
+<li>
+<p>En toda contratación pública se incorporarán de manera transversal y preceptiva criterios sociales y medioambientales siempre que guarde relación con el objeto del contrato, en la convicción de que su inclusión proporciona una mejor relación calidad-precio en la prestación contractual, así como una mayor y mejor eficiencia en la utilización de los fondos públicos. Igualmente se facilitará el acceso a la contratación pública de las pequeñas y medianas empresas, así como de las empresas de economía social.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-202-ley-9-2017" tabindex="-1"><h5 class="art-titulo">Artículo 202 Ley 9/2017</h5>
+<ol>
+<li>Los órganos de contratación podrán establecer condiciones especiales en relación con la ejecución del contrato, siempre que estén vinculadas al objeto del contrato, en el sentido del artículo 145, no sean directa o indirectamente discriminatorias, sean compatibles con el Derecho de la Unión Europea y se indiquen en el anuncio de licitación y en los pliegos.</li>
+</ol>
+<p>En todo caso, será obligatorio el establecimiento en el pliego de cláusulas administrativas particulares de al menos una de las condiciones especiales de ejecución de entre las que enumera el apartado siguiente.</p>
+<p>Asimismo en los pliegos correspondientes a los contratos cuya ejecución implique la cesión de datos por las entidades del sector público al contratista será obligatorio el establecimiento de una condición especial de ejecución que haga referencia a la obligación del contratista de someterse a la normativa nacional y de la Unión Europea en materia de protección de datos, advirtiéndose además al contratista de que esta obligación tiene el carácter de obligación contractual esencial de conformidad con lo dispuesto en la letra f) del apartado 1 del artículo 211.</p>
+<p>Cuando se cumplan las condiciones previstas en el párrafo primero de este apartado, en los pliegos de contratación de servicios de alimentación en instituciones públicas será obligatorio que se incorpore, como condición especial de ejecución, la observancia de prácticas adecuadas desde el punto de vista del desperdicio alimentario y del cumplimiento de la Ley 1/2025, de 1 de abril, de prevención de las pérdidas y el desperdicio alimentario.</p>
+<ol start="2">
+<li>Estas condiciones de ejecución podrán referirse, en especial, a consideraciones económicas, relacionadas con la innovación, de tipo medioambiental o de tipo social.</li>
+</ol>
+<p>En particular, se podrán establecer, entre otras, consideraciones de tipo medioambiental que persigan: la reducción de las emisiones de gases de efecto invernadero, contribuyéndose así a dar cumplimiento al objetivo que establece el artículo 88 de la Ley 2/2011, de 4 de marzo, de Economía Sostenible; el mantenimiento o mejora de los valores medioambientales que puedan verse afectados por la ejecución del contrato; una gestión más sostenible del agua; el fomento del uso de las energías renovables; la promoción del reciclado de productos y el uso de envases reutilizables; o el impulso de la entrega de productos a granel y la producción ecológica.</p>
+<p>Las consideraciones de tipo social o relativas al empleo, podrán introducirse, entre otras, con alguna de las siguientes finalidades: hacer efectivos los derechos reconocidos en la Convención de las Naciones Unidas sobre los derechos de las personas con discapacidad; contratar un número de personas con discapacidad superior al que exige la legislación nacional; promover el empleo de personas con especiales dificultades de inserción en el mercado laboral, en particular de las personas con discapacidad o en situación o riesgo de exclusión social a través de Empresas de Inserción; eliminar las desigualdades entre el hombre y la mujer en dicho mercado, favoreciendo la aplicación de medidas que fomenten la igualdad entre mujeres y hombres en el trabajo; favorecer la mayor participación de la mujer en el mercado laboral y la conciliación del trabajo y la vida familiar; combatir el paro, en particular el juvenil, el que afecta a las mujeres y el de larga duración; favorecer la formación en el lugar de trabajo; garantizar la seguridad y la protección de la salud en el lugar de trabajo y el cumplimiento de los convenios colectivos sectoriales y territoriales aplicables; medidas para prevenir la siniestralidad laboral; otras finalidades que se establezcan con referencia a la estrategia coordinada para el empleo, definida en el artículo 145 del Tratado de Funcionamiento de la Unión Europea; o garantizar el respeto a los derechos laborales básicos a lo largo de la cadena de producción mediante la exigencia del cumplimiento de las Convenciones fundamentales de la Organización Internacional del Trabajo, incluidas aquellas consideraciones que busquen favorecer a los pequeños productores de países en desarrollo, con los que se mantienen relaciones comerciales que les son favorables tales como el pago de un precio mínimo y una prima a los productores o una mayor transparencia y trazabilidad de toda la cadena comercial.</p>
+<ol start="3">
+<li>
+<p>Los pliegos podrán establecer penalidades, conforme a lo previsto en el apartado 1 del artículo 192, para el caso de incumplimiento de estas condiciones especiales de ejecución, o atribuirles el carácter de obligaciones contractuales esenciales a los efectos señalados en la letra f) del artículo 211. Cuando el incumplimiento de estas condiciones no se tipifique como causa de resolución del contrato, el mismo podrá ser considerado en los pliegos, en los términos que se establezcan reglamentariamente, como infracción grave a los efectos establecidos en la letra c) del apartado 2 del artículo 71.</p>
+</li>
+<li>
+<p>Todas las condiciones especiales de ejecución que formen parte del contrato serán exigidas igualmente a todos los subcontratistas que participen de la ejecución del mismo.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se añade un párrafo al final del apartado 1 por la disposición final 12 de la Ley 1/2025, de 1 de abril. Ref. BOE-A-2025-6597#df-12</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por el art. 5.6 del Real Decreto-ley 14/2019, de 31 de octubre. Ref. BOE-A-2019-15790#a5</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta para su aplicación la disposición transitoria tercera del citado Real Decreto-ley.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Ley 40/2015 y Ley 50/1997: órganos colegiados, Conferencias Sectoriales y Comisiones Delegadas</h4>
+<div class="articulo" id="art-22-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 22 Ley 40/2015</h5>
+<ol>
+<li>La creación de órganos colegiados de la Administración General del Estado y de sus Organismos públicos sólo requerirá de norma específica, con publicación en el «Boletín Oficial del Estado», en los casos en que se les atribuyan cualquiera de las siguientes competencias:</li>
+</ol>
+<p>a) Competencias decisorias.</p>
+<p>b) Competencias de propuesta o emisión de informes preceptivos que deban servir de base a decisiones de otros órganos administrativos.</p>
+<p>c) Competencias de seguimiento o control de las actuaciones de otros órganos de la Administración General del Estado.</p>
+<ol start="2">
+<li>
+<p>En los supuestos enunciados en el apartado anterior, la norma de creación deberá revestir la forma de Real Decreto en el caso de los órganos colegiados interministeriales cuyo Presidente tenga rango superior al de Director general; Orden ministerial conjunta para los restantes órganos colegiados interministeriales, y Orden ministerial para los de este carácter.</p>
+</li>
+<li>
+<p>En todos los supuestos no comprendidos en el apartado 1 de este artículo, los órganos colegiados tendrán el carácter de grupos o comisiones de trabajo y podrán ser creados por Acuerdo del Consejo de Ministros o por los Ministerios interesados. Sus acuerdos no podrán tener efectos directos frente a terceros.</p>
+</li>
+<li>
+<p>La modificación y supresión de los órganos colegiados y de los grupos o comisiones de trabajo de la Administración General del Estado y de los Organismos públicos se llevará a cabo en la misma forma dispuesta para su creación, salvo que ésta hubiera fijado plazo previsto para su extinción, en cuyo caso ésta se producirá automáticamente en la fecha señalada al efecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-147-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 147 Ley 40/2015</h5>
+<ol>
+<li>
+<p>La Conferencia Sectorial es un órgano de cooperación, de composición multilateral y ámbito sectorial determinado, que reúne, como Presidente, al miembro del Gobierno que, en representación de la Administración General del Estado, resulte competente por razón de la materia, y a los correspondientes miembros de los Consejos de Gobierno, en representación de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla.</p>
+</li>
+<li>
+<p>Las Conferencias Sectoriales, u órganos sometidos a su régimen jurídico con otra denominación, habrán de inscribirse en el Registro Electrónico estatal de Órganos e Instrumentos de Cooperación para su válida constitución.</p>
+</li>
+<li>
+<p>Cada Conferencia Sectorial dispondrá de un reglamento de organización y funcionamiento interno aprobado por sus miembros.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-148-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 148 Ley 40/2015</h5>
+<ol>
+<li>
+<p>Las Conferencias Sectoriales pueden ejercer funciones consultivas, decisorias o de coordinación orientadas a alcanzar acuerdos sobre materias comunes.</p>
+</li>
+<li>
+<p>En particular, las Conferencias Sectoriales ejercerán, entre otras, las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) Ser informadas sobre los anteproyectos de leyes y los proyectos de reglamentos del Gobierno de la Nación o de los Consejos de Gobierno de las Comunidades Autónomas cuando afecten de manera directa al ámbito competencial de las otras Administraciones Públicas o cuando así esté previsto en la normativa sectorial aplicable, bien a través de su pleno o bien a través de la comisión o el grupo de trabajo mandatado al efecto.</p>
+<p>b) Establecer planes específicos de cooperación entre Comunidades Autónomas en la materia sectorial correspondiente, procurando la supresión de duplicidades, y la consecución de una mejor eficiencia de los servicios públicos.</p>
+<p>c) Intercambiar información sobre las actuaciones programadas por las distintas Administraciones Públicas, en ejercicio de sus competencias, y que puedan afectar a las otras Administraciones.</p>
+<p>d) Establecer mecanismos de intercambio de información, especialmente de contenido estadístico.</p>
+<p>e) Acordar la organización interna de la Conferencia Sectorial y de su método de trabajo.</p>
+<p>f) Fijar los criterios objetivos que sirvan de base para la distribución territorial de los créditos presupuestarios, así como su distribución al comienzo del ejercicio económico, de acuerdo con lo previsto en la Ley 47/2003, de 26 de noviembre.</p>
+</div><div class="articulo" id="art-149-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 149 Ley 40/2015</h5>
+<ol>
+<li>
+<p>Corresponde al Ministro que presida la Conferencia Sectorial acordar la convocatoria de las reuniones por iniciativa propia, al menos una vez al año, o cuando lo soliciten, al menos, la tercera parte de sus miembros. En este último caso, la solicitud deberá incluir la propuesta de orden del día.</p>
+</li>
+<li>
+<p>La convocatoria, que deberá acompañarse de los documentos necesarios con la suficiente antelación, deberá contener el orden del día previsto para cada sesión, sin que puedan examinarse asuntos que no figuren en el mismo, salvo que todos los miembros de la Conferencia Sectorial manifiesten su conformidad. El orden del día de cada reunión será propuesto por el Presidente y deberá especificar el carácter consultivo, decisorio o de coordinación de cada uno de los asuntos a tratar.</p>
+</li>
+<li>
+<p>Cuando la conferencia sectorial hubiera de reunirse con el objeto exclusivo de informar un proyecto normativo, la convocatoria, la constitución y adopción de acuerdos podrá efectuarse por medios electrónicos, telefónicos o audiovisuales, que garanticen la intercomunicación entre ellos y la unidad de acto, tales como la videoconferencia o el correo electrónico, entendiéndose los acuerdos adoptados en el lugar donde esté la presidencia, de acuerdo con el procedimiento que se establezca en el reglamento de funcionamiento interno de la conferencia sectorial.</p>
+</li>
+</ol>
+<p>De conformidad con lo previsto en este apartado la elaboración y remisión de actas podrá realizarse a través de medios electrónicos.</p>
+</div><div class="articulo" id="art-150-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 150 Ley 40/2015</h5>
+<ol>
+<li>
+<p>Cada Conferencia Sectorial tendrá un secretario que será designado por el Presidente de la Conferencia Sectorial.</p>
+</li>
+<li>
+<p>Corresponde al secretario de la Conferencia Sectorial, al menos, las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) Preparar las reuniones y asistir a ellas con voz pero sin voto.</p>
+<p>b) Efectuar la convocatoria de las sesiones de la Conferencia Sectorial por orden del Presidente.</p>
+<p>c) Recibir los actos de comunicación de los miembros de la Conferencia Sectorial y, por tanto, las notificaciones, peticiones de datos, rectificaciones o cualquiera otra clase de escritos de los que deba tener conocimiento.</p>
+<p>d) Redactar y autorizar las actas de las sesiones.</p>
+<p>e) Expedir certificaciones de las consultas, recomendaciones y acuerdos aprobados y custodiar la documentación generada con motivo de la celebración de sus reuniones.</p>
+<p>f) Cuantas otras funciones sean inherentes a su condición de secretario.</p>
+</div><div class="articulo" id="art-151-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 151 Ley 40/2015</h5>
+<ol>
+<li>
+<p>La adopción de decisiones requerirá la previa votación de los miembros de la Conferencia Sectorial. Esta votación se producirá por la representación que cada Administración Pública tenga y no por los distintos miembros de cada una de ellas.</p>
+</li>
+<li>
+<p>Las decisiones que adopte la Conferencia Sectorial podrán revestir la forma de:</p>
+</li>
+</ol>
+<p>a) Acuerdo: supone un compromiso de actuación en el ejercicio de las respectivas competencias. Son de obligado cumplimiento y directamente exigibles de acuerdo con lo previsto en la Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso-administrativa, salvo para quienes hayan votado en contra mientras no decidan suscribirlos con posterioridad. El acuerdo será certificado en acta.</p>
+<p>Cuando la Administración General del Estado ejerza funciones de coordinación, de acuerdo con el orden constitucional de distribución de competencias del ámbito material respectivo, el Acuerdo que se adopte en la Conferencia Sectorial, y en el que se incluirán los votos particulares que se hayan formulado, será de obligado cumplimiento para todas las Administraciones Públicas integrantes de la Conferencia Sectorial, con independencia del sentido de su voto, siendo exigibles conforme a lo establecido en la Ley 29/1998, de 13 de julio. El acuerdo será certificado en acta.</p>
+<p>Las Conferencias Sectoriales podrán adoptar planes conjuntos, de carácter multilateral, entre la Administración General del Estado y la de las Comunidades Autónomas, para comprometer actuaciones conjuntas para la consecución de los objetivos comunes, que tendrán la naturaleza de Acuerdo de la conferencia sectorial y se publicarán en el «Boletín Oficial del Estado».</p>
+<p>El acuerdo aprobatorio de los planes deberá especificar, según su naturaleza, los siguientes elementos, de acuerdo con lo previsto en la legislación presupuestaria:</p>
+<p>1.º Los objetivos de interés común a cumplir.</p>
+<p>2.º Las actuaciones a desarrollar por cada Administración.</p>
+<p>3.º Las aportaciones de medios personales y materiales de cada Administración.</p>
+<p>4.º Los compromisos de aportación de recursos financieros.</p>
+<p>5.º La duración, así como los mecanismos de seguimiento, evaluación y modificación.</p>
+<p>b) Recomendación: tiene como finalidad expresar la opinión de la Conferencia Sectorial sobre un asunto que se somete a su consulta. Los miembros de la Conferencia Sectorial se comprometen a orientar su actuación en esa materia de conformidad con lo previsto en la Recomendación salvo quienes hayan votado en contra mientras no decidan suscribirla con posterioridad. Si algún miembro se aparta de la Recomendación, deberá motivarlo e incorporar dicha justificación en el correspondiente expediente.</p>
+</div><div class="articulo" id="art-152-ley-40-2015" tabindex="-1"><h5 class="art-titulo">Artículo 152 Ley 40/2015</h5>
+<ol>
+<li>La Comisión Sectorial es el órgano de trabajo y apoyo de carácter general de la Conferencia Sectorial, estando constituida por el Secretario de Estado u órgano superior de la Administración General del Estado designado al efecto por el Ministro correspondiente, que la presidirá, y un representante de cada Comunidad Autónoma, así como un representante de la Ciudad de Ceuta y de la Ciudad Melilla. El ejercicio de las funciones propias de la secretaría de la Comisión Sectorial corresponderá a un funcionario del Ministerio correspondiente.</li>
+</ol>
+<p>Si así se prevé en el reglamento interno de funcionamiento de la Conferencia Sectorial, las comisiones sectoriales y grupos de trabajo podrán funcionar de forma electrónica o por medios telefónicos o audiovisuales, que garanticen la intercomunicación entre ellos y la unidad de acto, tales como la videoconferencia o el correo electrónico, entendiendo los acuerdos adoptados en el lugar donde esté la presidencia, de acuerdo con el procedimiento que se establezca en el reglamento de funcionamiento interno de la Conferencia Sectorial.</p>
+<ol start="2">
+<li>La Comisión Sectorial ejercerá las siguientes funciones:</li>
+</ol>
+<p>a) La preparación de las reuniones de la Conferencia Sectorial, para lo que tratará los asuntos incluidos en el orden del día de la convocatoria.</p>
+<p>b) El seguimiento de los acuerdos adoptados por la Conferencia Sectorial.</p>
+<p>c) El seguimiento y evaluación de los Grupos de trabajo constituidos.</p>
+<p>d) Cualquier otra que le encomiende la Conferencia Sectorial.</p>
+<ol start="3">
+<li>Las Conferencias Sectoriales podrán crear Grupos de trabajo, de carácter permanente o temporal, formados por Directores Generales, Subdirectores Generales o equivalentes de las diferentes Administraciones Públicas que formen parte de dicha Conferencia, para llevar a cabo las tareas técnicas que les asigne la Conferencia Sectorial o la Comisión Sectorial. A estos grupos de trabajo podrán ser invitados expertos de reconocido prestigio en la materia a tratar.</li>
+</ol>
+<p>El director del Grupo de trabajo, que será un representante de la Administración General del Estado, podrá solicitar con el voto favorable de la mayoría de sus miembros, la participación en el mismo de las organizaciones representativas de intereses afectados, con el fin de recabar propuestas o formular consultas.</p>
+</div><div class="articulo" id="art-6-ley-50-1997" tabindex="-1"><h5 class="art-titulo">Artículo 6 Ley 50/1997</h5>
+<ol>
+<li>
+<p>La creación, modificación y supresión de las Comisiones Delegadas del Gobierno será acordada por el Consejo de Ministros mediante Real Decreto, a propuesta del Presidente del Gobierno.</p>
+</li>
+<li>
+<p>El Real Decreto de creación de una Comisión Delegada deberá especificar, en todo caso:</p>
+</li>
+</ol>
+<p>a) El miembro del Gobierno que asume la presidencia de la Comisión.</p>
+<p>b) Los miembros del Gobierno y, en su caso, Secretarios de Estado que la integran.</p>
+<p>c) Las funciones que se atribuyen a la Comisión.</p>
+<p>d) El miembro de la Comisión al que corresponde la Secretaría de la misma.</p>
+<p>e) El régimen interno de funcionamiento y en particular el de convocatorias y suplencias.</p>
+<ol start="3">
+<li>
+<p>No obstante lo dispuesto en el apartado anterior, podrán ser convocados a las reuniones de las Comisiones Delegadas los titulares de aquellos otros órganos superiores y directivos de la Administración General del Estado que se estime conveniente.</p>
+</li>
+<li>
+<p>Corresponde a las Comisiones Delegadas, como órganos colegiados del Gobierno:</p>
+</li>
+</ol>
+<p>a) Examinar las cuestiones de carácter general que tengan relación con varios de los Departamentos Ministeriales que integren la Comisión.</p>
+<p>b) Estudiar aquellos asuntos que, afectando a varios Ministerios, requieran la elaboración de una propuesta conjunta previa a su resolución por el Consejo de Ministros.</p>
+<p>c) Resolver los asuntos que, afectando a más de un Ministerio, no requieran ser elevados al Consejo de Ministros.</p>
+<p>d) Ejercer cualquier otra atribución que les confiera el ordenamiento jurídico o que les delegue el Consejo de Ministros.</p>
+<ol start="5">
+<li>Las deliberaciones de las Comisiones Delegadas del Gobierno serán secretas.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica, con efectos de 2 de octubre de 2016, el apartado 2 por la disposición final 3.3 de la Ley 40/2015, de 1 de octubre. Ref. BOE-A-2015-10566#dftercera.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Antecedentes ya derogados: RD 419/2018 (art. 11) y RD 136/2020 (disposición adicional tercera)</h4>
+<div class="articulo" id="art-11-rd-419-2018" tabindex="-1"><h5 class="art-titulo">Artículo 11 RD 419/2018</h5>
+<ol>
+<li>Bajo la dependencia directa del Presidente del Gobierno existirá un Alto Comisionado para la Agenda 2030, con rango de Subsecretario, que se encargará de la coordinación de actuaciones para el cumplimiento de la Agenda 2030 de la Organización de las Naciones Unidas y, en particular, llevará a cabo las siguientes funciones:</li>
+</ol>
+<p>a) Realizar el seguimiento de las actuaciones de los órganos competentes de la Administración General del Estado para el cumplimiento de los objetivos de desarrollo sostenible y la Agenda 2030.</p>
+<p>b) Impulsar la elaboración y desarrollo de los planes y estrategias necesarios para el cumplimiento por España de la Agenda 2030.</p>
+<p>c) Evaluar, verificar y difundir el grado de avance en el cumplimiento de los objetivos de la Agenda 2030.</p>
+<p>d) Colaborar con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación en la interlocución internacional de España en materia de implantación global de la Agenda 2030.</p>
+<p>e) Impulsar la elaboración de los sistemas de información y estadística necesarios para acreditar los avances en la consecución de los objetivos de la Agenda 2030.</p>
+<ol start="2">
+<li>Con funciones de apoyo técnico al Alto Comisionado, se crea en el Gabinete del Presidente del Gobierno la Oficina del Alto Comisionado para la Agenda 2030, cuyo titular tendrá rango de Director General.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Redactado el apartado 1.d) conforme a la corrección de errores publicada en BOE núm. 168, de 12 de julio de 2018. Ref. BOE-A-2018-9703</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Norma derogada, con efectos de 28 de enero de 2020, por la disposición derogatoria única del Real Decreto 136/2020, de 27 de enero. Ref. BOE-A-2020-1200#dd</p>
+</blockquote>
+</div><div class="articulo" id="disposicion-adicional-tercera-rd-136-2020" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera RD 136/2020</h5>
+<p>Se suprimen los siguientes órganos:</p>
+<p>a) El Departamento de Asuntos Económicos.</p>
+<p>b) La Dirección de Asuntos Institucionales.</p>
+<p>c) La Unidad de Coordinación de la Dirección de Asuntos Institucionales.</p>
+<p>d) La Unidad de Informática de la Vicesecretaría General de la Presidencia del Gobierno.</p>
+<p>e) La Unidad de Comunicaciones de la Vicesecretaría General de la Presidencia del Gobierno.</p>
+<p>f) La Secretaría General de Asuntos Internacionales, Unión Europea, G20 y Seguridad Global.</p>
+<p>g) El Departamento de Asuntos Internacionales y de Seguridad Global.</p>
+<p>h) La Unidad de Coordinación del Departamento de Asuntos Internacionales y de Seguridad Global.</p>
+<p>i) El Departamento de Asuntos Europeos y G20.</p>
+<p>j) La Unidad de Coordinación de Asuntos Europeos y G20.</p>
+<p>k) El Alto Comisionado para la Agenda 2030.</p>
+<p>l) La Oficina del Alto Comisionado para la Agenda 2030.</p>
+<p>m) La Dirección General de Comunicación.</p>
+<p>n) La Unidad de Coordinación de la Dirección General de Comunicación.</p>
+<p>ñ) La Unidad de Comunicación de la Dirección General de Comunicación.</p>
+<p>o) La Dirección General de Información Nacional.</p>
+<p>p) La Dirección General de Información Internacional.</p>
+<p>q) La Subdirección General de Coordinación Informativa Nacional.</p>
+<p>r) La Subdirección General de Coordinación Informativa Internacional.</p>
+<p>s) La Unidad de Protocolo Informativo.</p>
+<blockquote>
+<p>Nota del BOE: Norma derogada, con efectos de 27 de julio de 2021, por la disposición derogatoria única del Real Decreto 634/2021, de 26 de julio. Ref. BOE-A-2021-12549#dd</p>
+</blockquote>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-qué-es-la-agenda-y-de-dónde-viene">1. Qué es la Agenda y de dónde viene</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: aprobación, naturaleza y ODM
 ? ¿Cómo se titula la Resolución A/RES/70/1?
 + «Transformar nuestro mundo»
@@ -1456,7 +1918,7 @@ marcar: A3:A6
 &gt; Preámbulo y párr. 16: la Agenda se basa en los ODM y quiere completar lo que estos no lograron. Una resolución no «deroga» nada, los ODM terminaron en 2015 y no se convierten en metas del ODS 17.
 ~ Párr. 16 de la Agenda.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-arquitectura-y-los-17-ods">2. Arquitectura y los 17 ODS</h3>
+<h4 class="n3" id="2-arquitectura-y-los-17-ods">2. Arquitectura y los 17 ODS</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: la arquitectura y los nombres
 ? ¿Cuál es el nombre abreviado exacto del ODS 10?
 + Reducción de las desigualdades
@@ -1506,7 +1968,7 @@ marcar: A3:A6
 &gt; Según la Agenda (párrs. 40 y 61), los medios aparecen en el ODS 17 y dentro de cada objetivo (las metas con letra) y tienen la misma importancia. Los indicadores miden metas, no las sustituyen.
 ~ Párrs. 40 y 61.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-principios-y-gobernanza-en-españa">3. Principios y gobernanza en España</h3>
+<h4 class="n3" id="3-principios-y-gobernanza-en-españa">3. Principios y gobernanza en España</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: principios y órganos
 ? ¿Qué tres dimensiones del desarrollo sostenible equilibra la Agenda?
 + Económica, social y ambiental
@@ -1556,7 +2018,7 @@ marcar: A3:A6
 &gt; Art. 11.2 RD 419/2018: la Oficina, en el Gabinete del Presidente, tenía un titular con rango de Director General. El rango de Subsecretario era el del propio Alto Comisionado.
 ~ Art. 11.2 RD 419/2018.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-ods-16-y-seguimiento">4. ODS 16 y seguimiento</h3>
+<h4 class="n3" id="4-ods-16-y-seguimiento">4. ODS 16 y seguimiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: ODS 16 y seguimiento mundial
 ? Un tribunal facilita asistencia jurídica gratuita a quien no puede pagarla. ¿Con qué meta del ODS 16 encaja?
 + 16.3
@@ -1591,7 +2053,7 @@ marcar: A3:A6
 ~ Párr. 83: hay dos informes distintos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Quién aprobó la Agenda 2030, cuándo, con qué documento y cómo se votó? ¿Qué naturaleza tiene?</li>
@@ -1616,7 +2078,7 @@ marcar: A3:A6
 <li>16.5, 16.6, 16.7 y 16.10 (la justicia es la 16.3). El Foro se reúne cada año bajo el ECOSOC y cada cuatro años bajo la Asamblea General.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra, la fecha o el año. Las fechas valen como «25 de septiembre de 2015» o como «25/09/2015».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Cuántas metas tiene la Agenda 2030?
@@ -1694,7 +2156,7 @@ marcar: A3:A6
 &gt; La 16.3: Estado de Derecho e igualdad de acceso a la justicia.
 ~ Mira el dato de examen del ODS 16.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Cuál de los siguientes NO es uno de los 17 Objetivos de Desarrollo Sostenibles de la Agenda 2030? (TAI 2019, libre)
@@ -1730,33 +2192,7 @@ marcar: A3:A6
 ~ Mira la imagen de los 17 ODS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes los números de los ODS</th>
-<td>Recita los cinco tramos de la Sesión 1: personas (1 a 5), agua y energía (6 y 7), economía y ciudades (8 a 11), PRO-CLI-MAR-TIE (12 a 15), instituciones y alianzas (16 y 17)</td>
-</tr>
-<tr><th scope="row">Dudas con el nombre exacto</th>
-<td>Fíjate en las palabras que se cambian en el examen: «desigualdades» en plural, «Producción y consumo», «Vida submarina» y «Agua limpia», no «aguas residuales»</td>
-</tr>
-<tr><th scope="row">Mezclas Conferencia, Consejo y Comisión</th>
-<td>Piensa en el verbo: la Comisión coordina ministerios, la Conferencia coopera con otras Administraciones y el Consejo da voz a la sociedad civil</td>
-</tr>
-<tr><th scope="row">No recuerdas qué real decreto hizo qué con el Alto Comisionado</th>
-<td>419 crea (2018), 819 nombra (2018) y 136 suprime (2020)</td>
-</tr>
-<tr><th scope="row">Te lías con el Foro</th>
-<td>Regla 1-4: cada año con el ECOSOC, cada cuatro con la Asamblea General y Jefes de Estado</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 18
 examen: si
@@ -1920,7 +2356,7 @@ examen: si
 &gt; Párr. 84 de la Agenda: los exámenes los dirigen los Estados, y se alienta la presentación de informes y la participación de la sociedad civil y el sector privado. No los hacen funcionarios de la ONU, no se limitan a los parlamentos y el Consejo de Seguridad no interviene.
 ~ Párr. 84 de la Agenda.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1928,405 +2364,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto de las normas españolas que cita el tema: los artículos del RD 209/2024 (Ministerio y Dirección General de Agenda 2030), del RD 1/2024 (Comisión Delegada), de la Orden DSA/819/2020 (Consejo de Desarrollo Sostenible), del Reglamento de la Conferencia Sectorial, de la Ley 9/2017 (contratación) y de las Leyes 40/2015 y 50/1997. Es el texto consolidado vigente, salvo el Reglamento de la Conferencia Sectorial, que el BOE solo publica en su versión original. Al final van, como antecedente, el RD 419/2018 y el RD 136/2020, ya derogados.</p>
-<p>La Agenda 2030 no está aquí porque no es una norma del BOE: es la Resolución A/RES/70/1 de la Asamblea General de la ONU. Sus datos van en el tema con su párrafo o su meta.</p>
-<details class="ley-todo"><summary>Ver los 18 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">RD 209/2024: Ministerio de Derechos Sociales, Consumo y Agenda 2030 (arts. 1 y 11)</h3>
-<div class="articulo" id="art-1-rd-209-2024" tabindex="-1"><h4>Artículo 1 RD 209/2024</h4>
-<ol>
-<li>
-<p>Corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de derechos sociales y bienestar social, de familia y de su diversidad, de cohesión social, de atención a las personas dependientes o con discapacidad, así como de protección de los derechos y del bienestar de los animales.</p>
-</li>
-<li>
-<p>Igualmente, corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de consumo, protección de las personas consumidoras y regulación del juego.</p>
-</li>
-<li>
-<p>Asimismo, corresponde al Ministerio de Derechos Sociales, Consumo y Agenda 2030 la propuesta y ejecución de la política del Gobierno en materia de impulso, seguimiento y cooperación para la implementación de la Agenda 2030 y el cumplimiento de los Objetivos de Desarrollo Sostenible.</p>
-</li>
-<li>
-<p>Las competencias atribuidas en este real decreto se entenderán sin perjuicio y en coordinación con aquellas que corresponden a otros Departamentos ministeriales.</p>
-</li>
-<li>
-<p>Bajo la superior dirección de la persona titular del Departamento, el Ministerio de Derechos Sociales, Consumo y Agenda 2030 desarrolla las funciones que legal y reglamentariamente le corresponden a través de los órganos superiores y directivos siguientes:</p>
-</li>
-</ol>
-<p>a) La Secretaría de Estado de Derechos Sociales, de la que dependen los siguientes órganos directivos:</p>
-<p>1.º La Dirección General de Derechos de las Personas con Discapacidad.</p>
-<p>2.º La Dirección General de Diversidad Familiar y Servicios Sociales.</p>
-<p>3.º La Dirección General de Derechos de los Animales.</p>
-<p>b) La Secretaría General de Consumo y Juego, de la que dependen los siguientes órganos directivos:</p>
-<p>1.º La Dirección General de Consumo.</p>
-<p>2.º La Dirección General de Ordenación del Juego.</p>
-<p>c) La Subsecretaría de Derechos Sociales, Consumo y Agenda 2030, de la que depende la Secretaría General Técnica.</p>
-<p>d) La Dirección General de Agenda 2030, adscrita directamente a la persona titular del Ministerio de Derechos Sociales, Consumo y Agenda 2030.</p>
-<ol start="6">
-<li>
-<p>Queda adscrito al Ministerio de Derechos Sociales, Consumo y Agenda 2030, a través de su titular, el organismo autónomo Real Patronato sobre Discapacidad, que ejercerá las competencias que le atribuye su Estatuto, aprobado por el Real Decreto 946/2001, de 3 de agosto.</p>
-</li>
-<li>
-<p>Como órgano de apoyo inmediato a la persona titular del Departamento existirá un gabinete con el nivel orgánico y la composición establecidos en el artículo 23.2 del Real Decreto 1009/2023, de 5 de diciembre, por el que se establece la estructura orgánica básica de los departamentos ministeriales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-11-rd-209-2024" tabindex="-1"><h4>Artículo 11 RD 209/2024</h4>
-<ol>
-<li>Corresponde a la Dirección General de Agenda 2030, adscrita directamente a la persona titular del Ministerio de Derechos Sociales, Consumo y Agenda 2030, la propuesta y ejecución de la política del Gobierno en materia de impulso, seguimiento y cooperación para la implementación de la Agenda 2030 para el Desarrollo Sostenible, así como la gestión y coordinación de las relaciones internacionales en las materias competencia del Ministerio, y, en concreto, las siguientes funciones:</li>
-</ol>
-<p>a) La gestión y coordinación de las relaciones internacionales, en las materias competencia del Departamento, y de la representación de este en instituciones internacionales, especialmente la Unión Europea, en colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación.</p>
-<p>b) La preparación y negociación de los proyectos de acuerdos e instrumentos internacionales en las materias que competen al Departamento.</p>
-<p>c) Liderar, en coordinación y colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación en la interlocución y representación internacional de España en materia de implantación y de rendición de cuentas del grado de cumplimiento de la Agenda 2030 en España.</p>
-<p>d) El seguimiento, en colaboración con los órganos competentes del Departamento, de los procedimientos de elaboración de la legislación de la Unión Europea que afecte a las materias respecto de las cuales sea competente el Ministerio.</p>
-<p>e) Los trámites previos a la legalización por el Departamento competente de los documentos que puedan surtir efecto en el extranjero.</p>
-<p>f) Colaborar con los órganos competentes de la Administración General del Estado y con todas las administraciones públicas para el cumplimiento de los Objetivos de Desarrollo Sostenible.</p>
-<p>g) Garantizar el buen funcionamiento de los diferentes mecanismos de gobernanza, coordinación, diálogo y articulación de la implementación de la Agenda 2030.</p>
-<p>h) Impulsar y apoyar la preparación y ejecución de las políticas, planes y actuaciones necesarias para el cumplimiento por parte de España de la Agenda 2030 y, en concreto, de la Estrategia de Desarrollo Sostenible 2030, respetando el principio de lealtad institucional y en colaboración con los órganos competentes de la Administración General del Estado, con el resto de las administraciones públicas competentes, con la sociedad civil organizada, el sector privado, las instituciones académicas y la sociedad en su conjunto, sin perjuicio de las competencias de la Subsecretaría en la materia.</p>
-<p>i) Impulsar la implementación de actuaciones para garantizar la Coherencia de Políticas para el Desarrollo Sostenible, como principio fundamental para el logro de la Agenda 2030 y sus Objetivos de Desarrollo Sostenible, conforme a las recomendaciones de la Organización de las Naciones Unidas y de la Organización para la Cooperación y el Desarrollo Económico, en estrecha colaboración con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación a los efectos de integrar la dimensión internacional de la Coherencia de Políticas para el Desarrollo Sostenible.</p>
-<p>j) Promover el análisis del impacto en el cumplimiento de la Agenda 2030 de los proyectos normativos de la Administración General del Estado, en coordinación con el Ministerio de la Presidencia, Justicia y Relaciones con las Cortes, así como promover la incorporación del enfoque de Agenda 2030 a la elaboración, ejecución y evaluación presupuestaria, en coordinación con el Ministerio para la Transformación Digital y de la Función Pública.</p>
-<p>k) Promover la implementación de la Agenda 2030 en España a través del impulso a la actividad y contribución de la sociedad civil organizada, el sector privado y otros actores comprometidos con ella.</p>
-<p>l) Evaluar, verificar y difundir el grado de avance en el cumplimiento de los objetivos de la Agenda 2030.</p>
-<p>m) Colaborar con el Instituto Nacional de Estadística, así como con otras administraciones competentes en la elaboración de sistemas de información y estadística necesarios para acreditar los avances en la consecución de los Objetivos de Desarrollo Sostenible de la Agenda 2030 y hacer efectiva la rendición de cuentas.</p>
-<p>n) Difundir de la forma más eficaz posible los avances y retos pendientes en materia de cumplimiento de la Agenda 2030 y sensibilizar a la ciudadanía para que conozca la Agenda 2030.</p>
-<p>ñ) La iniciativa normativa en materia de Agenda 2030, sin perjuicio de las competencias atribuidas a otros órganos.</p>
-<p>o) La convocatoria y gestión de subvenciones y de actuaciones de reconocimiento para la realización de actividades relacionadas con la promoción e implementación de la Agenda 2030 para el desarrollo sostenible en España, así como aquellas destinadas a acciones para el impulso de la Agenda 2030 en las entidades locales.</p>
-<ol start="2">
-<li>De la Dirección General dependen los siguientes órganos:</li>
-</ol>
-<p>a) La Subdirección General de Relaciones Internacionales, a la que corresponde el ejercicio de las funciones enumeradas en las letras a) a e) del apartado anterior.</p>
-<p>b) La Subdirección General de Análisis y Estrategia de Agenda 2030, a la que corresponde el ejercicio de las funciones enumeradas en los párrafos f) a o) del apartado anterior.</p>
-</div><h3 class="ley-grupo">RD 1/2024: Comisión Delegada del Gobierno para la Agenda 2030 (arts. 1 y 6)</h3>
-<div class="articulo" id="art-1-rd-1-2024" tabindex="-1"><h4>Artículo 1 RD 1/2024</h4>
-<ol>
-<li>De conformidad con lo previsto en el artículo 6.1 de la Ley 50/1997, de 27 de noviembre, del Gobierno, los órganos colegiados del Gobierno con categoría de Comisión Delegada del Gobierno serán los siguientes:</li>
-</ol>
-<p>a) Comisión Delegada del Gobierno para Asuntos Económicos.</p>
-<p>b) Consejo de Seguridad Nacional, en su condición de Comisión Delegada del Gobierno para la Seguridad Nacional.</p>
-<p>c) Comisión Delegada del Gobierno para Asuntos de Inteligencia.</p>
-<p>d) Comisión Delegada del Gobierno para el Reto Demográfico.</p>
-<p>e) Comisión Delegada del Gobierno para la Agenda 2030.</p>
-<ol start="2">
-<li>Corresponde a las Comisiones Delegadas del Gobierno el ejercicio de las funciones previstas en el artículo 6.4 de la Ley 50/1997, de 27 de noviembre, en relación con los asuntos atribuidos a cada una de ellas.</li>
-</ol>
-</div><div class="articulo" id="art-6-rd-1-2024" tabindex="-1"><h4>Artículo 6 RD 1/2024</h4>
-<ol>
-<li>La Comisión Delegada del Gobierno para la Agenda 2030 tendrá la siguiente composición:</li>
-</ol>
-<p>a) La Vicepresidenta Segunda del Gobierno y Ministra de Trabajo y Economía Social, que la presidirá.</p>
-<p>b) La persona titular del Ministerio de Asuntos Exteriores, Unión Europea y Cooperación, que ostentará la Vicepresidencia de la Comisión Delegada.</p>
-<p>c) El Vicepresidente Primero del Gobierno y Ministro de Economía, Comercio y Empresa; la Vicepresidenta Tercera del Gobierno y Ministra para la Transición Ecológica y el Reto Demográfico; y las personas titulares de los Ministerios de Hacienda; del Interior; de Transportes y Movilidad Sostenible; de Educación, Formación Profesional y Deportes; de Industria y Turismo; de Agricultura, Pesca y Alimentación; de Vivienda y Agenda Urbana; de Cultura; de Sanidad; de Derechos Sociales, Consumo y Agenda 2030; de Ciencia, Innovación y Universidades; de Igualdad; de Inclusión, Seguridad Social y Migraciones; para la Transformación Digital y de la Función Pública; y de Juventud e Infancia.</p>
-<p>d) Las personas titulares de las Secretarías de Estado de Asuntos Exteriores y Globales, de Cooperación Internacional, de Presupuestos y Gastos, de Economía y Apoyo a la Empresa, y de Derechos Sociales.</p>
-<ol start="2">
-<li>
-<p>En caso de ausencia, vacante o enfermedad de quien ostenta la Presidencia de la Comisión Delegada esta será asumida por la persona titular de la Vicepresidencia.</p>
-</li>
-<li>
-<p>La persona titular de la Secretaría de Estado de Derechos Sociales ejercerá las funciones de Secretaría de la Comisión Delegada del Gobierno para la Agenda 2030. En su ausencia actuará como tal la persona titular de la Secretaría de Estado de Asuntos Exteriores y Globales.</p>
-</li>
-<li>
-<p>Corresponden a la Comisión Delegada del Gobierno para la Agenda 2030, además de las competencias atribuidas por el artículo 6.4 de la Ley 50/1997, de 27 de noviembre, las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) Estudiar las actuaciones de los órganos competentes de la Administración General del Estado para el cumplimiento de los objetivos de desarrollo sostenible y la Agenda 2030.</p>
-<p>b) Impulsar, coordinar y participar en el diseño, elaboración, implementación y evaluación de los planes y estrategias para el cumplimiento por España de la Agenda 2030.</p>
-<p>c) Elevar al Gobierno los informes de seguimiento que se elaboren con la finalidad de evaluar, verificar y difundir el grado de avance de los compromisos de España para el cumplimiento de la Agenda 2030 para su aprobación y posterior remisión a las Cortes Generales.</p>
-<p>d) Acordar las políticas aceleradoras del desarrollo sostenible y las medidas de transformación que aceleren en mayor grado el cumplimiento de la Agenda 2030 en nuestro país, así como realizar el seguimiento de su implementación correspondiente.</p>
-<p>e) Acordar y promover los mecanismos de análisis de impacto en el cumplimiento de la Agenda 2030 de los proyectos normativos en marcha.</p>
-<p>f) Proceder al estudio de las materias relativas a los grandes desafíos y necesidades de la Agenda 2030 en su implementación.</p>
-<p>g) Aquellas otras tareas que le atribuya el ordenamiento jurídico.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra c) del apartado 1 por el art. único.5 del Real Decreto 260/2026, de 31 de marzo. Ref. BOE-A-2026-7343</p>
-</blockquote>
-</div><h3 class="ley-grupo">Orden DSA/819/2020: Consejo de Desarrollo Sostenible (apartados primero y segundo)</h3>
-<div class="articulo" id="apartado-primero-orden-dsa-819-2020" tabindex="-1"><h4>Apartado primero Orden DSA/819/2020</h4>
-<ol>
-<li>
-<p>El Consejo de Desarrollo Sostenible (en adelante, el Consejo) es un órgano colegiado de los previstos en el artículo 22.3 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, que se constituye con la finalidad de ser un órgano asesor, de colaboración y cauce de la participación de la sociedad civil para el cumplimiento de los Objetivos de Desarrollo Sostenible de la Agenda 2030.</p>
-</li>
-<li>
-<p>El Consejo está adscrito al Ministerio de Derechos Sociales y Agenda 2030 a través de la Secretaría de Estado para la Agenda 2030.</p>
-</li>
-</ol>
-</div><div class="articulo" id="apartado-segundo-orden-dsa-819-2020" tabindex="-1"><h4>Apartado segundo Orden DSA/819/2020</h4>
-<p>El Consejo de Desarrollo Sostenible tendrá las siguientes funciones:</p>
-<p>a) Asesorar a la Secretaría de Estado para la Agenda 2030 en la elaboración e implementación de los planes y estrategias necesarios para el cumplimiento de la Agenda 2030.</p>
-<p>b) Generar documentos y análisis sobre aspectos de la implementación para la consecución de la Agenda 2030.</p>
-<p>c) Contribuir a la divulgación y comunicación de la Agenda 2030 al conjunto de la ciudadanía española.</p>
-<p>d) Impulsar el diálogo y coordinación entre todos los agentes sociales, económicos, medioambientales y culturales para contribuir a la consecución de los Objetivos de Desarrollo Sostenible.</p>
-</div><h3 class="ley-grupo">Reglamento de la Conferencia Sectorial para la Agenda 2030 (arts. 1 a 3)</h3>
-<blockquote>
-<p>Nota: Resolución de 19 de enero de 2021, de la Secretaría de Estado para la Agenda 2030 (BOE de 3 de febrero de 2021). Texto original publicado en el BOE.</p>
-</blockquote>
-<div class="articulo" id="art-1-reglamento-conferencia-sectorial" tabindex="-1"><h4>Artículo 1 Reglamento Conferencia Sectorial</h4>
-<ol>
-<li>
-<p>La Conferencia Sectorial para la Agenda 2030, en el marco de lo establecido en los artículos 147 a 152 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, es el órgano de cooperación entre la Administración General del Estado, las Comunidades Autónomas, las Ciudades Autónomas de Ceuta y Melilla y la Administración Local, a través de la Federación Española de Municipios y Provincias, en la implementación de la Agenda 2030.</p>
-</li>
-<li>
-<p>La Conferencia Sectorial tiene por finalidad el desarrollo de una actuación coordinada en materias relacionadas con el cumplimiento de la Agenda 2030 y la consecución de los Objetivos de Desarrollo Sostenible, de acuerdo con los principios de lealtad institucional, cooperación y respeto recíproco en el ejercicio de las competencias atribuidas en la Constitución y los Estatutos de Autonomía, y ello sin perjuicio de la labor desarrollada por otras Conferencias Sectoriales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-2-reglamento-conferencia-sectorial" tabindex="-1"><h4>Artículo 2 Reglamento Conferencia Sectorial</h4>
-<ol>
-<li>
-<p>La Conferencia Sectorial para la Agenda 2030 realizará sus funciones y ajustará su actuación a lo establecido en el presente Reglamento y conforme a lo dispuesto en la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.</p>
-</li>
-<li>
-<p>Para la reforma de este Reglamento de organización y funcionamiento de la Conferencia Sectorial se requerirá el acuerdo adoptado en sesión plenaria por mayoría absoluta de sus miembros.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-3-reglamento-conferencia-sectorial" tabindex="-1"><h4>Artículo 3 Reglamento Conferencia Sectorial</h4>
-<p>La Conferencia Sectorial para la Agenda 2030 puede ejercer funciones consultivas, decisorias o de cooperación orientadas a alcanzar acuerdos y recomendaciones sobre materias comunes, como las siguientes:</p>
-<ol>
-<li>
-<p>La articulación y cooperación en torno a las medidas y políticas autonómicas y locales para implementar la Agenda 2030 y su contribución al cumplimiento de los Objetivos de Desarrollo Sostenible en España.</p>
-</li>
-<li>
-<p>El tratamiento y debate de los avances y desafíos en la implementación de la Agenda 2030, así como en sus planes y estrategias, en el marco de las respectivas competencias estatutarias autonómicas.</p>
-</li>
-<li>
-<p>El intercambio de información y buenas prácticas en relación con la implantación de la Agenda 2030 en los distintos niveles de Gobierno.</p>
-</li>
-<li>
-<p>Ser informada sobre los anteproyectos de leyes y los proyectos de reglamentos del Gobierno de la Nación o de los Consejos de Gobierno de las Comunidades Autónomas cuando afecten de manera directa al ámbito competencial de las otras Administraciones Públicas o cuando así esté previsto en la normativa sectorial aplicable, bien a través de su pleno o bien a través de la Comisión Sectorial o el grupo de trabajo mandatado al efecto.</p>
-</li>
-<li>
-<p>Establecer planes específicos de cooperación entre Comunidades Autónomas en la materia sectorial correspondiente, procurando la supresión de duplicidades, y la consecución de una mejor eficiencia de los servicios públicos.</p>
-</li>
-<li>
-<p>Intercambiar información sobre las actuaciones programadas por las distintas Administraciones Públicas, en ejercicio de sus competencias, y que puedan afectar a las otras Administraciones.</p>
-</li>
-<li>
-<p>Establecer mecanismos de intercambio de información, especialmente de contenido estadístico.</p>
-</li>
-<li>
-<p>Cualesquiera otras que contribuyan a asegurar la necesaria cooperación y, en su caso, la articulación de la actividad de los diferentes niveles administrativos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 9/2017, de Contratos del Sector Público (arts. 1 y 202)</h3>
-<div class="articulo" id="art-1-ley-9-2017" tabindex="-1"><h4>Artículo 1 Ley 9/2017</h4>
-<ol>
-<li>
-<p>La presente Ley tiene por objeto regular la contratación del sector público, a fin de garantizar que la misma se ajusta a los principios de libertad de acceso a las licitaciones, publicidad y transparencia de los procedimientos, y no discriminación e igualdad de trato entre los licitadores; y de asegurar, en conexión con el objetivo de estabilidad presupuestaria y control del gasto, y el principio de integridad, una eficiente utilización de los fondos destinados a la realización de obras, la adquisición de bienes y la contratación de servicios mediante la exigencia de la definición previa de las necesidades a satisfacer, la salvaguarda de la libre competencia y la selección de la oferta económicamente más ventajosa.</p>
-</li>
-<li>
-<p>Es igualmente objeto de esta Ley la regulación del régimen jurídico aplicable a los efectos, cumplimiento y extinción de los contratos administrativos, en atención a los fines institucionales de carácter público que a través de los mismos se tratan de realizar.</p>
-</li>
-<li>
-<p>En toda contratación pública se incorporarán de manera transversal y preceptiva criterios sociales y medioambientales siempre que guarde relación con el objeto del contrato, en la convicción de que su inclusión proporciona una mejor relación calidad-precio en la prestación contractual, así como una mayor y mejor eficiencia en la utilización de los fondos públicos. Igualmente se facilitará el acceso a la contratación pública de las pequeñas y medianas empresas, así como de las empresas de economía social.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-202-ley-9-2017" tabindex="-1"><h4>Artículo 202 Ley 9/2017</h4>
-<ol>
-<li>Los órganos de contratación podrán establecer condiciones especiales en relación con la ejecución del contrato, siempre que estén vinculadas al objeto del contrato, en el sentido del artículo 145, no sean directa o indirectamente discriminatorias, sean compatibles con el Derecho de la Unión Europea y se indiquen en el anuncio de licitación y en los pliegos.</li>
-</ol>
-<p>En todo caso, será obligatorio el establecimiento en el pliego de cláusulas administrativas particulares de al menos una de las condiciones especiales de ejecución de entre las que enumera el apartado siguiente.</p>
-<p>Asimismo en los pliegos correspondientes a los contratos cuya ejecución implique la cesión de datos por las entidades del sector público al contratista será obligatorio el establecimiento de una condición especial de ejecución que haga referencia a la obligación del contratista de someterse a la normativa nacional y de la Unión Europea en materia de protección de datos, advirtiéndose además al contratista de que esta obligación tiene el carácter de obligación contractual esencial de conformidad con lo dispuesto en la letra f) del apartado 1 del artículo 211.</p>
-<p>Cuando se cumplan las condiciones previstas en el párrafo primero de este apartado, en los pliegos de contratación de servicios de alimentación en instituciones públicas será obligatorio que se incorpore, como condición especial de ejecución, la observancia de prácticas adecuadas desde el punto de vista del desperdicio alimentario y del cumplimiento de la Ley 1/2025, de 1 de abril, de prevención de las pérdidas y el desperdicio alimentario.</p>
-<ol start="2">
-<li>Estas condiciones de ejecución podrán referirse, en especial, a consideraciones económicas, relacionadas con la innovación, de tipo medioambiental o de tipo social.</li>
-</ol>
-<p>En particular, se podrán establecer, entre otras, consideraciones de tipo medioambiental que persigan: la reducción de las emisiones de gases de efecto invernadero, contribuyéndose así a dar cumplimiento al objetivo que establece el artículo 88 de la Ley 2/2011, de 4 de marzo, de Economía Sostenible; el mantenimiento o mejora de los valores medioambientales que puedan verse afectados por la ejecución del contrato; una gestión más sostenible del agua; el fomento del uso de las energías renovables; la promoción del reciclado de productos y el uso de envases reutilizables; o el impulso de la entrega de productos a granel y la producción ecológica.</p>
-<p>Las consideraciones de tipo social o relativas al empleo, podrán introducirse, entre otras, con alguna de las siguientes finalidades: hacer efectivos los derechos reconocidos en la Convención de las Naciones Unidas sobre los derechos de las personas con discapacidad; contratar un número de personas con discapacidad superior al que exige la legislación nacional; promover el empleo de personas con especiales dificultades de inserción en el mercado laboral, en particular de las personas con discapacidad o en situación o riesgo de exclusión social a través de Empresas de Inserción; eliminar las desigualdades entre el hombre y la mujer en dicho mercado, favoreciendo la aplicación de medidas que fomenten la igualdad entre mujeres y hombres en el trabajo; favorecer la mayor participación de la mujer en el mercado laboral y la conciliación del trabajo y la vida familiar; combatir el paro, en particular el juvenil, el que afecta a las mujeres y el de larga duración; favorecer la formación en el lugar de trabajo; garantizar la seguridad y la protección de la salud en el lugar de trabajo y el cumplimiento de los convenios colectivos sectoriales y territoriales aplicables; medidas para prevenir la siniestralidad laboral; otras finalidades que se establezcan con referencia a la estrategia coordinada para el empleo, definida en el artículo 145 del Tratado de Funcionamiento de la Unión Europea; o garantizar el respeto a los derechos laborales básicos a lo largo de la cadena de producción mediante la exigencia del cumplimiento de las Convenciones fundamentales de la Organización Internacional del Trabajo, incluidas aquellas consideraciones que busquen favorecer a los pequeños productores de países en desarrollo, con los que se mantienen relaciones comerciales que les son favorables tales como el pago de un precio mínimo y una prima a los productores o una mayor transparencia y trazabilidad de toda la cadena comercial.</p>
-<ol start="3">
-<li>
-<p>Los pliegos podrán establecer penalidades, conforme a lo previsto en el apartado 1 del artículo 192, para el caso de incumplimiento de estas condiciones especiales de ejecución, o atribuirles el carácter de obligaciones contractuales esenciales a los efectos señalados en la letra f) del artículo 211. Cuando el incumplimiento de estas condiciones no se tipifique como causa de resolución del contrato, el mismo podrá ser considerado en los pliegos, en los términos que se establezcan reglamentariamente, como infracción grave a los efectos establecidos en la letra c) del apartado 2 del artículo 71.</p>
-</li>
-<li>
-<p>Todas las condiciones especiales de ejecución que formen parte del contrato serán exigidas igualmente a todos los subcontratistas que participen de la ejecución del mismo.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se añade un párrafo al final del apartado 1 por la disposición final 12 de la Ley 1/2025, de 1 de abril. Ref. BOE-A-2025-6597#df-12</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por el art. 5.6 del Real Decreto-ley 14/2019, de 31 de octubre. Ref. BOE-A-2019-15790#a5</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta para su aplicación la disposición transitoria tercera del citado Real Decreto-ley.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Ley 40/2015 y Ley 50/1997: órganos colegiados, Conferencias Sectoriales y Comisiones Delegadas</h3>
-<div class="articulo" id="art-22-ley-40-2015" tabindex="-1"><h4>Artículo 22 Ley 40/2015</h4>
-<ol>
-<li>La creación de órganos colegiados de la Administración General del Estado y de sus Organismos públicos sólo requerirá de norma específica, con publicación en el «Boletín Oficial del Estado», en los casos en que se les atribuyan cualquiera de las siguientes competencias:</li>
-</ol>
-<p>a) Competencias decisorias.</p>
-<p>b) Competencias de propuesta o emisión de informes preceptivos que deban servir de base a decisiones de otros órganos administrativos.</p>
-<p>c) Competencias de seguimiento o control de las actuaciones de otros órganos de la Administración General del Estado.</p>
-<ol start="2">
-<li>
-<p>En los supuestos enunciados en el apartado anterior, la norma de creación deberá revestir la forma de Real Decreto en el caso de los órganos colegiados interministeriales cuyo Presidente tenga rango superior al de Director general; Orden ministerial conjunta para los restantes órganos colegiados interministeriales, y Orden ministerial para los de este carácter.</p>
-</li>
-<li>
-<p>En todos los supuestos no comprendidos en el apartado 1 de este artículo, los órganos colegiados tendrán el carácter de grupos o comisiones de trabajo y podrán ser creados por Acuerdo del Consejo de Ministros o por los Ministerios interesados. Sus acuerdos no podrán tener efectos directos frente a terceros.</p>
-</li>
-<li>
-<p>La modificación y supresión de los órganos colegiados y de los grupos o comisiones de trabajo de la Administración General del Estado y de los Organismos públicos se llevará a cabo en la misma forma dispuesta para su creación, salvo que ésta hubiera fijado plazo previsto para su extinción, en cuyo caso ésta se producirá automáticamente en la fecha señalada al efecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-147-ley-40-2015" tabindex="-1"><h4>Artículo 147 Ley 40/2015</h4>
-<ol>
-<li>
-<p>La Conferencia Sectorial es un órgano de cooperación, de composición multilateral y ámbito sectorial determinado, que reúne, como Presidente, al miembro del Gobierno que, en representación de la Administración General del Estado, resulte competente por razón de la materia, y a los correspondientes miembros de los Consejos de Gobierno, en representación de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla.</p>
-</li>
-<li>
-<p>Las Conferencias Sectoriales, u órganos sometidos a su régimen jurídico con otra denominación, habrán de inscribirse en el Registro Electrónico estatal de Órganos e Instrumentos de Cooperación para su válida constitución.</p>
-</li>
-<li>
-<p>Cada Conferencia Sectorial dispondrá de un reglamento de organización y funcionamiento interno aprobado por sus miembros.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-148-ley-40-2015" tabindex="-1"><h4>Artículo 148 Ley 40/2015</h4>
-<ol>
-<li>
-<p>Las Conferencias Sectoriales pueden ejercer funciones consultivas, decisorias o de coordinación orientadas a alcanzar acuerdos sobre materias comunes.</p>
-</li>
-<li>
-<p>En particular, las Conferencias Sectoriales ejercerán, entre otras, las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) Ser informadas sobre los anteproyectos de leyes y los proyectos de reglamentos del Gobierno de la Nación o de los Consejos de Gobierno de las Comunidades Autónomas cuando afecten de manera directa al ámbito competencial de las otras Administraciones Públicas o cuando así esté previsto en la normativa sectorial aplicable, bien a través de su pleno o bien a través de la comisión o el grupo de trabajo mandatado al efecto.</p>
-<p>b) Establecer planes específicos de cooperación entre Comunidades Autónomas en la materia sectorial correspondiente, procurando la supresión de duplicidades, y la consecución de una mejor eficiencia de los servicios públicos.</p>
-<p>c) Intercambiar información sobre las actuaciones programadas por las distintas Administraciones Públicas, en ejercicio de sus competencias, y que puedan afectar a las otras Administraciones.</p>
-<p>d) Establecer mecanismos de intercambio de información, especialmente de contenido estadístico.</p>
-<p>e) Acordar la organización interna de la Conferencia Sectorial y de su método de trabajo.</p>
-<p>f) Fijar los criterios objetivos que sirvan de base para la distribución territorial de los créditos presupuestarios, así como su distribución al comienzo del ejercicio económico, de acuerdo con lo previsto en la Ley 47/2003, de 26 de noviembre.</p>
-</div><div class="articulo" id="art-149-ley-40-2015" tabindex="-1"><h4>Artículo 149 Ley 40/2015</h4>
-<ol>
-<li>
-<p>Corresponde al Ministro que presida la Conferencia Sectorial acordar la convocatoria de las reuniones por iniciativa propia, al menos una vez al año, o cuando lo soliciten, al menos, la tercera parte de sus miembros. En este último caso, la solicitud deberá incluir la propuesta de orden del día.</p>
-</li>
-<li>
-<p>La convocatoria, que deberá acompañarse de los documentos necesarios con la suficiente antelación, deberá contener el orden del día previsto para cada sesión, sin que puedan examinarse asuntos que no figuren en el mismo, salvo que todos los miembros de la Conferencia Sectorial manifiesten su conformidad. El orden del día de cada reunión será propuesto por el Presidente y deberá especificar el carácter consultivo, decisorio o de coordinación de cada uno de los asuntos a tratar.</p>
-</li>
-<li>
-<p>Cuando la conferencia sectorial hubiera de reunirse con el objeto exclusivo de informar un proyecto normativo, la convocatoria, la constitución y adopción de acuerdos podrá efectuarse por medios electrónicos, telefónicos o audiovisuales, que garanticen la intercomunicación entre ellos y la unidad de acto, tales como la videoconferencia o el correo electrónico, entendiéndose los acuerdos adoptados en el lugar donde esté la presidencia, de acuerdo con el procedimiento que se establezca en el reglamento de funcionamiento interno de la conferencia sectorial.</p>
-</li>
-</ol>
-<p>De conformidad con lo previsto en este apartado la elaboración y remisión de actas podrá realizarse a través de medios electrónicos.</p>
-</div><div class="articulo" id="art-150-ley-40-2015" tabindex="-1"><h4>Artículo 150 Ley 40/2015</h4>
-<ol>
-<li>
-<p>Cada Conferencia Sectorial tendrá un secretario que será designado por el Presidente de la Conferencia Sectorial.</p>
-</li>
-<li>
-<p>Corresponde al secretario de la Conferencia Sectorial, al menos, las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) Preparar las reuniones y asistir a ellas con voz pero sin voto.</p>
-<p>b) Efectuar la convocatoria de las sesiones de la Conferencia Sectorial por orden del Presidente.</p>
-<p>c) Recibir los actos de comunicación de los miembros de la Conferencia Sectorial y, por tanto, las notificaciones, peticiones de datos, rectificaciones o cualquiera otra clase de escritos de los que deba tener conocimiento.</p>
-<p>d) Redactar y autorizar las actas de las sesiones.</p>
-<p>e) Expedir certificaciones de las consultas, recomendaciones y acuerdos aprobados y custodiar la documentación generada con motivo de la celebración de sus reuniones.</p>
-<p>f) Cuantas otras funciones sean inherentes a su condición de secretario.</p>
-</div><div class="articulo" id="art-151-ley-40-2015" tabindex="-1"><h4>Artículo 151 Ley 40/2015</h4>
-<ol>
-<li>
-<p>La adopción de decisiones requerirá la previa votación de los miembros de la Conferencia Sectorial. Esta votación se producirá por la representación que cada Administración Pública tenga y no por los distintos miembros de cada una de ellas.</p>
-</li>
-<li>
-<p>Las decisiones que adopte la Conferencia Sectorial podrán revestir la forma de:</p>
-</li>
-</ol>
-<p>a) Acuerdo: supone un compromiso de actuación en el ejercicio de las respectivas competencias. Son de obligado cumplimiento y directamente exigibles de acuerdo con lo previsto en la Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso-administrativa, salvo para quienes hayan votado en contra mientras no decidan suscribirlos con posterioridad. El acuerdo será certificado en acta.</p>
-<p>Cuando la Administración General del Estado ejerza funciones de coordinación, de acuerdo con el orden constitucional de distribución de competencias del ámbito material respectivo, el Acuerdo que se adopte en la Conferencia Sectorial, y en el que se incluirán los votos particulares que se hayan formulado, será de obligado cumplimiento para todas las Administraciones Públicas integrantes de la Conferencia Sectorial, con independencia del sentido de su voto, siendo exigibles conforme a lo establecido en la Ley 29/1998, de 13 de julio. El acuerdo será certificado en acta.</p>
-<p>Las Conferencias Sectoriales podrán adoptar planes conjuntos, de carácter multilateral, entre la Administración General del Estado y la de las Comunidades Autónomas, para comprometer actuaciones conjuntas para la consecución de los objetivos comunes, que tendrán la naturaleza de Acuerdo de la conferencia sectorial y se publicarán en el «Boletín Oficial del Estado».</p>
-<p>El acuerdo aprobatorio de los planes deberá especificar, según su naturaleza, los siguientes elementos, de acuerdo con lo previsto en la legislación presupuestaria:</p>
-<p>1.º Los objetivos de interés común a cumplir.</p>
-<p>2.º Las actuaciones a desarrollar por cada Administración.</p>
-<p>3.º Las aportaciones de medios personales y materiales de cada Administración.</p>
-<p>4.º Los compromisos de aportación de recursos financieros.</p>
-<p>5.º La duración, así como los mecanismos de seguimiento, evaluación y modificación.</p>
-<p>b) Recomendación: tiene como finalidad expresar la opinión de la Conferencia Sectorial sobre un asunto que se somete a su consulta. Los miembros de la Conferencia Sectorial se comprometen a orientar su actuación en esa materia de conformidad con lo previsto en la Recomendación salvo quienes hayan votado en contra mientras no decidan suscribirla con posterioridad. Si algún miembro se aparta de la Recomendación, deberá motivarlo e incorporar dicha justificación en el correspondiente expediente.</p>
-</div><div class="articulo" id="art-152-ley-40-2015" tabindex="-1"><h4>Artículo 152 Ley 40/2015</h4>
-<ol>
-<li>La Comisión Sectorial es el órgano de trabajo y apoyo de carácter general de la Conferencia Sectorial, estando constituida por el Secretario de Estado u órgano superior de la Administración General del Estado designado al efecto por el Ministro correspondiente, que la presidirá, y un representante de cada Comunidad Autónoma, así como un representante de la Ciudad de Ceuta y de la Ciudad Melilla. El ejercicio de las funciones propias de la secretaría de la Comisión Sectorial corresponderá a un funcionario del Ministerio correspondiente.</li>
-</ol>
-<p>Si así se prevé en el reglamento interno de funcionamiento de la Conferencia Sectorial, las comisiones sectoriales y grupos de trabajo podrán funcionar de forma electrónica o por medios telefónicos o audiovisuales, que garanticen la intercomunicación entre ellos y la unidad de acto, tales como la videoconferencia o el correo electrónico, entendiendo los acuerdos adoptados en el lugar donde esté la presidencia, de acuerdo con el procedimiento que se establezca en el reglamento de funcionamiento interno de la Conferencia Sectorial.</p>
-<ol start="2">
-<li>La Comisión Sectorial ejercerá las siguientes funciones:</li>
-</ol>
-<p>a) La preparación de las reuniones de la Conferencia Sectorial, para lo que tratará los asuntos incluidos en el orden del día de la convocatoria.</p>
-<p>b) El seguimiento de los acuerdos adoptados por la Conferencia Sectorial.</p>
-<p>c) El seguimiento y evaluación de los Grupos de trabajo constituidos.</p>
-<p>d) Cualquier otra que le encomiende la Conferencia Sectorial.</p>
-<ol start="3">
-<li>Las Conferencias Sectoriales podrán crear Grupos de trabajo, de carácter permanente o temporal, formados por Directores Generales, Subdirectores Generales o equivalentes de las diferentes Administraciones Públicas que formen parte de dicha Conferencia, para llevar a cabo las tareas técnicas que les asigne la Conferencia Sectorial o la Comisión Sectorial. A estos grupos de trabajo podrán ser invitados expertos de reconocido prestigio en la materia a tratar.</li>
-</ol>
-<p>El director del Grupo de trabajo, que será un representante de la Administración General del Estado, podrá solicitar con el voto favorable de la mayoría de sus miembros, la participación en el mismo de las organizaciones representativas de intereses afectados, con el fin de recabar propuestas o formular consultas.</p>
-</div><div class="articulo" id="art-6-ley-50-1997" tabindex="-1"><h4>Artículo 6 Ley 50/1997</h4>
-<ol>
-<li>
-<p>La creación, modificación y supresión de las Comisiones Delegadas del Gobierno será acordada por el Consejo de Ministros mediante Real Decreto, a propuesta del Presidente del Gobierno.</p>
-</li>
-<li>
-<p>El Real Decreto de creación de una Comisión Delegada deberá especificar, en todo caso:</p>
-</li>
-</ol>
-<p>a) El miembro del Gobierno que asume la presidencia de la Comisión.</p>
-<p>b) Los miembros del Gobierno y, en su caso, Secretarios de Estado que la integran.</p>
-<p>c) Las funciones que se atribuyen a la Comisión.</p>
-<p>d) El miembro de la Comisión al que corresponde la Secretaría de la misma.</p>
-<p>e) El régimen interno de funcionamiento y en particular el de convocatorias y suplencias.</p>
-<ol start="3">
-<li>
-<p>No obstante lo dispuesto en el apartado anterior, podrán ser convocados a las reuniones de las Comisiones Delegadas los titulares de aquellos otros órganos superiores y directivos de la Administración General del Estado que se estime conveniente.</p>
-</li>
-<li>
-<p>Corresponde a las Comisiones Delegadas, como órganos colegiados del Gobierno:</p>
-</li>
-</ol>
-<p>a) Examinar las cuestiones de carácter general que tengan relación con varios de los Departamentos Ministeriales que integren la Comisión.</p>
-<p>b) Estudiar aquellos asuntos que, afectando a varios Ministerios, requieran la elaboración de una propuesta conjunta previa a su resolución por el Consejo de Ministros.</p>
-<p>c) Resolver los asuntos que, afectando a más de un Ministerio, no requieran ser elevados al Consejo de Ministros.</p>
-<p>d) Ejercer cualquier otra atribución que les confiera el ordenamiento jurídico o que les delegue el Consejo de Ministros.</p>
-<ol start="5">
-<li>Las deliberaciones de las Comisiones Delegadas del Gobierno serán secretas.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica, con efectos de 2 de octubre de 2016, el apartado 2 por la disposición final 3.3 de la Ley 40/2015, de 1 de octubre. Ref. BOE-A-2015-10566#dftercera.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Antecedentes ya derogados: RD 419/2018 (art. 11) y RD 136/2020 (disposición adicional tercera)</h3>
-<div class="articulo" id="art-11-rd-419-2018" tabindex="-1"><h4>Artículo 11 RD 419/2018</h4>
-<ol>
-<li>Bajo la dependencia directa del Presidente del Gobierno existirá un Alto Comisionado para la Agenda 2030, con rango de Subsecretario, que se encargará de la coordinación de actuaciones para el cumplimiento de la Agenda 2030 de la Organización de las Naciones Unidas y, en particular, llevará a cabo las siguientes funciones:</li>
-</ol>
-<p>a) Realizar el seguimiento de las actuaciones de los órganos competentes de la Administración General del Estado para el cumplimiento de los objetivos de desarrollo sostenible y la Agenda 2030.</p>
-<p>b) Impulsar la elaboración y desarrollo de los planes y estrategias necesarios para el cumplimiento por España de la Agenda 2030.</p>
-<p>c) Evaluar, verificar y difundir el grado de avance en el cumplimiento de los objetivos de la Agenda 2030.</p>
-<p>d) Colaborar con el Ministerio de Asuntos Exteriores, Unión Europea y Cooperación en la interlocución internacional de España en materia de implantación global de la Agenda 2030.</p>
-<p>e) Impulsar la elaboración de los sistemas de información y estadística necesarios para acreditar los avances en la consecución de los objetivos de la Agenda 2030.</p>
-<ol start="2">
-<li>Con funciones de apoyo técnico al Alto Comisionado, se crea en el Gabinete del Presidente del Gobierno la Oficina del Alto Comisionado para la Agenda 2030, cuyo titular tendrá rango de Director General.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Redactado el apartado 1.d) conforme a la corrección de errores publicada en BOE núm. 168, de 12 de julio de 2018. Ref. BOE-A-2018-9703</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Norma derogada, con efectos de 28 de enero de 2020, por la disposición derogatoria única del Real Decreto 136/2020, de 27 de enero. Ref. BOE-A-2020-1200#dd</p>
-</blockquote>
-</div><div class="articulo" id="disposicion-adicional-tercera-rd-136-2020" tabindex="-1"><h4>Disposición adicional tercera RD 136/2020</h4>
-<p>Se suprimen los siguientes órganos:</p>
-<p>a) El Departamento de Asuntos Económicos.</p>
-<p>b) La Dirección de Asuntos Institucionales.</p>
-<p>c) La Unidad de Coordinación de la Dirección de Asuntos Institucionales.</p>
-<p>d) La Unidad de Informática de la Vicesecretaría General de la Presidencia del Gobierno.</p>
-<p>e) La Unidad de Comunicaciones de la Vicesecretaría General de la Presidencia del Gobierno.</p>
-<p>f) La Secretaría General de Asuntos Internacionales, Unión Europea, G20 y Seguridad Global.</p>
-<p>g) El Departamento de Asuntos Internacionales y de Seguridad Global.</p>
-<p>h) La Unidad de Coordinación del Departamento de Asuntos Internacionales y de Seguridad Global.</p>
-<p>i) El Departamento de Asuntos Europeos y G20.</p>
-<p>j) La Unidad de Coordinación de Asuntos Europeos y G20.</p>
-<p>k) El Alto Comisionado para la Agenda 2030.</p>
-<p>l) La Oficina del Alto Comisionado para la Agenda 2030.</p>
-<p>m) La Dirección General de Comunicación.</p>
-<p>n) La Unidad de Coordinación de la Dirección General de Comunicación.</p>
-<p>ñ) La Unidad de Comunicación de la Dirección General de Comunicación.</p>
-<p>o) La Dirección General de Información Nacional.</p>
-<p>p) La Dirección General de Información Internacional.</p>
-<p>q) La Subdirección General de Coordinación Informativa Nacional.</p>
-<p>r) La Subdirección General de Coordinación Informativa Internacional.</p>
-<p>s) La Unidad de Protocolo Informativo.</p>
-<blockquote>
-<p>Nota del BOE: Norma derogada, con efectos de 27 de julio de 2021, por la disposición derogatoria única del Real Decreto 634/2021, de 26 de julio. Ref. BOE-A-2021-12549#dd</p>
-</blockquote>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-17/index.html"><small>Tema anterior · 17</small><strong>Buen gobierno y gobierno abierto</strong></a><a class="siguiente" href="../unidad-19/index.html"><small>Tema siguiente · 19</small><strong>Igualdad efectiva de mujeres y hombres (LO 3/2007)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2707,7 +2745,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2726,7 +2765,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2742,11 +2781,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#sql-pides-el-resultado-no-el-camino"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">SQL: pides el resultado, no el camino</span></a></li><li><a href="#las-cuatro-familias-ddl-dml-dcl-y-tcl"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las cuatro familias: DDL, DML, DCL y TCL</span></a></li><li><a href="#los-datos-de-ejemplo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los datos de ejemplo</span></a></li><li><a href="#select-completo-y-su-orden-lógico"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SELECT completo y su orden lógico</span></a></li><li><a href="#null-y-la-lógica-de-tres-valores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">NULL y la lógica de tres valores</span></a></li><li><a href="#join-combinar-tablas-por-columnas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">JOIN: combinar tablas por columnas</span></a></li><li><a href="#operaciones-de-conjuntos-subconsultas-y-cte"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Operaciones de conjuntos, subconsultas y CTE</span></a></li><li><a href="#modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Modificar datos y estructura: DML, DDL, vistas e índices</span></a></li><li><a href="#permisos-y-transacciones-dcl-y-tcl"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Permisos y transacciones: DCL y TCL</span></a></li><li><a href="#niveles-de-aislamiento-y-concurrencia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Niveles de aislamiento y concurrencia</span></a></li><li><a href="#procedimientos-y-funciones-almacenados"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Procedimientos y funciones almacenados</span></a></li><li><a href="#eventos-programados"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Eventos programados</span></a></li><li><a href="#disparadores-triggers"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Disparadores (triggers)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Lenguajes de interrogación de bases de datos"><span>Bloque III</span><span>Tema oficial III.3</span><span>Tema 50</span></p>
 <h1>ANSI SQL, procedimientos almacenados, eventos y disparadores</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#sql-pides-el-resultado-no-el-camino"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">SQL: pides el resultado, no el camino</span></a></li><li><a href="#las-cuatro-familias-ddl-dml-dcl-y-tcl"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las cuatro familias: DDL, DML, DCL y TCL</span></a></li><li><a href="#los-datos-de-ejemplo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los datos de ejemplo</span></a></li><li><a href="#select-completo-y-su-orden-lógico"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SELECT completo y su orden lógico</span></a></li><li><a href="#null-y-la-lógica-de-tres-valores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">NULL y la lógica de tres valores</span></a></li><li><a href="#join-combinar-tablas-por-columnas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">JOIN: combinar tablas por columnas</span></a></li><li><a href="#operaciones-de-conjuntos-subconsultas-y-cte"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Operaciones de conjuntos, subconsultas y CTE</span></a></li><li><a href="#modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Modificar datos y estructura: DML, DDL, vistas e índices</span></a></li><li><a href="#permisos-y-transacciones-dcl-y-tcl"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Permisos y transacciones: DCL y TCL</span></a></li><li><a href="#niveles-de-aislamiento-y-concurrencia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Niveles de aislamiento y concurrencia</span></a></li><li><a href="#procedimientos-y-funciones-almacenados"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Procedimientos y funciones almacenados</span></a></li><li><a href="#eventos-programados"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Eventos programados</span></a></li><li><a href="#disparadores-triggers"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Disparadores (triggers)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#sql-pides-el-resultado-no-el-camino"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">SQL: pides el resultado, no el camino</span></a></li><li><a href="#las-cuatro-familias-ddl-dml-dcl-y-tcl"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las cuatro familias: DDL, DML, DCL y TCL</span></a></li><li><a href="#los-datos-de-ejemplo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los datos de ejemplo</span></a></li><li><a href="#select-completo-y-su-orden-lógico"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SELECT completo y su orden lógico</span></a></li><li><a href="#null-y-la-lógica-de-tres-valores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">NULL y la lógica de tres valores</span></a></li><li><a href="#join-combinar-tablas-por-columnas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">JOIN: combinar tablas por columnas</span></a></li><li><a href="#operaciones-de-conjuntos-subconsultas-y-cte"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Operaciones de conjuntos, subconsultas y CTE</span></a></li><li><a href="#modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Modificar datos y estructura: DML, DDL, vistas e índices</span></a></li><li><a href="#permisos-y-transacciones-dcl-y-tcl"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Permisos y transacciones: DCL y TCL</span></a></li><li><a href="#niveles-de-aislamiento-y-concurrencia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Niveles de aislamiento y concurrencia</span></a></li><li><a href="#procedimientos-y-funciones-almacenados"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Procedimientos y funciones almacenados</span></a></li><li><a href="#eventos-programados"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Eventos programados</span></a></li><li><a href="#disparadores-triggers"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Disparadores (triggers)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> escribes y lees consultas SQL estándar (SELECT, JOIN, subconsultas, NULL), distingues DDL, DML, DCL y TCL, controlas una transacción y sabes qué mecanismo usar en cada caso: procedimiento, función, evento programado o disparador.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué sentencia es de cada familia (DDL, DML, DCL, TCL) y en qué orden se escribe y se ejecuta un SELECT.</li>
 <li>Qué devuelve una consulta con NULL, con un JOIN o con GROUP BY y HAVING.</li>
 <li>ACID y niveles de aislamiento, y la diferencia entre procedimiento, función, evento programado y disparador (BEFORE o AFTER, por fila o por sentencia).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#sql-pides-el-resultado-no-el-camino"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">SQL: pides el resultado, no el camino</span></a></li><li><a href="#las-cuatro-familias-ddl-dml-dcl-y-tcl"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las cuatro familias: DDL, DML, DCL y TCL</span></a></li><li><a href="#los-datos-de-ejemplo"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Los datos de ejemplo</span></a></li><li><a href="#select-completo-y-su-orden-lógico"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SELECT completo y su orden lógico</span></a></li><li><a href="#null-y-la-lógica-de-tres-valores"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">NULL y la lógica de tres valores</span></a></li><li><a href="#join-combinar-tablas-por-columnas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">JOIN: combinar tablas por columnas</span></a></li><li><a href="#operaciones-de-conjuntos-subconsultas-y-cte"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Operaciones de conjuntos, subconsultas y CTE</span></a></li><li><a href="#modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Modificar datos y estructura: DML, DDL, vistas e índices</span></a></li><li><a href="#permisos-y-transacciones-dcl-y-tcl"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Permisos y transacciones: DCL y TCL</span></a></li><li><a href="#niveles-de-aislamiento-y-concurrencia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Niveles de aislamiento y concurrencia</span></a></li><li><a href="#procedimientos-y-funciones-almacenados"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Procedimientos y funciones almacenados</span></a></li><li><a href="#eventos-programados"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Eventos programados</span></a></li><li><a href="#disparadores-triggers"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Disparadores (triggers)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="sql-pides-el-resultado-no-el-camino"><h2 id="sql-pides-el-resultado-no-el-camino" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>SQL: pides el resultado, no el camino</h2><p>SQL es un lenguaje <strong>declarativo</strong>: dices qué datos quieres y el gestor (el SGBD) decide cómo conseguirlos. Es como pedir en una biblioteca «los libros de 2026» sin explicarle al bibliotecario por qué estantería empezar. La estrategia que elige el gestor se llama <strong>plan de ejecución</strong> y puede cambiar (porque hay un índice nuevo, o más filas) sin que el resultado cambie.</p>
+<section class="seccion apartado" aria-labelledby="sql-pides-el-resultado-no-el-camino"><h3 id="sql-pides-el-resultado-no-el-camino" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>SQL: pides el resultado, no el camino</h3><p>SQL es un lenguaje <strong>declarativo</strong>: dices qué datos quieres y el gestor (el SGBD) decide cómo conseguirlos. Es como pedir en una biblioteca «los libros de 2026» sin explicarle al bibliotecario por qué estantería empezar. La estrategia que elige el gestor se llama <strong>plan de ejecución</strong> y puede cambiar (porque hay un índice nuevo, o más filas) sin que el resultado cambie.</p>
 <p>El lenguaje se normalizó en <strong>1986 por ANSI</strong> y en <strong>1987 por ISO</strong>. Ahora la norma es la serie <strong>ISO/IEC 9075</strong>, dividida en partes: la 2 (Foundation) es el núcleo, la <strong>4 es SQL/PSM</strong> (procedimientos y funciones) y la <strong>11 es SQL/Schemata</strong> (los metadatos, con el <code>INFORMATION_SCHEMA</code>). Las ediciones se nombran por su año: SQL-92, SQL:1999, SQL:2003, SQL:2011, SQL:2016 y SQL:2023.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: declarativo y estándar
 ? Añades un índice a una tabla y la misma consulta pasa a ejecutarse más rápido, con las mismas filas y sin cambiar ni una palabra. ¿Qué explica que el texto de la consulta no tenga que cambiar?
@@ -905,7 +941,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> las fechas son revisiones de la norma, no versiones comerciales. Desde SQL:1999 la conformidad se mide por características sueltas y paquetes, no por los tres niveles de SQL-92.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-cuatro-familias-ddl-dml-dcl-y-tcl"><h2 id="las-cuatro-familias-ddl-dml-dcl-y-tcl" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las cuatro familias: DDL, DML, DCL y TCL</h2><p>Las sentencias se reparten en cuatro familias según la pregunta que resuelven. Es una clasificación didáctica (la norma tiene una taxonomía más detallada), pero es la que se pregunta:</p>
+<section class="seccion apartado" aria-labelledby="las-cuatro-familias-ddl-dml-dcl-y-tcl"><h3 id="las-cuatro-familias-ddl-dml-dcl-y-tcl" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las cuatro familias: DDL, DML, DCL y TCL</h3><p>Las sentencias se reparten en cuatro familias según la pregunta que resuelven. Es una clasificación didáctica (la norma tiene una taxonomía más detallada), pero es la que se pregunta:</p>
 <ul>
 <li><strong>DDL</strong> (lenguaje de definición de datos): cómo está organizada la información. Crea, cambia o borra la estructura.</li>
 <li><strong>DML</strong> (lenguaje de manipulación de datos): qué filas se leen o se modifican.</li>
@@ -968,7 +1004,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa de examen:</strong> <code>SELECT</code> es DML (el temario no lo separa en una familia «DQL»). <code>TRUNCATE</code> vacía una tabla, pero en la mayoría de motores se trata como DDL y su comportamiento (transacciones, disparadores, contadores) cambia de un producto a otro: no es un sinónimo portable de <code>DELETE</code>. <code>DENY</code> es una orden de Transact-SQL (SQL Server) y es DCL.</p>
 <p><strong>Otra trampa, de fabricante:</strong> si una sentencia DDL confirma sola la transacción depende del motor (MySQL y Oracle sí; PostgreSQL y SQLite no). No lo conviertas en regla del estándar.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-datos-de-ejemplo"><h2 id="los-datos-de-ejemplo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los datos de ejemplo</h2><p>Todo el tema usa dos tablas pequeñas: <code>departamentos</code> y <code>empleados</code>. Fíjate en los casos con trampa: <code>Sara</code> no tiene departamento (<code>NULL</code>), <code>Raúl</code> no tiene salario (<code>NULL</code>), <code>Pablo</code> no está activo y el departamento <code>Registro</code> no tiene ningún empleado.</p>
+<section class="seccion apartado" aria-labelledby="los-datos-de-ejemplo"><h3 id="los-datos-de-ejemplo" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Los datos de ejemplo</h3><p>Todo el tema usa dos tablas pequeñas: <code>departamentos</code> y <code>empleados</code>. Fíjate en los casos con trampa: <code>Sara</code> no tiene departamento (<code>NULL</code>), <code>Raúl</code> no tiene salario (<code>NULL</code>), <code>Pablo</code> no está activo y el departamento <code>Registro</code> no tiene ningún empleado.</p>
 <figure class="figura"><a class="ampliar" href="img/50-datos-ejemplo.png"><img loading="lazy" class="ampliable" width="1500" height="744" src="img/50-datos-ejemplo.png" alt="Las tablas de ejemplo empleados y departamentos con las casillas trampa resaltadas en naranja: Sara sin departamento NULL, Raúl sin salario NULL, Pablo con activo 0 y el departamento Registro sin ningún empleado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <figure class="codigo"><figcaption>SQL</figcaption><pre><code class="language-sql">CREATE TABLE departamentos (
   id_departamento INTEGER PRIMARY KEY,
@@ -1041,7 +1077,7 @@ INSERT INTO empleados VALUES
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Ojo, SQLite:</strong> SQLite no comprueba el tipo de forma estricta. Una columna <code>INTEGER</code> acepta el texto <code>'hola'</code> sin protestar y lo guarda como texto. En el estándar y en casi todos los demás motores eso sería un error. También trae desactivadas por defecto las claves ajenas (hay que escribir <code>PRAGMA foreign_keys = ON;</code>).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="select-completo-y-su-orden-lógico"><h2 id="select-completo-y-su-orden-lógico" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>SELECT completo y su orden lógico</h2><p>Un <code>SELECT</code> lleva sus cláusulas en un orden fijo al escribirlo: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>. Pero el gestor las evalúa en <strong>otro orden</strong>, el lógico:</p>
+<section class="seccion apartado" aria-labelledby="select-completo-y-su-orden-lógico"><h3 id="select-completo-y-su-orden-lógico" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>SELECT completo y su orden lógico</h3><p>Un <code>SELECT</code> lleva sus cláusulas en un orden fijo al escribirlo: <code>SELECT</code>, <code>FROM</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>HAVING</code>, <code>ORDER BY</code>. Pero el gestor las evalúa en <strong>otro orden</strong>, el lógico:</p>
 <ol>
 <li><code>FROM</code> y sus combinaciones (<code>JOIN</code>): de qué tablas salen las filas.</li>
 <li><code>WHERE</code>: se descartan filas sueltas.</li>
@@ -1137,7 +1173,7 @@ NULL             Sara
 <p>Ese resultado no es fiable: en el estándar, toda columna del <code>SELECT</code> que no esté en el <code>GROUP BY</code> debe ir dentro de una función de agregado (<code>COUNT</code>, <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>).</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el orden escrito es <code>SELECT – FROM – WHERE – GROUP BY – HAVING – ORDER BY</code>. El orden lógico empieza en <code>FROM</code>.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="null-y-la-lógica-de-tres-valores"><h2 id="null-y-la-lógica-de-tres-valores" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>NULL y la lógica de tres valores</h2><p><code>NULL</code> no es cero ni una cadena vacía: significa «valor desconocido, ausente o no aplicable». Por eso comparar algo con <code>NULL</code> no da verdadero ni falso: da <strong>UNKNOWN</strong> (desconocido). SQL trabaja con <strong>tres valores lógicos</strong>: TRUE, FALSE y UNKNOWN. Y el <code>WHERE</code> se queda <strong>solo con las filas cuya condición es TRUE</strong>: las UNKNOWN se descartan igual que las FALSE.</p>
+<section class="seccion apartado" aria-labelledby="null-y-la-lógica-de-tres-valores"><h3 id="null-y-la-lógica-de-tres-valores" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>NULL y la lógica de tres valores</h3><p><code>NULL</code> no es cero ni una cadena vacía: significa «valor desconocido, ausente o no aplicable». Por eso comparar algo con <code>NULL</code> no da verdadero ni falso: da <strong>UNKNOWN</strong> (desconocido). SQL trabaja con <strong>tres valores lógicos</strong>: TRUE, FALSE y UNKNOWN. Y el <code>WHERE</code> se queda <strong>solo con las filas cuya condición es TRUE</strong>: las UNKNOWN se descartan igual que las FALSE.</p>
 <p>Qué pasa al combinar los tres valores:</p>
 <div class="tabla"><table>
 <thead>
@@ -1227,7 +1263,7 @@ SELECT COUNT(*) AS filas_guardadas FROM pruebas;
 </code></pre></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa 3, el orden:</strong> dónde caen los nulos al ordenar no está fijado: SQLite los pone los primeros en <code>ASC</code> y los últimos en <code>DESC</code>; otros motores hacen lo contrario. El estándar permite escribir <code>NULLS FIRST</code> o <code>NULLS LAST</code> para decidirlo (SQLite también los admite desde la 3.30).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="join-combinar-tablas-por-columnas"><h2 id="join-combinar-tablas-por-columnas" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>JOIN: combinar tablas por columnas</h2><p>Un <code>JOIN</code> pega filas de dos tablas <strong>en horizontal</strong>, uniendo las que cumplen una condición (<code>ON</code>). Los tipos:</p>
+<section class="seccion apartado" aria-labelledby="join-combinar-tablas-por-columnas"><h3 id="join-combinar-tablas-por-columnas" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>JOIN: combinar tablas por columnas</h3><p>Un <code>JOIN</code> pega filas de dos tablas <strong>en horizontal</strong>, uniendo las que cumplen una condición (<code>ON</code>). Los tipos:</p>
 <ul>
 <li><strong><code>INNER JOIN</code></strong> (o solo <code>JOIN</code>): solo las filas con pareja en ambos lados.</li>
 <li><strong><code>LEFT [OUTER] JOIN</code></strong>: todas las de la izquierda; si no hay pareja, las columnas de la derecha salen a <code>NULL</code>.</li>
@@ -1349,7 +1385,7 @@ Personal      Marta
 <p>Con la condición en <code>ON</code> sigue saliendo <code>Registro</code> (con <code>NULL</code>) y falta Pablo; con ella en <code>WHERE</code>, <code>Registro</code> ha desaparecido.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el estándar ANSI define <code>INNER</code>, <code>LEFT</code>/<code>RIGHT</code>/<code>FULL [OUTER]</code> y <code>CROSS</code>. <code>JOIN</code> a secas equivale a <code>INNER JOIN</code>. Y un JOIN uno a varios multiplica filas: si cuentas con <code>COUNT(*)</code> después, ojo con contar de más.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="operaciones-de-conjuntos-subconsultas-y-cte"><h2 id="operaciones-de-conjuntos-subconsultas-y-cte" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Operaciones de conjuntos, subconsultas y CTE</h2><p><code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code> combinan resultados <strong>en vertical</strong>: no añaden columnas, juntan o recortan filas. Los dos <code>SELECT</code> deben tener el mismo número de columnas y tipos compatibles, y se emparejan <strong>por posición</strong>, no por nombre.</p>
+<section class="seccion apartado" aria-labelledby="operaciones-de-conjuntos-subconsultas-y-cte"><h3 id="operaciones-de-conjuntos-subconsultas-y-cte" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Operaciones de conjuntos, subconsultas y CTE</h3><p><code>UNION</code>, <code>INTERSECT</code> y <code>EXCEPT</code> combinan resultados <strong>en vertical</strong>: no añaden columnas, juntan o recortan filas. Los dos <code>SELECT</code> deben tener el mismo número de columnas y tipos compatibles, y se emparejan <strong>por posición</strong>, no por nombre.</p>
 <figure class="figura"><a class="ampliar" href="img/50-conjuntos-vertical.png"><img loading="lazy" class="ampliable" width="1500" height="739" src="img/50-conjuntos-vertical.png" alt="Diagramas de conjuntos de UNION, INTERSECT y EXCEPT: UNION junta las filas de los dos sin duplicados, y UNION ALL las deja repetidas; INTERSECT deja las que están en los dos; EXCEPT deja las del primero que no están en el segundo, y en Oracle se llama MINUS; avisos: en EXCEPT el orden importa y dos NULL se tratan como iguales"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1502,7 +1538,7 @@ Pablo   1900     5     5      4
 </code></pre></figure>
 <p><code>ROW_NUMBER</code> da números distintos aun con empate (1, 2, 3, 4, 5); <code>RANK</code> repite en los empates y deja huecos (1, 2, 2, 4, 5); <code>DENSE_RANK</code> repite sin huecos (1, 2, 2, 3, 4). El <code>ORDER BY</code> de dentro de <code>OVER</code> gobierna el cálculo; solo el <code>ORDER BY</code> de fuera garantiza el orden de la salida.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><h2 id="modificar-datos-y-estructura-dml-ddl-vistas-e-índices" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Modificar datos y estructura: DML, DDL, vistas e índices</h2><p><strong>DML.</strong> <code>INSERT</code> añade filas, <code>UPDATE</code> cambia columnas y <code>DELETE</code> borra filas completas. <strong>Sin <code>WHERE</code>, <code>UPDATE</code> y <code>DELETE</code> afectan a todas las filas.</strong> <code>MERGE</code> (SQL:2003) compara un origen con un destino y actúa según haya o no coincidencia (insertar, actualizar o borrar).</p>
+<section class="seccion apartado" aria-labelledby="modificar-datos-y-estructura-dml-ddl-vistas-e-índices"><h3 id="modificar-datos-y-estructura-dml-ddl-vistas-e-índices" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Modificar datos y estructura: DML, DDL, vistas e índices</h3><p><strong>DML.</strong> <code>INSERT</code> añade filas, <code>UPDATE</code> cambia columnas y <code>DELETE</code> borra filas completas. <strong>Sin <code>WHERE</code>, <code>UPDATE</code> y <code>DELETE</code> afectan a todas las filas.</strong> <code>MERGE</code> (SQL:2003) compara un origen con un destino y actúa según haya o no coincidencia (insertar, actualizar o borrar).</p>
 <figure class="codigo"><figcaption>SQL</figcaption><pre><code class="language-sql">UPDATE empleados SET salario = salario + 100 WHERE id_departamento = 2;
 SELECT nombre, salario FROM empleados WHERE id_departamento = 2 ORDER BY id_empleado;
 </code></pre></figure>
@@ -1598,7 +1634,7 @@ EXPLAIN QUERY PLAN SELECT * FROM empleados WHERE id_departamento = 2;
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/50-dml-ddl-vistas.png"><img loading="lazy" class="ampliable" width="1500" height="774" src="img/50-dml-ddl-vistas.png" alt="Cuatro tarjetas: DML con INSERT, UPDATE, DELETE y MERGE, con el aviso de que sin WHERE se afectan todas las filas; DDL con CREATE, ALTER y DROP y las restricciones PRIMARY KEY, UNIQUE, FOREIGN KEY, CHECK y NOT NULL; Vista como consulta guardada con nombre que normalmente no guarda filas, y la materializada que sí; Índice que acelera búsquedas pero hace más lentas las escrituras"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="permisos-y-transacciones-dcl-y-tcl"><h2 id="permisos-y-transacciones-dcl-y-tcl" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Permisos y transacciones: DCL y TCL</h2><p><strong>DCL.</strong> <code>GRANT</code> concede privilegios sobre un objeto a un usuario o rol, y <code>REVOKE</code> los retira. Se puede conceder por columna, y <code>WITH GRANT OPTION</code> permite al receptor volver a concederlo. Un <strong>rol</strong> agrupa privilegios para dárselos juntos.</p>
+<section class="seccion apartado" aria-labelledby="permisos-y-transacciones-dcl-y-tcl"><h3 id="permisos-y-transacciones-dcl-y-tcl" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Permisos y transacciones: DCL y TCL</h3><p><strong>DCL.</strong> <code>GRANT</code> concede privilegios sobre un objeto a un usuario o rol, y <code>REVOKE</code> los retira. Se puede conceder por columna, y <code>WITH GRANT OPTION</code> permite al receptor volver a concederlo. Un <strong>rol</strong> agrupa privilegios para dárselos juntos.</p>
 <figure class="codigo"><figcaption>SQL</figcaption><pre><code class="language-sql">GRANT SELECT, UPDATE (salario) ON empleados TO usuario1;
 GRANT SELECT ON empleados TO rol_consulta WITH GRANT OPTION;
 REVOKE UPDATE (salario) ON empleados FROM usuario1;
@@ -1727,7 +1763,7 @@ SELECT id_cuenta, saldo FROM cuentas ORDER BY id_cuenta;
 ~ Fíjate en cuántos cambios hubo antes del punto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="niveles-de-aislamiento-y-concurrencia"><h2 id="niveles-de-aislamiento-y-concurrencia" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Niveles de aislamiento y concurrencia</h2><p>Cuando varias transacciones trabajan a la vez pueden pasar tres cosas raras:</p>
+<section class="seccion apartado" aria-labelledby="niveles-de-aislamiento-y-concurrencia"><h3 id="niveles-de-aislamiento-y-concurrencia" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Niveles de aislamiento y concurrencia</h3><p>Cuando varias transacciones trabajan a la vez pueden pasar tres cosas raras:</p>
 <ul>
 <li><strong>Lectura sucia:</strong> lees datos que otra transacción aún no ha confirmado (y quizá deshaga).</li>
 <li><strong>Lectura no repetible:</strong> relees la <strong>misma fila</strong> y ha cambiado porque otra transacción confirmó.</li>
@@ -1792,7 +1828,7 @@ SELECT id_cuenta, saldo FROM cuentas ORDER BY id_cuenta;
 </ul>
 <p>Y una trampa práctica: «consultar y luego actuar» (leer el stock y después descontar) es peor que una actualización condicionada (<code>UPDATE … WHERE stock &gt;= n</code>), porque entre las dos sentencias otra sesión puede haber cambiado el valor.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="procedimientos-y-funciones-almacenados"><h2 id="procedimientos-y-funciones-almacenados" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Procedimientos y funciones almacenados</h2><p>Un <strong>procedimiento almacenado</strong> es un programa guardado en el servidor: agrupa sentencias SQL, parámetros, control de flujo y manejo de errores detrás de un nombre. Es como una ventanilla: pides «tramitar alta» sin tocar tú cada tabla. Una <strong>función almacenada</strong> devuelve un valor y se usa normalmente <strong>dentro de una expresión o consulta</strong>. Los diferencia su contrato, no su tamaño.</p>
+<section class="seccion apartado" aria-labelledby="procedimientos-y-funciones-almacenados"><h3 id="procedimientos-y-funciones-almacenados" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Procedimientos y funciones almacenados</h3><p>Un <strong>procedimiento almacenado</strong> es un programa guardado en el servidor: agrupa sentencias SQL, parámetros, control de flujo y manejo de errores detrás de un nombre. Es como una ventanilla: pides «tramitar alta» sin tocar tú cada tabla. Una <strong>función almacenada</strong> devuelve un valor y se usa normalmente <strong>dentro de una expresión o consulta</strong>. Los diferencia su contrato, no su tamaño.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1924,7 +1960,7 @@ END;
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/50-procedimiento-funcion.png"><img loading="lazy" class="ampliable" width="1500" height="652" src="img/50-procedimiento-funcion.png" alt="Comparación de procedimiento y función almacenados: el procedimiento se invoca con CALL o EXEC, devuelve parámetros de salida, filas o solo efectos y orquesta una operación; la función se usa dentro de una expresión, devuelve un valor y calcula; debajo, cuatro piezas: cursor con DECLARE, OPEN, FETCH y CLOSE, SQLSTATE, derechos del definidor o invocador, y el aviso del SQL dinámico y la inyección SQL"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="eventos-programados"><h2 id="eventos-programados" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Eventos programados</h2><p>Un <strong>evento programado</strong> ejecuta una tarea cuando llega un momento: a una hora concreta, después de un intervalo o cada cierto tiempo. Es una alarma que llama a una rutina. La diferencia con un disparador es la <strong>causa</strong>: el evento reacciona al <strong>reloj</strong>; el disparador, a algo que ocurre en los datos o en el esquema.</p>
+<section class="seccion apartado" aria-labelledby="eventos-programados"><h3 id="eventos-programados" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Eventos programados</h3><p>Un <strong>evento programado</strong> ejecuta una tarea cuando llega un momento: a una hora concreta, después de un intervalo o cada cierto tiempo. Es una alarma que llama a una rutina. La diferencia con un disparador es la <strong>causa</strong>: el evento reacciona al <strong>reloj</strong>; el disparador, a algo que ocurre en los datos o en el esquema.</p>
 <p>La norma ISO/IEC 9075 <strong>no define un planificador</strong> universal: cada producto tiene el suyo o hay que usar uno externo.</p>
 <div class="tabla"><table>
 <thead>
@@ -1995,7 +2031,7 @@ DO
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/50-evento-programado.png"><img loading="lazy" class="ampliable" width="1500" height="809" src="img/50-evento-programado.png" alt="Comparación entre evento programado, que reacciona al reloj como una alarma con AT o EVERY, y disparador, que reacciona a datos o esquema; tabla de mecanismos: MySQL con CREATE EVENT y Event Scheduler, PostgreSQL con pg_cron o planificador externo, SQL Server con SQL Server Agent y Oracle con DBMS_SCHEDULER; recomendaciones: tarea idempotente y fijar zona horaria, propietario, privilegios y registro antes de desplegar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="disparadores-triggers"><h2 id="disparadores-triggers" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Disparadores (triggers)</h2><p>Un <strong>disparador</strong> es una acción almacenada que el gestor ejecuta solo cuando ocurre un evento sobre una tabla (o vista). Forma parte, normalmente, de la misma transacción que la sentencia que lo activó: <strong>si el disparador falla, falla la sentencia entera</strong>. Se usa para auditoría, para reglas que no se pueden expresar como restricción y para actualizar vistas complejas.</p>
+<section class="seccion apartado" aria-labelledby="disparadores-triggers"><h3 id="disparadores-triggers" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Disparadores (triggers)</h3><p>Un <strong>disparador</strong> es una acción almacenada que el gestor ejecuta solo cuando ocurre un evento sobre una tabla (o vista). Forma parte, normalmente, de la misma transacción que la sentencia que lo activó: <strong>si el disparador falla, falla la sentencia entera</strong>. Se usa para auditoría, para reglas que no se pueden expresar como restricción y para actualizar vistas complejas.</p>
 <p>Se define con tres decisiones:</p>
 <ul>
 <li><strong>Momento:</strong> <code>BEFORE</code> (antes de aplicar, para validar o corregir la fila nueva), <code>AFTER</code> (después, para observar el resultado) o <code>INSTEAD OF</code> (en lugar de la operación, típico sobre vistas).</li>
@@ -2166,7 +2202,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 ~ ¿En qué unidad de trabajo corre el cuerpo?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/50-disparadores.png"><img loading="lazy" class="ampliable" width="1500" height="767" src="img/50-disparadores.png" alt="Cronología de un UPDATE sobre 3 filas con un disparador: antes de aplicar cada fila corre el BEFORE, después el AFTER; abajo se compara cuántas veces se ejecuta un disparador FOR EACH ROW (3 veces) frente a uno FOR EACH STATEMENT (1 vez), y dónde puede leer OLD y NEW cada uno"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
-<h4 id="qué-mecanismo-uso-el-método">Qué mecanismo uso: el método</h4>
+<h4 class="n4" id="qué-mecanismo-uso-el-método">Qué mecanismo uso: el método</h4>
 <p>Ante un supuesto, mira primero <strong>qué activa la acción</strong>:</p>
 <ul>
 <li>Alguien lo llama a propósito → <strong>procedimiento</strong>.</li>
@@ -2202,8 +2238,36 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/50-mecanismo.png"><img loading="lazy" class="ampliable" width="1500" height="588" src="img/50-mecanismo.png" alt="Cuatro puertas de entrada según lo que activa la acción: una llamada explícita lleva a un procedimiento, el uso dentro de una expresión a una función, el reloj a un evento programado y un cambio de datos o de esquema a un disparador; debajo, las cinco cosas que se comprueban después: transacción, número de filas, privilegios, errores y dialecto"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-estándar-y-familias-de-sentencias">1. Estándar y familias de sentencias</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Un alias no funciona en el WHERE</th>
+<td>Recuerda el orden lógico: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. El alias nace en el SELECT</td>
+</tr>
+<tr><th scope="row">Una consulta con NULL no devuelve lo esperado</th>
+<td>Calcula a mano TRUE, FALSE o UNKNOWN en cada fila. El WHERE solo deja pasar TRUE; usa IS NULL</td>
+</tr>
+<tr><th scope="row">Dudas entre LEFT, RIGHT y FULL</th>
+<td>Pregunta qué tabla debe conservar todas sus filas: la de la izquierda, la de la derecha o las dos</td>
+</tr>
+<tr><th scope="row">No sabes qué mecanismo usar</th>
+<td>Pregunta qué lo activa: una llamada (procedimiento), una expresión (función), el reloj (evento) o un cambio de datos (disparador)</td>
+</tr>
+<tr><th scope="row">Mezclas los niveles de aislamiento</th>
+<td>Escribe la tabla de tres anomalías y tacha las que impide cada nivel</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-estándar-y-familias-de-sentencias">1. Estándar y familias de sentencias</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el estándar y las familias
 ? Un compañero afirma: «`TRUNCATE TABLE` es lo mismo que `DELETE FROM` sin `WHERE`, en cualquier gestor». ¿Qué falla?
 + Su efecto en transacciones y disparadores depende del motor
@@ -2245,7 +2309,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 &gt; Los niveles Entry, Intermediate y Full son de SQL-92; desde SQL:1999 la conformidad se expresa por características y paquetes.
 ~ Los niveles eran un invento de una sola edición.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-select-orden-lógico-y-null">2. SELECT, orden lógico y NULL</h3>
+<h4 class="n3" id="2-select-orden-lógico-y-null">2. SELECT, orden lógico y NULL</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: SELECT y NULL
 ? En el orden lógico de evaluación, ¿qué se evalúa justo después de `WHERE`?
 + GROUP BY
@@ -2295,7 +2359,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 &gt; Las operaciones de conjuntos tratan los `NULL` como iguales al buscar duplicados, aunque `NULL = NULL` sea UNKNOWN en un WHERE.
 ~ En un `UNION` se comparan filas, no condiciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-join-conjuntos-subconsultas-y-ventanas">3. JOIN, conjuntos, subconsultas y ventanas</h3>
+<h4 class="n3" id="3-join-conjuntos-subconsultas-y-ventanas">3. JOIN, conjuntos, subconsultas y ventanas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: combinar y consultar
 ? Quieres todos los clientes y, junto a ellos, solo sus pedidos de 2026. Escribes `FROM clientes LEFT JOIN pedidos ON … WHERE pedidos.año = 2026`. ¿Qué resultado obtienes?
 + Desaparecen los clientes sin pedidos de 2026
@@ -2345,7 +2409,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 &gt; La CTE no implica almacenamiento: el optimizador puede integrarla en el plan o materializarla según el motor. No es una vista permanente ni un índice.
 ~ Piensa cuánto dura su existencia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-dml-ddl-permisos-y-transacciones">4. DML, DDL, permisos y transacciones</h3>
+<h4 class="n3" id="4-dml-ddl-permisos-y-transacciones">4. DML, DDL, permisos y transacciones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: modificar, proteger y confirmar
 ? ¿Para qué sirve `MERGE`?
 + Para sincronizar un origen con un destino
@@ -2403,7 +2467,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 &gt; Una actualización condicionada hace el control y el cambio en una sola operación. «Consultar y después actuar» deja ventana para que la otra sesión cambie el valor.
 ~ Unifica la comprobación y el cambio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-programación-en-el-servidor-rutinas-eventos-y-disparadores">5. Programación en el servidor: rutinas, eventos y disparadores</h3>
+<h4 class="n3" id="5-programación-en-el-servidor-rutinas-eventos-y-disparadores">5. Programación en el servidor: rutinas, eventos y disparadores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: procedimientos, eventos y disparadores
 ? Un parámetro de un procedimiento recibe un valor al llamar y lo devuelve modificado. ¿Qué modo es?
 + INOUT
@@ -2486,7 +2550,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 ~ «En lugar de».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las cuatro familias de SQL con dos sentencias de cada una y la pregunta que resuelve cada una.</li>
@@ -2511,7 +2575,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 <li>El evento, el reloj; el disparador, un cambio en datos o esquema. Un disparador se define por momento (<code>BEFORE</code>, <code>AFTER</code>, <code>INSTEAD OF</code>), evento (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>) y granularidad (<code>FOR EACH ROW</code> o <code>FOR EACH STATEMENT</code>).</li>
 </ol>
 </details>
-<h3 id="2-cifras">2. Cifras</h3>
+<h4 class="n3" id="2-cifras">2. Cifras</h4>
 <p>Escribe la cifra o el dato. Para los años, basta con las cuatro cifras.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿En qué año normalizó ANSI el lenguaje SQL?
@@ -2588,7 +2652,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 &gt; Una vez por sentencia, sin importar cuántas filas cambien.
 ~ Granularidad por sentencia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP (1/3): consultas
 
@@ -2845,33 +2909,7 @@ SELECT id_empleado, nombre FROM v_informatica ORDER BY id_empleado;
 ~ Tres clases de suceso.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Un alias no funciona en el WHERE</th>
-<td>Recuerda el orden lógico: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY. El alias nace en el SELECT</td>
-</tr>
-<tr><th scope="row">Una consulta con NULL no devuelve lo esperado</th>
-<td>Calcula a mano TRUE, FALSE o UNKNOWN en cada fila. El WHERE solo deja pasar TRUE; usa IS NULL</td>
-</tr>
-<tr><th scope="row">Dudas entre LEFT, RIGHT y FULL</th>
-<td>Pregunta qué tabla debe conservar todas sus filas: la de la izquierda, la de la derecha o las dos</td>
-</tr>
-<tr><th scope="row">No sabes qué mecanismo usar</th>
-<td>Pregunta qué lo activa: una llamada (procedimiento), una expresión (función), el reloj (evento) o un cambio de datos (disparador)</td>
-</tr>
-<tr><th scope="row">Mezclas los niveles de aislamiento</th>
-<td>Escribe la tabla de tres anomalías y tacha las que impide cada nivel</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 50
 examen: si
@@ -3035,7 +3073,7 @@ examen: si
 &gt; `PRIMARY KEY` identifica cada fila y no admite nulos. `UNIQUE`, en cambio, sí puede admitir nulos según las reglas del motor.
 ~ La clave identifica a la fila.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -3043,7 +3081,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-49/index.html"><small>Tema anterior · 49</small><strong>Access: consultas y SQL</strong></a><a class="siguiente" href="../unidad-51/index.html"><small>Tema siguiente · 51</small><strong>Programación orientada a objetos, patrones de diseño y UML</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3424,7 +3462,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3443,7 +3482,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3459,11 +3498,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

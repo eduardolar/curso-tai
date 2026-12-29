@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-una-consulta-y-qué-no-es"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una consulta (y qué no es)</span></a></li><li><a href="#los-tipos-de-consulta-primero-qué-quieres-conseguir"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tipos de consulta: primero qué quieres conseguir</span></a></li><li><a href="#parámetros-y-referencias-cruzadas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Parámetros y referencias cruzadas</span></a></li><li><a href="#las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las consultas de acción: crear, actualizar, anexar y eliminar</span></a></li><li><a href="#la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La cuadrícula QBE: una frase SQL repartida en casillas</span></a></li><li><a href="#criterios-operadores-y-comodines"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criterios, operadores y comodines</span></a></li><li><a href="#totales-funciones-de-agregado-group-by-where-y-having"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Totales: funciones de agregado, GROUP BY, WHERE y HAVING</span></a></li><li><a href="#combinar-tablas-join"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Combinar tablas: JOIN</span></a></li><li><a href="#consultas-de-unión-y-campos-calculados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Consultas de unión y campos calculados</span></a></li><li><a href="#access-frente-al-sql-estándar-lo-que-cambia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access frente al SQL estándar: lo que cambia</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Lenguajes de interrogación de bases de datos"><span>Bloque III</span><span>Tema oficial III.3</span><span>Tema 49</span></p>
 <h1>Access: consultas y SQL</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-una-consulta-y-qué-no-es"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una consulta (y qué no es)</span></a></li><li><a href="#los-tipos-de-consulta-primero-qué-quieres-conseguir"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tipos de consulta: primero qué quieres conseguir</span></a></li><li><a href="#parámetros-y-referencias-cruzadas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Parámetros y referencias cruzadas</span></a></li><li><a href="#las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las consultas de acción: crear, actualizar, anexar y eliminar</span></a></li><li><a href="#la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La cuadrícula QBE: una frase SQL repartida en casillas</span></a></li><li><a href="#criterios-operadores-y-comodines"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criterios, operadores y comodines</span></a></li><li><a href="#totales-funciones-de-agregado-group-by-where-y-having"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Totales: funciones de agregado, GROUP BY, WHERE y HAVING</span></a></li><li><a href="#combinar-tablas-join"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Combinar tablas: JOIN</span></a></li><li><a href="#consultas-de-unión-y-campos-calculados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Consultas de unión y campos calculados</span></a></li><li><a href="#access-frente-al-sql-estándar-lo-que-cambia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access frente al SQL estándar: lo que cambia</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-una-consulta-y-qué-no-es"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una consulta (y qué no es)</span></a></li><li><a href="#los-tipos-de-consulta-primero-qué-quieres-conseguir"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tipos de consulta: primero qué quieres conseguir</span></a></li><li><a href="#parámetros-y-referencias-cruzadas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Parámetros y referencias cruzadas</span></a></li><li><a href="#las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las consultas de acción: crear, actualizar, anexar y eliminar</span></a></li><li><a href="#la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La cuadrícula QBE: una frase SQL repartida en casillas</span></a></li><li><a href="#criterios-operadores-y-comodines"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criterios, operadores y comodines</span></a></li><li><a href="#totales-funciones-de-agregado-group-by-where-y-having"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Totales: funciones de agregado, GROUP BY, WHERE y HAVING</span></a></li><li><a href="#combinar-tablas-join"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Combinar tablas: JOIN</span></a></li><li><a href="#consultas-de-unión-y-campos-calculados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Consultas de unión y campos calculados</span></a></li><li><a href="#access-frente-al-sql-estándar-lo-que-cambia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access frente al SQL estándar: lo que cambia</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> eliges el tipo de consulta de Access que pide cada caso, traduces la cuadrícula QBE a SQL (y al revés) y resuelves criterios, comodines, totales, JOIN y uniones sabiendo en qué se parece y en qué se distingue Access del SQL estándar.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Elegir el tipo de consulta por lo que hace: selección, parámetros, totales, referencias cruzadas y las cuatro de acción (creación de tabla, actualización, anexar y eliminación).</li>
 <li><code>WHERE</code> frente a <code>HAVING</code>, <code>Count(*)</code> frente a <code>Count(campo)</code> y <code>Null</code> frente a cero.</li>
 <li>Los comodines de Access (<code>*</code> <code>?</code> <code>#</code>) frente a los del SQL estándar (<code>%</code> <code>_</code>), y el JOIN que conserva los registros sin pareja.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-una-consulta-y-qué-no-es"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una consulta (y qué no es)</span></a></li><li><a href="#los-tipos-de-consulta-primero-qué-quieres-conseguir"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los tipos de consulta: primero qué quieres conseguir</span></a></li><li><a href="#parámetros-y-referencias-cruzadas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Parámetros y referencias cruzadas</span></a></li><li><a href="#las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Las consultas de acción: crear, actualizar, anexar y eliminar</span></a></li><li><a href="#la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La cuadrícula QBE: una frase SQL repartida en casillas</span></a></li><li><a href="#criterios-operadores-y-comodines"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criterios, operadores y comodines</span></a></li><li><a href="#totales-funciones-de-agregado-group-by-where-y-having"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Totales: funciones de agregado, GROUP BY, WHERE y HAVING</span></a></li><li><a href="#combinar-tablas-join"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Combinar tablas: JOIN</span></a></li><li><a href="#consultas-de-unión-y-campos-calculados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Consultas de unión y campos calculados</span></a></li><li><a href="#access-frente-al-sql-estándar-lo-que-cambia"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access frente al SQL estándar: lo que cambia</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-una-consulta-y-qué-no-es"><h2 id="qué-es-una-consulta-y-qué-no-es" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una consulta (y qué no es)</h2><p>Imagina un archivo con miles de expedientes. Una <strong>tabla</strong> es el archivo: guarda los datos. Una <strong>consulta</strong> es la orden que le das al archivero: «tráeme los expedientes terminados de 2026».</p>
+<section class="seccion apartado" aria-labelledby="qué-es-una-consulta-y-qué-no-es"><h3 id="qué-es-una-consulta-y-qué-no-es" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una consulta (y qué no es)</h3><p>Imagina un archivo con miles de expedientes. Una <strong>tabla</strong> es el archivo: guarda los datos. Una <strong>consulta</strong> es la orden que le das al archivero: «tráeme los expedientes terminados de 2026».</p>
 <p>La orden se guarda, pero la lista que te traen se prepara de nuevo cada vez que la pides. Por eso una consulta no es una copia de los datos: es una <strong>definición almacenada</strong> que Access ejecuta al abrirla, al usarla como origen de un formulario o un informe, o al llamarla desde otra consulta.</p>
 <div class="tabla"><table>
 <thead>
@@ -899,7 +935,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/49-tabla-consulta.png"><img class="ampliable" width="1500" height="808" src="img/49-tabla-consulta.png" alt="Esquema de tabla y consulta: la tabla es el archivo que guarda los datos; la consulta es la orden almacenada al archivero que se ejecuta de nuevo cada vez que se abre, se usa como origen de un formulario o informe o se llama desde otra consulta, y prepara la lista de resultados; debajo, una tabla con los cuatro objetos de Access: tabla guarda, consulta define, formulario introduce o muestra, informe presenta para imprimir"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="los-tipos-de-consulta-primero-qué-quieres-conseguir"><h2 id="los-tipos-de-consulta-primero-qué-quieres-conseguir" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los tipos de consulta: primero qué quieres conseguir</h2><p>Para elegir el tipo correcto, no empieces por la sintaxis: empieza por la pregunta «¿qué quiero conseguir?». Mira las cuatro familias.</p>
+<section class="seccion apartado" aria-labelledby="los-tipos-de-consulta-primero-qué-quieres-conseguir"><h3 id="los-tipos-de-consulta-primero-qué-quieres-conseguir" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Los tipos de consulta: primero qué quieres conseguir</h3><p>Para elegir el tipo correcto, no empieces por la sintaxis: empieza por la pregunta «¿qué quiero conseguir?». Mira las cuatro familias.</p>
 <figure class="figura"><a class="ampliar" href="img/49-tipos-consulta.png"><img loading="lazy" class="ampliable" width="1500" height="771" src="img/49-tipos-consulta.png" alt="Cuatro familias de consultas de Access: ver (selección y parámetro, con SELECT y WHERE), medir (totales, con GROUP BY y funciones), reorganizar (referencias cruzadas, con TRANSFORM y PIVOT) y actuar (acción CUADE, con SELECT INTO, UPDATE, INSERT INTO y DELETE); debajo, las consultas SQL específicas de unión, paso a través y definición de datos, y un aviso: que se vea en vista SQL no la convierte en una consulta de acción"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -992,7 +1028,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ No hay ningún SELECT: define una estructura.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="parámetros-y-referencias-cruzadas"><h2 id="parámetros-y-referencias-cruzadas" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Parámetros y referencias cruzadas</h2><p>Una consulta de <strong>parámetro</strong> no fija el criterio: escribes un texto entre corchetes y Access lo muestra como pregunta cuando se ejecuta. Es la misma consulta, con un valor distinto cada vez.</p>
+<section class="seccion apartado" aria-labelledby="parámetros-y-referencias-cruzadas"><h3 id="parámetros-y-referencias-cruzadas" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Parámetros y referencias cruzadas</h3><p>Una consulta de <strong>parámetro</strong> no fija el criterio: escribes un texto entre corchetes y Access lo muestra como pregunta cuando se ejecuta. Es la misma consulta, con un valor distinto cada vez.</p>
 <ul>
 <li><code>WHERE Departamento = [Introduzca el departamento]</code> pide un departamento.</li>
 <li><code>Between [Fecha inicial] And [Fecha final]</code> pide los dos extremos de un periodo.</li>
@@ -1047,7 +1083,7 @@ marcar: C2:C6
 ~ El detalle de cada registro no se resume.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><h2 id="las-consultas-de-acción-crear-actualizar-anexar-y-eliminar" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las consultas de acción: crear, actualizar, anexar y eliminar</h2><p>Las consultas de <strong>acción</strong> no se limitan a mostrar: cambian datos o crean tablas. Por eso Access avisa antes de ejecutarlas, y los cambios no se pueden deshacer. Son cuatro y te sirve la regla <strong>CUADE</strong>: <strong>C</strong>reación de tabla, <strong>U</strong>pdate (actualización), <strong>A</strong>nexar y <strong>DE</strong>lete (eliminación).</p>
+<section class="seccion apartado" aria-labelledby="las-consultas-de-acción-crear-actualizar-anexar-y-eliminar"><h3 id="las-consultas-de-acción-crear-actualizar-anexar-y-eliminar" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Las consultas de acción: crear, actualizar, anexar y eliminar</h3><p>Las consultas de <strong>acción</strong> no se limitan a mostrar: cambian datos o crean tablas. Por eso Access avisa antes de ejecutarlas, y los cambios no se pueden deshacer. Son cuatro y te sirve la regla <strong>CUADE</strong>: <strong>C</strong>reación de tabla, <strong>U</strong>pdate (actualización), <strong>A</strong>nexar y <strong>DE</strong>lete (eliminación).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1134,7 +1170,7 @@ marcar: C2:C3,C6
 ~ Una foto no cambia cuando cambia lo fotografiado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><h2 id="la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La cuadrícula QBE: una frase SQL repartida en casillas</h2><p>La cuadrícula es la herramienta visual para diseñar consultas: arriba, las tablas de origen y sus relaciones; abajo, una columna por campo y varias filas. Cada fila acaba en una cláusula SQL.</p>
+<section class="seccion apartado" aria-labelledby="la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas"><h3 id="la-cuadrícula-qbe-una-frase-sql-repartida-en-casillas" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La cuadrícula QBE: una frase SQL repartida en casillas</h3><p>La cuadrícula es la herramienta visual para diseñar consultas: arriba, las tablas de origen y sus relaciones; abajo, una columna por campo y varias filas. Cada fila acaba en una cláusula SQL.</p>
 <figure class="figura"><a class="ampliar" href="img/49-cuadricula-qbe.png"><img loading="lazy" class="ampliable" width="1500" height="824" src="img/49-cuadricula-qbe.png" alt="La cuadrícula QBE de una consulta sobre la tabla Empleados con tres columnas: Nombre y Salario con Mostrar activado, Salario ordenado de forma descendente y Activo con Mostrar desactivado y el criterio True; debajo, la instrucción SQL equivalente con SELECT, FROM, WHERE y ORDER BY"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1228,7 +1264,7 @@ marcar: A2:C4,A7:C7
 ~ Actúa antes de que se formen los grupos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="criterios-operadores-y-comodines"><h2 id="criterios-operadores-y-comodines" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Criterios, operadores y comodines</h2><p>Antes de memorizar símbolos, pregúntate qué quieres preguntar al dato.</p>
+<section class="seccion apartado" aria-labelledby="criterios-operadores-y-comodines"><h3 id="criterios-operadores-y-comodines" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Criterios, operadores y comodines</h3><p>Antes de memorizar símbolos, pregúntate qué quieres preguntar al dato.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1304,7 +1340,7 @@ marcar: A2:C4,A7:C7
 ~ Null no se compara con un signo igual.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="totales-funciones-de-agregado-group-by-where-y-having"><h2 id="totales-funciones-de-agregado-group-by-where-y-having" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Totales: funciones de agregado, GROUP BY, WHERE y HAVING</h2><p>Imagina una caja con recibos. Una consulta normal los extiende todos sobre la mesa: una fila por recibo. Una consulta de <strong>totales</strong> forma montones (por ejemplo, uno por departamento) y escribe una cifra en cada montón. <code>GROUP BY</code> decide qué registros van al mismo montón; la <strong>función de agregado</strong> decide qué cifra se calcula en cada uno. Se activan con el botón sigma (Σ) y la fila Total.</p>
+<section class="seccion apartado" aria-labelledby="totales-funciones-de-agregado-group-by-where-y-having"><h3 id="totales-funciones-de-agregado-group-by-where-y-having" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Totales: funciones de agregado, GROUP BY, WHERE y HAVING</h3><p>Imagina una caja con recibos. Una consulta normal los extiende todos sobre la mesa: una fila por recibo. Una consulta de <strong>totales</strong> forma montones (por ejemplo, uno por departamento) y escribe una cifra en cada montón. <code>GROUP BY</code> decide qué registros van al mismo montón; la <strong>función de agregado</strong> decide qué cifra se calcula en cada uno. Se activan con el botón sigma (Σ) y la fila Total.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1416,7 +1452,7 @@ marcar: A2:C3
 ~ Cuenta los registros de cada grupo, no su importe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="combinar-tablas-join"><h2 id="combinar-tablas-join" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Combinar tablas: JOIN</h2><p>Los datos bien organizados se reparten en varias tablas. Un <strong>JOIN</strong> compara dos listas por un dato común (normalmente una clave principal con una clave externa). Mira dos listas, clientes y pedidos, unidas por <code>IdCliente</code>.</p>
+<section class="seccion apartado" aria-labelledby="combinar-tablas-join"><h3 id="combinar-tablas-join" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Combinar tablas: JOIN</h3><p>Los datos bien organizados se reparten en varias tablas. Un <strong>JOIN</strong> compara dos listas por un dato común (normalmente una clave principal con una clave externa). Mira dos listas, clientes y pedidos, unidas por <code>IdCliente</code>.</p>
 <figure class="figura"><a class="ampliar" href="img/49-join.png"><img loading="lazy" class="ampliable" width="1500" height="787" src="img/49-join.png" alt="Dos tablas, Clientes con Ana, Bruno y Carmen y Pedidos con los pedidos 10 de Ana y 11 y 12 de Carmen; debajo, el resultado de un INNER JOIN con tres filas (Ana, Carmen y Carmen) y el de un LEFT JOIN desde Clientes con cuatro filas, donde Bruno sale con el pedido a Null"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1469,7 +1505,7 @@ WHERE Pedidos.IdPedido Is Null;
 ~ Cambia de lado la que se conserva.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="consultas-de-unión-y-campos-calculados"><h2 id="consultas-de-unión-y-campos-calculados" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Consultas de unión y campos calculados</h2><p>La consulta de <strong>unión</strong> no relaciona tablas: <strong>apila</strong> resultados. Cada <code>SELECT</code> debe devolver el mismo número de campos. No hace falta que tengan exactamente el mismo tipo, aunque conviene que signifiquen lo mismo. Los nombres de las columnas salen del primer <code>SELECT</code>.</p>
+<section class="seccion apartado" aria-labelledby="consultas-de-unión-y-campos-calculados"><h3 id="consultas-de-unión-y-campos-calculados" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Consultas de unión y campos calculados</h3><p>La consulta de <strong>unión</strong> no relaciona tablas: <strong>apila</strong> resultados. Cada <code>SELECT</code> debe devolver el mismo número de campos. No hace falta que tengan exactamente el mismo tipo, aunque conviene que signifiquen lo mismo. Los nombres de las columnas salen del primer <code>SELECT</code>.</p>
 <figure class="figura"><a class="ampliar" href="img/49-union-vs-join.png"><img loading="lazy" class="ampliable" width="1500" height="910" src="img/49-union-vs-join.png" alt="Comparación visual: JOIN junta columnas de tablas relacionadas y deja las mismas filas con más columnas; UNION apila el resultado de dos SELECT compatibles, el de ClientesNacionales sobre el de ClientesInternacionales, con las mismas columnas y más filas; debajo, datos anexados inserta registros y modifica una tabla, y referencias cruzadas resume y pivota"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <figure class="codigo"><figcaption>SQL</figcaption><pre><code class="language-sql">SELECT Nombre, Provincia FROM ClientesNacionales
 UNION
@@ -1539,7 +1575,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 ~ Es una consulta de selección.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="access-frente-al-sql-estándar-lo-que-cambia"><h2 id="access-frente-al-sql-estándar-lo-que-cambia" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Access frente al SQL estándar: lo que cambia</h2><p>El SQL de Access es un <strong>dialecto</strong>. Lo esencial (<code>SELECT</code>, <code>WHERE</code>, <code>GROUP BY</code>, los JOIN) se parece al estándar ANSI, pero hay diferencias que se preguntan. El estándar completo, con su DDL, DML y DCL, es del tema 50.</p>
+<section class="seccion apartado" aria-labelledby="access-frente-al-sql-estándar-lo-que-cambia"><h3 id="access-frente-al-sql-estándar-lo-que-cambia" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Access frente al SQL estándar: lo que cambia</h3><p>El SQL de Access es un <strong>dialecto</strong>. Lo esencial (<code>SELECT</code>, <code>WHERE</code>, <code>GROUP BY</code>, los JOIN) se parece al estándar ANSI, pero hay diferencias que se preguntan. El estándar completo, con su DDL, DML y DCL, es del tema 50.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1589,8 +1625,36 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 </table></div>
 <figure class="figura"><a class="ampliar" href="img/49-access-vs-ansi.png"><img loading="lazy" class="ampliable" width="1500" height="777" src="img/49-access-vs-ansi.png" alt="Tabla traductora entre Access y SQL estándar: comodines asterisco, interrogación, almohadilla y corchetes frente a porcentaje y guion bajo; fechas entre almohadillas frente a DATE; unir textos con ampersand frente a dos barras; IIf frente a CASE WHEN; Nz frente a COALESCE; SELECT INTO frente a CREATE TABLE AS SELECT; TRANSFORM PIVOT sin equivalente estándar; FULL JOIN que no existe en Access"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-tipos-de-consulta-y-consultas-de-acción">1. Tipos de consulta y consultas de acción</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes qué tipo de consulta pide un caso</th>
+<td>Pregunta qué quieres conseguir: ver, medir, reorganizar o actuar. Si actúa, aplica CUADE: creación de tabla, Update, Anexar, DElete</td>
+</tr>
+<tr><th scope="row">Dudas entre <code>WHERE</code> y <code>HAVING</code></th>
+<td>Pregunta si el criterio es sobre un registro o sobre una cifra calculada de un grupo. Si usa <code>Sum</code>, <code>Count</code>… va en <code>HAVING</code></td>
+</tr>
+<tr><th scope="row">Mezclas los comodines</th>
+<td>Primero mira la sintaxis: Access (ANSI-89) usa <code>*</code> <code>?</code> <code>#</code>, y el estándar o ANSI-92 usan <code>%</code> y <code>_</code></td>
+</tr>
+<tr><th scope="row">Un criterio con <code>Or</code> devuelve registros de más</th>
+<td>Comprueba que el criterio común está repetido en cada fila de la cuadrícula</td>
+</tr>
+<tr><th scope="row">No sabes qué JOIN usar</th>
+<td>Pregunta qué registros deben sobrevivir si no hay pareja: ninguno (<code>INNER</code>), todos los de la izquierda (<code>LEFT</code>) o los de la derecha (<code>RIGHT</code>)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-tipos-de-consulta-y-consultas-de-acción">1. Tipos de consulta y consultas de acción</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: tipos y acción
 ? ¿Cuál de estas consultas NO es de acción?
 + La de unión
@@ -1640,7 +1704,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 &gt; El parámetro solo sustituye un valor fijo por un texto entre corchetes. La palabra `PARAMETERS` es una declaración opcional de tipos, no una instrucción nueva.
 ~ Cambia el valor, no la instrucción.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-cuadrícula-criterios-y-comodines">2. Cuadrícula, criterios y comodines</h3>
+<h4 class="n3" id="2-cuadrícula-criterios-y-comodines">2. Cuadrícula, criterios y comodines</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: QBE, criterios y comodines
 ? Marcas Descendente en la fila Orden del campo Importe. ¿Qué cláusula SQL se genera?
 + `ORDER BY Importe DESC`
@@ -1698,7 +1762,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 &gt; `[!0-9]` es un carácter que no está en el rango 0 a 9, y el `*` deja libre el resto. Solo se restringe el primer carácter.
 ~ El primer carácter es el único con condición.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-totales">3. Totales</h3>
+<h4 class="n3" id="3-totales">3. Totales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: totales y agregados
 ? ¿Qué devuelve `Min(Fecha_Alta)`?
 + La fecha más antigua
@@ -1748,7 +1812,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 &gt; `DISTINCT` elimina duplicados del resultado completo, es decir, de la combinación de las dos columnas. Con los 4 pares distintos, salen 4 filas (no una por cada columna).
 ~ Compara la pareja entera.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-join-y-consultas-de-unión">4. JOIN y consultas de unión</h3>
+<h4 class="n3" id="4-join-y-consultas-de-unión">4. JOIN y consultas de unión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: JOIN y unión
 ? ¿Qué combinación existe en el SQL estándar y no en Access?
 + `FULL JOIN`
@@ -1790,7 +1854,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 &gt; `UNION` tiene que detectar y eliminar duplicados; `UNION ALL` no. En ambas, cada SELECT debe devolver el mismo número de campos.
 ~ Hace menos trabajo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-expresiones-procedimiento-y-diferencias-con-ansi">5. Expresiones, procedimiento y diferencias con ANSI</h3>
+<h4 class="n3" id="5-expresiones-procedimiento-y-diferencias-con-ansi">5. Expresiones, procedimiento y diferencias con ANSI</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: expresiones, método y ANSI
 ? ¿Qué operador une textos en Access (`[Nombre] … &quot; &quot; … [Apellidos]`)?
 + `&amp;`
@@ -1833,7 +1897,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 ~ La consulta de referencias cruzadas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las cuatro familias de consultas y, dentro de «actuar», las cuatro de acción con el verbo SQL de cada una.</li>
@@ -1860,7 +1924,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 <li><code>UNION</code> elimina duplicados y <code>UNION ALL</code> los conserva (y es más eficiente). La unión solo muestra un resultado; anexar modifica una tabla.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-términos">2. Cifras y términos</h3>
+<h4 class="n3" id="2-cifras-y-términos">2. Cifras y términos</h4>
 <p>Escribe la cifra o la palabra. En los términos, da igual si pones mayúsculas o minúsculas.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y términos del tema
 ? Una tabla tiene 6 empleados y 2 sin teléfono (Null). ¿Cuánto da `Count(Telefono)`?
@@ -1934,7 +1998,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 &gt; `INSERT INTO Destino SELECT …`.
 ~ La tabla destino ya existe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. Algunas hablan de SQL estándar: en Access el comodín de la última sería otro, como ya sabes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Con respecto a los lenguajes de interrogación de base de datos podemos decir que: (TAI 2015, promoción interna)
@@ -1994,33 +2058,7 @@ SELECT Nombre, Provincia FROM ClientesInternacionales;
 ~ Es el comodín del estándar para cualquier cadena.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes qué tipo de consulta pide un caso</th>
-<td>Pregunta qué quieres conseguir: ver, medir, reorganizar o actuar. Si actúa, aplica CUADE: creación de tabla, Update, Anexar, DElete</td>
-</tr>
-<tr><th scope="row">Dudas entre <code>WHERE</code> y <code>HAVING</code></th>
-<td>Pregunta si el criterio es sobre un registro o sobre una cifra calculada de un grupo. Si usa <code>Sum</code>, <code>Count</code>… va en <code>HAVING</code></td>
-</tr>
-<tr><th scope="row">Mezclas los comodines</th>
-<td>Primero mira la sintaxis: Access (ANSI-89) usa <code>*</code> <code>?</code> <code>#</code>, y el estándar o ANSI-92 usan <code>%</code> y <code>_</code></td>
-</tr>
-<tr><th scope="row">Un criterio con <code>Or</code> devuelve registros de más</th>
-<td>Comprueba que el criterio común está repetido en cada fila de la cuadrícula</td>
-</tr>
-<tr><th scope="row">No sabes qué JOIN usar</th>
-<td>Pregunta qué registros deben sobrevivir si no hay pareja: ninguno (<code>INNER</code>), todos los de la izquierda (<code>LEFT</code>) o los de la derecha (<code>RIGHT</code>)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 49
 examen: si
@@ -2184,7 +2222,7 @@ examen: si
 &gt; Sin criterio, `UPDATE … SET …` afecta a todos los registros. Por eso se comprueba antes con una selección.
 ~ Lo que acota el cambio es el criterio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2192,7 +2230,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-48/index.html"><small>Tema anterior · 48</small><strong>Lenguajes de programación y algoritmia</strong></a><a class="siguiente" href="../unidad-50/index.html"><small>Tema siguiente · 50</small><strong>ANSI SQL, procedimientos almacenados, eventos y disparadores</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2573,7 +2611,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2592,7 +2631,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2608,11 +2647,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

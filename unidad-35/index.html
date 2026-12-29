@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-son-las-guías-ccn-stic"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las guías CCN-STIC</span></a></li><li><a href="#dónde-nombra-el-ens-a-las-guías"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dónde nombra el ENS a las guías</span></a></li><li><a href="#el-catálogo-por-series"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El catálogo, por series</span></a></li><li><a href="#preparar-la-adecuación-quién-hace-qué"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Preparar la adecuación: quién hace qué</span></a></li><li><a href="#valorar-analizar-riesgos-y-planificar"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Valorar, analizar riesgos y planificar</span></a></li><li><a href="#implantar-medidas-compensatorias-y-documentos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Implantar: medidas, compensatorias y documentos</span></a></li><li><a href="#tecnologías-y-servicios"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Tecnologías y servicios</span></a></li><li><a href="#verificar-auditar-y-formalizar-802-808-y-809"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Verificar, auditar y formalizar: 802, 808 y 809</span></a></li><li><a href="#conformidad-categoría-plazos-y-certificados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Conformidad: categoría, plazos y certificados</span></a></li><li><a href="#perfiles-de-cumplimiento-883-y-890"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Perfiles de cumplimiento: 883 y 890</span></a></li><li><a href="#informe-del-estado-de-la-seguridad-e-incidentes"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Informe del estado de la seguridad e incidentes</span></a></li><li><a href="#qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Qué guía en cada fase y qué prueba cada documento</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo"><span>Bloque I</span><span>Tema oficial I.8</span><span>Tema 35</span></p>
 <h1>Guías CCN-STIC de la serie 800 del Esquema Nacional de Seguridad</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-son-las-guías-ccn-stic"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las guías CCN-STIC</span></a></li><li><a href="#dónde-nombra-el-ens-a-las-guías"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dónde nombra el ENS a las guías</span></a></li><li><a href="#el-catálogo-por-series"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El catálogo, por series</span></a></li><li><a href="#preparar-la-adecuación-quién-hace-qué"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Preparar la adecuación: quién hace qué</span></a></li><li><a href="#valorar-analizar-riesgos-y-planificar"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Valorar, analizar riesgos y planificar</span></a></li><li><a href="#implantar-medidas-compensatorias-y-documentos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Implantar: medidas, compensatorias y documentos</span></a></li><li><a href="#tecnologías-y-servicios"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Tecnologías y servicios</span></a></li><li><a href="#verificar-auditar-y-formalizar-802-808-y-809"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Verificar, auditar y formalizar: 802, 808 y 809</span></a></li><li><a href="#conformidad-categoría-plazos-y-certificados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Conformidad: categoría, plazos y certificados</span></a></li><li><a href="#perfiles-de-cumplimiento-883-y-890"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Perfiles de cumplimiento: 883 y 890</span></a></li><li><a href="#informe-del-estado-de-la-seguridad-e-incidentes"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Informe del estado de la seguridad e incidentes</span></a></li><li><a href="#qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Qué guía en cada fase y qué prueba cada documento</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-son-las-guías-ccn-stic"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las guías CCN-STIC</span></a></li><li><a href="#dónde-nombra-el-ens-a-las-guías"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dónde nombra el ENS a las guías</span></a></li><li><a href="#el-catálogo-por-series"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El catálogo, por series</span></a></li><li><a href="#preparar-la-adecuación-quién-hace-qué"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Preparar la adecuación: quién hace qué</span></a></li><li><a href="#valorar-analizar-riesgos-y-planificar"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Valorar, analizar riesgos y planificar</span></a></li><li><a href="#implantar-medidas-compensatorias-y-documentos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Implantar: medidas, compensatorias y documentos</span></a></li><li><a href="#tecnologías-y-servicios"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Tecnologías y servicios</span></a></li><li><a href="#verificar-auditar-y-formalizar-802-808-y-809"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Verificar, auditar y formalizar: 802, 808 y 809</span></a></li><li><a href="#conformidad-categoría-plazos-y-certificados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Conformidad: categoría, plazos y certificados</span></a></li><li><a href="#perfiles-de-cumplimiento-883-y-890"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Perfiles de cumplimiento: 883 y 890</span></a></li><li><a href="#informe-del-estado-de-la-seguridad-e-incidentes"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Informe del estado de la seguridad e incidentes</span></a></li><li><a href="#qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Qué guía en cada fase y qué prueba cada documento</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues una guía CCN-STIC de una norma y de una ITS, sabes qué serie del catálogo es la del ENS y eliges la guía de la serie 800 que toca en cada fase: adecuar, implantar, verificar, auditar, declarar y gestionar incidentes.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué es una guía CCN-STIC, quién la hace y por qué no obliga, frente a las Instrucciones Técnicas de Seguridad (disposición adicional segunda ENS).</li>
 <li>Las series del catálogo y las guías que el temario marca como dato de examen: 800, 802, 808, 809, 810, 811, 812, 815, 817, 819, 820, 824, 883 y 890.</li>
 <li>Qué documento prueba qué: Declaración de Aplicabilidad, verificación, auditoría, declaración y certificación de conformidad, notificación de incidentes.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Las guías CCN-STIC <strong>no son normas</strong>. Cada número de guía y lo que trata se cita «según el temario»; lo que viene del ENS lleva su artículo («art. 28.3 ENS»).</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-son-las-guías-ccn-stic"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué son las guías CCN-STIC</span></a></li><li><a href="#dónde-nombra-el-ens-a-las-guías"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dónde nombra el ENS a las guías</span></a></li><li><a href="#el-catálogo-por-series"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El catálogo, por series</span></a></li><li><a href="#preparar-la-adecuación-quién-hace-qué"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Preparar la adecuación: quién hace qué</span></a></li><li><a href="#valorar-analizar-riesgos-y-planificar"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Valorar, analizar riesgos y planificar</span></a></li><li><a href="#implantar-medidas-compensatorias-y-documentos"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Implantar: medidas, compensatorias y documentos</span></a></li><li><a href="#tecnologías-y-servicios"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Tecnologías y servicios</span></a></li><li><a href="#verificar-auditar-y-formalizar-802-808-y-809"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Verificar, auditar y formalizar: 802, 808 y 809</span></a></li><li><a href="#conformidad-categoría-plazos-y-certificados"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Conformidad: categoría, plazos y certificados</span></a></li><li><a href="#perfiles-de-cumplimiento-883-y-890"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Perfiles de cumplimiento: 883 y 890</span></a></li><li><a href="#informe-del-estado-de-la-seguridad-e-incidentes"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Informe del estado de la seguridad e incidentes</span></a></li><li><a href="#qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Qué guía en cada fase y qué prueba cada documento</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-son-las-guías-ccn-stic"><h2 id="qué-son-las-guías-ccn-stic" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué son las guías CCN-STIC</h2><p>Las guías CCN-STIC son documentos técnicos que elabora y difunde el <strong>Centro Criptológico Nacional (CCN)</strong>. STIC significa <strong>seguridad de las tecnologías de la información y la comunicación</strong>. Dan criterios, métodos, modelos y buenas prácticas para proteger los sistemas.</p>
+<section class="seccion apartado" aria-labelledby="qué-son-las-guías-ccn-stic"><h3 id="qué-son-las-guías-ccn-stic" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué son las guías CCN-STIC</h3><p>Las guías CCN-STIC son documentos técnicos que elabora y difunde el <strong>Centro Criptológico Nacional (CCN)</strong>. STIC significa <strong>seguridad de las tecnologías de la información y la comunicación</strong>. Dan criterios, métodos, modelos y buenas prácticas para proteger los sistemas.</p>
 <p>Según el temario, el CCN forma parte del <strong>Centro Nacional de Inteligencia (CNI)</strong> y lo dirige el Secretario de Estado Director del CNI (así lo dice el RD 421/2004, que regula el CCN). Las guías se publican en el portal del <strong>CCN-CERT</strong>, que es la capacidad de respuesta a incidentes del CCN (art. 33.1 ENS): publicar en ese portal no cambia quién es el autor.</p>
 <p>Una guía <strong>no tiene carácter normativo</strong> y no puede cambiar lo que exigen el ENS o sus instrucciones técnicas. Si un organismo usa el modelo de política de una guía, tiene que adaptarlo a su organización y aprobarlo por su procedimiento: lo que obliga dentro del organismo es esa aprobación.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: qué es una guía CCN-STIC
@@ -881,7 +917,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/35-que-son-guias.png"><img class="ampliable" width="1500" height="763" src="img/35-que-son-guias.png" alt="Esquema de las guías CCN-STIC: el CCN, que las elabora y difunde, dentro del CNI, y el CCN-CERT, cuyo portal las publica sin escribirlas; a la derecha, la guía orienta con criterios, métodos, modelos y buenas prácticas, no es normativa y su modelo se adapta y aprueba en cada organismo, mientras que la ITS obliga; abajo, en verde, que cuando el ENS remite a una guía la obligación procede del ENS, y en naranja, que guía e ITS no son lo mismo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> guía CCN-STIC e ITS no son lo mismo. La ITS es de obligado cumplimiento; la guía orienta. Cuando el ENS remite a una guía, la obligación procede del ENS.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="dónde-nombra-el-ens-a-las-guías"><h2 id="dónde-nombra-el-ens-a-las-guías" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dónde nombra el ENS a las guías</h2><p>La pieza central es la <strong>disposición adicional segunda del ENS</strong>. Separa dos instrumentos: las <strong>Instrucciones Técnicas de Seguridad (ITS)</strong>, obligatorias, y las <strong>guías CCN-STIC</strong>, que orientan.</p>
+<section class="seccion apartado" aria-labelledby="dónde-nombra-el-ens-a-las-guías"><h3 id="dónde-nombra-el-ens-a-las-guías" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dónde nombra el ENS a las guías</h3><p>La pieza central es la <strong>disposición adicional segunda del ENS</strong>. Separa dos instrumentos: las <strong>Instrucciones Técnicas de Seguridad (ITS)</strong>, obligatorias, y las <strong>guías CCN-STIC</strong>, que orientan.</p>
 <figure class="figura"><a class="ampliar" href="img/35-norma.png"><img loading="lazy" class="ampliable" width="1500" height="714" src="img/35-norma.png" alt="Norma, instrucción y guía: el RD 311/2022, ENS, es la norma y obliga a las entidades de su ámbito; la Instrucción Técnica de Seguridad es obligatoria, desarrolla un aspecto concreto del ENS y la aprueba el Ministerio por la disposición adicional segunda; la guía CCN-STIC orienta con criterios, métodos y modelos y no tiene carácter normativo; abajo, en verde, que cuando el ENS remite a una guía la obligación viene del ENS, y en naranja, que un modelo de guía copiado sin adaptar ni aprobar no obliga a nadie"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -965,7 +1001,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «a propuesta» y «a iniciativa» no son lo mismo. Propone la Comisión Sectorial de Administración Electrónica; la iniciativa es del CCN.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-catálogo-por-series"><h2 id="el-catálogo-por-series" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El catálogo, por series</h2><p>Según el temario, el catálogo CCN-STIC se ordena por <strong>series temáticas</strong>: la serie dice la materia y el número completo identifica una guía concreta.</p>
+<section class="seccion apartado" aria-labelledby="el-catálogo-por-series"><h3 id="el-catálogo-por-series" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El catálogo, por series</h3><p>Según el temario, el catálogo CCN-STIC se ordena por <strong>series temáticas</strong>: la serie dice la materia y el número completo identifica una guía concreta.</p>
 <figure class="figura"><a class="ampliar" href="img/35-series.png"><img loading="lazy" class="ampliable" width="1500" height="796" src="img/35-series.png" alt="El catálogo CCN-STIC por series, según el temario: 000 políticas, 100 procedimientos, 200 normas, 300 instrucciones técnicas, 400 guías generales, 500 entornos Windows, 600 otros entornos, 800 Esquema Nacional de Seguridad, 900 informes técnicos, 1000 procedimientos de empleo seguro y 2000 Organismo de Certificación; en verde, que la serie 800 reúne las guías para aplicar el ENS; en naranja, que la serie 300 se llama instrucciones técnicas pero no son las ITS obligatorias del ENS"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La <strong>serie 800</strong> es la familia dedicada al ENS. La <strong>guía CCN-STIC 800</strong>, en cambio, es una sola guía: el <strong>Glosario de términos y abreviaturas del ENS</strong>.</p>
 <p>Antes de usar una guía, según el temario, se comprueba:</p>
@@ -1016,7 +1052,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> serie 800 y guía 800 son conceptos distintos. La serie es la familia del ENS; la guía 800 es el Glosario de términos y abreviaturas del ENS.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="preparar-la-adecuación-quién-hace-qué"><h2 id="preparar-la-adecuación-quién-hace-qué" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Preparar la adecuación: quién hace qué</h2><p>Al empezar a adecuar un sistema al ENS, según el temario, se usan estas guías:</p>
+<section class="seccion apartado" aria-labelledby="preparar-la-adecuación-quién-hace-qué"><h3 id="preparar-la-adecuación-quién-hace-qué" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Preparar la adecuación: quién hace qué</h3><p>Al empezar a adecuar un sistema al ENS, según el temario, se usan estas guías:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1083,7 +1119,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/35-quien-hace-que.png"><img loading="lazy" class="ampliable" width="1500" height="780" src="img/35-quien-hace-que.png" alt="Cinco guías para empezar la adecuación, 800 glosario, 801 responsabilidades y funciones, 803 valoración, 805 política y 806 plan de adecuación, y los cuatro responsables del art. 13.2 ENS: de la información, del servicio, de la seguridad y del sistema, con lo que hace cada uno; abajo, en verde, que la 801 y la 805 van juntas, y en naranja, que ejecutar tareas bajo la responsabilidad del sistema no hace a un técnico responsable de la seguridad"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="valorar-analizar-riesgos-y-planificar"><h2 id="valorar-analizar-riesgos-y-planificar" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Valorar, analizar riesgos y planificar</h2><p>La <strong>803</strong> apoya la valoración de la información y de los servicios por el daño que causaría un incidente. Del anexo I del ENS basta con esto:</p>
+<section class="seccion apartado" aria-labelledby="valorar-analizar-riesgos-y-planificar"><h3 id="valorar-analizar-riesgos-y-planificar" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Valorar, analizar riesgos y planificar</h3><p>La <strong>803</strong> apoya la valoración de la información y de los servicios por el daño que causaría un incidente. Del anexo I del ENS basta con esto:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1125,7 +1161,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/35-valorar-planificar.png"><img loading="lazy" class="ampliable" width="1500" height="860" src="img/35-valorar-planificar.png" alt="Esquema de tres pasos: cinco dimensiones, confidencialidad, integridad, trazabilidad, autenticidad y disponibilidad, más tres niveles, BAJO, MEDIO y ALTO, dan la categoría BÁSICA, MEDIA o ALTA, que marca el nivel más alto y no la media; debajo, la guía 803 para valorar, el análisis de riesgos con activos, amenazas, vulnerabilidades y salvaguardas, MAGERIT, PILAR y la guía 882, y la guía 806 para planificar; abajo, en verde, que categorizar no es analizar riesgos, y en naranja, que tener plan no da más plazo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="implantar-medidas-compensatorias-y-documentos"><h2 id="implantar-medidas-compensatorias-y-documentos" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Implantar: medidas, compensatorias y documentos</h2><p>La <strong>804</strong> (Medidas de implantación del ENS) orienta cómo dejar operativas las medidas. Su pareja es la 808: <strong>804 implanta, 808 verifica</strong>. Montar el procedimiento de copias de seguridad es implantar; revisar sus registros y las pruebas de restauración es verificar.</p>
+<section class="seccion apartado" aria-labelledby="implantar-medidas-compensatorias-y-documentos"><h3 id="implantar-medidas-compensatorias-y-documentos" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Implantar: medidas, compensatorias y documentos</h3><p>La <strong>804</strong> (Medidas de implantación del ENS) orienta cómo dejar operativas las medidas. Su pareja es la 808: <strong>804 implanta, 808 verifica</strong>. Montar el procedimiento de copias de seguridad es implantar; revisar sus registros y las pruebas de restauración es verificar.</p>
 <p>La <strong>819</strong> (Medidas compensatorias) ayuda cuando una medida del anexo II no se puede aplicar como está prevista. El <strong>art. 28.3 ENS</strong> permite sustituirla con estas condiciones:</p>
 <div class="tabla"><table>
 <thead>
@@ -1208,7 +1244,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/35-implantar.png"><img loading="lazy" class="ampliable" width="1500" height="935" src="img/35-implantar.png" alt="La guía 804 implanta y la 808 verifica; la guía 819 sobre medidas compensatorias exige justificar por escrito que protegen igual o mejor, detallar la correspondencia en la Declaración de Aplicabilidad y obtener la aprobación formal del responsable de la seguridad, art. 28.3 ENS; debajo, tres niveles de documentación: política, org.1, guía 805; normativa interna, org.2, guía 821; procedimiento, org.3, guía 822, cada uno con un ejemplo; abajo, en verde, que los modelos se adaptan a las funciones reales, y en naranja, que aceptar un incumplimiento no es una medida compensatoria"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> 819 = medidas compensatorias. La guía ayuda a justificar una alternativa que proteja igual o mejor; una dificultad técnica o presupuestaria no demuestra por sí sola esa equivalencia.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="tecnologías-y-servicios"><h2 id="tecnologías-y-servicios" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Tecnologías y servicios</h2><p>Según el temario, el catálogo tiene guías de la serie 800 para tecnologías y servicios concretos:</p>
+<section class="seccion apartado" aria-labelledby="tecnologías-y-servicios"><h3 id="tecnologías-y-servicios" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Tecnologías y servicios</h3><p>Según el temario, el catálogo tiene guías de la serie 800 para tecnologías y servicios concretos:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1306,7 +1342,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/35-tecnologias.png"><img loading="lazy" class="ampliable" width="1500" height="953" src="img/35-tecnologias.png" alt="Nueve guías de la serie 800 por materia: 807 criptología, 810 creación de CERT, 811 interconexión, 812 aplicaciones web, 814 correo, 816 redes inalámbricas, 818 herramientas, 820 denegación de servicio y 823 servicios en la nube; debajo, la CCN-STIC 836 para VPN, que salió en el examen TAI 2020-22 de promoción interna, y la reversibilidad al salir de la nube; abajo, en verde, que la 810 organiza la capacidad de respuesta y la 817 orienta la gestión de ciberincidentes, y en naranja, que el certificado del proveedor no prueba que cumplan todos los sistemas del cliente"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> 810 organiza la capacidad de respuesta y 817 orienta la gestión de los ciberincidentes. La 811 trata la interconexión, la 812 las aplicaciones web y la 820 la denegación de servicio.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="verificar-auditar-y-formalizar-802-808-y-809"><h2 id="verificar-auditar-y-formalizar-802-808-y-809" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Verificar, auditar y formalizar: 802, 808 y 809</h2><p>Tres guías trabajan juntas pero hacen cosas distintas:</p>
+<section class="seccion apartado" aria-labelledby="verificar-auditar-y-formalizar-802-808-y-809"><h3 id="verificar-auditar-y-formalizar-802-808-y-809" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Verificar, auditar y formalizar: 802, 808 y 809</h3><p>Tres guías trabajan juntas pero hacen cosas distintas:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1376,7 +1412,7 @@ marcar: A5:D5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p><strong>Regla:</strong> <strong>802 auditar, 808 verificar, 809 formalizar.</strong></p>
 </section>
-<section class="seccion apartado" aria-labelledby="conformidad-categoría-plazos-y-certificados"><h2 id="conformidad-categoría-plazos-y-certificados" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Conformidad: categoría, plazos y certificados</h2><p>El art. 38 ENS distingue por categoría, y la 809 ayuda a documentar y publicar el resultado:</p>
+<section class="seccion apartado" aria-labelledby="conformidad-categoría-plazos-y-certificados"><h3 id="conformidad-categoría-plazos-y-certificados" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Conformidad: categoría, plazos y certificados</h3><p>El art. 38 ENS distingue por categoría, y la 809 ayuda a documentar y publicar el resultado:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1440,7 +1476,7 @@ marcar: A5:D5
 <figure class="figura"><a class="ampliar" href="img/35-conformidad.png"><img loading="lazy" class="ampliable" width="1500" height="786" src="img/35-conformidad.png" alt="Dos vías según el art. 38 ENS: categoría BÁSICA, con autoevaluación documentada y declaración de conformidad, y categoría MEDIA o ALTA, con auditoría formal y certificación de conformidad; debajo, la auditoría ordinaria al menos cada dos años con extraordinaria si hay cambios sustanciales, quién interviene, con la entidad de certificación u OAT que certifica y ENAC que acredita, y los casos excepcionales de la APC y la guía 825; abajo, en verde, que la Declaración de Aplicabilidad la firma el responsable de la seguridad, y en naranja, que no es la declaración de conformidad"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la Declaración de Aplicabilidad no es la declaración de conformidad. La primera lista las medidas; la segunda expresa que un sistema BÁSICA cumple tras su autoevaluación.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="perfiles-de-cumplimiento-883-y-890"><h2 id="perfiles-de-cumplimiento-883-y-890" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Perfiles de cumplimiento: 883 y 890</h2><p>El <strong>art. 30 ENS</strong> permite <strong>perfiles de cumplimiento específicos (PCE)</strong> para ciertas entidades o sectores: un conjunto de medidas que, partiendo del análisis de riesgos, resulta idóneo para una categoría concreta. <strong>El CCN valida y publica</strong> esos perfiles (art. 30.3 ENS), y la auditoría tiene en cuenta el perfil que corresponda (art. 31.2 ENS).</p>
+<section class="seccion apartado" aria-labelledby="perfiles-de-cumplimiento-883-y-890"><h3 id="perfiles-de-cumplimiento-883-y-890" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Perfiles de cumplimiento: 883 y 890</h3><p>El <strong>art. 30 ENS</strong> permite <strong>perfiles de cumplimiento específicos (PCE)</strong> para ciertas entidades o sectores: un conjunto de medidas que, partiendo del análisis de riesgos, resulta idóneo para una categoría concreta. <strong>El CCN valida y publica</strong> esos perfiles (art. 30.3 ENS), y la auditoría tiene en cuenta el perfil que corresponda (art. 31.2 ENS).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1489,7 +1525,7 @@ marcar: A5:D5
 <figure class="figura"><a class="ampliar" href="img/35-perfiles.png"><img loading="lazy" class="ampliable" width="1500" height="829" src="img/35-perfiles.png" alt="Dos fichas con número grande: 883, implantación del ENS en entidades locales, con el apoyo de las diputaciones, y 890, perfil de requisitos fundamentales de seguridad con la metodología µCeENS para una primera certificación BÁSICA; debajo, el art. 30 ENS sobre los perfiles de cumplimiento específicos, que valida y publica el CCN; abajo, en verde, 883 entidades locales y 890 PCE de requisitos fundamentales, y en naranja, que usar una guía no acredita por sí solo el cumplimiento"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> 883 = entidades locales. 890 = PCE de Requisitos Fundamentales de Seguridad.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="informe-del-estado-de-la-seguridad-e-incidentes"><h2 id="informe-del-estado-de-la-seguridad-e-incidentes" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Informe del estado de la seguridad e incidentes</h2><p>El <strong>art. 32 ENS</strong> prevé un informe del estado de la seguridad: la <strong>Comisión Sectorial de Administración Electrónica</strong> recoge la información y <strong>el CCN</strong> organiza cómo se recoge y se consolida. Según el temario, la ITS de Informe del Estado de la Seguridad pide comunicarlo <strong>al menos una vez al año</strong> con la herramienta <strong>INES</strong>, a cargo del <strong>responsable de la seguridad</strong> o de quien delegue.</p>
+<section class="seccion apartado" aria-labelledby="informe-del-estado-de-la-seguridad-e-incidentes"><h3 id="informe-del-estado-de-la-seguridad-e-incidentes" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Informe del estado de la seguridad e incidentes</h3><p>El <strong>art. 32 ENS</strong> prevé un informe del estado de la seguridad: la <strong>Comisión Sectorial de Administración Electrónica</strong> recoge la información y <strong>el CCN</strong> organiza cómo se recoge y se consolida. Según el temario, la ITS de Informe del Estado de la Seguridad pide comunicarlo <strong>al menos una vez al año</strong> con la herramienta <strong>INES</strong>, a cargo del <strong>responsable de la seguridad</strong> o de quien delegue.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1573,7 +1609,7 @@ marcar: A5:D5
 </table></div>
 <p>Se aprobaron con el RD 3/2010, ya derogado, así que sus remisiones se leen con el RD 311/2022: auditoría en el art. 31 ENS, informe en el art. 32 ENS, incidentes en el art. 33 ENS y conformidad en el art. 38 ENS.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><h2 id="qué-guía-en-cada-fase-y-qué-prueba-cada-documento" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Qué guía en cada fase y qué prueba cada documento</h2><figure class="figura"><a class="ampliar" href="img/35-fases.png"><img loading="lazy" class="ampliable" width="1500" height="760" src="img/35-fases.png" alt="Qué guía se abre en cada fase, según el temario: entender, 800, el glosario; adecuar, 801, 803, 805 y 806, responsables, valoración, política y plan; implantar, 804 y 819, medidas y compensatorias; documentar, 805, 821 y 822, política, normas internas y procedimientos; tecnologías, 807, 811, 812, 814, 816, 820 y 823; comprobar, 808 y 802, verificar evidencias y auditar; formalizar, 809, declaración, certificación y distintivos; seguir, 815, 824, 844 y 817, indicadores, informe con INES e incidentes; en verde, los perfiles adaptados 883 y 890; en naranja, que rellenar un modelo o una tabla no demuestra la conformidad"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
+<section class="seccion apartado" aria-labelledby="qué-guía-en-cada-fase-y-qué-prueba-cada-documento"><h3 id="qué-guía-en-cada-fase-y-qué-prueba-cada-documento" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Qué guía en cada fase y qué prueba cada documento</h3><figure class="figura"><a class="ampliar" href="img/35-fases.png"><img loading="lazy" class="ampliable" width="1500" height="760" src="img/35-fases.png" alt="Qué guía se abre en cada fase, según el temario: entender, 800, el glosario; adecuar, 801, 803, 805 y 806, responsables, valoración, política y plan; implantar, 804 y 819, medidas y compensatorias; documentar, 805, 821 y 822, política, normas internas y procedimientos; tecnologías, 807, 811, 812, 814, 816, 820 y 823; comprobar, 808 y 802, verificar evidencias y auditar; formalizar, 809, declaración, certificación y distintivos; seguir, 815, 824, 844 y 817, indicadores, informe con INES e incidentes; en verde, los perfiles adaptados 883 y 890; en naranja, que rellenar un modelo o una tabla no demuestra la conformidad"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Cada documento prueba una cosa distinta. La <strong>verificación</strong> deja constancia de una prueba: la medida, cómo se comprobó y qué evidencias hay, con <strong>sistema, fecha, alcance y resultado</strong> para que otro técnico la pueda repetir. La <strong>auditoría</strong> examina esas evidencias: el equipo auditor documenta hallazgos y <strong>emite el dictamen</strong>. La <strong>conformidad</strong> se formaliza con su procedimiento y sus modelos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: qué prueba cada documento
 ? Un técnico ha revisado los permisos del sistema de expedientes y quiere que otro compañero pueda repetir su comprobación. ¿Qué tiene que dejar escrito, como mínimo?
@@ -1594,8 +1630,338 @@ marcar: A5:D5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> una captura de pantalla prueba un hecho concreto; la conformidad exige el procedimiento correspondiente. Cumplimentar una tabla o usar un modelo no emite una certificación.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por grupo de apartados. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-qué-son-el-ens-y-el-catálogo">1. Qué son, el ENS y el catálogo</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes guía e ITS</th>
+<td>La ITS obliga y la aprueba el Ministerio; la guía orienta y la hace el CCN (disposición adicional segunda ENS)</td>
+</tr>
+<tr><th scope="row">Mezclas 802, 808 y 809</th>
+<td>802 auditar, 808 verificar, 809 formalizar</td>
+</tr>
+<tr><th scope="row">Mezclas 810, 815, 817 y 824</th>
+<td>810 crea el equipo, 817 gestiona el incidente, 815 mide, 824 informa del estado</td>
+</tr>
+<tr><th scope="row">No sabes qué documento prueba qué</th>
+<td>Declaración de Aplicabilidad = medidas elegidas. Verificación = prueba repetible. Auditoría = dictamen. Declaración o certificación = conformidad</td>
+</tr>
+<tr><th scope="row">Confundes categoría e impacto</th>
+<td>La categoría (BÁSICA, MEDIA, ALTA) es del sistema; el nivel de impacto (seis niveles) es del incidente</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de los preceptos del RD 311/2022 (ENS) que cita el tema: los arts. 13, 20, 23, 25, 28, 30, 31, 32, 33, 34, 38 y 41, las disposiciones adicional segunda y derogatoria única y los apartados de los anexos I, II (incluida la medida mp.si.5) y III que remiten a guías. Las guías CCN-STIC y las ITS no son normas de este real decreto: sus datos están en las sesiones, con su fuente.</p>
+<details class="ley-todo"><summary>Ver los 12 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">ENS: organización de la seguridad y requisitos mínimos (arts. 13, 20, 23 y 25)</h4>
+<div class="articulo" id="art-13-ens" tabindex="-1"><h5 class="art-titulo">Artículo 13 ENS</h5>
+<ol>
+<li>
+<p>La seguridad de los sistemas de información deberá comprometer a todos los miembros de la organización.</p>
+</li>
+<li>
+<p>La política de seguridad, en aplicación del principio de diferenciación de responsabilidades a que se refiere el artículo 11 y según se detalla en la sección 3.1 del anexo II, deberá ser conocida por todas las personas que formen parte de la organización e identificar de forma inequívoca a los responsables de velar por su cumplimiento, los cuales tendrán las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) El responsable de la información determinará los requisitos de la información tratada</p>
+<p>b) El responsable del servicio determinará los requisitos de los servicios prestados.</p>
+<p>c) El responsable de la seguridad determinará las decisiones para satisfacer los requisitos de seguridad de la información y de los servicios, supervisará la implantación de las medidas necesarias para garantizar que se satisfacen los requisitos y reportará sobre estas cuestiones.</p>
+<p>d) El responsable del sistema, por sí o a través de recursos propios o contratados, se encargará de desarrollar la forma concreta de implementar la seguridad en el sistema y de la supervisión de la operación diaria del mismo, pudiendo delegar en administradores u operadores bajo su responsabilidad.</p>
+<ol start="3">
+<li>
+<p>El responsable de la seguridad será distinto del responsable del sistema, no debiendo existir dependencia jerárquica entre ambos. En aquellas situaciones excepcionales en las que la ausencia justificada de recursos haga necesario que ambas funciones recaigan en la misma persona o en distintas personas entre las que exista relación jerárquica, deberán aplicarse medidas compensatorias para garantizar la finalidad del principio de diferenciación de responsabilidades previsto en el artículo 11.</p>
+</li>
+<li>
+<p>Una Instrucción Técnica de Seguridad regulará el Esquema de Certificación de Responsables de la Seguridad, que recogerá las condiciones y requisitos exigibles a esta figura.</p>
+</li>
+<li>
+<p>En el caso de servicios externalizados, salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado, que cuente con el apoyo de los órganos de dirección, y que canalice y supervise, tanto el cumplimiento de los requisitos de seguridad del servicio que presta o solución que provea, como las comunicaciones relativas a la seguridad de la información y la gestión de los incidentes para el ámbito de dicho servicio.</p>
+</li>
+</ol>
+<p>Dicho POC de seguridad será el propio Responsable de Seguridad de la organización contratada, formará parte de su área o tendrá comunicación directa con la misma. Todo ello sin perjuicio de que la responsabilidad última resida en la entidad del sector público destinataria de los citados servicios.</p>
+</div><div class="articulo" id="art-20-ens" tabindex="-1"><h5 class="art-titulo">Artículo 20 ENS</h5>
+<p>Los sistemas de información deben diseñarse y configurarse otorgando los mínimos privilegios necesarios para su correcto desempeño, lo que implica incorporar los siguientes aspectos:</p>
+<p>a) El sistema proporcionará la funcionalidad imprescindible para que la organización alcance sus objetivos competenciales o contractuales.</p>
+<p>b) Las funciones de operación, administración y registro de actividad serán las mínimas necesarias, y se asegurará que sólo son desarrolladas por las personas autorizadas, desde emplazamientos o equipos asimismo autorizados; pudiendo exigirse, en su caso, restricciones de horario y puntos de acceso facultados.</p>
+<p>c) Se eliminarán o desactivarán, mediante el control de la configuración, las funciones que sean innecesarias o inadecuadas al fin que se persigue. El uso ordinario del sistema ha de ser sencillo y seguro, de forma que una utilización insegura requiera de un acto consciente por parte del usuario.</p>
+<p>d) Se aplicarán guías de configuración de seguridad para las diferentes tecnologías, adaptadas a la categorización del sistema, al efecto de eliminar o desactivar las funciones que sean innecesarias o inadecuadas.</p>
+</div><div class="articulo" id="art-23-ens" tabindex="-1"><h5 class="art-titulo">Artículo 23 ENS</h5>
+<p>Se protegerá el perímetro del sistema de información, especialmente, si se conecta a redes públicas, tal y como se definen en la Ley 9/2014, de 9 de mayo, General de Telecomunicaciones, reforzándose las tareas de prevención, detección y respuesta a incidentes de seguridad.</p>
+<p>En todo caso, se analizarán los riesgos derivados de la interconexión del sistema con otros sistemas y se controlará su punto de unión. Para la adecuada interconexión entre sistemas se estará a lo dispuesto en la Instrucción Técnica de Seguridad correspondiente.</p>
+</div><div class="articulo" id="art-25-ens" tabindex="-1"><h5 class="art-titulo">Artículo 25 ENS</h5>
+<ol>
+<li>
+<p>La entidad titular de los sistemas de información del ámbito de este real decreto dispondrá de procedimientos de gestión de incidentes de seguridad de acuerdo con lo previsto en el artículo 33, la Instrucción Técnica de Seguridad correspondiente y, en caso de tratarse de un operador de servicios esenciales o de un proveedor de servicios digitales, de acuerdo con lo previsto en el anexo del Real Decreto 43/2021, de 26 de enero, por el que se desarrolla el Real Decreto-ley 12/2018, de 7 de septiembre, de seguridad de las redes y sistemas de información.</p>
+</li>
+<li>
+<p>Asimismo, se dispondrá de mecanismos de detección, criterios de clasificación, procedimientos de análisis y resolución, así como de los cauces de comunicación a las partes interesadas y el registro de las actuaciones. Este registro se empleará para la mejora continua de la seguridad del sistema.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: cumplimiento, medidas compensatorias y perfiles (arts. 28 y 30)</h4>
+<div class="articulo" id="art-28-ens" tabindex="-1"><h5 class="art-titulo">Artículo 28 ENS</h5>
+<ol>
+<li>Para dar cumplimiento a los requisitos mínimos establecidos en el presente real decreto, las entidades comprendidas en su ámbito de aplicación adoptarán las medidas y refuerzos de seguridad correspondientes indicados en el anexo II, teniendo en cuenta:</li>
+</ol>
+<p>a) Los activos que constituyen los sistemas de información concernidos.</p>
+<p>b) La categoría del sistema, según lo previsto en el artículo 40 y en el anexo I.</p>
+<p>c) Las decisiones que se adopten para gestionar los riesgos identificados.</p>
+<ol start="2">
+<li>
+<p>Las medidas a las que se refiere el apartado 1 tendrán la condición de mínimos exigibles, siendo ampliables a criterio del responsable de la seguridad, quien podrá incluir medidas adicionales, habida cuenta del estado de la tecnología, la naturaleza de la información tratada o los servicios prestados y los riesgos a que están expuestos los sistemas de información afectados. La relación de medidas de seguridad seleccionadas se formalizará en un documento denominado Declaración de Aplicabilidad, firmado por el responsable de la seguridad.</p>
+</li>
+<li>
+<p>Las medidas de seguridad referenciadas en el anexo II podrán ser reemplazadas por otras compensatorias, siempre y cuando se justifique documentalmente que protegen, igual o mejor, del riesgo sobre los activos (anexo I) y se satisfacen los principios básicos y los requisitos mínimos previstos en los capítulos II y III. Como parte integral de la Declaración de Aplicabilidad se indicará, de forma detallada, la correspondencia entre las medidas compensatorias implantadas y las medidas del anexo II que compensan. El conjunto será objeto de la aprobación formal por parte del responsable de la seguridad. Una Guía CCN-STIC de las previstas en la disposición adicional segunda guiará en la selección de dichas medidas, así como su registro e inclusión en la Declaración de Aplicabilidad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-30-ens" tabindex="-1"><h5 class="art-titulo">Artículo 30 ENS</h5>
+<ol>
+<li>
+<p>En virtud del principio de proporcionalidad y buscando una eficaz y eficiente aplicación del ENS a determinadas entidades o sectores de actividad concretos, se podrán implementar perfiles de cumplimiento específicos que comprenderán aquel conjunto de medidas de seguridad que, trayendo causa del preceptivo análisis de riesgos, resulten idóneas para una concreta categoría de seguridad.</p>
+</li>
+<li>
+<p>De forma análoga a lo dispuesto en el apartado anterior, para posibilitar la adecuada implantación y configuración de soluciones o plataformas suministradas por terceros, que vayan a ser usadas por las entidades comprendidas en el ámbito de aplicación de este real decreto, se podrán implementar esquemas de acreditación de entidades y validación de personas, que garanticen la seguridad de dichas soluciones o plataformas y la conformidad con lo dispuesto en este real decreto.</p>
+</li>
+<li>
+<p>El CCN, en el ejercicio de sus competencias, validará y publicará los correspondientes perfiles de cumplimiento específicos que se definan y los antedichos esquemas de acreditación y validación, de acuerdo con las instrucciones técnicas de seguridad y guías de seguridad aprobadas conforme a lo previsto en la disposición adicional segunda.</p>
+</li>
+<li>
+<p>Las correspondientes instrucciones técnicas de seguridad o, en su caso, las guías de Seguridad CCN-STIC, precisarán las condiciones a las que deberán sujetarse las implementaciones en modo local de productos, sistemas o servicios originariamente prestados en la nube o en forma remota, así como las condiciones específicas para su evaluación y auditoría.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: auditoría, informe, incidentes y CCN-CERT (arts. 31 a 34)</h4>
+<div class="articulo" id="art-31-ens" tabindex="-1"><h5 class="art-titulo">Artículo 31 ENS</h5>
+<ol>
+<li>Los sistemas de información comprendidos en el ámbito de aplicación de este real decreto serán objeto de una auditoría regular ordinaria, al menos cada dos años, que verifique el cumplimiento de los requerimientos del ENS.</li>
+</ol>
+<p>Con carácter extraordinario, deberá realizarse dicha auditoría siempre que se produzcan modificaciones sustanciales en los sistemas de información, que puedan repercutir en las medidas de seguridad requeridas. La realización de la auditoria extraordinaria determinará la fecha de cómputo para el cálculo de los dos años, establecidos para la realización de la siguiente auditoría regular ordinaria, indicados en el párrafo anterior.</p>
+<p>El plazo de dos años señalado en los párrafos anteriores podrá extenderse durante tres meses cuando concurran impedimentos de fuerza mayor no imputables a la entidad titular del sistema o sistemas de información concernidos.</p>
+<ol start="2">
+<li>
+<p>La auditoría se realizará en función de la categoría del sistema y, en su caso, del perfil de cumplimiento específico que corresponda, según lo dispuesto en los anexos I y III y de conformidad con lo regulado en la Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los Sistemas de Información.</p>
+</li>
+<li>
+<p>En la realización de las auditorías de la seguridad se utilizarán los criterios, métodos de trabajo y de conducta generalmente reconocidos, así como la normalización nacional e internacional aplicables a este tipo de actividades.</p>
+</li>
+<li>
+<p>El informe de auditoría deberá dictaminar sobre el grado de cumplimiento de este real decreto identificando los hallazgos de cumplimiento e incumplimiento detectados. Deberá, igualmente, incluir los criterios metodológicos de auditoría utilizados, el alcance y el objetivo de la auditoría, y los datos, hechos y observaciones en que se basen las conclusiones formuladas, todo ello de conformidad con la citada Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los Sistemas de Información.</p>
+</li>
+<li>
+<p>Los informes de auditoría serán presentados al responsable del sistema y al responsable de la seguridad. Estos informes serán analizados por este último que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
+</li>
+<li>
+<p>En el caso de los sistemas de categoría ALTA, visto el dictamen de auditoría y atendiendo a una eventual gravedad de las deficiencias encontradas, el responsable del sistema podrá suspender temporalmente el tratamiento de informaciones, la prestación de servicios o la total operación del sistema, hasta su adecuada subsanación o mitigación.</p>
+</li>
+<li>
+<p>Los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por el CCN.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-32-ens" tabindex="-1"><h5 class="art-titulo">Artículo 32 ENS</h5>
+<ol>
+<li>
+<p>La Comisión Sectorial de Administración Electrónica recogerá la información relacionada con el estado de las principales variables de la seguridad en los sistemas de información a los que se refiere este real decreto, de forma que permita elaborar un perfil general del estado de la seguridad en las entidades titulares de los sistemas de información comprendidos en el ámbito de aplicación del artículo 2, que se plasmará en el informe correspondiente.</p>
+</li>
+<li>
+<p>El CCN articulará los procedimientos necesarios para la recogida y consolidación de la información, así como los aspectos metodológicos para su tratamiento y explotación, a través de los correspondientes grupos de trabajo que se constituyan al efecto en la Comisión Sectorial de Administración Electrónica y en los órganos colegiados competentes en el ámbito de la Administración General del Estado.</p>
+</li>
+<li>
+<p>Los resultados del informe serán utilizados por las autoridades competentes que impulsarán las medidas oportunas que faciliten la mejora continua del estado de la seguridad utilizando en su caso, cuadros de mando e indicadores que contribuyan a la toma de decisiones mediante el uso de las herramientas que el CCN provea para tal efecto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-33-ens" tabindex="-1"><h5 class="art-titulo">Artículo 33 ENS</h5>
+<ol>
+<li>
+<p>El CCN articulará la respuesta a los incidentes de seguridad en torno a la estructura denominada CCN-CERT (por su acrónimo en inglés de Computer Emergency Response Team), que actuará sin perjuicio de las capacidades de respuesta a incidentes de seguridad que pueda tener cada administración pública y de la función de coordinación a nivel nacional e internacional del CCN.</p>
+</li>
+<li>
+<p>Sin perjuicio de lo establecido en el artículo 19.4 del Real Decreto-ley 12/2018, de 7 de septiembre, las entidades del sector público notificarán al CCN aquellos incidentes que tengan un impacto significativo en la seguridad de los sistemas de información concernidos, de acuerdo con la correspondiente Instrucción Técnica de Seguridad.</p>
+</li>
+<li>
+<p>Cuando un operador esencial que haya sido designado como operador crítico sufra un incidente, los CSIRT de referencia se coordinarán con el Ministerio del Interior, a través de su Oficina de Coordinación de Ciberseguridad, según lo previsto en el artículo 11.2 del Real Decreto-ley 12/2018, de 7 de septiembre.</p>
+</li>
+<li>
+<p>Cuando un operador con incidencia en la Defensa Nacional sufra un incidente deberá analizar si, por su alcance, éste pudiera tener impacto en el funcionamiento del Ministerio de Defensa o en la operatividad de las Fuerzas Armadas, lo pondrá de inmediato en conocimiento de su CSIRT de referencia, quien informará a la capacidad de respuesta e incidentes de seguridad de referencia para el ámbito de la Defensa nacional, denominada ESPDEF-CERT, del Mando Conjunto del Ciberespacio (MCCE) a través de los canales establecidos. En estos casos, el ESPDEF-CERT del Mando Conjunto del Ciberespacio deberá ser oportunamente informado de la evolución de la gestión del incidente y podrá colaborar en la supervisión con la autoridad competente.</p>
+</li>
+<li>
+<p>De conformidad con lo dispuesto en el Real Decreto-ley 12/2018, de 7 de septiembre, el CCN ejercerá la coordinación nacional de la respuesta técnica de los equipos de respuesta a incidentes de seguridad informática (denominados por su acrónimo en inglés Computer Security Incident Response Team, en adelante, CSIRT) en materia de seguridad de las redes y sistemas de información del sector público.</p>
+</li>
+<li>
+<p>Tras un incidente de seguridad, el CCN-CERT determinará técnicamente el riesgo de reconexión del sistema o sistemas afectados, indicando los procedimientos a seguir y las salvaguardas a implementar con objeto de reducir el impacto para, en la medida de lo posible, evitar que vuelvan a darse las circunstancias que lo propiciaron.</p>
+</li>
+</ol>
+<p>Tras un incidente de seguridad, la Secretaría General de Administración Digital, sin perjuicio de la normativa que regula la continuidad de los sistemas de información implicados en la seguridad pública o la normativa que regule la continuidad de los sistemas de información militares implicados en la Defensa Nacional que requieran la participación del ESPDEF-CERT del Mando Conjunto del Ciberespacio, autorizará la reconexión a los medios y servicios comunes comprendidos bajo su ámbito de responsabilidad, incluidos los compartidos o transversales, si un informe de superficie de exposición del CCN-CERT hubiere determinado que el riesgo es asumible.</p>
+<p>En caso de que se trate de un incidente de seguridad que afecte a un medio o servicio común bajo ámbito de responsabilidad de la Intervención General de la Administración del Estado, esta participará en el proceso de autorización de la reconexión a que se refiere el párrafo anterior.</p>
+<ol start="7">
+<li>Las organizaciones del sector privado que presten servicios a las entidades públicas notificarán al INCIBE-CERT, centro de respuesta a incidentes de seguridad de referencia para los ciudadanos y entidades de derecho privado en España operado por la S.M.E. Instituto Nacional de Ciberseguridad de España M.P., S.A. (INCIBE) dependiente del Ministerio de Asuntos Económicos y Transformación Digital, los incidentes que les afecten a través de su equipo de respuesta a incidentes de seguridad informática, quien, sin perjuicio de sus competencias y de lo previsto en los artículos 9, 10 y 11 del Real Decreto 43/2021, de 26 de enero, en relación con la Plataforma de Notificación y Seguimiento de Ciberincidentes, lo pondrá inmediatamente en conocimiento del CCN-CERT.</li>
+</ol>
+</div><div class="articulo" id="art-34-ens" tabindex="-1"><h5 class="art-titulo">Artículo 34 ENS</h5>
+<ol>
+<li>De acuerdo con lo previsto en el artículo 33, el CCN-CERT prestará los siguientes servicios:</li>
+</ol>
+<p>a) Soporte y coordinación para el tratamiento de vulnerabilidades y la resolución de incidentes de seguridad que tengan las entidades del ámbito de aplicación de este real decreto.</p>
+<p>El CCN-CERT, a través de su servicio de apoyo técnico y de coordinación, actuará con la máxima celeridad ante cualquier agresión recibida en los sistemas de información afectados.</p>
+<p>Para el cumplimiento de los fines indicados en los párrafos anteriores se podrán recabar informes, registros de auditoría y configuraciones de los sistemas afectados y cualquier otra información que se considere relevante, así como los soportes informáticos que se estimen necesarios para la investigación del incidente de los sistemas afectados, sin perjuicio de lo dispuesto en la normativa de protección de datos que resulte de aplicación, así como de la posible confidencialidad de datos de carácter institucional u organizativo.</p>
+<p>b) Investigación y divulgación de las mejores prácticas sobre seguridad de la información entre todos los miembros de las entidades del sector público. Con esta finalidad, las series de documentos CCN-STIC (CCN-Seguridad de las Tecnologías de Información y la Comunicación), elaboradas por el CCN, ofrecerán normas, instrucciones, guías, recomendaciones y mejores prácticas para aplicar el ENS y para garantizar la seguridad de los sistemas de información del ámbito de aplicación de este real decreto.</p>
+<p>c) Formación destinada al personal del sector público especialista en el campo de la seguridad de las tecnologías de la información, al objeto de facilitar la actualización de conocimientos y de lograr la sensibilización y mejora de sus capacidades para la prevención, detección y gestión de incidentes.</p>
+<p>d) Información sobre vulnerabilidades, alertas y avisos de nuevas amenazas a los sistemas de información, recopiladas de diversas fuentes de reconocido prestigio, incluidas las propias.</p>
+<ol start="2">
+<li>El CCN desarrollará un programa que ofrezca la información, formación, recomendaciones y herramientas necesarias para que las entidades del sector público puedan desarrollar sus propias capacidades de respuesta a incidentes de seguridad, y en el que, aquel, será coordinador a nivel público estatal.</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: conformidad y categoría (arts. 38 y 41)</h4>
+<div class="articulo" id="art-38-ens" tabindex="-1"><h5 class="art-titulo">Artículo 38 ENS</h5>
+<ol>
+<li>Los sistemas de información comprendidos en el ámbito del artículo 2 serán objeto de un proceso para determinar su conformidad con el ENS. A tal efecto, los sistemas de categoría MEDIA o ALTA precisarán de una auditoría para la certificación de su conformidad, sin perjuicio de la auditoría de la seguridad prevista en el artículo 31 que podrá servir asimismo para los fines de la certificación, mientras que los sistemas de categoría BÁSICA solo requerirán de una autoevaluación para su declaración de la conformidad, sin perjuicio de que se puedan someter igualmente a una auditoria de certificación.</li>
+</ol>
+<p>Tanto el procedimiento de autoevaluación como la auditoría de certificación se realizarán según lo dispuesto en el artículo 31 y el anexo III y en los términos que se determinen en la correspondiente Instrucción Técnica de Seguridad, que concretará asimismo los requisitos exigibles a las entidades certificadoras.</p>
+<ol start="2">
+<li>Los sujetos responsables de los sistemas de información a que se refiere el apartado anterior darán publicidad, en los correspondientes portales de internet o sedes electrónicas a las declaraciones y certificaciones de conformidad con el ENS, atendiendo a lo dispuesto en la mencionada Instrucción Técnica de Seguridad.</li>
+</ol>
+</div><div class="articulo" id="art-41-ens" tabindex="-1"><h5 class="art-titulo">Artículo 41 ENS</h5>
+<ol>
+<li>
+<p>La facultad para efectuar las valoraciones a las que se refiere el artículo 40, así como, en su caso, su posterior modificación, corresponderá al responsable o responsables de la información o servicios afectados.</p>
+</li>
+<li>
+<p>Con base en las valoraciones señaladas en el apartado anterior, la determinación de la categoría de seguridad del sistema corresponderá al responsable o responsables de la seguridad.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">ENS: disposiciones adicional segunda y derogatoria única</h4>
+<div class="articulo" id="disposicion-adicional-segunda-ens" tabindex="-1"><h5 class="art-titulo">Disposición adicional segunda ENS</h5>
+<p>En desarrollo de lo dispuesto en este real decreto, la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del Centro Criptológico Nacional, aprobará las instrucciones técnicas de seguridad de obligado cumplimiento, que se publicarán mediante Resolución de la persona titular de la Secretaría de Estado de Función Pública.</p>
+<p>Las instrucciones técnicas de seguridad tendrán en cuenta las normas armonizadas por la Unión Europea aplicables. Para su redacción y mantenimiento se constituirán los correspondientes grupos de trabajo en los órganos colegiados con competencias en materia de administración digital.</p>
+<p>Para el mejor cumplimiento de lo establecido en este real decreto, el CCN, en el ejercicio de sus competencias, elaborará y difundirá las correspondientes guías de seguridad de las tecnologías de la información y la comunicación (guías CCN-STIC), particularmente de la serie 800, que se incorporarán al conjunto documental utilizado para la realización de las auditorías de seguridad.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 2 del Real Decreto 1125/2024, de 5 de noviembre. Ref. BOE-A-2024-22935#df-2</p>
+</blockquote>
+</div><div class="articulo" id="disposicion-derogatoria-unica-ens" tabindex="-1"><h5 class="art-titulo">Disposición derogatoria única ENS</h5>
+<p>Queda derogado el Real Decreto 3/2010, de 8 de enero, por el que se regula el Esquema Nacional de Seguridad en el ámbito de la Administración Electrónica, así como cuantas disposiciones de igual o inferior rango que se opongan a lo dispuesto en este real decreto.</p>
+</div><h4 class="ley-grupo">ENS: anexos I, II y III (apartados que se citan)</h4>
+<div class="articulo" id="anexo-i-ens-apartados-1-y-2" tabindex="-1"><h5 class="art-titulo">Anexo I ENS, apartados 1 y 2</h5>
+<p><strong>1. Fundamentos para la determinación de la categoría de seguridad de un sistema de información</strong></p>
+<p>La determinación de la categoría de seguridad de un sistema de información se basará en la valoración del impacto que tendría sobre la organización un incidente que afectase a la seguridad de la información tratada o de los servicios prestados para:</p>
+<p>a) Alcanzar sus objetivos.</p>
+<p>b) Proteger los activos a su cargo.</p>
+<p>c) Garantizar la conformidad con el ordenamiento jurídico.</p>
+<p>Anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación, deberá re-evaluarse la categoría de seguridad de los sistemas de información concernidos.</p>
+<p><strong>2. Dimensiones de la seguridad</strong></p>
+<p>A fin de determinar el impacto que tendría sobre la organización un incidente que afectara a la seguridad de la información tratada o de los servicios prestados y, en su consecuencia, establecer la categoría de seguridad del sistema de información en cuestión, se tendrán en cuenta las siguientes dimensiones de la seguridad, que se identificarán por sus correspondientes iniciales en mayúsculas:</p>
+<p>a) Confidencialidad [C].</p>
+<p>b) Integridad [I].</p>
+<p>c) Trazabilidad [T].</p>
+<p>d) Autenticidad [A].</p>
+<p>e) Disponibilidad [D].</p>
+</div><div class="articulo" id="anexo-i-ens-apartados-4-y-5" tabindex="-1"><h5 class="art-titulo">Anexo I ENS, apartados 4 y 5</h5>
+<p><strong>4. Determinación de la categoría de seguridad de un sistema de información</strong></p>
+<ol>
+<li>Se definen tres categorías de seguridad: BÁSICA, MEDIA y ALTA.</li>
+</ol>
+<p>a) Un sistema de información será de categoría ALTA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad ALTO.</p>
+<p>b) Un sistema de información será de categoría MEDIA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad MEDIO, y ninguna alcanza un nivel de seguridad superior.</p>
+<p>c) Un sistema de información será de categoría BÁSICA si alguna de sus dimensiones de seguridad alcanza el nivel BAJO, y ninguna alcanza un nivel superior.</p>
+<ol start="2">
+<li>La determinación de la categoría de seguridad de un sistema de información sobre la base de lo indicado en el apartado anterior, no implicará que se altere, por este hecho, el nivel de seguridad de las dimensiones de seguridad que no han influido en la determinación de la categoría de seguridad del mismo.</li>
+</ol>
+<p><strong>5. Secuencia de actuaciones para determinar la categoría de seguridad de un sistema</strong></p>
+<ol>
+<li>
+<p>Identificación del nivel de seguridad correspondiente a cada información y servicio, en función de las dimensiones de seguridad, teniendo en cuenta lo establecido en el apartado 3 anterior.</p>
+</li>
+<li>
+<p>Determinación de la categoría de seguridad del sistema, según lo establecido en el apartado 4 anterior.</p>
+</li>
+</ol>
+<p>Las guías CCN-STIC, del CCN, precisarán los criterios necesarios para una adecuada categorización de seguridad de los sistemas de información.</p>
+</div><div class="articulo" id="anexo-ii-ens-apartado-2" tabindex="-1"><h5 class="art-titulo">Anexo II ENS, apartado 2</h5>
+<p><strong>2. Selección de medidas de seguridad</strong></p>
+<ol>
+<li>Para la selección de las medidas de seguridad se seguirán los pasos siguientes:</li>
+</ol>
+<p>a) Identificación de los tipos de activos presentes.</p>
+<p>b) Determinación de las dimensiones de seguridad relevantes, teniendo en cuenta lo establecido en el anexo I.</p>
+<p>c) Determinación del nivel de seguridad correspondiente a cada dimensión de seguridad, teniendo en cuenta lo establecido en el anexo I.</p>
+<p>d) Determinación de la categoría de seguridad del sistema, según lo establecido en el anexo I.</p>
+<p>e) Selección de las medidas de seguridad, junto con los refuerzos apropiados, de entre las contenidas en este anexo, de acuerdo con las dimensiones y sus niveles de seguridad y para determinadas medidas de seguridad, de acuerdo con la categoría de seguridad del sistema.</p>
+<ol start="2">
+<li>
+<p>A los efectos de facilitar el cumplimiento de lo dispuesto en este anexo, cuando en un sistema de información existan subsistemas que requieran la aplicación de un nivel de medidas de seguridad diferente al del sistema principal, podrán segregarse de este último, siendo de aplicación en cada caso el nivel de medidas de seguridad con los refuerzos correspondientes, y siempre que puedan delimitarse la información y los servicios afectados.</p>
+</li>
+<li>
+<p>Las guías CCN-STIC, del CCN, podrán establecer perfiles de cumplimiento específicos, según el artículo 30 de este real decreto, para entidades o sectores concretos, que incluirán la relación de medidas y refuerzos que en cada caso resulten aplicables o los criterios para su determinación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="anexo-ii-ens-apartado-3-org-1-org-2-y-org-3" tabindex="-1"><h5 class="art-titulo">Anexo II ENS, apartado 3 (org.1, org.2 y org.3)</h5>
+<p><strong>3. Marco organizativo [ORG]</strong></p>
+<p>El marco organizativo está constituido por un conjunto de medidas relacionadas con la organización global de la seguridad.</p>
+<p>3.1 Política de seguridad [org.1].</p>
+<p>Requisitos.</p>
+<p>La política de seguridad, que se aprobará de conformidad con lo dispuesto en el artículo 12 de este real decreto, se plasmará en un documento en el que, de forma clara, se precise, al menos, lo siguiente:</p>
+<p>– [org.1.1] Los objetivos o misión de la organización.</p>
+<p>– [org.1.2] El marco legal y regulatorio en el que se desarrollarán las actividades.</p>
+<p>– [org.1.3] Los roles o funciones de seguridad, definiendo para cada uno los deberes y responsabilidades del cargo, así como el procedimiento para su designación y renovación.</p>
+<p>– [org.1.4] La estructura del comité o los comités para la gestión y coordinación de la seguridad, detallando su ámbito de responsabilidad, las personas integrantes y la relación con otros elementos de la organización.</p>
+<p>– [org.1.5] Las directrices para la estructuración de la documentación de seguridad del sistema, su gestión y acceso.</p>
+<p>Aplicación de la medida.</p>
+<p>– Categoría BÁSICA: org.1.</p>
+<p>– Categoría MEDIA: org.1.</p>
+<p>– Categoría ALTA: org.1.</p>
+<p>3.2 Normativa de seguridad [org.2].</p>
+<p>Requisitos.</p>
+<p>Se dispondrá de una serie de documentos que describan:</p>
+<p>– [org.2.1] El uso correcto de equipos, servicios e instalaciones, así como lo que se considerará uso indebido.</p>
+<p>– [org.2.2] La responsabilidad del personal con respecto al cumplimiento o violación de la normativa: derechos, deberes y medidas disciplinarias de acuerdo con la legislación vigente.</p>
+<p>Refuerzo R1-Documentos específicos.</p>
+<p>[org.2.r1.1] Se dispondrá de una documentación de seguridad, desarrollada según lo reflejado en las guías CCN-STIC que resulten de aplicación.</p>
+<p>Aplicación de la medida.</p>
+<p>– Categoría BÁSICA: org.2.</p>
+<p>– Categoría MEDIA: org.2.</p>
+<p>– Categoría ALTA: org.2.</p>
+<p>3.3 Procedimientos de seguridad [org.3].</p>
+<p>Requisitos.</p>
+<p>Se dispondrá de una serie de documentos que detallen de forma clara y precisa cómo operar los elementos del sistema de información:</p>
+<p>– [org.3.1] Cómo llevar a cabo las tareas habituales.</p>
+<p>– [org.3.2] Quién debe hacer cada tarea.</p>
+<p>– [org.3.3] Cómo identificar y reportar comportamientos anómalos.</p>
+<p>– [org.3.4.] La forma en que se ha de tratar la información en consideración al nivel de seguridad que requiere, precisando cómo efectuar:</p>
+<p>a) Su control de acceso.</p>
+<p>b) Su almacenamiento.</p>
+<p>c) La realización de copias.</p>
+<p>d) El etiquetado de soportes.</p>
+<p>e) Su transmisión telemática.</p>
+<p>f) Cualquier otra actividad relacionada con dicha información.</p>
+<p>Refuerzo R1-Validación de procedimientos.</p>
+<p>[org.3.r1.1] Se requerirá la validación de los procedimientos de seguridad por la autoridad correspondiente.</p>
+<p>Aplicación de la medida.</p>
+<p>– Categoría BÁSICA: org.3.</p>
+<p>– Categoría MEDIA: org.3.</p>
+<p>– Categoría ALTA: org.3.</p>
+</div><div class="articulo" id="anexo-ii-ens-medida-mp-si-5" tabindex="-1"><h5 class="art-titulo">Anexo II ENS, medida mp.si.5</h5>
+<p>5.5.5 Borrado y destrucción [mp.si.5].</p>
+<p>La medida de borrado y destrucción de soportes de información se aplicará a todo tipo de equipos y soportes susceptibles de almacenar información, incluyendo medios electrónicos y no electrónicos.</p>
+<p>Requisitos.</p>
+<p>– [mp.si.5.1] Los soportes que vayan a ser reutilizados para otra información o liberados a otra organización serán objeto del borrado seguro de su contenido que no permita su recuperación. Cuando la naturaleza del soporte no permita un borrado seguro, el soporte no podrá ser reutilizado en ningún otro sistema.</p>
+<p>Las guías CCN-STIC del CCN precisarán los criterios para definir como seguro un mecanismo de borrado o de destrucción, en función de la sensibilidad de la información almacenada en el dispositivo.</p>
+</div><div class="articulo" id="anexo-ii-ens-apartado-8" tabindex="-1"><h5 class="art-titulo">Anexo II ENS, apartado 8</h5>
+<p><strong>8. Interpretación</strong></p>
+<p>La interpretación de este anexo se realizará según el sentido propio de sus palabras, en relación con el contexto, antecedentes históricos y legislativos, entre los que figura lo dispuesto en las instrucciones técnicas de seguridad y en las guías CCN-STIC que sean de aplicación a la implementación y a los diversos escenarios de aplicación tales como sedes electrónicas, servicios de validación de certificados electrónicos, servicios de fechado electrónico y validación de documentos fechados, atendiendo el espíritu y finalidad de aquellas.</p>
+</div><div class="articulo" id="anexo-iii-ens-apartados-2-y-3" tabindex="-1"><h5 class="art-titulo">Anexo III ENS, apartados 2 y 3</h5>
+<p><strong>2. Niveles de auditoría</strong></p>
+<p>Los niveles de auditoría que se realizan a los sistemas de información serán los siguientes:</p>
+<p>2.1 Auditoría a sistemas de categoría BÁSICA.</p>
+<p>a) Los sistemas de información de categoría BÁSICA no necesitarán realizar una auditoría. Bastará una autoevaluación realizada por el mismo personal que administra el sistema de información o en quien éste delegue.</p>
+<p>El resultado de la autoevaluación debe estar documentado, indicando si cada medida de seguridad está implantada y sujeta a revisión regular, así como las evidencias que sustentan la valoración anterior.</p>
+<p>b) Los informes de autoevaluación serán analizados por el responsable de la seguridad competente, que elevará las conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
+<p>2.2 Auditoría a sistemas de categoría MEDIA O ALTA.</p>
+<p>a) El informe de auditoría dictaminará sobre el grado de cumplimiento de este real decreto e identificando los hallazgos de conformidad y no conformidad. Deberá, igualmente, incluir los criterios metodológicos de auditoría utilizados, el alcance y el objetivo de la auditoría, y los datos, hechos y observaciones en que se basen las conclusiones formuladas.</p>
+<p>b) Los informes de auditoría serán analizados por el responsable de la seguridad competente, que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
+<p><strong>3. Interpretación</strong></p>
+<p>La interpretación de este anexo se realizará según el sentido propio de sus palabras, en relación con el contexto, antecedentes históricos y legislativos, entre los que figura lo dispuesto en la Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los sistemas de información y en la guía CCN-STIC que sea de aplicación, atendiendo al espíritu y finalidad de aquellas.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-qué-son-el-ens-y-el-catálogo">1. Qué son, el ENS y el catálogo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 1 a 3: qué son, el ENS y el catálogo
 ? ¿Qué significan las siglas STIC de las guías CCN-STIC?
 + Seguridad de las tecnologías de la información y la comunicación
@@ -1653,7 +2019,7 @@ marcar: A5:D5
 &gt; Disposición adicional segunda ENS: las aprueba la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del CCN. El CCN tiene la iniciativa, no la propuesta; el CCN-CERT no interviene; y la Secretaría de Estado de Función Pública no es quien propone.
 ~ Disposición adicional segunda ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-adecuación-e-implantación">2. Adecuación e implantación</h3>
+<h4 class="n3" id="2-adecuación-e-implantación">2. Adecuación e implantación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 4 a 6: adecuación e implantación
 ? Según el art. 13.2 ENS, ¿quién determina los requisitos de la información tratada?
 + El responsable de la información
@@ -1711,7 +2077,7 @@ marcar: A5:D5
 &gt; Anexo I ENS, apartado 4: un sistema es de categoría ALTA si alguna de sus dimensiones alcanza el nivel ALTO. No se hace la media: manda el nivel más alto.
 ~ Anexo I ENS, apartado 4.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-tecnologías-y-conformidad">3. Tecnologías y conformidad</h3>
+<h4 class="n3" id="3-tecnologías-y-conformidad">3. Tecnologías y conformidad</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 7 a 9: tecnologías y conformidad
 ? Un producto tiene activada una opción llamada «cifrado». El técnico la da por buena para el ENS. ¿Qué le falta comprobar?
 + Que el mecanismo y su configuración cumplan
@@ -1769,7 +2135,7 @@ marcar: A5:D5
 &gt; Art. 31.1 ENS: con modificaciones sustanciales que puedan repercutir en las medidas de seguridad debe hacerse una auditoría extraordinaria, y su fecha es la que cuenta para calcular los dos años de la siguiente ordinaria. La Declaración de Aplicabilidad no sustituye a la auditoría.
 ~ Art. 31.1 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-perfiles-informe-e-incidentes">4. Perfiles, informe e incidentes</h3>
+<h4 class="n3" id="4-perfiles-informe-e-incidentes">4. Perfiles, informe e incidentes</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartados 10 a 12: perfiles, informe e incidentes
 ? Según el art. 31.2 ENS, ¿qué se tiene en cuenta en la auditoría además de la categoría del sistema?
 + El perfil de cumplimiento específico que corresponda
@@ -1820,7 +2186,7 @@ marcar: A5:D5
 ~ Apartado 11.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué diferencia hay entre una guía CCN-STIC y una ITS? ¿Quién hace cada una?</li>
@@ -1845,7 +2211,7 @@ marcar: A5:D5
 <li>810 crear un CERT, 815 indicadores, 817 gestión de ciberincidentes, 824 información del estado de la seguridad, 883 entidades locales, 890 PCE de Requisitos Fundamentales.</li>
 </ol>
 </details>
-<h3 id="2-números-y-fechas">2. Números y fechas</h3>
+<h4 class="n3" id="2-números-y-fechas">2. Números y fechas</h4>
 <p>Escribe el número o la fecha.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Números y fechas del tema
 ? ¿Qué número tiene la guía CCN-STIC de medidas compensatorias?
@@ -1898,7 +2264,7 @@ marcar: A5:D5
 &gt; La serie 800 está dedicada al Esquema Nacional de Seguridad.
 ~ Mira la imagen del catálogo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas son las preguntas que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿Cuál de las siguientes Guias de Seguridad CCN-STIC trata sobre la &quot;Seguridad en Redes Privadas Virtuales&quot;? (TAI 2020-22, promoción interna)
@@ -1918,33 +2284,7 @@ marcar: A5:D5
 ~ Apartado 11.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes guía e ITS</th>
-<td>La ITS obliga y la aprueba el Ministerio; la guía orienta y la hace el CCN (disposición adicional segunda ENS)</td>
-</tr>
-<tr><th scope="row">Mezclas 802, 808 y 809</th>
-<td>802 auditar, 808 verificar, 809 formalizar</td>
-</tr>
-<tr><th scope="row">Mezclas 810, 815, 817 y 824</th>
-<td>810 crea el equipo, 817 gestiona el incidente, 815 mide, 824 informa del estado</td>
-</tr>
-<tr><th scope="row">No sabes qué documento prueba qué</th>
-<td>Declaración de Aplicabilidad = medidas elegidas. Verificación = prueba repetible. Auditoría = dictamen. Declaración o certificación = conformidad</td>
-</tr>
-<tr><th scope="row">Confundes categoría e impacto</th>
-<td>La categoría (BÁSICA, MEDIA, ALTA) es del sistema; el nivel de impacto (seis niveles) es del incidente</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 35
 examen: si
@@ -2108,7 +2448,7 @@ examen: si
 &gt; Art. 30.1 ENS: los perfiles comprenden el conjunto de medidas que, trayendo causa del preceptivo análisis de riesgos, resulten idóneas para una concreta categoría de seguridad, en virtud del principio de proporcionalidad. No nacen de una elección libre, de una certificación ISO ni de una auditoría.
 ~ Art. 30.1 ENS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2116,309 +2456,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de los preceptos del RD 311/2022 (ENS) que cita el tema: los arts. 13, 20, 23, 25, 28, 30, 31, 32, 33, 34, 38 y 41, las disposiciones adicional segunda y derogatoria única y los apartados de los anexos I, II (incluida la medida mp.si.5) y III que remiten a guías. Las guías CCN-STIC y las ITS no son normas de este real decreto: sus datos están en las sesiones, con su fuente.</p>
-<details class="ley-todo"><summary>Ver los 12 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">ENS: organización de la seguridad y requisitos mínimos (arts. 13, 20, 23 y 25)</h3>
-<div class="articulo" id="art-13-ens" tabindex="-1"><h4>Artículo 13 ENS</h4>
-<ol>
-<li>
-<p>La seguridad de los sistemas de información deberá comprometer a todos los miembros de la organización.</p>
-</li>
-<li>
-<p>La política de seguridad, en aplicación del principio de diferenciación de responsabilidades a que se refiere el artículo 11 y según se detalla en la sección 3.1 del anexo II, deberá ser conocida por todas las personas que formen parte de la organización e identificar de forma inequívoca a los responsables de velar por su cumplimiento, los cuales tendrán las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) El responsable de la información determinará los requisitos de la información tratada</p>
-<p>b) El responsable del servicio determinará los requisitos de los servicios prestados.</p>
-<p>c) El responsable de la seguridad determinará las decisiones para satisfacer los requisitos de seguridad de la información y de los servicios, supervisará la implantación de las medidas necesarias para garantizar que se satisfacen los requisitos y reportará sobre estas cuestiones.</p>
-<p>d) El responsable del sistema, por sí o a través de recursos propios o contratados, se encargará de desarrollar la forma concreta de implementar la seguridad en el sistema y de la supervisión de la operación diaria del mismo, pudiendo delegar en administradores u operadores bajo su responsabilidad.</p>
-<ol start="3">
-<li>
-<p>El responsable de la seguridad será distinto del responsable del sistema, no debiendo existir dependencia jerárquica entre ambos. En aquellas situaciones excepcionales en las que la ausencia justificada de recursos haga necesario que ambas funciones recaigan en la misma persona o en distintas personas entre las que exista relación jerárquica, deberán aplicarse medidas compensatorias para garantizar la finalidad del principio de diferenciación de responsabilidades previsto en el artículo 11.</p>
-</li>
-<li>
-<p>Una Instrucción Técnica de Seguridad regulará el Esquema de Certificación de Responsables de la Seguridad, que recogerá las condiciones y requisitos exigibles a esta figura.</p>
-</li>
-<li>
-<p>En el caso de servicios externalizados, salvo por causa justificada y documentada, la organización prestataria de dichos servicios deberá designar un POC (Punto o Persona de Contacto) para la seguridad de la información tratada y el servicio prestado, que cuente con el apoyo de los órganos de dirección, y que canalice y supervise, tanto el cumplimiento de los requisitos de seguridad del servicio que presta o solución que provea, como las comunicaciones relativas a la seguridad de la información y la gestión de los incidentes para el ámbito de dicho servicio.</p>
-</li>
-</ol>
-<p>Dicho POC de seguridad será el propio Responsable de Seguridad de la organización contratada, formará parte de su área o tendrá comunicación directa con la misma. Todo ello sin perjuicio de que la responsabilidad última resida en la entidad del sector público destinataria de los citados servicios.</p>
-</div><div class="articulo" id="art-20-ens" tabindex="-1"><h4>Artículo 20 ENS</h4>
-<p>Los sistemas de información deben diseñarse y configurarse otorgando los mínimos privilegios necesarios para su correcto desempeño, lo que implica incorporar los siguientes aspectos:</p>
-<p>a) El sistema proporcionará la funcionalidad imprescindible para que la organización alcance sus objetivos competenciales o contractuales.</p>
-<p>b) Las funciones de operación, administración y registro de actividad serán las mínimas necesarias, y se asegurará que sólo son desarrolladas por las personas autorizadas, desde emplazamientos o equipos asimismo autorizados; pudiendo exigirse, en su caso, restricciones de horario y puntos de acceso facultados.</p>
-<p>c) Se eliminarán o desactivarán, mediante el control de la configuración, las funciones que sean innecesarias o inadecuadas al fin que se persigue. El uso ordinario del sistema ha de ser sencillo y seguro, de forma que una utilización insegura requiera de un acto consciente por parte del usuario.</p>
-<p>d) Se aplicarán guías de configuración de seguridad para las diferentes tecnologías, adaptadas a la categorización del sistema, al efecto de eliminar o desactivar las funciones que sean innecesarias o inadecuadas.</p>
-</div><div class="articulo" id="art-23-ens" tabindex="-1"><h4>Artículo 23 ENS</h4>
-<p>Se protegerá el perímetro del sistema de información, especialmente, si se conecta a redes públicas, tal y como se definen en la Ley 9/2014, de 9 de mayo, General de Telecomunicaciones, reforzándose las tareas de prevención, detección y respuesta a incidentes de seguridad.</p>
-<p>En todo caso, se analizarán los riesgos derivados de la interconexión del sistema con otros sistemas y se controlará su punto de unión. Para la adecuada interconexión entre sistemas se estará a lo dispuesto en la Instrucción Técnica de Seguridad correspondiente.</p>
-</div><div class="articulo" id="art-25-ens" tabindex="-1"><h4>Artículo 25 ENS</h4>
-<ol>
-<li>
-<p>La entidad titular de los sistemas de información del ámbito de este real decreto dispondrá de procedimientos de gestión de incidentes de seguridad de acuerdo con lo previsto en el artículo 33, la Instrucción Técnica de Seguridad correspondiente y, en caso de tratarse de un operador de servicios esenciales o de un proveedor de servicios digitales, de acuerdo con lo previsto en el anexo del Real Decreto 43/2021, de 26 de enero, por el que se desarrolla el Real Decreto-ley 12/2018, de 7 de septiembre, de seguridad de las redes y sistemas de información.</p>
-</li>
-<li>
-<p>Asimismo, se dispondrá de mecanismos de detección, criterios de clasificación, procedimientos de análisis y resolución, así como de los cauces de comunicación a las partes interesadas y el registro de las actuaciones. Este registro se empleará para la mejora continua de la seguridad del sistema.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: cumplimiento, medidas compensatorias y perfiles (arts. 28 y 30)</h3>
-<div class="articulo" id="art-28-ens" tabindex="-1"><h4>Artículo 28 ENS</h4>
-<ol>
-<li>Para dar cumplimiento a los requisitos mínimos establecidos en el presente real decreto, las entidades comprendidas en su ámbito de aplicación adoptarán las medidas y refuerzos de seguridad correspondientes indicados en el anexo II, teniendo en cuenta:</li>
-</ol>
-<p>a) Los activos que constituyen los sistemas de información concernidos.</p>
-<p>b) La categoría del sistema, según lo previsto en el artículo 40 y en el anexo I.</p>
-<p>c) Las decisiones que se adopten para gestionar los riesgos identificados.</p>
-<ol start="2">
-<li>
-<p>Las medidas a las que se refiere el apartado 1 tendrán la condición de mínimos exigibles, siendo ampliables a criterio del responsable de la seguridad, quien podrá incluir medidas adicionales, habida cuenta del estado de la tecnología, la naturaleza de la información tratada o los servicios prestados y los riesgos a que están expuestos los sistemas de información afectados. La relación de medidas de seguridad seleccionadas se formalizará en un documento denominado Declaración de Aplicabilidad, firmado por el responsable de la seguridad.</p>
-</li>
-<li>
-<p>Las medidas de seguridad referenciadas en el anexo II podrán ser reemplazadas por otras compensatorias, siempre y cuando se justifique documentalmente que protegen, igual o mejor, del riesgo sobre los activos (anexo I) y se satisfacen los principios básicos y los requisitos mínimos previstos en los capítulos II y III. Como parte integral de la Declaración de Aplicabilidad se indicará, de forma detallada, la correspondencia entre las medidas compensatorias implantadas y las medidas del anexo II que compensan. El conjunto será objeto de la aprobación formal por parte del responsable de la seguridad. Una Guía CCN-STIC de las previstas en la disposición adicional segunda guiará en la selección de dichas medidas, así como su registro e inclusión en la Declaración de Aplicabilidad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-30-ens" tabindex="-1"><h4>Artículo 30 ENS</h4>
-<ol>
-<li>
-<p>En virtud del principio de proporcionalidad y buscando una eficaz y eficiente aplicación del ENS a determinadas entidades o sectores de actividad concretos, se podrán implementar perfiles de cumplimiento específicos que comprenderán aquel conjunto de medidas de seguridad que, trayendo causa del preceptivo análisis de riesgos, resulten idóneas para una concreta categoría de seguridad.</p>
-</li>
-<li>
-<p>De forma análoga a lo dispuesto en el apartado anterior, para posibilitar la adecuada implantación y configuración de soluciones o plataformas suministradas por terceros, que vayan a ser usadas por las entidades comprendidas en el ámbito de aplicación de este real decreto, se podrán implementar esquemas de acreditación de entidades y validación de personas, que garanticen la seguridad de dichas soluciones o plataformas y la conformidad con lo dispuesto en este real decreto.</p>
-</li>
-<li>
-<p>El CCN, en el ejercicio de sus competencias, validará y publicará los correspondientes perfiles de cumplimiento específicos que se definan y los antedichos esquemas de acreditación y validación, de acuerdo con las instrucciones técnicas de seguridad y guías de seguridad aprobadas conforme a lo previsto en la disposición adicional segunda.</p>
-</li>
-<li>
-<p>Las correspondientes instrucciones técnicas de seguridad o, en su caso, las guías de Seguridad CCN-STIC, precisarán las condiciones a las que deberán sujetarse las implementaciones en modo local de productos, sistemas o servicios originariamente prestados en la nube o en forma remota, así como las condiciones específicas para su evaluación y auditoría.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: auditoría, informe, incidentes y CCN-CERT (arts. 31 a 34)</h3>
-<div class="articulo" id="art-31-ens" tabindex="-1"><h4>Artículo 31 ENS</h4>
-<ol>
-<li>Los sistemas de información comprendidos en el ámbito de aplicación de este real decreto serán objeto de una auditoría regular ordinaria, al menos cada dos años, que verifique el cumplimiento de los requerimientos del ENS.</li>
-</ol>
-<p>Con carácter extraordinario, deberá realizarse dicha auditoría siempre que se produzcan modificaciones sustanciales en los sistemas de información, que puedan repercutir en las medidas de seguridad requeridas. La realización de la auditoria extraordinaria determinará la fecha de cómputo para el cálculo de los dos años, establecidos para la realización de la siguiente auditoría regular ordinaria, indicados en el párrafo anterior.</p>
-<p>El plazo de dos años señalado en los párrafos anteriores podrá extenderse durante tres meses cuando concurran impedimentos de fuerza mayor no imputables a la entidad titular del sistema o sistemas de información concernidos.</p>
-<ol start="2">
-<li>
-<p>La auditoría se realizará en función de la categoría del sistema y, en su caso, del perfil de cumplimiento específico que corresponda, según lo dispuesto en los anexos I y III y de conformidad con lo regulado en la Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los Sistemas de Información.</p>
-</li>
-<li>
-<p>En la realización de las auditorías de la seguridad se utilizarán los criterios, métodos de trabajo y de conducta generalmente reconocidos, así como la normalización nacional e internacional aplicables a este tipo de actividades.</p>
-</li>
-<li>
-<p>El informe de auditoría deberá dictaminar sobre el grado de cumplimiento de este real decreto identificando los hallazgos de cumplimiento e incumplimiento detectados. Deberá, igualmente, incluir los criterios metodológicos de auditoría utilizados, el alcance y el objetivo de la auditoría, y los datos, hechos y observaciones en que se basen las conclusiones formuladas, todo ello de conformidad con la citada Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los Sistemas de Información.</p>
-</li>
-<li>
-<p>Los informes de auditoría serán presentados al responsable del sistema y al responsable de la seguridad. Estos informes serán analizados por este último que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
-</li>
-<li>
-<p>En el caso de los sistemas de categoría ALTA, visto el dictamen de auditoría y atendiendo a una eventual gravedad de las deficiencias encontradas, el responsable del sistema podrá suspender temporalmente el tratamiento de informaciones, la prestación de servicios o la total operación del sistema, hasta su adecuada subsanación o mitigación.</p>
-</li>
-<li>
-<p>Los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por el CCN.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-32-ens" tabindex="-1"><h4>Artículo 32 ENS</h4>
-<ol>
-<li>
-<p>La Comisión Sectorial de Administración Electrónica recogerá la información relacionada con el estado de las principales variables de la seguridad en los sistemas de información a los que se refiere este real decreto, de forma que permita elaborar un perfil general del estado de la seguridad en las entidades titulares de los sistemas de información comprendidos en el ámbito de aplicación del artículo 2, que se plasmará en el informe correspondiente.</p>
-</li>
-<li>
-<p>El CCN articulará los procedimientos necesarios para la recogida y consolidación de la información, así como los aspectos metodológicos para su tratamiento y explotación, a través de los correspondientes grupos de trabajo que se constituyan al efecto en la Comisión Sectorial de Administración Electrónica y en los órganos colegiados competentes en el ámbito de la Administración General del Estado.</p>
-</li>
-<li>
-<p>Los resultados del informe serán utilizados por las autoridades competentes que impulsarán las medidas oportunas que faciliten la mejora continua del estado de la seguridad utilizando en su caso, cuadros de mando e indicadores que contribuyan a la toma de decisiones mediante el uso de las herramientas que el CCN provea para tal efecto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-33-ens" tabindex="-1"><h4>Artículo 33 ENS</h4>
-<ol>
-<li>
-<p>El CCN articulará la respuesta a los incidentes de seguridad en torno a la estructura denominada CCN-CERT (por su acrónimo en inglés de Computer Emergency Response Team), que actuará sin perjuicio de las capacidades de respuesta a incidentes de seguridad que pueda tener cada administración pública y de la función de coordinación a nivel nacional e internacional del CCN.</p>
-</li>
-<li>
-<p>Sin perjuicio de lo establecido en el artículo 19.4 del Real Decreto-ley 12/2018, de 7 de septiembre, las entidades del sector público notificarán al CCN aquellos incidentes que tengan un impacto significativo en la seguridad de los sistemas de información concernidos, de acuerdo con la correspondiente Instrucción Técnica de Seguridad.</p>
-</li>
-<li>
-<p>Cuando un operador esencial que haya sido designado como operador crítico sufra un incidente, los CSIRT de referencia se coordinarán con el Ministerio del Interior, a través de su Oficina de Coordinación de Ciberseguridad, según lo previsto en el artículo 11.2 del Real Decreto-ley 12/2018, de 7 de septiembre.</p>
-</li>
-<li>
-<p>Cuando un operador con incidencia en la Defensa Nacional sufra un incidente deberá analizar si, por su alcance, éste pudiera tener impacto en el funcionamiento del Ministerio de Defensa o en la operatividad de las Fuerzas Armadas, lo pondrá de inmediato en conocimiento de su CSIRT de referencia, quien informará a la capacidad de respuesta e incidentes de seguridad de referencia para el ámbito de la Defensa nacional, denominada ESPDEF-CERT, del Mando Conjunto del Ciberespacio (MCCE) a través de los canales establecidos. En estos casos, el ESPDEF-CERT del Mando Conjunto del Ciberespacio deberá ser oportunamente informado de la evolución de la gestión del incidente y podrá colaborar en la supervisión con la autoridad competente.</p>
-</li>
-<li>
-<p>De conformidad con lo dispuesto en el Real Decreto-ley 12/2018, de 7 de septiembre, el CCN ejercerá la coordinación nacional de la respuesta técnica de los equipos de respuesta a incidentes de seguridad informática (denominados por su acrónimo en inglés Computer Security Incident Response Team, en adelante, CSIRT) en materia de seguridad de las redes y sistemas de información del sector público.</p>
-</li>
-<li>
-<p>Tras un incidente de seguridad, el CCN-CERT determinará técnicamente el riesgo de reconexión del sistema o sistemas afectados, indicando los procedimientos a seguir y las salvaguardas a implementar con objeto de reducir el impacto para, en la medida de lo posible, evitar que vuelvan a darse las circunstancias que lo propiciaron.</p>
-</li>
-</ol>
-<p>Tras un incidente de seguridad, la Secretaría General de Administración Digital, sin perjuicio de la normativa que regula la continuidad de los sistemas de información implicados en la seguridad pública o la normativa que regule la continuidad de los sistemas de información militares implicados en la Defensa Nacional que requieran la participación del ESPDEF-CERT del Mando Conjunto del Ciberespacio, autorizará la reconexión a los medios y servicios comunes comprendidos bajo su ámbito de responsabilidad, incluidos los compartidos o transversales, si un informe de superficie de exposición del CCN-CERT hubiere determinado que el riesgo es asumible.</p>
-<p>En caso de que se trate de un incidente de seguridad que afecte a un medio o servicio común bajo ámbito de responsabilidad de la Intervención General de la Administración del Estado, esta participará en el proceso de autorización de la reconexión a que se refiere el párrafo anterior.</p>
-<ol start="7">
-<li>Las organizaciones del sector privado que presten servicios a las entidades públicas notificarán al INCIBE-CERT, centro de respuesta a incidentes de seguridad de referencia para los ciudadanos y entidades de derecho privado en España operado por la S.M.E. Instituto Nacional de Ciberseguridad de España M.P., S.A. (INCIBE) dependiente del Ministerio de Asuntos Económicos y Transformación Digital, los incidentes que les afecten a través de su equipo de respuesta a incidentes de seguridad informática, quien, sin perjuicio de sus competencias y de lo previsto en los artículos 9, 10 y 11 del Real Decreto 43/2021, de 26 de enero, en relación con la Plataforma de Notificación y Seguimiento de Ciberincidentes, lo pondrá inmediatamente en conocimiento del CCN-CERT.</li>
-</ol>
-</div><div class="articulo" id="art-34-ens" tabindex="-1"><h4>Artículo 34 ENS</h4>
-<ol>
-<li>De acuerdo con lo previsto en el artículo 33, el CCN-CERT prestará los siguientes servicios:</li>
-</ol>
-<p>a) Soporte y coordinación para el tratamiento de vulnerabilidades y la resolución de incidentes de seguridad que tengan las entidades del ámbito de aplicación de este real decreto.</p>
-<p>El CCN-CERT, a través de su servicio de apoyo técnico y de coordinación, actuará con la máxima celeridad ante cualquier agresión recibida en los sistemas de información afectados.</p>
-<p>Para el cumplimiento de los fines indicados en los párrafos anteriores se podrán recabar informes, registros de auditoría y configuraciones de los sistemas afectados y cualquier otra información que se considere relevante, así como los soportes informáticos que se estimen necesarios para la investigación del incidente de los sistemas afectados, sin perjuicio de lo dispuesto en la normativa de protección de datos que resulte de aplicación, así como de la posible confidencialidad de datos de carácter institucional u organizativo.</p>
-<p>b) Investigación y divulgación de las mejores prácticas sobre seguridad de la información entre todos los miembros de las entidades del sector público. Con esta finalidad, las series de documentos CCN-STIC (CCN-Seguridad de las Tecnologías de Información y la Comunicación), elaboradas por el CCN, ofrecerán normas, instrucciones, guías, recomendaciones y mejores prácticas para aplicar el ENS y para garantizar la seguridad de los sistemas de información del ámbito de aplicación de este real decreto.</p>
-<p>c) Formación destinada al personal del sector público especialista en el campo de la seguridad de las tecnologías de la información, al objeto de facilitar la actualización de conocimientos y de lograr la sensibilización y mejora de sus capacidades para la prevención, detección y gestión de incidentes.</p>
-<p>d) Información sobre vulnerabilidades, alertas y avisos de nuevas amenazas a los sistemas de información, recopiladas de diversas fuentes de reconocido prestigio, incluidas las propias.</p>
-<ol start="2">
-<li>El CCN desarrollará un programa que ofrezca la información, formación, recomendaciones y herramientas necesarias para que las entidades del sector público puedan desarrollar sus propias capacidades de respuesta a incidentes de seguridad, y en el que, aquel, será coordinador a nivel público estatal.</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: conformidad y categoría (arts. 38 y 41)</h3>
-<div class="articulo" id="art-38-ens" tabindex="-1"><h4>Artículo 38 ENS</h4>
-<ol>
-<li>Los sistemas de información comprendidos en el ámbito del artículo 2 serán objeto de un proceso para determinar su conformidad con el ENS. A tal efecto, los sistemas de categoría MEDIA o ALTA precisarán de una auditoría para la certificación de su conformidad, sin perjuicio de la auditoría de la seguridad prevista en el artículo 31 que podrá servir asimismo para los fines de la certificación, mientras que los sistemas de categoría BÁSICA solo requerirán de una autoevaluación para su declaración de la conformidad, sin perjuicio de que se puedan someter igualmente a una auditoria de certificación.</li>
-</ol>
-<p>Tanto el procedimiento de autoevaluación como la auditoría de certificación se realizarán según lo dispuesto en el artículo 31 y el anexo III y en los términos que se determinen en la correspondiente Instrucción Técnica de Seguridad, que concretará asimismo los requisitos exigibles a las entidades certificadoras.</p>
-<ol start="2">
-<li>Los sujetos responsables de los sistemas de información a que se refiere el apartado anterior darán publicidad, en los correspondientes portales de internet o sedes electrónicas a las declaraciones y certificaciones de conformidad con el ENS, atendiendo a lo dispuesto en la mencionada Instrucción Técnica de Seguridad.</li>
-</ol>
-</div><div class="articulo" id="art-41-ens" tabindex="-1"><h4>Artículo 41 ENS</h4>
-<ol>
-<li>
-<p>La facultad para efectuar las valoraciones a las que se refiere el artículo 40, así como, en su caso, su posterior modificación, corresponderá al responsable o responsables de la información o servicios afectados.</p>
-</li>
-<li>
-<p>Con base en las valoraciones señaladas en el apartado anterior, la determinación de la categoría de seguridad del sistema corresponderá al responsable o responsables de la seguridad.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">ENS: disposiciones adicional segunda y derogatoria única</h3>
-<div class="articulo" id="disposicion-adicional-segunda-ens" tabindex="-1"><h4>Disposición adicional segunda ENS</h4>
-<p>En desarrollo de lo dispuesto en este real decreto, la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del Centro Criptológico Nacional, aprobará las instrucciones técnicas de seguridad de obligado cumplimiento, que se publicarán mediante Resolución de la persona titular de la Secretaría de Estado de Función Pública.</p>
-<p>Las instrucciones técnicas de seguridad tendrán en cuenta las normas armonizadas por la Unión Europea aplicables. Para su redacción y mantenimiento se constituirán los correspondientes grupos de trabajo en los órganos colegiados con competencias en materia de administración digital.</p>
-<p>Para el mejor cumplimiento de lo establecido en este real decreto, el CCN, en el ejercicio de sus competencias, elaborará y difundirá las correspondientes guías de seguridad de las tecnologías de la información y la comunicación (guías CCN-STIC), particularmente de la serie 800, que se incorporarán al conjunto documental utilizado para la realización de las auditorías de seguridad.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 2 del Real Decreto 1125/2024, de 5 de noviembre. Ref. BOE-A-2024-22935#df-2</p>
-</blockquote>
-</div><div class="articulo" id="disposicion-derogatoria-unica-ens" tabindex="-1"><h4>Disposición derogatoria única ENS</h4>
-<p>Queda derogado el Real Decreto 3/2010, de 8 de enero, por el que se regula el Esquema Nacional de Seguridad en el ámbito de la Administración Electrónica, así como cuantas disposiciones de igual o inferior rango que se opongan a lo dispuesto en este real decreto.</p>
-</div><h3 class="ley-grupo">ENS: anexos I, II y III (apartados que se citan)</h3>
-<div class="articulo" id="anexo-i-ens-apartados-1-y-2" tabindex="-1"><h4>Anexo I ENS, apartados 1 y 2</h4>
-<p><strong>1. Fundamentos para la determinación de la categoría de seguridad de un sistema de información</strong></p>
-<p>La determinación de la categoría de seguridad de un sistema de información se basará en la valoración del impacto que tendría sobre la organización un incidente que afectase a la seguridad de la información tratada o de los servicios prestados para:</p>
-<p>a) Alcanzar sus objetivos.</p>
-<p>b) Proteger los activos a su cargo.</p>
-<p>c) Garantizar la conformidad con el ordenamiento jurídico.</p>
-<p>Anualmente, o siempre que se produzcan modificaciones significativas en los citados criterios de determinación, deberá re-evaluarse la categoría de seguridad de los sistemas de información concernidos.</p>
-<p><strong>2. Dimensiones de la seguridad</strong></p>
-<p>A fin de determinar el impacto que tendría sobre la organización un incidente que afectara a la seguridad de la información tratada o de los servicios prestados y, en su consecuencia, establecer la categoría de seguridad del sistema de información en cuestión, se tendrán en cuenta las siguientes dimensiones de la seguridad, que se identificarán por sus correspondientes iniciales en mayúsculas:</p>
-<p>a) Confidencialidad [C].</p>
-<p>b) Integridad [I].</p>
-<p>c) Trazabilidad [T].</p>
-<p>d) Autenticidad [A].</p>
-<p>e) Disponibilidad [D].</p>
-</div><div class="articulo" id="anexo-i-ens-apartados-4-y-5" tabindex="-1"><h4>Anexo I ENS, apartados 4 y 5</h4>
-<p><strong>4. Determinación de la categoría de seguridad de un sistema de información</strong></p>
-<ol>
-<li>Se definen tres categorías de seguridad: BÁSICA, MEDIA y ALTA.</li>
-</ol>
-<p>a) Un sistema de información será de categoría ALTA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad ALTO.</p>
-<p>b) Un sistema de información será de categoría MEDIA si alguna de sus dimensiones de seguridad alcanza el nivel de seguridad MEDIO, y ninguna alcanza un nivel de seguridad superior.</p>
-<p>c) Un sistema de información será de categoría BÁSICA si alguna de sus dimensiones de seguridad alcanza el nivel BAJO, y ninguna alcanza un nivel superior.</p>
-<ol start="2">
-<li>La determinación de la categoría de seguridad de un sistema de información sobre la base de lo indicado en el apartado anterior, no implicará que se altere, por este hecho, el nivel de seguridad de las dimensiones de seguridad que no han influido en la determinación de la categoría de seguridad del mismo.</li>
-</ol>
-<p><strong>5. Secuencia de actuaciones para determinar la categoría de seguridad de un sistema</strong></p>
-<ol>
-<li>
-<p>Identificación del nivel de seguridad correspondiente a cada información y servicio, en función de las dimensiones de seguridad, teniendo en cuenta lo establecido en el apartado 3 anterior.</p>
-</li>
-<li>
-<p>Determinación de la categoría de seguridad del sistema, según lo establecido en el apartado 4 anterior.</p>
-</li>
-</ol>
-<p>Las guías CCN-STIC, del CCN, precisarán los criterios necesarios para una adecuada categorización de seguridad de los sistemas de información.</p>
-</div><div class="articulo" id="anexo-ii-ens-apartado-2" tabindex="-1"><h4>Anexo II ENS, apartado 2</h4>
-<p><strong>2. Selección de medidas de seguridad</strong></p>
-<ol>
-<li>Para la selección de las medidas de seguridad se seguirán los pasos siguientes:</li>
-</ol>
-<p>a) Identificación de los tipos de activos presentes.</p>
-<p>b) Determinación de las dimensiones de seguridad relevantes, teniendo en cuenta lo establecido en el anexo I.</p>
-<p>c) Determinación del nivel de seguridad correspondiente a cada dimensión de seguridad, teniendo en cuenta lo establecido en el anexo I.</p>
-<p>d) Determinación de la categoría de seguridad del sistema, según lo establecido en el anexo I.</p>
-<p>e) Selección de las medidas de seguridad, junto con los refuerzos apropiados, de entre las contenidas en este anexo, de acuerdo con las dimensiones y sus niveles de seguridad y para determinadas medidas de seguridad, de acuerdo con la categoría de seguridad del sistema.</p>
-<ol start="2">
-<li>
-<p>A los efectos de facilitar el cumplimiento de lo dispuesto en este anexo, cuando en un sistema de información existan subsistemas que requieran la aplicación de un nivel de medidas de seguridad diferente al del sistema principal, podrán segregarse de este último, siendo de aplicación en cada caso el nivel de medidas de seguridad con los refuerzos correspondientes, y siempre que puedan delimitarse la información y los servicios afectados.</p>
-</li>
-<li>
-<p>Las guías CCN-STIC, del CCN, podrán establecer perfiles de cumplimiento específicos, según el artículo 30 de este real decreto, para entidades o sectores concretos, que incluirán la relación de medidas y refuerzos que en cada caso resulten aplicables o los criterios para su determinación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="anexo-ii-ens-apartado-3-org-1-org-2-y-org-3" tabindex="-1"><h4>Anexo II ENS, apartado 3 (org.1, org.2 y org.3)</h4>
-<p><strong>3. Marco organizativo [ORG]</strong></p>
-<p>El marco organizativo está constituido por un conjunto de medidas relacionadas con la organización global de la seguridad.</p>
-<p>3.1 Política de seguridad [org.1].</p>
-<p>Requisitos.</p>
-<p>La política de seguridad, que se aprobará de conformidad con lo dispuesto en el artículo 12 de este real decreto, se plasmará en un documento en el que, de forma clara, se precise, al menos, lo siguiente:</p>
-<p>– [org.1.1] Los objetivos o misión de la organización.</p>
-<p>– [org.1.2] El marco legal y regulatorio en el que se desarrollarán las actividades.</p>
-<p>– [org.1.3] Los roles o funciones de seguridad, definiendo para cada uno los deberes y responsabilidades del cargo, así como el procedimiento para su designación y renovación.</p>
-<p>– [org.1.4] La estructura del comité o los comités para la gestión y coordinación de la seguridad, detallando su ámbito de responsabilidad, las personas integrantes y la relación con otros elementos de la organización.</p>
-<p>– [org.1.5] Las directrices para la estructuración de la documentación de seguridad del sistema, su gestión y acceso.</p>
-<p>Aplicación de la medida.</p>
-<p>– Categoría BÁSICA: org.1.</p>
-<p>– Categoría MEDIA: org.1.</p>
-<p>– Categoría ALTA: org.1.</p>
-<p>3.2 Normativa de seguridad [org.2].</p>
-<p>Requisitos.</p>
-<p>Se dispondrá de una serie de documentos que describan:</p>
-<p>– [org.2.1] El uso correcto de equipos, servicios e instalaciones, así como lo que se considerará uso indebido.</p>
-<p>– [org.2.2] La responsabilidad del personal con respecto al cumplimiento o violación de la normativa: derechos, deberes y medidas disciplinarias de acuerdo con la legislación vigente.</p>
-<p>Refuerzo R1-Documentos específicos.</p>
-<p>[org.2.r1.1] Se dispondrá de una documentación de seguridad, desarrollada según lo reflejado en las guías CCN-STIC que resulten de aplicación.</p>
-<p>Aplicación de la medida.</p>
-<p>– Categoría BÁSICA: org.2.</p>
-<p>– Categoría MEDIA: org.2.</p>
-<p>– Categoría ALTA: org.2.</p>
-<p>3.3 Procedimientos de seguridad [org.3].</p>
-<p>Requisitos.</p>
-<p>Se dispondrá de una serie de documentos que detallen de forma clara y precisa cómo operar los elementos del sistema de información:</p>
-<p>– [org.3.1] Cómo llevar a cabo las tareas habituales.</p>
-<p>– [org.3.2] Quién debe hacer cada tarea.</p>
-<p>– [org.3.3] Cómo identificar y reportar comportamientos anómalos.</p>
-<p>– [org.3.4.] La forma en que se ha de tratar la información en consideración al nivel de seguridad que requiere, precisando cómo efectuar:</p>
-<p>a) Su control de acceso.</p>
-<p>b) Su almacenamiento.</p>
-<p>c) La realización de copias.</p>
-<p>d) El etiquetado de soportes.</p>
-<p>e) Su transmisión telemática.</p>
-<p>f) Cualquier otra actividad relacionada con dicha información.</p>
-<p>Refuerzo R1-Validación de procedimientos.</p>
-<p>[org.3.r1.1] Se requerirá la validación de los procedimientos de seguridad por la autoridad correspondiente.</p>
-<p>Aplicación de la medida.</p>
-<p>– Categoría BÁSICA: org.3.</p>
-<p>– Categoría MEDIA: org.3.</p>
-<p>– Categoría ALTA: org.3.</p>
-</div><div class="articulo" id="anexo-ii-ens-medida-mp-si-5" tabindex="-1"><h4>Anexo II ENS, medida mp.si.5</h4>
-<p>5.5.5 Borrado y destrucción [mp.si.5].</p>
-<p>La medida de borrado y destrucción de soportes de información se aplicará a todo tipo de equipos y soportes susceptibles de almacenar información, incluyendo medios electrónicos y no electrónicos.</p>
-<p>Requisitos.</p>
-<p>– [mp.si.5.1] Los soportes que vayan a ser reutilizados para otra información o liberados a otra organización serán objeto del borrado seguro de su contenido que no permita su recuperación. Cuando la naturaleza del soporte no permita un borrado seguro, el soporte no podrá ser reutilizado en ningún otro sistema.</p>
-<p>Las guías CCN-STIC del CCN precisarán los criterios para definir como seguro un mecanismo de borrado o de destrucción, en función de la sensibilidad de la información almacenada en el dispositivo.</p>
-</div><div class="articulo" id="anexo-ii-ens-apartado-8" tabindex="-1"><h4>Anexo II ENS, apartado 8</h4>
-<p><strong>8. Interpretación</strong></p>
-<p>La interpretación de este anexo se realizará según el sentido propio de sus palabras, en relación con el contexto, antecedentes históricos y legislativos, entre los que figura lo dispuesto en las instrucciones técnicas de seguridad y en las guías CCN-STIC que sean de aplicación a la implementación y a los diversos escenarios de aplicación tales como sedes electrónicas, servicios de validación de certificados electrónicos, servicios de fechado electrónico y validación de documentos fechados, atendiendo el espíritu y finalidad de aquellas.</p>
-</div><div class="articulo" id="anexo-iii-ens-apartados-2-y-3" tabindex="-1"><h4>Anexo III ENS, apartados 2 y 3</h4>
-<p><strong>2. Niveles de auditoría</strong></p>
-<p>Los niveles de auditoría que se realizan a los sistemas de información serán los siguientes:</p>
-<p>2.1 Auditoría a sistemas de categoría BÁSICA.</p>
-<p>a) Los sistemas de información de categoría BÁSICA no necesitarán realizar una auditoría. Bastará una autoevaluación realizada por el mismo personal que administra el sistema de información o en quien éste delegue.</p>
-<p>El resultado de la autoevaluación debe estar documentado, indicando si cada medida de seguridad está implantada y sujeta a revisión regular, así como las evidencias que sustentan la valoración anterior.</p>
-<p>b) Los informes de autoevaluación serán analizados por el responsable de la seguridad competente, que elevará las conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
-<p>2.2 Auditoría a sistemas de categoría MEDIA O ALTA.</p>
-<p>a) El informe de auditoría dictaminará sobre el grado de cumplimiento de este real decreto e identificando los hallazgos de conformidad y no conformidad. Deberá, igualmente, incluir los criterios metodológicos de auditoría utilizados, el alcance y el objetivo de la auditoría, y los datos, hechos y observaciones en que se basen las conclusiones formuladas.</p>
-<p>b) Los informes de auditoría serán analizados por el responsable de la seguridad competente, que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
-<p><strong>3. Interpretación</strong></p>
-<p>La interpretación de este anexo se realizará según el sentido propio de sus palabras, en relación con el contexto, antecedentes históricos y legislativos, entre los que figura lo dispuesto en la Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los sistemas de información y en la guía CCN-STIC que sea de aplicación, atendiendo al espíritu y finalidad de aquellas.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-34/index.html"><small>Tema anterior · 34</small><strong>Esquema Nacional de Interoperabilidad (RD 4/2010)</strong></a><a class="siguiente" href="../unidad-36/index.html"><small>Tema siguiente · 36</small><strong>Administración electrónica: marco normativo y sede electrónica</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2799,7 +2837,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2818,7 +2857,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2834,11 +2873,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

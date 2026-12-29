@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#del-requisito-a-la-medida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Del requisito a la medida</span></a></li><li><a href="#cómo-se-lee-una-medida"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se lee una medida</span></a></li><li><a href="#el-marco-organizativo-org"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El marco organizativo [org]</span></a></li><li><a href="#el-marco-operacional-op"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El marco operacional [op]</span></a></li><li><a href="#las-medidas-de-protección-mp"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las medidas de protección [mp]</span></a></li><li><a href="#la-auditoría-de-la-seguridad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La auditoría de la seguridad</span></a></li><li><a href="#la-conformidad-declaración-o-certificación"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La conformidad: declaración o certificación</span></a></li><li><a href="#los-incidentes-dentro-de-la-organización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los incidentes dentro de la organización</span></a></li><li><a href="#a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">A quién se avisa y quién ayuda: el CCN-CERT</span></a></li><li><a href="#el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El informe del estado de la seguridad y la actualización del ENS</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo"><span>Bloque I</span><span>Tema oficial I.8</span><span>Tema 33</span></p>
 <h1>Esquema Nacional de Seguridad (II): medidas, conformidad, incidentes y auditoría</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#del-requisito-a-la-medida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Del requisito a la medida</span></a></li><li><a href="#cómo-se-lee-una-medida"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se lee una medida</span></a></li><li><a href="#el-marco-organizativo-org"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El marco organizativo [org]</span></a></li><li><a href="#el-marco-operacional-op"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El marco operacional [op]</span></a></li><li><a href="#las-medidas-de-protección-mp"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las medidas de protección [mp]</span></a></li><li><a href="#la-auditoría-de-la-seguridad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La auditoría de la seguridad</span></a></li><li><a href="#la-conformidad-declaración-o-certificación"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La conformidad: declaración o certificación</span></a></li><li><a href="#los-incidentes-dentro-de-la-organización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los incidentes dentro de la organización</span></a></li><li><a href="#a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">A quién se avisa y quién ayuda: el CCN-CERT</span></a></li><li><a href="#el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El informe del estado de la seguridad y la actualización del ENS</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#del-requisito-a-la-medida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Del requisito a la medida</span></a></li><li><a href="#cómo-se-lee-una-medida"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se lee una medida</span></a></li><li><a href="#el-marco-organizativo-org"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El marco organizativo [org]</span></a></li><li><a href="#el-marco-operacional-op"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El marco operacional [op]</span></a></li><li><a href="#las-medidas-de-protección-mp"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las medidas de protección [mp]</span></a></li><li><a href="#la-auditoría-de-la-seguridad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La auditoría de la seguridad</span></a></li><li><a href="#la-conformidad-declaración-o-certificación"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La conformidad: declaración o certificación</span></a></li><li><a href="#los-incidentes-dentro-de-la-organización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los incidentes dentro de la organización</span></a></li><li><a href="#a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">A quién se avisa y quién ayuda: el CCN-CERT</span></a></li><li><a href="#el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El informe del estado de la seguridad y la actualización del ENS</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> eliges la medida del anexo II que pide cada caso, sabes cómo acredita su conformidad un sistema según su categoría, cuándo y cómo se audita, y a quién se avisa y quién ayuda cuando hay un incidente.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las tres familias de medidas (org, op y mp), en cuál está cada medida y qué dimensión hace exigibles algunas (sellos de tiempo, criptografía, análisis de impacto…).</li>
 <li>La auditoría ordinaria, al menos una vez cada dos años, la extraordinaria y quién recibe el informe; autoevaluación y declaración para BÁSICA, auditoría y certificación para MEDIA y ALTA.</li>
 <li>Los incidentes: a quién notifica una entidad pública y a quién una empresa privada, y qué servicios presta el CCN-CERT.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#del-requisito-a-la-medida"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Del requisito a la medida</span></a></li><li><a href="#cómo-se-lee-una-medida"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se lee una medida</span></a></li><li><a href="#el-marco-organizativo-org"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El marco organizativo [org]</span></a></li><li><a href="#el-marco-operacional-op"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El marco operacional [op]</span></a></li><li><a href="#las-medidas-de-protección-mp"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Las medidas de protección [mp]</span></a></li><li><a href="#la-auditoría-de-la-seguridad"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La auditoría de la seguridad</span></a></li><li><a href="#la-conformidad-declaración-o-certificación"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">La conformidad: declaración o certificación</span></a></li><li><a href="#los-incidentes-dentro-de-la-organización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los incidentes dentro de la organización</span></a></li><li><a href="#a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">A quién se avisa y quién ayuda: el CCN-CERT</span></a></li><li><a href="#el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El informe del estado de la seguridad y la actualización del ENS</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="del-requisito-a-la-medida"><h2 id="del-requisito-a-la-medida" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Del requisito a la medida</h2><p>El tema 32 te dio el <strong>porqué</strong>: principios, requisitos mínimos y la categoría del sistema. Este tema es el <strong>cómo</strong>: qué medidas concretas se aplican (anexo II), cómo se comprueba que se cumplen (auditoría y conformidad) y qué se hace cuando algo falla (incidentes).</p>
+<section class="seccion apartado" aria-labelledby="del-requisito-a-la-medida"><h3 id="del-requisito-a-la-medida" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Del requisito a la medida</h3><p>El tema 32 te dio el <strong>porqué</strong>: principios, requisitos mínimos y la categoría del sistema. Este tema es el <strong>cómo</strong>: qué medidas concretas se aplican (anexo II), cómo se comprueba que se cumplen (auditoría y conformidad) y qué se hace cuando algo falla (incidentes).</p>
 <p>El puente es el art. 28 ENS. Para cumplir los requisitos mínimos, cada entidad adopta las medidas y refuerzos del anexo II teniendo en cuenta tres cosas: los <strong>activos</strong> del sistema, la <strong>categoría</strong> del sistema y las <strong>decisiones</strong> que tome para gestionar los riesgos (art. 28.1 ENS).</p>
 <p>El anexo II reparte las medidas en tres grupos:</p>
 <ul>
@@ -887,7 +923,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> las medidas del anexo II son «mínimos exigibles», ampliables por el responsable de la seguridad (art. 28.2 ENS). La Declaración de Aplicabilidad es el documento que dice cuáles se aplican en cada sistema.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el ENS no es solo técnica. Un organismo con muy buenas herramientas incumple igual si no tiene política aprobada, responsables, procedimientos ni autorizaciones (marco organizativo).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-lee-una-medida"><h2 id="cómo-se-lee-una-medida" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se lee una medida</h2><p>Cada medida tiene un código (por ejemplo, <code>op.pl.1</code>) y una ficha con tres partes: los <strong>requisitos</strong> de base, los <strong>refuerzos</strong> (R1, R2…) y la <strong>aplicación de la medida</strong>, que dice qué se exige en cada caso (anexo II ENS, apartado 2.6).</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-lee-una-medida"><h3 id="cómo-se-lee-una-medida" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se lee una medida</h3><p>Cada medida tiene un código (por ejemplo, <code>op.pl.1</code>) y una ficha con tres partes: los <strong>requisitos</strong> de base, los <strong>refuerzos</strong> (R1, R2…) y la <strong>aplicación de la medida</strong>, que dice qué se exige en cada caso (anexo II ENS, apartado 2.6).</p>
 <p>Algunas medidas se exigen <strong>por categoría</strong> del sistema (BÁSICA, MEDIA, ALTA). Otras, <strong>por el nivel</strong> (BAJO, MEDIO, ALTO) de una o varias dimensiones: confidencialidad (C), integridad (I), trazabilidad (T), autenticidad (A) y disponibilidad (D).</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo se lee la tabla de medidas del anexo II
 tabla medidas:
@@ -936,7 +972,7 @@ marcar: E2:E4
 ~ Anexo II ENS, apartado 6.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="el-marco-organizativo-org"><h2 id="el-marco-organizativo-org" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El marco organizativo [org]</h2><p>Son cuatro medidas, y se aplican igual en las tres categorías. Se recuerdan con <strong>P-N-P-A</strong>: Política, Normativa, Procedimientos y Autorización. Primero se fija el marco, luego las reglas, después cómo se hace cada tarea y, por último, quién autoriza lo importante.</p>
+<section class="seccion apartado" aria-labelledby="el-marco-organizativo-org"><h3 id="el-marco-organizativo-org" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El marco organizativo [org]</h3><p>Son cuatro medidas, y se aplican igual en las tres categorías. Se recuerdan con <strong>P-N-P-A</strong>: Política, Normativa, Procedimientos y Autorización. Primero se fija el marco, luego las reglas, después cómo se hace cada tarea y, por último, quién autoriza lo importante.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -993,7 +1029,7 @@ marcar: E2:E4
 <figure class="figura"><a class="ampliar" href="img/33-marco-organizativo.png"><img loading="lazy" class="ampliable" width="1500" height="764" src="img/33-marco-organizativo.png" alt="Cuatro fichas en fila, P-N-P-A, unidas por flechas: P de política, org.1, el marco con objetivos, marco legal, roles y comités; N de normativa, org.2, las reglas sobre uso correcto e indebido y responsabilidad del personal; P de procedimientos, org.3, cómo se hace cada tarea y quién la hace; A de autorización, org.4, quién autoriza lo importante antes, como instalaciones, entrada en producción, enlaces, soportes, móviles y servicios de terceros; abajo, en verde, el orden de marco, reglas, tareas y autorización, y en naranja, que política y procedimiento no son lo mismo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> política y procedimiento no son lo mismo. La política marca el marco y las responsabilidades; el procedimiento explica cómo se hace una tarea concreta, como dar de alta a un usuario o restaurar una copia.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-marco-operacional-op"><h2 id="el-marco-operacional-op" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El marco operacional [op]</h2><p>Protege la <strong>operación</strong> del sistema: cómo se planifica, se accede, se explota, se contrata, se mantiene en marcha y se vigila. Son siete bloques: <strong>P-A-E-E-N-C-M</strong>.</p>
+<section class="seccion apartado" aria-labelledby="el-marco-operacional-op"><h3 id="el-marco-operacional-op" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El marco operacional [op]</h3><p>Protege la <strong>operación</strong> del sistema: cómo se planifica, se accede, se explota, se contrata, se mantiene en marcha y se vigila. Son siete bloques: <strong>P-A-E-E-N-C-M</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1069,7 +1105,7 @@ marcar: E2:E4
 <figure class="figura"><a class="ampliar" href="img/33-marco-operacional.png"><img loading="lazy" class="ampliable" width="1500" height="899" src="img/33-marco-operacional.png" alt="Siete bloques del marco operacional, P-A-E-E-N-C-M: planificación op.pl, control de acceso op.acc, explotación op.exp, recursos externos op.ext, servicios en la nube op.nub, continuidad op.cont y monitorización op.mon, cada uno con sus medidas más habituales; un cuadro naranja con lo que depende del nivel, op.pl.5 no en BÁSICA, op.ext.3 solo en ALTA, op.nub.1 ya en BÁSICA, op.cont.1 desde MEDIO y op.cont.2 a 4 solo en ALTO; abajo, en verde, que la continuidad se exige por la disponibilidad, y en naranja, que la protección frente a código dañino es operacional, op.exp.6"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «protección frente a código dañino» suena a medida de protección, pero es <strong>operacional</strong>: op.exp.6, dentro de la explotación del sistema.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-medidas-de-protección-mp"><h2 id="las-medidas-de-protección-mp" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las medidas de protección [mp]</h2><p>Protegen <strong>activos concretos</strong>. Son ocho ámbitos: <strong>I-P-E-C-S-A-I-S</strong>, es decir, instalaciones (mp.if), personal (mp.per), equipos (mp.eq), comunicaciones (mp.com), soportes (mp.si), aplicaciones (mp.sw), información (mp.info) y servicios (mp.s).</p>
+<section class="seccion apartado" aria-labelledby="las-medidas-de-protección-mp"><h3 id="las-medidas-de-protección-mp" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Las medidas de protección [mp]</h3><p>Protegen <strong>activos concretos</strong>. Son ocho ámbitos: <strong>I-P-E-C-S-A-I-S</strong>, es decir, instalaciones (mp.if), personal (mp.per), equipos (mp.eq), comunicaciones (mp.com), soportes (mp.si), aplicaciones (mp.sw), información (mp.info) y servicios (mp.s).</p>
 <p>Muchas de ellas, y algunas del marco operacional, no se exigen por la categoría, sino por el nivel de <strong>una dimensión</strong>. Esta imagen junta las que más se preguntan.</p>
 <figure class="figura"><a class="ampliar" href="img/33-dimensiones.png"><img loading="lazy" class="ampliable" width="1500" height="831" src="img/33-dimensiones.png" alt="Cinco columnas, una por dimensión de seguridad, con las medidas del anexo II del ENS que se exigen por el nivel de esa dimensión: confidencialidad, con protección de la confidencialidad mp.com.2, marcado de soportes mp.si.1, criptografía mp.si.2, borrado y destrucción mp.si.5 y calificación de la información mp.info.2; integridad, con protección de la integridad y de la autenticidad mp.com.3, criptografía mp.si.2 y firma electrónica mp.info.3; trazabilidad, con identificación op.acc.1, registro de la actividad op.exp.8 y sellos de tiempo mp.info.4; autenticidad, con identificación op.acc.1, bloqueo de puesto de trabajo mp.eq.2, mp.com.3 y firma electrónica mp.info.3; y disponibilidad, con dimensionamiento op.pl.4, continuidad op.cont.1 a 4, energía eléctrica mp.if.4, incendios mp.if.5, inundaciones mp.if.6, copias de seguridad mp.info.6 y denegación de servicio mp.s.4; abajo, en naranja, que las medidas de acceso op.acc.2 a op.acc.6 dependen a la vez de C, I, T y A"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Detalles que caen:</p>
@@ -1108,7 +1144,7 @@ marcar: E2:E4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la concienciación y la formación no son consejos: son medidas de protección del personal (mp.per.3 y mp.per.4), y un auditor las pide como evidencia.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-auditoría-de-la-seguridad"><h2 id="la-auditoría-de-la-seguridad" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La auditoría de la seguridad</h2><p>Todos los sistemas del ENS pasan una <strong>auditoría regular ordinaria</strong>, al menos una vez <strong>cada dos años</strong>, que comprueba que cumplen el ENS (art. 31.1 ENS). En BÁSICA esa revisión se hace con una autoevaluación en lugar de una auditoría (anexo III ENS, apartado 2.1), como se ve más abajo.</p>
+<section class="seccion apartado" aria-labelledby="la-auditoría-de-la-seguridad"><h3 id="la-auditoría-de-la-seguridad" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La auditoría de la seguridad</h3><p>Todos los sistemas del ENS pasan una <strong>auditoría regular ordinaria</strong>, al menos una vez <strong>cada dos años</strong>, que comprueba que cumplen el ENS (art. 31.1 ENS). En BÁSICA esa revisión se hace con una autoevaluación en lugar de una auditoría (anexo III ENS, apartado 2.1), como se ve más abajo.</p>
 <ul>
 <li><strong>Extraordinaria:</strong> siempre que haya <strong>modificaciones sustanciales</strong> que puedan repercutir en las medidas exigidas. Su fecha pasa a ser la de partida para contar los dos años de la siguiente ordinaria.</li>
 <li><strong>Prórroga:</strong> el plazo de dos años puede extenderse <strong>tres meses</strong> si hay fuerza mayor no imputable a la entidad.</li>
@@ -1173,7 +1209,7 @@ marcar: C4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la auditoría ordinaria es al menos una vez cada dos años, y la extraordinaria «resetea» el contador (art. 31.1 ENS). En BÁSICA, el control lo cumple la autoevaluación (anexo III ENS, apartado 2.1).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el temario resume que la auditoría es «exigida para MEDIA y ALTA». Con la ley en la mano, el art. 31.1 ENS somete a <strong>todos</strong> los sistemas a esa revisión, y el anexo III permite a los BÁSICOS cumplirla con una autoevaluación en lugar de una auditoría.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-conformidad-declaración-o-certificación"><h2 id="la-conformidad-declaración-o-certificación" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>La conformidad: declaración o certificación</h2><p>Todos los sistemas pasan un proceso para determinar su <strong>conformidad</strong> con el ENS. El camino depende de la categoría (art. 38.1 ENS). Regla para recordarlo: <strong>B-D / M-A-C</strong>, BÁSICA con D de declaración; MEDIA y ALTA con C de certificación.</p>
+<section class="seccion apartado" aria-labelledby="la-conformidad-declaración-o-certificación"><h3 id="la-conformidad-declaración-o-certificación" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>La conformidad: declaración o certificación</h3><p>Todos los sistemas pasan un proceso para determinar su <strong>conformidad</strong> con el ENS. El camino depende de la categoría (art. 38.1 ENS). Regla para recordarlo: <strong>B-D / M-A-C</strong>, BÁSICA con D de declaración; MEDIA y ALTA con C de certificación.</p>
 <figure class="figura"><a class="ampliar" href="img/33-conformidad.png"><img loading="lazy" class="ampliable" width="1500" height="755" src="img/33-conformidad.png" alt="Dos caminos hacia la conformidad con el ENS: arriba, un sistema de categoría BÁSICA hace una autoevaluación (o, si quiere, una auditoría de certificación) y obtiene una declaración de conformidad, con un distintivo firmado o sellado por la propia entidad; abajo, un sistema de categoría MEDIA o ALTA pasa una auditoría de certificación y obtiene una certificación de conformidad de una entidad certificadora, con un distintivo firmado por esa entidad; abajo, en verde, que los dos procedimientos siguen el art. 31, el anexo III y la Instrucción Técnica de Seguridad de conformidad, y en naranja, que el CCN-CERT no certifica"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>MEDIA o ALTA:</strong> necesitan una <strong>auditoría para la certificación</strong> de su conformidad. La auditoría ordinaria del art. 31 ENS puede servir también para certificar.</li>
@@ -1220,7 +1256,7 @@ marcar: C4
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="los-incidentes-dentro-de-la-organización"><h2 id="los-incidentes-dentro-de-la-organización" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los incidentes dentro de la organización</h2><p>El glosario del ENS (anexo IV) distingue varias palabras:</p>
+<section class="seccion apartado" aria-labelledby="los-incidentes-dentro-de-la-organización"><h3 id="los-incidentes-dentro-de-la-organización" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los incidentes dentro de la organización</h3><p>El glosario del ENS (anexo IV) distingue varias palabras:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1298,7 +1334,7 @@ marcar: A7:C7
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> según el temario, la Instrucción Técnica de Seguridad de notificación clasifica el impacto potencial en seis niveles, <strong>I-B-M-A-M-C</strong>: Irrelevante, Bajo, Medio, Alto, Muy Alto y Crítico. Desde <strong>Alto</strong> la notificación es obligatoria e inmediata. La guía CCN-STIC que desarrolla esta clasificación se ve en el tema 35.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la misma amenaza puede ser un incidente bajo o crítico: depende del sistema, la información y el servicio afectados, no del nombre del ataque.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><h2 id="a-quién-se-avisa-y-quién-ayuda-el-ccn-cert" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>A quién se avisa y quién ayuda: el CCN-CERT</h2><p>El <strong>CCN</strong> (Centro Criptológico Nacional) articula la respuesta a los incidentes en torno al <strong>CCN-CERT</strong>. Lo hace sin perjuicio de las capacidades de respuesta que tenga cada Administración y de la coordinación nacional e internacional del propio CCN (art. 33.1 ENS).</p>
+<section class="seccion apartado" aria-labelledby="a-quién-se-avisa-y-quién-ayuda-el-ccn-cert"><h3 id="a-quién-se-avisa-y-quién-ayuda-el-ccn-cert" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>A quién se avisa y quién ayuda: el CCN-CERT</h3><p>El <strong>CCN</strong> (Centro Criptológico Nacional) articula la respuesta a los incidentes en torno al <strong>CCN-CERT</strong>. Lo hace sin perjuicio de las capacidades de respuesta que tenga cada Administración y de la coordinación nacional e internacional del propio CCN (art. 33.1 ENS).</p>
 <figure class="figura"><a class="ampliar" href="img/33-ruta.png"><img loading="lazy" class="ampliable" width="1500" height="912" src="img/33-ruta.png" alt="Ruta de notificación de un incidente según el art. 33 del ENS: una entidad del sector público notifica al CCN los incidentes de impacto significativo, y el CCN responde a través del CCN-CERT; una organización privada que presta servicios a una entidad pública notifica a INCIBE-CERT, que lo pone de inmediato en conocimiento del CCN-CERT; si el afectado es un operador crítico, los CSIRT de referencia se coordinan con la Oficina de Coordinación de Ciberseguridad del Ministerio del Interior; y si el incidente puede afectar a la Defensa, el CSIRT de referencia informa al ESPDEF-CERT del Mando Conjunto del Ciberespacio; abajo, en verde, que el CCN coordina la respuesta técnica de los CSIRT del sector público, y en naranja, que la empresa privada no avisa directamente al CCN-CERT, sino a través del INCIBE-CERT"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>Sector público:</strong> notifica al CCN los incidentes con <strong>impacto significativo</strong>, según la Instrucción Técnica de Seguridad que corresponda (art. 33.2 ENS).</li>
@@ -1374,7 +1410,7 @@ marcar: A7:C7
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><h2 id="el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>El informe del estado de la seguridad y la actualización del ENS</h2><p><strong>Informe del estado de la seguridad (art. 32 ENS):</strong></p>
+<section class="seccion apartado" aria-labelledby="el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens"><h3 id="el-informe-del-estado-de-la-seguridad-y-la-actualización-del-ens" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>El informe del estado de la seguridad y la actualización del ENS</h3><p><strong>Informe del estado de la seguridad (art. 32 ENS):</strong></p>
 <ul>
 <li>La <strong>Comisión Sectorial de Administración Electrónica</strong> recoge la información sobre las principales variables de seguridad de los sistemas, para dibujar un perfil general que se plasma en un informe.</li>
 <li>El <strong>CCN</strong> articula los procedimientos de recogida y consolidación y la metodología, con grupos de trabajo de esa Comisión y de los órganos colegiados de la Administración General del Estado.</li>
@@ -1410,311 +1446,7 @@ marcar: A7:C7
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-las-medidas-del-anexo-ii">1. Las medidas del anexo II</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: las medidas del anexo II
-? Dentro de un sistema de categoría MEDIA hay un subsistema que necesita medidas de un nivel distinto, y su información y servicios se pueden delimitar. ¿Qué permite el anexo II?
-+ Segregarlo, con su propio nivel de medidas
-- Subir todo el sistema a categoría ALTA
-- Dejarlo con las medidas del sistema principal
-- Sacar ese subsistema del ámbito del ENS
-&gt; Anexo II ENS, apartado 2.2: los subsistemas que requieran un nivel de medidas diferente «podrán segregarse» del sistema principal, con su nivel y refuerzos, siempre que puedan delimitarse la información y los servicios afectados. No obliga a subir todo el sistema ni lo saca del ENS.
-~ Anexo II ENS, apartado 2.2.
-
-? ¿En cuántos ámbitos se dividen las medidas de protección [mp] del anexo II?
-+ Ocho
-- Siete
-- Cuatro
-- Cinco
-&gt; Anexo II ENS, apartado 5: instalaciones (mp.if), personal (mp.per), equipos (mp.eq), comunicaciones (mp.com), soportes (mp.si), aplicaciones (mp.sw), información (mp.info) y servicios (mp.s). Siete son los bloques del marco operacional y cuatro las medidas del organizativo.
-~ Anexo II ENS, apartado 5.
-
-? En un sistema, los procedimientos de seguridad tienen que estar validados por la autoridad correspondiente. ¿Qué es esa exigencia?
-+ El refuerzo R1 de org.3, procedimientos
-- Un requisito base de la política (org.1)
-- Parte del proceso de autorización (org.4)
-- Un requisito de la normativa (org.2)
-&gt; Anexo II ENS, org.3.r1.1: «Se requerirá la validación de los procedimientos de seguridad por la autoridad correspondiente». La política fija el marco, el proceso de autorización aprueba usos y entradas en producción, y la normativa regula el uso correcto e indebido.
-~ Anexo II ENS, org.3.
-
-? Un sistema de categoría BÁSICA compra un cortafuegos que no está en el catálogo CPSTIC del CCN. ¿Incumple op.pl.5?
-+ No: op.pl.5 no se aplica en BÁSICA
-- Sí: el CPSTIC es obligatorio en todo sistema
-- Sí, salvo que el producto lleve marcado CE
-- No: op.pl.5 solo afecta a la nube
-&gt; Anexo II ENS, op.pl.5: «Categoría BÁSICA: no aplica»; en MEDIA y ALTA, sí. El marcado CE no es lo que pide la medida, y op.pl.5 no se limita a la nube: trata los productos y servicios de seguridad de la arquitectura del sistema.
-~ Anexo II ENS, op.pl.5.
-
-? Un organismo va a donar ordenadores usados a una ONG. ¿Qué medida exige un borrado seguro que no permita recuperar la información?
-+ mp.si.5, borrado y destrucción
-- mp.si.2, criptografía
-- mp.eq.3, dispositivos portátiles
-- op.exp.1, inventario de activos
-&gt; Anexo II ENS, mp.si.5.1: los soportes que se reutilicen o se entreguen a otra organización pasan un borrado seguro que no permita recuperar su contenido; si no se puede, no se reutilizan. Se exige por la confidencialidad. Cifrar (mp.si.2) protege la información mientras se usa, la de portátiles trata su protección fuera de las instalaciones y el inventario solo lista los activos.
-~ Anexo II ENS, mp.si.5.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-auditoría-y-autoevaluación">2. Auditoría y autoevaluación</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: auditoría y autoevaluación
-? Según el anexo III ENS, la auditoría comprueba que se ha hecho un análisis de riesgos con revisión y aprobación…
-+ anual
-- bienal, como la auditoría
-- semestral
-- solo tras cada cambio sustancial
-&gt; Anexo III ENS, apartado 1.1.d: hay que constatar «que se ha realizado un análisis de riesgos, con revisión y aprobación anual». Los dos años son de la auditoría ordinaria (art. 31.1 ENS), no del análisis.
-~ Anexo III ENS, apartado 1.1.
-
-? ¿Qué considera el anexo III ENS evidencia suficiente en cuanto a los productos de seguridad?
-+ Usar productos que cumplan el art. 19 ENS
-- Que los recomiende su fabricante
-- Que se hayan comprado hace menos de dos años
-- Que los haya revisado el propio auditor
-&gt; Anexo III ENS, apartado 1.2.d: «Se considerará evidencia suficiente el empleo de productos que satisfagan lo establecido en artículo 19», sobre adquisición de productos y contratación de servicios de seguridad. La recomendación del fabricante, la antigüedad o la revisión del auditor no lo son.
-~ Anexo III ENS, apartado 1.2.
-
-? El auditor quiere lanzar pruebas sobre los sistemas operativos de producción sin avisar a nadie. ¿Qué dice el anexo III ENS?
-+ Deben planificarse y acordarse antes
-- Están prohibidas en una auditoría ENS
-- Solo puede hacerlas el CCN-CERT
-- Puede: el factor sorpresa da objetividad
-&gt; Anexo III ENS, apartado 1.3: habrá un programa o plan de auditorías documentado, y las actividades que impliquen comprobaciones en los sistemas operativos «deberán ser planificadas y acordadas previamente». No están prohibidas ni reservadas al CCN-CERT.
-~ Anexo III ENS, apartado 1.3.
-
-? En un sistema de categoría BÁSICA, ¿quién puede hacer la autoevaluación?
-+ Quien administra el sistema, o en quien delegue
-- Un auditor externo, independiente de la entidad
-- Solo una entidad de certificación
-- El CCN, a petición de la entidad
-&gt; Anexo III ENS, apartado 2.1.a: los BÁSICOS no necesitan auditoría; basta una autoevaluación «realizada por el mismo personal que administra el sistema de información o en quien éste delegue», documentada con sus evidencias. No hace falta nadie externo.
-~ Anexo III ENS, apartado 2.1.
-
-? ¿Qué criterios aplica una auditoría de la seguridad, según el art. 31.3 ENS?
-+ Los generalmente reconocidos y las normas aplicables
-- Solo los que fije cada auditor en su propio contrato
-- Solo las guías de los fabricantes
-- Los que elija el responsable del sistema
-&gt; Art. 31.3 ENS: se usan «los criterios, métodos de trabajo y de conducta generalmente reconocidos, así como la normalización nacional e internacional aplicables». No los decide el auditor por su cuenta, ni el fabricante, ni el auditado.
-~ Art. 31.3 ENS.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-conformidad-y-distintivos">3. Conformidad y distintivos</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: conformidad y distintivos
-? ¿Quién firma o sella el distintivo de declaración de conformidad de un sistema de categoría BÁSICA?
-+ La entidad responsable del sistema
-- La entidad de certificación
-- El Centro Criptológico Nacional
-- La Comisión Sectorial de Administración Electrónica
-&gt; Anexo IV ENS: el distintivo de declaración es un PDF-A «firmado o sellado electrónicamente por la entidad bajo cuya responsabilidad se encuentre el sistema». El de certificación lo firma la entidad de certificación. Ni el CCN ni la Comisión Sectorial firman distintivos.
-~ Anexo IV ENS, distintivos.
-
-? ¿Qué norma concreta los requisitos exigibles a las entidades certificadoras del ENS?
-+ Una Instrucción Técnica de Seguridad
-- El propio art. 38 ENS, con una lista
-- Una guía CCN-STIC de la serie 800
-- La Declaración de Aplicabilidad de cada sistema
-&gt; Art. 38.1 ENS, segundo párrafo: la autoevaluación y la auditoría de certificación se hacen en los términos de la Instrucción Técnica de Seguridad correspondiente, «que concretará asimismo los requisitos exigibles a las entidades certificadoras». El art. 38 no los enumera, una guía orienta pero no los fija, y la Declaración de Aplicabilidad lista medidas.
-~ Art. 38.1 ENS.
-
-? Según el anexo III ENS, ¿en qué se basa el sistema de gestión de la seguridad que la auditoría comprueba?
-+ En la Declaración de Aplicabilidad
-- En el informe del estado de la seguridad
-- En la última alerta publicada por el CCN-CERT
-- En el perfil de cumplimiento de su sector
-&gt; Anexo III ENS, apartado 1.1.f: la auditoría constata que existe un sistema de gestión de la seguridad de la información «documentado y con un proceso regular de aprobación por la dirección, tomando como base la Declaración de Aplicabilidad regulada en el artículo 28». El informe del estado es general (art. 32), las alertas no son su base y un perfil de cumplimiento es un conjunto de medidas, no el sistema de gestión.
-~ Anexo III ENS, apartado 1.1.
-
-? Un organismo diseña un sistema nuevo en 2026. ¿Desde cuándo aplica el RD 311/2022?
-+ Desde su concepción
-- En los 24 meses siguientes a su puesta en marcha
-- Desde su primera auditoría
-- Desde que lo categorice el CCN
-&gt; Disposición transitoria única ENS, apartado 3: «Los nuevos sistemas de información aplicarán lo establecido en este real decreto desde su concepción». Los 24 meses eran solo para los sistemas que ya existían. La categoría no la fija el CCN.
-~ Disposición transitoria única ENS.
-
-? ¿Qué órgano es competente para garantizar la interoperabilidad en ciberseguridad y criptografía en relación con el Esquema Nacional de Interoperabilidad?
-+ El CCN
-- La Comisión Sectorial de Administración Electrónica
-- El INCIBE
-- La Agencia Española de Protección de Datos
-&gt; Art. 35.2 ENS: «El CCN es el órgano competente para garantizar la debida interoperabilidad en materia de ciberseguridad y criptografía», en relación con el RD 4/2010 (ENI). Los demás no tienen esa competencia.
-~ Art. 35 ENS.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-incidentes">4. Incidentes</h3>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: incidentes
-? Un operador esencial designado como operador crítico sufre un incidente. ¿Con quién se coordinan los CSIRT de referencia?
-+ Con el Ministerio del Interior
-- Con la Secretaría General de Administración Digital
-- Con la Agencia Española de Protección de Datos
-- Con la Comisión Sectorial de Administración Electrónica
-&gt; Art. 33.3 ENS: los CSIRT de referencia se coordinan con el Ministerio del Interior, a través de su Oficina de Coordinación de Ciberseguridad, según el RDL 12/2018. La SGAD autoriza reconexiones, la AEPD vigila los datos personales y la Comisión Sectorial recoge información para el informe del estado de la seguridad.
-~ Art. 33.3 ENS.
-
-? Un operador con incidencia en la Defensa Nacional sufre un incidente que podría afectar a las Fuerzas Armadas. ¿A qué capacidad de respuesta de referencia para la Defensa informa su CSIRT?
-+ Al ESPDEF-CERT del Mando Conjunto del Ciberespacio
-- Al CCN-CERT, del Centro Criptológico Nacional del CNI
-- A la Oficina de Seguridad del Internauta
-- Al CSIRT de la comunidad autónoma
-&gt; Art. 33.4 ENS: el operador con incidencia en la Defensa Nacional lo pone de inmediato en conocimiento de su CSIRT de referencia, que informa al ESPDEF-CERT del Mando Conjunto del Ciberespacio. Los demás no son la referencia para la Defensa.
-~ Art. 33.4 ENS.
-
-? Un sistema registra varios intentos de acceso fallidos que podrían indicar que falla un control, pero sin consecuencias por ahora. Según el glosario del ENS, ¿qué es?
-+ Un evento de seguridad
-- Un incidente de seguridad
-- Un ciberataque consumado
-- Una brecha de datos personales
-&gt; Anexo IV ENS: un evento es una «ocurrencia identificada» que indica un posible incumplimiento de la política o un fallo de los controles. Un incidente exige un suceso con consecuencias en detrimento de la seguridad; un ciberataque es una conducta dolosa; y no consta que haya datos personales afectados.
-~ Anexo IV ENS, glosario.
-
-? Un incidente en un sistema del ENS expone datos personales de ciudadanos. ¿Qué tiene en cuenta su gestión, según op.exp.7?
-+ También el RGPD y la LOPDGDD
-- Solo el ENS, que desplaza al RGPD
-- Solo el RGPD: el ENS deja de aplicarse
-- Lo que diga la entidad certificadora
-&gt; Anexo II ENS, op.exp.7.2: la gestión de incidentes con datos personales tiene en cuenta el RGPD y la LOPDGDD (en especial su disposición adicional primera), «sin perjuicio de los requisitos establecidos en este real decreto». Las dos vías se suman: ninguna desplaza a la otra.
-~ Anexo II ENS, op.exp.7.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-</section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
-<p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
-<ol>
-<li>¿Qué tres cosas tiene en cuenta el art. 28.1 ENS para elegir medidas, y qué es la Declaración de Aplicabilidad?</li>
-<li>Di las cuatro medidas org (P-N-P-A) y los siete bloques op (P-A-E-E-N-C-M).</li>
-<li>Di los ocho ámbitos mp (I-P-E-C-S-A-I-S) y una medida de cada dimensión: C, I, T, A y D.</li>
-<li>¿Cada cuánto se audita, cuándo hay auditoría extraordinaria y cuánto puede prorrogarse el plazo?</li>
-<li>¿Quién recibe el informe de auditoría, quién lo analiza y quién corrige?</li>
-<li>¿Cómo acredita su conformidad un sistema BÁSICO y uno MEDIO o ALTO (B-D / M-A-C), y dónde se publica?</li>
-<li>¿A quién notifica un incidente una entidad pública y a quién una empresa privada que le presta servicios?</li>
-<li>¿Qué cuatro servicios presta el CCN-CERT, y quién autoriza la reconexión a un servicio común?</li>
-</ol>
-<details class="respuesta">
-<summary>Mira las respuestas</summary>
-<ol>
-<li>Los activos, la categoría y las decisiones para gestionar los riesgos. La Declaración de Aplicabilidad recoge las medidas elegidas y la firma el responsable de la seguridad (art. 28 ENS).</li>
-<li>Política, normativa, procedimientos y proceso de autorización. Planificación, control de acceso, explotación, recursos externos, nube, continuidad y monitorización.</li>
-<li>Instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información y servicios. C: criptografía o borrado. I: firma electrónica. T: sellos de tiempo o registro de la actividad. A: bloqueo de puesto. D: copias, análisis de impacto o denegación de servicio.</li>
-<li>Al menos una vez cada dos años; extraordinaria si hay modificaciones sustanciales, y desde ella se cuentan los dos años; prórroga de tres meses por fuerza mayor (art. 31.1 ENS).</li>
-<li>Se presenta al responsable del sistema y al de la seguridad; lo analiza el de la seguridad, que lleva sus conclusiones al del sistema, que adopta las medidas correctoras (art. 31.5 ENS).</li>
-<li>BÁSICA: autoevaluación y declaración (puede pedir certificación). MEDIA y ALTA: auditoría y certificación de una entidad certificadora. Se publica en su sede electrónica o portal (art. 38 ENS).</li>
-<li>La entidad pública, al CCN (CCN-CERT), si el impacto es significativo. La empresa privada, al INCIBE-CERT, que avisa de inmediato al CCN-CERT (art. 33 ENS).</li>
-<li>Soporte y coordinación, divulgación de buenas prácticas (CCN-STIC), formación y avisos de vulnerabilidades (art. 34 ENS). La reconexión la autoriza la SGAD con el informe del CCN-CERT (art. 33.6 ENS).</li>
-</ol>
-</details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
-<p>Escribe la cifra o el número de artículo.</p>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
-? Según el anexo III ENS, ¿cada cuántos meses se revisa y aprueba el análisis de riesgos?
-= 12
-! 24 | Dos años es el plazo de la auditoría ordinaria, no el del análisis de riesgos.
-! 6 | Es más: la revisión y aprobación es anual.
-&gt; Anexo III ENS, apartado 1.1.d: la auditoría constata que hay un análisis de riesgos «con revisión y aprobación anual».
-~ Anexo III ENS, apartado 1.1.
-
-? ¿Cuántos meses, como máximo, puede extenderse ese plazo por fuerza mayor?
-= 3
-! 6 | Es menos: tres meses.
-! 1 | Es más: tres meses.
-&gt; Art. 31.1 ENS, tercer párrafo: tres meses, si la fuerza mayor no es imputable a la entidad.
-~ Art. 31.1 ENS.
-
-? ¿Cuántos meses tenían los sistemas anteriores para adecuarse al RD 311/2022?
-= 24
-! 12 | Es el doble: veinticuatro meses.
-! 18 | Son veinticuatro meses.
-&gt; Disposición transitoria única ENS: veinticuatro meses.
-~ Disposición transitoria única ENS.
-
-? ¿En qué artículo del ENS se regula la auditoría de la seguridad?
-= 31
-! 32 | El art. 32 es el informe del estado de la seguridad.
-! 38 | El art. 38 es el procedimiento de determinación de la conformidad.
-&gt; Art. 31 ENS: auditoría de la seguridad, ordinaria y extraordinaria.
-~ Art. 31 ENS.
-
-? ¿En qué artículo del ENS se regula la respuesta a incidentes de seguridad (CCN-CERT y CSIRT)?
-= 33
-! 34 | El art. 34 trata los servicios de respuesta que presta el CCN-CERT.
-! 31 | El art. 31 es la auditoría.
-&gt; Art. 33 ENS: capacidad de respuesta a incidentes de seguridad.
-~ Art. 33 ENS.
-
-? ¿Qué artículo del ENS regula la auditoría de la seguridad?
-= artículo 31
-= art 31
-= 31
-! 38 | El 38 regula la conformidad.
-! 33 | El 33 regula la respuesta a incidentes.
-&gt; Art. 31 ENS: auditoría de la seguridad.
-~ Capítulo IV del ENS.
-
-? ¿Qué artículo del ENS regula los procedimientos de determinación de la conformidad?
-= artículo 38
-= art 38
-= 38
-! 31 | El 31 es la auditoría de la seguridad.
-! 37 | El 37 son los mecanismos de control.
-&gt; Art. 38 ENS: conformidad.
-~ Capítulo V del ENS.
-
-? ¿Qué artículo del ENS crea la Declaración de Aplicabilidad?
-= artículo 28
-= art 28
-= 28
-! 30 | El 30 trata los perfiles de cumplimiento específicos.
-! 38 | El 38 es la conformidad.
-&gt; Art. 28.2 ENS: la relación de medidas seleccionadas se formaliza en la Declaración de Aplicabilidad.
-~ Busca el artículo sobre el cumplimiento de los requisitos mínimos.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
-<p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
-<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
-? Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad? (TAI 2019, libre)
-- Copias de seguridad.
-+ Sellos de tiempo.
-- Cifrado.
-- Firma electrónica.
-&gt; Anexo II ENS, mp.info.4: los sellos de tiempo se exigen «por trazabilidad» (solo en nivel ALTO). Las copias (mp.info.6) van por disponibilidad, el cifrado de soportes (mp.si.2) por confidencialidad e integridad y la firma (mp.info.3) por integridad y autenticidad. Se preguntó con el RD 3/2010 y la respuesta sigue valiendo con el RD 311/2022. La misma pregunta salió como pregunta de reserva en la promoción interna de 2019.
-~ Anexo II ENS, mp.info.4.
-
-? Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Confidencialidad? (TAI 2020-22, libre)
-- Bloqueo de puesto de trabajo.
-- Firma electrónica.
-- Registro de la actividad.
-+ Criptografía.
-&gt; Anexo II ENS, mp.si.2: la criptografía de los soportes se exige «por confidencialidad e integridad». El bloqueo de puesto (mp.eq.2) va por autenticidad, la firma (mp.info.3) por integridad y autenticidad y el registro de la actividad (op.exp.8) por trazabilidad.
-~ Anexo II ENS, mp.si.2.
-
-? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado. (TAI 2025, libre)
-- Ciberincidente.
-- Ciberataque.
-+ Compromiso de la seguridad.
-- Categoría de seguridad de un sistema.
-&gt; Anexo IV ENS: es la definición literal de «compromiso de la seguridad». Un ciberincidente es un incidente TIC en el ciberespacio, un ciberataque es una conducta dolosa contra sistemas y la categoría es un grado de la escala BÁSICA-MEDIA-ALTA. La misma pregunta salió en la promoción interna de 2025.
-~ Anexo IV ENS, glosario.
-
-? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique cuál de las siguientes medidas de seguridad pertenece al marco operacional: (TAI 2025, libre, llamamiento extraordinario)
-- Protección del correo electrónico.
-- Protección de la integridad y de la autenticidad.
-+ Protección frente a código dañino.
-- Protección de dispositivos portátiles.
-&gt; Anexo II ENS: la protección frente a código dañino es op.exp.6, del bloque de explotación del marco operacional. Las otras tres son medidas de protección: mp.s.1 (correo), mp.com.3 (integridad y autenticidad de las comunicaciones) y mp.eq.3 (portátiles).
-~ Anexo II ENS, op.exp.6.
-
-? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad? (TAI 2025, promoción interna)
-- Registro de la actividad.
-+ Análisis de impacto.
-- Requisitos de acceso.
-- Bloqueo de puesto de trabajo.
-&gt; Anexo II ENS, op.cont.1: el análisis de impacto se exige «por disponibilidad» (niveles MEDIO y ALTO). El registro de la actividad va por trazabilidad, los requisitos de acceso (op.acc.2) por confidencialidad, integridad, trazabilidad y autenticidad, y el bloqueo de puesto por autenticidad.
-~ Anexo II ENS, op.cont.1.
-
-? La Declaración de Conformidad con el ENS es de aplicación a sistemas de información de categoría: (TAI 2017, libre)
-- Alta
-- Media
-+ Básica
-- Media o alta
-&gt; Art. 38.1 ENS: los sistemas de categoría BÁSICA «solo requerirán de una autoevaluación para su declaración de la conformidad»; los de MEDIA o ALTA necesitan una auditoría para su certificación. Se preguntó con el RD 3/2010 y la respuesta sigue valiendo con el RD 311/2022. La misma pregunta salió en la promoción interna de 2017.
-~ Art. 38.1 ENS.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-</section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Si te pasa…</th>
@@ -1740,181 +1472,9 @@ marcar: A7:C7
 </tbody>
 </table></div>
 </section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
-<p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
-<div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 33
-examen: si
-? El art. 28.1 ENS manda adoptar las medidas del anexo II teniendo en cuenta tres elementos. ¿Cuál NO es uno de ellos?
-+ El presupuesto disponible de la entidad
-- Los activos de los sistemas de información
-- La categoría del sistema
-- Las decisiones para gestionar los riesgos
-&gt; Art. 28.1 ENS: activos (a), categoría del sistema (b) y decisiones para gestionar los riesgos identificados (c). El presupuesto no aparece: las medidas son mínimos exigibles.
-~ Art. 28.1 ENS.
-
-? Según el anexo II ENS, ¿qué grupo de medidas se centra en proteger activos concretos según su naturaleza?
-+ Las medidas de protección [mp]
-- El marco operacional [op]
-- El marco organizativo [org]
-- Los perfiles de cumplimiento específicos
-&gt; Anexo II ENS, apartado 1.2.c: las medidas de protección «se centran en proteger activos concretos, según su naturaleza». El marco operacional protege la operación del sistema y el organizativo, la organización global de la seguridad; los perfiles son conjuntos de medidas para un sector.
-~ Anexo II ENS, apartado 1.
-
-? ¿Quién valida y publica los perfiles de cumplimiento específicos del ENS?
-+ El CCN
-- La Secretaría General de Administración Digital
-- Cada entidad, para sus propios sistemas
-- La Comisión Sectorial de Administración Electrónica
-&gt; Art. 30.3 ENS: «El CCN, en el ejercicio de sus competencias, validará y publicará los correspondientes perfiles de cumplimiento específicos». Ni la SGAD, ni la Comisión Sectorial, ni cada entidad por su cuenta.
-~ Art. 30.3 ENS.
-
-? En las tablas del anexo II del BOE, ¿qué indica el color rojo?
-+ Que solo se aplica en categoría ALTA
-- Que se aplica desde categoría BÁSICA
-- Que empieza a aplicarse en categoría MEDIA
-- Que la medida no es exigible
-&gt; Anexo II ENS, apartado 2.5.f: verde, desde BÁSICA; amarillo, desde MEDIA; rojo, solo en ALTA o con un esfuerzo superior al de MEDIA. Lo no exigible se marca «n.a.», no con un color.
-~ Anexo II ENS, apartado 2.5.
-
-? Un sistema con disponibilidad de nivel ALTO tiene previstos medios alternativos (op.cont.4). ¿Qué exige el anexo II de esos medios?
-+ Que tengan la misma seguridad que los originales
-- Que se ubiquen fuera de la provincia del CPD
-- Que entren en servicio en menos de 24 horas
-- Que los preste un proveedor certificado por ENAC
-&gt; Anexo II ENS, op.cont.4.3: los medios alternativos «estarán sometidos a las mismas garantías de seguridad que los originales». El anexo pide fijar un tiempo máximo para que entren en funcionamiento (op.cont.4.2), pero no dice cuál, ni exige otra provincia ni un proveedor certificado.
-~ Anexo II ENS, op.cont.4.
-
-? En categoría MEDIA, la gestión de incidentes (op.exp.7) se refuerza con R1. ¿En qué consiste?
-+ Una ventanilla única para notificar al CCN-CERT
-- Reconfigurar en caliente cortafuegos y rutas
-- Herramientas que automaticen la respuesta
-- Una auditoría extraordinaria tras cada incidente
-&gt; Anexo II ENS, op.exp.7.r1.1: «soluciones de ventanilla única para la notificación de incidentes al CCN-CERT», con distribución federada. La reconfiguración dinámica es R3 (ALTA), la automatización es R4 (opcional) y un incidente no obliga a una auditoría extraordinaria.
-~ Anexo II ENS, op.exp.7.
-
-? La detección de intrusión (op.mon.1) pertenece a…
-+ el marco operacional, monitorización
-- las medidas de protección de comunicaciones
-- el marco organizativo, procedimientos
-- las medidas de protección de servicios
-&gt; Anexo II ENS, apartado 4.7: op.mon.1 está en el bloque de monitorización del sistema del marco operacional, con el sistema de métricas y la vigilancia. No es una medida mp (mp.com, mp.s) ni organizativa.
-~ Anexo II ENS, op.mon.
-
-? ¿Por el nivel de qué dimensión se exige la protección frente a incendios (mp.if.5)?
-+ Disponibilidad
-- Integridad
-- Confidencialidad
-- Trazabilidad
-&gt; Anexo II ENS, mp.if.5: «Aplicación de la medida (por disponibilidad)», en los tres niveles. Un incendio deja el sistema sin servicio: por eso cuenta la disponibilidad.
-~ Anexo II ENS, mp.if.5.
-
-? Un sistema de categoría BÁSICA, ¿tiene que formar a su personal en detección y reacción ante incidentes (mp.per.4)?
-+ Sí, en todas las categorías
-- No, solo desde la categoría MEDIA
-- No, en BÁSICA basta la concienciación
-- Solo si lo recomienda el auditor
-&gt; Anexo II ENS, mp.per.4: se aplica en BÁSICA, MEDIA y ALTA, e incluye la detección y reacción ante incidentes (letra b). La concienciación (mp.per.3) es otra medida que no la sustituye.
-~ Anexo II ENS, mp.per.4.
-
-? ¿Por el nivel de qué dimensión se exige la calificación de la información (mp.info.2)?
-+ Confidencialidad
-- Autenticidad
-- Disponibilidad
-- Integridad
-&gt; Anexo II ENS, mp.info.2: «Aplicación de la medida (por confidencialidad)», en niveles MEDIO y ALTO. Calificar es decidir cuánto se protege la información frente a quien no debe verla (por ejemplo, USO OFICIAL).
-~ Anexo II ENS, mp.info.2.
-
-? ¿Qué NO tiene que incluir el informe de auditoría según el art. 31.4 ENS?
-+ El visto bueno previo del CCN
-- Los criterios metodológicos utilizados
-- El alcance y el objetivo de la auditoría
-- Los hallazgos de cumplimiento e incumplimiento
-&gt; Art. 31.4 ENS: el informe dictamina el grado de cumplimiento con sus hallazgos e incluye los criterios metodológicos, el alcance, el objetivo y los datos, hechos y observaciones de sus conclusiones. No necesita ningún visto bueno del CCN.
-~ Art. 31.4 ENS.
-
-? Además de presentarse a los responsables del sistema y de la seguridad, ¿quién puede requerir los informes de auditoría?
-+ El CCN
-- El INCIBE
-- La entidad certificadora
-- El Defensor del Pueblo
-&gt; Art. 31.7 ENS: pueden requerirlos los responsables de cada organización con competencias sobre seguridad TIC «y por el CCN». Los demás no aparecen en el artículo.
-~ Art. 31.7 ENS.
-
-? Un sistema de categoría ALTA acaba de pasar su auditoría ordinaria del art. 31 ENS. Para certificar su conformidad…
-+ puede servirle esa misma auditoría
-- necesita otra auditoría distinta y posterior
-- le basta una autoevaluación documentada
-- necesita además una resolución del CCN
-&gt; Art. 38.1 ENS: MEDIA y ALTA precisan una auditoría para la certificación, «sin perjuicio de la auditoría de la seguridad prevista en el artículo 31 que podrá servir asimismo para los fines de la certificación». La autoevaluación solo vale para BÁSICA, y el CCN no resuelve nada.
-~ Art. 38.1 ENS.
-
-? ¿Qué artículo del ENS obliga a cada entidad titular a establecer sus mecanismos de control para garantizar de forma real y efectiva el cumplimiento del ENS?
-+ El art. 37
-- El art. 36
-- El art. 38
-- El art. 31
-&gt; Art. 37 ENS, «Mecanismos de control». El art. 36 lleva la seguridad al ciclo de vida, el 38 regula la conformidad y el 31, la auditoría.
-~ Capítulo V del ENS.
-
-? Para el informe del estado de la seguridad, ¿quién articula los procedimientos de recogida y consolidación de la información y su metodología?
-+ El CCN
-- La Secretaría General de Administración Digital
-- El Instituto Nacional de Administración Pública
-- Cada ministerio por separado
-&gt; Art. 32.2 ENS: «El CCN articulará los procedimientos necesarios para la recogida y consolidación de la información, así como los aspectos metodológicos», con grupos de trabajo de la Comisión Sectorial y de los órganos colegiados de la AGE. La SGAD, el INAP y cada ministerio no tienen ese papel.
-~ Art. 32.2 ENS.
-
-? Una comunidad autónoma tiene su propio equipo de respuesta a incidentes. Según el art. 33.1 ENS, ¿qué pasa con él?
-+ Sigue actuando, sin perjuicio del CCN-CERT
-- Desaparece: toda respuesta pasa a ser estatal
-- Solo puede actuar en sistemas de categoría BÁSICA
-- Pasa a depender orgánicamente del CNI
-&gt; Art. 33.1 ENS: el CCN-CERT actúa «sin perjuicio de las capacidades de respuesta a incidentes de seguridad que pueda tener cada administración pública». No desaparece, no se limita a una categoría y no cambia de dependencia.
-~ Art. 33.1 ENS.
-
-? ¿Dónde manda incluir el art. 36 ENS las especificaciones de seguridad?
-+ En el ciclo de vida de servicios y sistemas
-- Solo en los contratos firmados con los proveedores
-- Solo en la Declaración de Aplicabilidad
-- En el informe de auditoría de cada sistema
-&gt; Art. 36 ENS: «Las especificaciones de seguridad se incluirán en el ciclo de vida de los servicios y sistemas, acompañadas de los correspondientes procedimientos de control». No solo en contratos ni en documentos concretos.
-~ Art. 36 ENS.
-
-? Una empresa privada que gestiona el centro de datos de un ministerio sufre un incidente. ¿A quién lo notifica, según el art. 33.7 ENS?
-+ Al INCIBE-CERT, que avisa al CCN-CERT
-- Al CCN-CERT directamente
-- Solo al ministerio que la contrató
-- A la Agencia Española de Protección de Datos
-&gt; Art. 33.7 ENS: las organizaciones privadas que prestan servicios a entidades públicas notifican al INCIBE-CERT, que «lo pondrá inmediatamente en conocimiento del CCN-CERT». No van directas al CCN-CERT, y la AEPD solo entra si hay una brecha de datos personales.
-~ Art. 33.7 ENS.
-
-? ¿Quién aprueba las instrucciones técnicas de seguridad de obligado cumplimiento del ENS?
-+ El titular del ministerio de transformación digital
-- El director del CCN, por resolución propia
-- La Comisión Sectorial de Administración Electrónica
-- El Consejo de Ministros, por real decreto
-&gt; Disposición adicional segunda ENS: las aprueba la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del CCN, y se publican por resolución de la Secretaría de Estado de Función Pública. La Comisión propone y el CCN impulsa, pero no aprueban.
-~ Disposición adicional segunda ENS.
-
-? Según la disposición adicional primera ENS, ¿quiénes desarrollan programas de sensibilización, concienciación y formación en ciberseguridad para el personal del sector público?
-+ El CCN y el INAP
-- El CCN y el INCIBE
-- El INAP y la SGAD
-- La AEPD y el CCN-CERT
-&gt; Disposición adicional primera ENS: «El CCN y el Instituto Nacional de Administración Pública desarrollarán programas de sensibilización, concienciación y formación». INCIBE, SGAD y AEPD no aparecen.
-~ Disposición adicional primera ENS.
-</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
-<p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
-<p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
-<details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
-<p>Si contestas al azar entre 4 opciones, de media ni ganas ni pierdes: aciertas 1 de cada 4 (+1) y fallas 3 (−3 × 1/3 = −1). Si descartas una opción, ya ganas de media al contestar; si descartas dos, todavía más.</p>
-<p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
-</details>
-</section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente del Real Decreto 311/2022, del Esquema Nacional de Seguridad (ENS), copiado del BOE consolidado: los arts. 19, 28, 30 a 39, las disposiciones adicionales primera y segunda y la transitoria única; del anexo II, las disposiciones generales, la selección de medidas con su tabla general, la valoración de la madurez y las fichas de las medidas que cita el tema; el anexo III entero; y las definiciones del anexo IV que se usan. De cada ficha se omite su tabla resumen de colores: lo que se exige en cada caso está en «Aplicación de la medida» y en la tabla general.</p>
-<details class="ley-todo"><summary>Ver los 12 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">ENS: requisitos citados (arts. 19, 28 y 30)</h3>
-<div class="articulo" id="art-19-ens" tabindex="-1"><h4>Artículo 19 ENS</h4>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ens"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente del Real Decreto 311/2022, del Esquema Nacional de Seguridad (ENS), copiado del BOE consolidado: los arts. 19, 28, 30 a 39, las disposiciones adicionales primera y segunda y la transitoria única; del anexo II, las disposiciones generales, la selección de medidas con su tabla general, la valoración de la madurez y las fichas de las medidas que cita el tema; el anexo III entero; y las definiciones del anexo IV que se usan. De cada ficha se omite su tabla resumen de colores: lo que se exige en cada caso está en «Aplicación de la medida» y en la tabla general.</p>
+<details class="ley-todo"><summary>Ver los 12 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">ENS: requisitos citados (arts. 19, 28 y 30)</h4>
+<div class="articulo" id="art-19-ens" tabindex="-1"><h5 class="art-titulo">Artículo 19 ENS</h5>
 <p><em>Adquisición de productos de seguridad y contratación de servicios de seguridad.</em></p>
 <ol>
 <li>
@@ -1930,7 +1490,7 @@ examen: si
 <ol start="3">
 <li>Para la contratación de servicios de seguridad se estará a lo señalado en los apartados anteriores y a lo dispuesto en el artículo 16.</li>
 </ol>
-</div><div class="articulo" id="art-28-ens" tabindex="-1"><h4>Artículo 28 ENS</h4>
+</div><div class="articulo" id="art-28-ens" tabindex="-1"><h5 class="art-titulo">Artículo 28 ENS</h5>
 <p><em>Cumplimiento de los requisitos mínimos.</em></p>
 <ol>
 <li>Para dar cumplimiento a los requisitos mínimos establecidos en el presente real decreto, las entidades comprendidas en su ámbito de aplicación adoptarán las medidas y refuerzos de seguridad correspondientes indicados en el anexo II, teniendo en cuenta:</li>
@@ -1946,7 +1506,7 @@ examen: si
 <p>Las medidas de seguridad referenciadas en el anexo II podrán ser reemplazadas por otras compensatorias, siempre y cuando se justifique documentalmente que protegen, igual o mejor, del riesgo sobre los activos (anexo I) y se satisfacen los principios básicos y los requisitos mínimos previstos en los capítulos II y III. Como parte integral de la Declaración de Aplicabilidad se indicará, de forma detallada, la correspondencia entre las medidas compensatorias implantadas y las medidas del anexo II que compensan. El conjunto será objeto de la aprobación formal por parte del responsable de la seguridad. Una Guía CCN-STIC de las previstas en la disposición adicional segunda guiará en la selección de dichas medidas, así como su registro e inclusión en la Declaración de Aplicabilidad.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-30-ens" tabindex="-1"><h4>Artículo 30 ENS</h4>
+</div><div class="articulo" id="art-30-ens" tabindex="-1"><h5 class="art-titulo">Artículo 30 ENS</h5>
 <p><em>Perfiles de cumplimiento específicos y acreditación de entidades de implementación de configuraciones seguras.</em></p>
 <ol>
 <li>
@@ -1962,8 +1522,8 @@ examen: si
 <p>Las correspondientes instrucciones técnicas de seguridad o, en su caso, las guías de Seguridad CCN-STIC, precisarán las condiciones a las que deberán sujetarse las implementaciones en modo local de productos, sistemas o servicios originariamente prestados en la nube o en forma remota, así como las condiciones específicas para su evaluación y auditoría.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">ENS: auditoría, informe del estado e incidentes (arts. 31 a 34)</h3>
-<div class="articulo" id="art-31-ens" tabindex="-1"><h4>Artículo 31 ENS</h4>
+</div><h4 class="ley-grupo">ENS: auditoría, informe del estado e incidentes (arts. 31 a 34)</h4>
+<div class="articulo" id="art-31-ens" tabindex="-1"><h5 class="art-titulo">Artículo 31 ENS</h5>
 <p><em>Auditoría de la seguridad.</em></p>
 <ol>
 <li>Los sistemas de información comprendidos en el ámbito de aplicación de este real decreto serán objeto de una auditoría regular ordinaria, al menos cada dos años, que verifique el cumplimiento de los requerimientos del ENS.</li>
@@ -1990,7 +1550,7 @@ examen: si
 <p>Los informes de auditoría podrán ser requeridos por los responsables de cada organización, con competencias sobre seguridad de las tecnologías de la información, y por el CCN.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-32-ens" tabindex="-1"><h4>Artículo 32 ENS</h4>
+</div><div class="articulo" id="art-32-ens" tabindex="-1"><h5 class="art-titulo">Artículo 32 ENS</h5>
 <p><em>Informe del estado de la seguridad.</em></p>
 <ol>
 <li>
@@ -2003,7 +1563,7 @@ examen: si
 <p>Los resultados del informe serán utilizados por las autoridades competentes que impulsarán las medidas oportunas que faciliten la mejora continua del estado de la seguridad utilizando en su caso, cuadros de mando e indicadores que contribuyan a la toma de decisiones mediante el uso de las herramientas que el CCN provea para tal efecto.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-33-ens" tabindex="-1"><h4>Artículo 33 ENS</h4>
+</div><div class="articulo" id="art-33-ens" tabindex="-1"><h5 class="art-titulo">Artículo 33 ENS</h5>
 <p><em>Capacidad de respuesta a incidentes de seguridad.</em></p>
 <ol>
 <li>
@@ -2030,7 +1590,7 @@ examen: si
 <ol start="7">
 <li>Las organizaciones del sector privado que presten servicios a las entidades públicas notificarán al INCIBE-CERT, centro de respuesta a incidentes de seguridad de referencia para los ciudadanos y entidades de derecho privado en España operado por la S.M.E. Instituto Nacional de Ciberseguridad de España M.P., S.A. (INCIBE) dependiente del Ministerio de Asuntos Económicos y Transformación Digital, los incidentes que les afecten a través de su equipo de respuesta a incidentes de seguridad informática, quien, sin perjuicio de sus competencias y de lo previsto en los artículos 9, 10 y 11 del Real Decreto 43/2021, de 26 de enero, en relación con la Plataforma de Notificación y Seguimiento de Ciberincidentes, lo pondrá inmediatamente en conocimiento del CCN-CERT.</li>
 </ol>
-</div><div class="articulo" id="art-34-ens" tabindex="-1"><h4>Artículo 34 ENS</h4>
+</div><div class="articulo" id="art-34-ens" tabindex="-1"><h5 class="art-titulo">Artículo 34 ENS</h5>
 <p><em>Prestación de servicios de respuesta a incidentes de seguridad a las entidades del sector público.</em></p>
 <ol>
 <li>De acuerdo con lo previsto en el artículo 33, el CCN-CERT prestará los siguientes servicios:</li>
@@ -2044,8 +1604,8 @@ examen: si
 <ol start="2">
 <li>El CCN desarrollará un programa que ofrezca la información, formación, recomendaciones y herramientas necesarias para que las entidades del sector público puedan desarrollar sus propias capacidades de respuesta a incidentes de seguridad, y en el que, aquel, será coordinador a nivel público estatal.</li>
 </ol>
-</div><h3 class="ley-grupo">ENS: normas de conformidad y actualización (arts. 35 a 39)</h3>
-<div class="articulo" id="art-35-ens" tabindex="-1"><h4>Artículo 35 ENS</h4>
+</div><h4 class="ley-grupo">ENS: normas de conformidad y actualización (arts. 35 a 39)</h4>
+<div class="articulo" id="art-35-ens" tabindex="-1"><h5 class="art-titulo">Artículo 35 ENS</h5>
 <p><em>Administración digital.</em></p>
 <ol>
 <li>
@@ -2055,13 +1615,13 @@ examen: si
 <p>El CCN es el órgano competente para garantizar la debida interoperabilidad en materia de ciberseguridad y criptografía, en relación con la aplicación del Real Decreto 4/2010, de 8 de enero, por el que se regula el Esquema Nacional de Interoperabilidad en el ámbito de la administración electrónica.</p>
 </li>
 </ol>
-</div><div class="articulo" id="art-36-ens" tabindex="-1"><h4>Artículo 36 ENS</h4>
+</div><div class="articulo" id="art-36-ens" tabindex="-1"><h5 class="art-titulo">Artículo 36 ENS</h5>
 <p><em>Ciclo de vida de servicios y sistemas.</em></p>
 <p>Las especificaciones de seguridad se incluirán en el ciclo de vida de los servicios y sistemas, acompañadas de los correspondientes procedimientos de control.</p>
-</div><div class="articulo" id="art-37-ens" tabindex="-1"><h4>Artículo 37 ENS</h4>
+</div><div class="articulo" id="art-37-ens" tabindex="-1"><h5 class="art-titulo">Artículo 37 ENS</h5>
 <p><em>Mecanismos de control.</em></p>
 <p>Cada entidad titular de los sistemas de información comprendidos en el ámbito de aplicación de este real decreto y, en su caso, sus organismos, órganos, departamentos o unidades, establecerán sus mecanismos de control para garantizar de forma real y efectiva el cumplimiento del ENS.</p>
-</div><div class="articulo" id="art-38-ens" tabindex="-1"><h4>Artículo 38 ENS</h4>
+</div><div class="articulo" id="art-38-ens" tabindex="-1"><h5 class="art-titulo">Artículo 38 ENS</h5>
 <p><em>Procedimientos de determinación de la conformidad con el Esquema Nacional de Seguridad.</em></p>
 <ol>
 <li>Los sistemas de información comprendidos en el ámbito del artículo 2 serán objeto de un proceso para determinar su conformidad con el ENS. A tal efecto, los sistemas de categoría MEDIA o ALTA precisarán de una auditoría para la certificación de su conformidad, sin perjuicio de la auditoría de la seguridad prevista en el artículo 31 que podrá servir asimismo para los fines de la certificación, mientras que los sistemas de categoría BÁSICA solo requerirán de una autoevaluación para su declaración de la conformidad, sin perjuicio de que se puedan someter igualmente a una auditoria de certificación.</li>
@@ -2070,14 +1630,14 @@ examen: si
 <ol start="2">
 <li>Los sujetos responsables de los sistemas de información a que se refiere el apartado anterior darán publicidad, en los correspondientes portales de internet o sedes electrónicas a las declaraciones y certificaciones de conformidad con el ENS, atendiendo a lo dispuesto en la mencionada Instrucción Técnica de Seguridad.</li>
 </ol>
-</div><div class="articulo" id="art-39-ens" tabindex="-1"><h4>Artículo 39 ENS</h4>
+</div><div class="articulo" id="art-39-ens" tabindex="-1"><h5 class="art-titulo">Artículo 39 ENS</h5>
 <p><em>Actualización permanente.</em></p>
 <p>El ENS se mantendrá actualizado de manera permanente, desarrollándose y perfeccionándose a lo largo del tiempo, en paralelo al avance de los servicios prestados por las entidades del sector público, la evolución tecnológica, la aparición o consolidación de nuevos estándares internacionales sobre seguridad y auditoría y los riesgos a los que estén expuestos los sistemas de información concernidos.</p>
-</div><h3 class="ley-grupo">ENS: disposiciones citadas</h3>
-<div class="articulo" id="disposicion-adicional-primera-ens" tabindex="-1"><h4>Disposición adicional primera ENS</h4>
+</div><h4 class="ley-grupo">ENS: disposiciones citadas</h4>
+<div class="articulo" id="disposicion-adicional-primera-ens" tabindex="-1"><h5 class="art-titulo">Disposición adicional primera ENS</h5>
 <p><em>Formación.</em></p>
 <p>El CCN y el Instituto Nacional de Administración Pública desarrollarán programas de sensibilización, concienciación y formación, dirigidos al personal de las entidades del sector público, para asegurar un adecuado despliegue de la información y las capacidades jurídicas, organizativas y técnicas relacionadas con la ciberseguridad de los sistemas de información públicos, y para garantizar el conocimiento permanente del ENS entre dichas entidades.</p>
-</div><div class="articulo" id="disposicion-adicional-segunda-ens" tabindex="-1"><h4>Disposición adicional segunda ENS</h4>
+</div><div class="articulo" id="disposicion-adicional-segunda-ens" tabindex="-1"><h5 class="art-titulo">Disposición adicional segunda ENS</h5>
 <p><em>Desarrollo del Esquema Nacional de Seguridad.</em></p>
 <p>En desarrollo de lo dispuesto en este real decreto, la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del Centro Criptológico Nacional, aprobará las instrucciones técnicas de seguridad de obligado cumplimiento, que se publicarán mediante Resolución de la persona titular de la Secretaría de Estado de Función Pública.</p>
 <p>Las instrucciones técnicas de seguridad tendrán en cuenta las normas armonizadas por la Unión Europea aplicables. Para su redacción y mantenimiento se constituirán los correspondientes grupos de trabajo en los órganos colegiados con competencias en materia de administración digital.</p>
@@ -2085,7 +1645,7 @@ examen: si
 <blockquote>
 <p>Nota del BOE: Se modifica por la disposición final 2 del Real Decreto 1125/2024, de 5 de noviembre. Ref. BOE-A-2024-22935#df-2</p>
 </blockquote>
-</div><div class="articulo" id="disposicion-transitoria-unica-ens" tabindex="-1"><h4>Disposición transitoria única ENS</h4>
+</div><div class="articulo" id="disposicion-transitoria-unica-ens" tabindex="-1"><h5 class="art-titulo">Disposición transitoria única ENS</h5>
 <p><em>Adecuación de sistemas.</em></p>
 <ol>
 <li>
@@ -2098,8 +1658,8 @@ examen: si
 <p>Los nuevos sistemas de información aplicarán lo establecido en este real decreto desde su concepción.</p>
 </li>
 </ol>
-</div><h3 class="ley-grupo">Anexo II ENS: disposiciones generales, selección de medidas y madurez</h3>
-<div class="articulo" id="anexo-ii-ens-apartado-1-disposiciones-generales" tabindex="-1"><h4>Anexo II ENS: apartado 1. Disposiciones generales</h4>
+</div><h4 class="ley-grupo">Anexo II ENS: disposiciones generales, selección de medidas y madurez</h4>
+<div class="articulo" id="anexo-ii-ens-apartado-1-disposiciones-generales" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: apartado 1. Disposiciones generales</h5>
 <ol>
 <li>Para lograr el cumplimiento de los principios básicos y requisitos mínimos establecidos se aplicarán las medidas de seguridad indicadas en este anexo, las cuales serán proporcionales a:</li>
 </ol>
@@ -2111,7 +1671,7 @@ examen: si
 <p>a) Marco organizativo [org]. Constituido por el conjunto de medidas relacionadas con la organización global de la seguridad.</p>
 <p>b) Marco operacional [op]. Formado por las medidas a tomar para proteger la operación del sistema como conjunto integral de componentes para un fin.</p>
 <p>c) Medidas de protección [mp]. Se centran en proteger activos concretos, según su naturaleza y la calidad exigida por el nivel de seguridad de las dimensiones afectadas.</p>
-</div><div class="articulo" id="anexo-ii-ens-apartado-2-seleccion-de-medidas-de-seguridad" tabindex="-1"><h4>Anexo II ENS: apartado 2. Selección de medidas de seguridad</h4>
+</div><div class="articulo" id="anexo-ii-ens-apartado-2-seleccion-de-medidas-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: apartado 2. Selección de medidas de seguridad</h5>
 <ol>
 <li>Para la selección de las medidas de seguridad se seguirán los pasos siguientes:</li>
 </ol>
@@ -2804,7 +2364,7 @@ examen: si
 <p>c) Posteriormente, podrán aparecer una serie de refuerzos adicionales que complementan a los requisitos de base, no en todos los casos requeridos o exigidos, y que podrían aplicarse en determinados perfiles de cumplimiento específicos.</p>
 <p>d) Además, se indica el conjunto de requisitos y refuerzos exigidos en función de los niveles de seguridad o de la categoría de seguridad del sistema, según corresponda. En los casos en los que se pueda elegir entre aplicar un refuerzo u otro, además de indicarlo entre corchetes [Rm o Rn], se incluirá un diagrama de flujo explicativo.</p>
 <p>e) Por último, algunos refuerzos son de carácter opcional, no siendo requeridos en todos los sistemas de información. Se aplicarán como medidas adicionales cuando el análisis de riesgos así lo recomiende.</p>
-</div><div class="articulo" id="anexo-ii-ens-apartado-6-valoracion-de-la-implantacion-de-las-medidas-de-seguridad" tabindex="-1"><h4>Anexo II ENS: apartado 6. Valoración de la implantación de las medidas de seguridad</h4>
+</div><div class="articulo" id="anexo-ii-ens-apartado-6-valoracion-de-la-implantacion-de-las-medidas-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: apartado 6. Valoración de la implantación de las medidas de seguridad</h5>
 <p>Es habitual el empleo de niveles de madurez para caracterizar la implementación de un proceso. El modelo de madurez de capacidad (Capability Maturity Model, CMM) permite describir las características que hacen un proceso efectivo, midiendo el grado o nivel de profesionalización de la actividad.</p>
 <p>Un proceso es una colección de actividades o tareas relacionadas y estructuradas que, en una secuencia específica, proporciona un servicio para la organización.</p>
 <p>Para la valoración de la implantación de las medidas de seguridad, estás se analizarán como procesos y se estimará su nivel de madurez usando el modelo de madurez de capacidad (CMM).</p>
@@ -2845,8 +2405,8 @@ examen: si
 </tbody>
 </table></div>
 </blockquote>
-</div><h3 class="ley-grupo">Anexo II ENS: marco organizativo [org]</h3>
-<div class="articulo" id="anexo-ii-ens-org-1-politica-de-seguridad" tabindex="-1"><h4>Anexo II ENS: org.1 Política de seguridad</h4>
+</div><h4 class="ley-grupo">Anexo II ENS: marco organizativo [org]</h4>
+<div class="articulo" id="anexo-ii-ens-org-1-politica-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: org.1 Política de seguridad</h5>
 <p><em>3.1 Política de seguridad [org.1].</em></p>
 <p>Requisitos.</p>
 <p>La política de seguridad, que se aprobará de conformidad con lo dispuesto en el artículo 12 de este real decreto, se plasmará en un documento en el que, de forma clara, se precise, al menos, lo siguiente:</p>
@@ -2859,7 +2419,7 @@ examen: si
 <p>– Categoría BÁSICA: org.1.</p>
 <p>– Categoría MEDIA: org.1.</p>
 <p>– Categoría ALTA: org.1.</p>
-</div><div class="articulo" id="anexo-ii-ens-org-2-normativa-de-seguridad" tabindex="-1"><h4>Anexo II ENS: org.2 Normativa de seguridad</h4>
+</div><div class="articulo" id="anexo-ii-ens-org-2-normativa-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: org.2 Normativa de seguridad</h5>
 <p><em>3.2 Normativa de seguridad [org.2].</em></p>
 <p>Requisitos.</p>
 <p>Se dispondrá de una serie de documentos que describan:</p>
@@ -2871,7 +2431,7 @@ examen: si
 <p>– Categoría BÁSICA: org.2.</p>
 <p>– Categoría MEDIA: org.2.</p>
 <p>– Categoría ALTA: org.2.</p>
-</div><div class="articulo" id="anexo-ii-ens-org-3-procedimientos-de-seguridad" tabindex="-1"><h4>Anexo II ENS: org.3 Procedimientos de seguridad</h4>
+</div><div class="articulo" id="anexo-ii-ens-org-3-procedimientos-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: org.3 Procedimientos de seguridad</h5>
 <p><em>3.3 Procedimientos de seguridad [org.3].</em></p>
 <p>Requisitos.</p>
 <p>Se dispondrá de una serie de documentos que detallen de forma clara y precisa cómo operar los elementos del sistema de información:</p>
@@ -2891,7 +2451,7 @@ examen: si
 <p>– Categoría BÁSICA: org.3.</p>
 <p>– Categoría MEDIA: org.3.</p>
 <p>– Categoría ALTA: org.3.</p>
-</div><div class="articulo" id="anexo-ii-ens-org-4-proceso-de-autorizacion" tabindex="-1"><h4>Anexo II ENS: org.4 Proceso de autorización</h4>
+</div><div class="articulo" id="anexo-ii-ens-org-4-proceso-de-autorizacion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: org.4 Proceso de autorización</h5>
 <p><em>3.4 Proceso de autorización [org.4].</em></p>
 <p>Requisitos.</p>
 <p>Se establecerá un proceso formal de autorizaciones que cubra todos los elementos del sistema de información concernidos:</p>
@@ -2907,8 +2467,8 @@ examen: si
 <p>– Categoría BÁSICA: org.4.</p>
 <p>– Categoría MEDIA: org.4.</p>
 <p>– Categoría ALTA: org.4.</p>
-</div><h3 class="ley-grupo">Anexo II ENS: marco operacional [op], medidas citadas</h3>
-<div class="articulo" id="anexo-ii-ens-op-pl-1-analisis-de-riesgos" tabindex="-1"><h4>Anexo II ENS: op.pl.1 Análisis de riesgos</h4>
+</div><h4 class="ley-grupo">Anexo II ENS: marco operacional [op], medidas citadas</h4>
+<div class="articulo" id="anexo-ii-ens-op-pl-1-analisis-de-riesgos" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.pl.1 Análisis de riesgos</h5>
 <p><em>4.1.1 Análisis de riesgos [op.pl.1].</em></p>
 <p>Requisitos.</p>
 <p>Se realizará un análisis de riesgos informal, realizado en lenguaje natural. Es decir, una exposición textual que:</p>
@@ -2932,7 +2492,7 @@ examen: si
 <p>– Categoría BÁSICA: op.pl.1.</p>
 <p>– Categoría MEDIA: op.pl.1 + R1.</p>
 <p>– Categoría ALTA: op.pl.1 + R2.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-pl-4-dimensionamiento-gestion-de-la-capacidad" tabindex="-1"><h4>Anexo II ENS: op.pl.4 Dimensionamiento / gestión de la capacidad</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-pl-4-dimensionamiento-gestion-de-la-capacidad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.pl.4 Dimensionamiento / gestión de la capacidad</h5>
 <p><em>4.1.4 Dimensionamiento / gestión de la capacidad [op.pl.4].</em></p>
 <p>Requisitos.</p>
 <p>Con carácter previo a la puesta en explotación, se realizará un estudio que cubrirá los siguientes aspectos:</p>
@@ -2948,7 +2508,7 @@ examen: si
 <p>– Nivel BAJO: op.pl.4.</p>
 <p>– Nivel MEDIO: op.pl.4 + R1.</p>
 <p>– Nivel ALTO: op.pl.4 + R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-pl-5-componentes-certificados" tabindex="-1"><h4>Anexo II ENS: op.pl.5 Componentes certificados</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-pl-5-componentes-certificados" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.pl.5 Componentes certificados</h5>
 <p><em>4.1.5 Componentes certificados [op.pl.5].</em></p>
 <p>Requisitos.</p>
 <p>– [op.pl.5.1]. Se utilizará el Catálogo de Productos y Servicios de Seguridad de las Tecnologías de la Información y Comunicación (CPSTIC) del CCN, para seleccionar los productos o servicios suministrados por un tercero que formen parte de la arquitectura de seguridad del sistema y aquellos que se referencien expresamente en las medidas de este real decreto.</p>
@@ -2963,7 +2523,7 @@ examen: si
 <p>– Categoría BÁSICA: no aplica.</p>
 <p>– Categoría MEDIA: op.pl.5.</p>
 <p>– Categoría ALTA: op.pl.5.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-acc-1-identificacion" tabindex="-1"><h4>Anexo II ENS: op.acc.1 Identificación</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-acc-1-identificacion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.acc.1 Identificación</h5>
 <p><em>4.2.1 Identificación [op.acc.1].</em></p>
 <p>Requisitos.</p>
 <p>La identificación de los usuarios del sistema se realizará de acuerdo con lo que se indica a continuación:</p>
@@ -2986,7 +2546,7 @@ examen: si
 <p>– Nivel BAJO: op.acc.1.</p>
 <p>– Nivel MEDIO: op.acc.1 +R1.</p>
 <p>– Nivel ALTO: op.acc.1+ R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-acc-2-requisitos-de-acceso" tabindex="-1"><h4>Anexo II ENS: op.acc.2 Requisitos de acceso</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-acc-2-requisitos-de-acceso" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.acc.2 Requisitos de acceso</h5>
 <p><em>4.2.2 Requisitos de acceso [op.acc.2].</em></p>
 <p>Requisitos.</p>
 <p>– [op.acc.2.1] Los recursos del sistema se protegerán con algún mecanismo que impida su utilización, salvo a las entidades que disfruten de derechos de acceso suficientes.</p>
@@ -3001,7 +2561,7 @@ examen: si
 <p>– Nivel BAJO: op.acc.2.</p>
 <p>– Nivel MEDIO: op.acc.2.</p>
 <p>– Nivel ALTO: op.acc.2+ R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-acc-3-segregacion-de-funciones-y-tareas" tabindex="-1"><h4>Anexo II ENS: op.acc.3 Segregación de funciones y tareas</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-acc-3-segregacion-de-funciones-y-tareas" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.acc.3 Segregación de funciones y tareas</h5>
 <p><em>4.2.3 Segregación de funciones y tareas [op.acc.3].</em></p>
 <p>Requisitos.</p>
 <p>El sistema de control de acceso se organizará de forma que se exija la concurrencia de dos o más personas para realizar tareas críticas, anulando la posibilidad de que un solo individuo autorizado pueda abusar de sus derechos para cometer alguna acción ilícita o no autorizada.</p>
@@ -3018,7 +2578,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: op.acc.3.</p>
 <p>– Nivel ALTO: op.acc.3 + R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-exp-1-inventario-de-activos" tabindex="-1"><h4>Anexo II ENS: op.exp.1 Inventario de activos</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-exp-1-inventario-de-activos" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.exp.1 Inventario de activos</h5>
 <p><em>4.3.1 Inventario de activos [op.exp.1].</em></p>
 <p>Requisitos.</p>
 <p>[op.exp.1.1] Se mantendrá un inventario actualizado de todos los elementos del sistema, detallando su naturaleza e identificando a su responsable; es decir, la persona que toma las decisiones relativas al mismo.</p>
@@ -3034,7 +2594,7 @@ examen: si
 <p>– Categoría BÁSICA: op.exp.1.</p>
 <p>– Categoría MEDIA: op.exp.1.</p>
 <p>– Categoría ALTA: op.exp.1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-exp-6-proteccion-frente-a-codigo-danino" tabindex="-1"><h4>Anexo II ENS: op.exp.6 Protección frente a código dañino</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-exp-6-proteccion-frente-a-codigo-danino" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.exp.6 Protección frente a código dañino</h5>
 <p><em>4.3.6 Protección frente a código dañino [op.exp.6].</em></p>
 <p>Requisitos.</p>
 <p>– [op.exp.6.1] Se dispondrá de mecanismos de prevención y reacción frente a código dañino, incluyendo el correspondiente mantenimiento de acuerdo a las recomendaciones del fabricante.</p>
@@ -3057,7 +2617,7 @@ examen: si
 <p>– Categoría BÁSICA: op.exp.6.</p>
 <p>– Categoría MEDIA: op.exp.6+ R1 + R2.</p>
 <p>– Categoría ALTA: op.exp.6+ R1 + R2 + R3 + R4.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-exp-7-gestion-de-incidentes" tabindex="-1"><h4>Anexo II ENS: op.exp.7 Gestión de incidentes</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-exp-7-gestion-de-incidentes" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.exp.7 Gestión de incidentes</h5>
 <p><em>4.3.7 Gestión de incidentes [op.exp.7].</em></p>
 <p>Requisitos.</p>
 <p>– [op.exp.7.1] Se dispondrá de un proceso integral para hacer frente a los incidentes que puedan tener un impacto en la seguridad del sistema, que incluya el informe de eventos de seguridad y debilidades, detallando los criterios de clasificación y el escalado de la notificación.</p>
@@ -3083,7 +2643,7 @@ examen: si
 <p>– Categoría BÁSICA: op.exp.7.</p>
 <p>– Categoría MEDIA: op.exp.7+ R1 + R2.</p>
 <p>– Categoría ALTA: op.exp.7+ R1 + R2 + R3.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-exp-8-registro-de-la-actividad" tabindex="-1"><h4>Anexo II ENS: op.exp.8 Registro de la actividad</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-exp-8-registro-de-la-actividad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.exp.8 Registro de la actividad</h5>
 <p><em>4.3.8 Registro de la actividad [op.exp.8].</em></p>
 <p>Requisitos.</p>
 <p>Se registrarán las actividades en el sistema, de forma que:</p>
@@ -3104,7 +2664,7 @@ examen: si
 <p>– Nivel BAJO: op.exp.8.</p>
 <p>– Nivel MEDIO: op.exp.8 + R1 + R2 + R3 + R4.</p>
 <p>– Nivel ALTO: op.exp.8 + R1 + R2 + R3 + R4 + R5.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-exp-9-registro-de-la-gestion-de-incidentes" tabindex="-1"><h4>Anexo II ENS: op.exp.9 Registro de la gestión de incidentes</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-exp-9-registro-de-la-gestion-de-incidentes" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.exp.9 Registro de la gestión de incidentes</h5>
 <p><em>4.3.9 Registro de la gestión de incidentes [op.exp.9].</em></p>
 <p>Requisitos.</p>
 <p>Se registrarán todas las actuaciones relacionadas con la gestión de incidentes, de forma que:</p>
@@ -3115,7 +2675,7 @@ examen: si
 <p>– Categoría BÁSICA: op.exp.9.</p>
 <p>– Categoría MEDIA: op.exp.9.</p>
 <p>– Categoría ALTA: op.exp.9.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-ext-3-proteccion-de-la-cadena-de-suministro" tabindex="-1"><h4>Anexo II ENS: op.ext.3 Protección de la cadena de suministro</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-ext-3-proteccion-de-la-cadena-de-suministro" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.ext.3 Protección de la cadena de suministro</h5>
 <p><em>4.4.3 Protección de la cadena de suministro [op.ext.3].</em></p>
 <p>Requisitos.</p>
 <p>– [op.ext.3.1] Se analizará el impacto que puede tener sobre el sistema un incidente accidental o deliberado que tenga su origen en la cadena de suministro.</p>
@@ -3132,7 +2692,7 @@ examen: si
 <p>– Categoría BÁSICA: no aplica.</p>
 <p>– Categoría MEDIA: no aplica.</p>
 <p>– Categoría ALTA: op.ext.3.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-nub-1-proteccion-de-servicios-en-la-nube" tabindex="-1"><h4>Anexo II ENS: op.nub.1 Protección de servicios en la nube</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-nub-1-proteccion-de-servicios-en-la-nube" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.nub.1 Protección de servicios en la nube</h5>
 <p><em>4.5.1 Protección de servicios en la nube [op.nub.1].</em></p>
 <p>Requisitos.</p>
 <p>– [op.nub.1.1] Los sistemas que suministran un servicio en la nube a organismos del sector público deberán cumplir con el conjunto de medidas de seguridad en función del modelo de servicio en la nube que presten: Software como Servicio (Software as a Service, SaaS), Plataforma como Servicio (Platform as a Service, PaaS) e Infraestructura como Servicio (Infrastructure as a Service, IaaS) definidas en las guías CCN-STIC que sean de aplicación.</p>
@@ -3150,7 +2710,7 @@ examen: si
 <p>– Categoría BÁSICA: op.nub.1.</p>
 <p>– Categoría MEDIA: op.nub.1 + R1.</p>
 <p>– Categoría ALTA: op.nub.1+ R1 + R2.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-cont-1-analisis-de-impacto" tabindex="-1"><h4>Anexo II ENS: op.cont.1 Análisis de impacto</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-cont-1-analisis-de-impacto" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.cont.1 Análisis de impacto</h5>
 <p><em>4.6.1 Análisis de impacto [op.cont.1].</em></p>
 <p>Requisitos.</p>
 <p>– [op.cont.1.1] Se realizará un análisis de impacto que permita determinar los requisitos de disponibilidad de cada servicio (impacto de una interrupción durante un periodo de tiempo determinado), así como los elementos que son críticos para la prestación de cada servicio.</p>
@@ -3158,7 +2718,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: op.cont.1.</p>
 <p>– Nivel ALTO: op.cont.1.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-cont-2-plan-de-continuidad" tabindex="-1"><h4>Anexo II ENS: op.cont.2 Plan de continuidad</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-cont-2-plan-de-continuidad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.cont.2 Plan de continuidad</h5>
 <p><em>4.6.2 Plan de continuidad [op.cont.2].</em></p>
 <p>Requisitos.</p>
 <p>Se desarrollará un plan de continuidad que establezca las acciones a ejecutar en caso de interrupción de los servicios prestados con los medios habituales. Dicho plan contemplará los siguientes aspectos:</p>
@@ -3175,7 +2735,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: no aplica.</p>
 <p>– Nivel ALTO: op.cont.2.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-cont-3-pruebas-periodicas" tabindex="-1"><h4>Anexo II ENS: op.cont.3 Pruebas periódicas</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-cont-3-pruebas-periodicas" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.cont.3 Pruebas periódicas</h5>
 <p><em>4.6.3 Pruebas periódicas [op.cont.3].</em></p>
 <p>Requisitos.</p>
 <p>– [op.cont.3.1] Se realizarán pruebas periódicas para localizar y, en su caso, corregir los errores o deficiencias que puedan existir en el plan de continuidad.</p>
@@ -3183,7 +2743,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: no aplica.</p>
 <p>– Nivel ALTO: op.cont.3.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-cont-4-medios-alternativos" tabindex="-1"><h4>Anexo II ENS: op.cont.4 Medios alternativos</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-cont-4-medios-alternativos" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.cont.4 Medios alternativos</h5>
 <p><em>4.6.4 Medios alternativos [op.cont.4].</em></p>
 <p>Requisitos.</p>
 <p>– [op.cont.4.1] Estará prevista la disponibilidad de medios alternativos para poder seguir prestando servicio cuando los medios habituales no estén disponibles. En concreto, se cubrirán los siguientes elementos del sistema:</p>
@@ -3200,7 +2760,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: no aplica.</p>
 <p>– Nivel ALTO: op.cont.4.</p>
-</div><div class="articulo" id="anexo-ii-ens-op-mon-1-deteccion-de-intrusion" tabindex="-1"><h4>Anexo II ENS: op.mon.1 Detección de intrusión</h4>
+</div><div class="articulo" id="anexo-ii-ens-op-mon-1-deteccion-de-intrusion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: op.mon.1 Detección de intrusión</h5>
 <p><em>4.7.1 Detección de intrusión [op.mon.1].</em></p>
 <p>Requisitos.</p>
 <p>– [op.mon.1.1] Se dispondrá de herramientas de detección o prevención de intrusiones.</p>
@@ -3214,8 +2774,8 @@ examen: si
 <p>– Categoría BÁSICA: op.mon.1.</p>
 <p>– Categoría MEDIA: op.mon.1 + R1.</p>
 <p>– Categoría ALTA: op.mon.1+ R1 + R2.</p>
-</div><h3 class="ley-grupo">Anexo II ENS: medidas de protección [mp], medidas citadas</h3>
-<div class="articulo" id="anexo-ii-ens-mp-if-4-energia-electrica" tabindex="-1"><h4>Anexo II ENS: mp.if.4 Energía eléctrica</h4>
+</div><h4 class="ley-grupo">Anexo II ENS: medidas de protección [mp], medidas citadas</h4>
+<div class="articulo" id="anexo-ii-ens-mp-if-4-energia-electrica" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.if.4 Energía eléctrica</h5>
 <p><em>5.1.4 Energía eléctrica [mp.if.4].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.if.4.1] Los locales donde se ubiquen los sistemas de información y sus componentes esenciales dispondrán de tomas de energía eléctrica, de modo que se garantice el suministro y el correcto funcionamiento de las luces de emergencia.</p>
@@ -3225,7 +2785,7 @@ examen: si
 <p>– Nivel BAJO: mp.if.4.</p>
 <p>– Nivel MEDIO: mp.if.4 + R1.</p>
 <p>– Nivel ALTO: mp.if.4 + R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-if-5-proteccion-frente-a-incendios" tabindex="-1"><h4>Anexo II ENS: mp.if.5 Protección frente a incendios</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-if-5-proteccion-frente-a-incendios" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.if.5 Protección frente a incendios</h5>
 <p><em>5.1.5 Protección frente a incendios [mp.if.5].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.if.5.1] Los locales donde se ubiquen los sistemas de información y sus componentes esenciales se protegerán frente a incendios atendiendo, al menos, a la normativa industrial de aplicación.</p>
@@ -3233,7 +2793,7 @@ examen: si
 <p>– Nivel BAJO: mp.if.5.</p>
 <p>– Nivel MEDIO: mp.if.5.</p>
 <p>– Nivel ALTO: mp.if.5.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-if-6-proteccion-frente-a-inundaciones" tabindex="-1"><h4>Anexo II ENS: mp.if.6 Protección frente a inundaciones</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-if-6-proteccion-frente-a-inundaciones" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.if.6 Protección frente a inundaciones</h5>
 <p><em>5.1.6 Protección frente a inundaciones [mp.if.6].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.if.6.1] Los locales donde se ubiquen los sistemas de información y sus componentes esenciales se protegerán frente a incidentes causados por el agua.</p>
@@ -3241,7 +2801,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.if.6.</p>
 <p>– Nivel ALTO: mp.if.6.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-per-3-concienciacion" tabindex="-1"><h4>Anexo II ENS: mp.per.3 Concienciación</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-per-3-concienciacion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.per.3 Concienciación</h5>
 <p><em>5.2.3 Concienciación [mp.per.3].</em></p>
 <p>Requisitos.</p>
 <p>Se realizarán las acciones necesarias para concienciar regularmente al personal acerca de su papel y responsabilidad para que la seguridad del sistema alcance los niveles exigidos. En particular, se recordará periódicamente:</p>
@@ -3252,7 +2812,7 @@ examen: si
 <p>– Categoría BÁSICA: mp.per.3.</p>
 <p>– Categoría MEDIA: mp.per.3.</p>
 <p>– Categoría ALTA: mp.per.3.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-per-4-formacion" tabindex="-1"><h4>Anexo II ENS: mp.per.4 Formación</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-per-4-formacion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.per.4 Formación</h5>
 <p><em>5.2.4 Formación [mp.per.4].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.per.4.1] Se formará regularmente al personal en aquellas materias relativas a seguridad de la información que requiera el desempeño de sus funciones, en particular en lo relativo a:</p>
@@ -3264,7 +2824,7 @@ examen: si
 <p>– Categoría BÁSICA: mp.per.4.</p>
 <p>– Categoría MEDIA: mp.per.4.</p>
 <p>– Categoría ALTA: mp.per.4.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-eq-2-bloqueo-de-puesto-de-trabajo" tabindex="-1"><h4>Anexo II ENS: mp.eq.2 Bloqueo de puesto de trabajo</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-eq-2-bloqueo-de-puesto-de-trabajo" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.eq.2 Bloqueo de puesto de trabajo</h5>
 <p><em>5.3.2 Bloqueo de puesto de trabajo [mp.eq.2].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.eq.2.1] El puesto de trabajo se bloqueará al cabo de un tiempo prudencial de inactividad, requiriendo una nueva autenticación del usuario para reanudar la actividad en curso.</p>
@@ -3275,7 +2835,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.eq.2.</p>
 <p>– Nivel ALTO: mp.eq.2 + R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-eq-3-proteccion-de-dispositivos-portatiles" tabindex="-1"><h4>Anexo II ENS: mp.eq.3 Protección de dispositivos portátiles</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-eq-3-proteccion-de-dispositivos-portatiles" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.eq.3 Protección de dispositivos portátiles</h5>
 <p><em>5.3.3 Protección de dispositivos portátiles [mp.eq.3].</em></p>
 <p>Requisitos.</p>
 <p>Los equipos (ordenadores portátiles, tabletas, etc.) que sean susceptibles de salir de las instalaciones de la organización y no puedan beneficiarse de la protección física correspondiente, con un riesgo manifiesto de pérdida o robo, serán protegidos adecuadamente.</p>
@@ -3292,7 +2852,7 @@ examen: si
 <p>– Categoría BÁSICA: mp.eq.3.</p>
 <p>– Categoría MEDIA: mp.eq.3.</p>
 <p>– Categoría ALTA: mp.eq.3 + R1 + R2.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-com-2-proteccion-de-la-confidencialidad" tabindex="-1"><h4>Anexo II ENS: mp.com.2 Protección de la confidencialidad</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-com-2-proteccion-de-la-confidencialidad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.com.2 Protección de la confidencialidad</h5>
 <p><em>5.4.2 Protección de la confidencialidad [mp.com.2].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.com.2.1] Se emplearán redes privadas virtuales cifradas cuando la comunicación discurra por redes fuera del propio dominio de seguridad.</p>
@@ -3310,7 +2870,7 @@ examen: si
 <p>– Nivel BAJO: mp.com.2.</p>
 <p>– Nivel MEDIO: mp.com.2 + R1.</p>
 <p>– Nivel ALTO: mp.com.2 + R1 + R2+ R3.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-com-3-proteccion-de-la-integridad-y-de-la-autenticidad" tabindex="-1"><h4>Anexo II ENS: mp.com.3 Protección de la integridad y de la autenticidad</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-com-3-proteccion-de-la-integridad-y-de-la-autenticidad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.com.3 Protección de la integridad y de la autenticidad</h5>
 <p><em>5.4.3 Protección de la integridad y de la autenticidad [mp.com.3].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.com.3.1] En comunicaciones con puntos exteriores al dominio propio de seguridad, se asegurará la autenticidad del otro extremo del canal de comunicación antes de intercambiar información. (Ver [op.acc.5]).</p>
@@ -3333,7 +2893,7 @@ examen: si
 <p>– Nivel BAJO: mp.com.3.</p>
 <p>– Nivel MEDIO: mp.com.3 + R1 + R2.</p>
 <p>– Nivel ALTO: mp.com.3 + R1 + R2 + R3 + R4.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-si-1-marcado-de-soportes" tabindex="-1"><h4>Anexo II ENS: mp.si.1 Marcado de soportes</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-si-1-marcado-de-soportes" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.si.1 Marcado de soportes</h5>
 <p><em>5.5.1 Marcado de soportes [mp.si.1].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.si.1.1] Los soportes de información (papel impreso, documentos electrónicos, contenidos multimedia -vídeos, cursos, presentaciones- etc.) que contengan información que según [mp.info.2] deba protegerse con medidas de seguridad específicas, llevarán las marcas o metadatos correspondientes que indiquen el nivel de seguridad de la información contenida de mayor calificación.</p>
@@ -3345,7 +2905,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.si.1.</p>
 <p>– Nivel ALTO: mp.si.1.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-si-2-criptografia" tabindex="-1"><h4>Anexo II ENS: mp.si.2 Criptografía</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-si-2-criptografia" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.si.2 Criptografía</h5>
 <p><em>5.5.2 Criptografía [mp.si.2].</em></p>
 <p>Esta medida se aplica, en particular, a todos los dispositivos removibles cuando salen de un área controlada. Se entenderán por dispositivos removibles, los CD, DVD, discos extraíbles, pendrives, memorias USB u otros de naturaleza análoga.</p>
 <p>Requisitos.</p>
@@ -3359,7 +2919,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.si.2.</p>
 <p>– Nivel ALTO: mp.si.2 + R1 + R2.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-si-5-borrado-y-destruccion" tabindex="-1"><h4>Anexo II ENS: mp.si.5 Borrado y destrucción</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-si-5-borrado-y-destruccion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.si.5 Borrado y destrucción</h5>
 <p><em>5.5.5 Borrado y destrucción [mp.si.5].</em></p>
 <p>La medida de borrado y destrucción de soportes de información se aplicará a todo tipo de equipos y soportes susceptibles de almacenar información, incluyendo medios electrónicos y no electrónicos.</p>
 <p>Requisitos.</p>
@@ -3373,7 +2933,7 @@ examen: si
 <p>– Nivel BAJO: mp.si.5.</p>
 <p>– Nivel MEDIO: mp.si.5 + R1.</p>
 <p>– Nivel ALTO: mp.si.5 + R1.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-info-2-calificacion-de-la-informacion" tabindex="-1"><h4>Anexo II ENS: mp.info.2 Calificación de la información</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-info-2-calificacion-de-la-informacion" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.info.2 Calificación de la información</h5>
 <p><em>5.7.2 Calificación de la información [mp.info.2].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.info.2.1] Para calificar la información se estará a lo establecido legalmente por las leyes y tratados internacionales de los que España es miembro y su normativa de aplicación cuando se trate de materias clasificadas. El valor a emplear en el caso de información de materias no clasificadas sería USO OFICIAL para información con algún tipo de restricción en su manejo por su sensibilidad y confidencialidad.</p>
@@ -3385,7 +2945,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.info.2.</p>
 <p>– Nivel ALTO: mp.info.2.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-info-3-firma-electronica" tabindex="-1"><h4>Anexo II ENS: mp.info.3 Firma electrónica</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-info-3-firma-electronica" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.info.3 Firma electrónica</h5>
 <p><em>5.7.3 Firma electrónica [mp.info.3].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.info.3.1] Se empleará cualquier tipo de firma electrónica de los previstos en el vigente ordenamiento jurídico, entre ellos, los sistemas de código seguro de verificación vinculados a la Administración Pública, órgano, organismo público o entidad de derecho público, en los términos y condiciones establecidos en la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, y en la Ley 40/2015, de 1 de octubre.</p>
@@ -3404,7 +2964,7 @@ examen: si
 <p>– Nivel BAJO: mp.info.3.</p>
 <p>– Nivel MEDIO: mp.info.3 + R1 + R2 + R3.</p>
 <p>– Nivel ALTO: mp.info.3 + R1 + R2 + R3 + R4.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-info-4-sellos-de-tiempo" tabindex="-1"><h4>Anexo II ENS: mp.info.4 Sellos de tiempo</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-info-4-sellos-de-tiempo" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.info.4 Sellos de tiempo</h5>
 <p><em>5.7.4 Sellos de tiempo [mp.info.4].</em></p>
 <p>Requisitos.</p>
 <p>La utilización de sellos de tiempo exigirá adoptar las siguientes cautelas:</p>
@@ -3419,7 +2979,7 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: no aplica.</p>
 <p>– Nivel ALTO: mp.info.4.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-info-6-copias-de-seguridad" tabindex="-1"><h4>Anexo II ENS: mp.info.6 Copias de seguridad</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-info-6-copias-de-seguridad" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.info.6 Copias de seguridad</h5>
 <p><em>5.7.6 Copias de seguridad [mp.info.6].</em></p>
 <p>Requisitos.</p>
 <p>– [mp.info.6.1] Se realizarán copias de seguridad que permitan recuperar datos perdidos, accidental o intencionadamente. La periodicidad y los plazos de retención de estas copias de seguridad se determinarán en la normativa interna de la organización relativa a copias de seguridad.</p>
@@ -3435,7 +2995,7 @@ examen: si
 <p>– Nivel BAJO: mp.info.6.</p>
 <p>– Nivel MEDIO: mp.info.6+ R1.</p>
 <p>– Nivel ALTO: mp.info.6+ R1 + R2.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-s-1-proteccion-del-correo-electronico" tabindex="-1"><h4>Anexo II ENS: mp.s.1 Protección del correo electrónico</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-s-1-proteccion-del-correo-electronico" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.s.1 Protección del correo electrónico</h5>
 <p><em>5.8.1 Protección del correo electrónico [mp.s.1].</em></p>
 <p>Requisitos.</p>
 <p>El correo electrónico se protegerá frente a las amenazas que le son propias, actuando del siguiente modo:</p>
@@ -3452,7 +3012,7 @@ examen: si
 <p>– Categoría BÁSICA: mp.s.1.</p>
 <p>– Categoría MEDIA: mp.s.1.</p>
 <p>– Categoría ALTA: mp.s.1.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-s-2-proteccion-de-servicios-y-aplicaciones-web" tabindex="-1"><h4>Anexo II ENS: mp.s.2 Protección de servicios y aplicaciones web</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-s-2-proteccion-de-servicios-y-aplicaciones-web" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.s.2 Protección de servicios y aplicaciones web</h5>
 <p><em>5.8.2 Protección de servicios y aplicaciones web [mp.s.2].</em></p>
 <p>Requisitos.</p>
 <p>Los sistemas que prestan servicios web deberán ser protegidos frente a las siguientes amenazas:</p>
@@ -3476,7 +3036,7 @@ examen: si
 <p>– Categoría BÁSICA: mp.s.2 + [R1 o R2].</p>
 <p>– Categoría MEDIA: mp.s.2 + [R1 o R2].</p>
 <p>– Categoría ALTA: mp.s.2 + R2 + R3.</p>
-</div><div class="articulo" id="anexo-ii-ens-mp-s-4-proteccion-frente-a-la-denegacion-de-servicio" tabindex="-1"><h4>Anexo II ENS: mp.s.4 Protección frente a la denegación de servicio</h4>
+</div><div class="articulo" id="anexo-ii-ens-mp-s-4-proteccion-frente-a-la-denegacion-de-servicio" tabindex="-1"><h5 class="art-titulo">Anexo II ENS: mp.s.4 Protección frente a la denegación de servicio</h5>
 <p><em>5.8.4 Protección frente a la denegación de servicio [mp.s.4].</em></p>
 <p>Requisitos.</p>
 <p>Se establecerán medidas preventivas frente a ataques de denegación de servicio y denegación de servicio distribuido (Denial of Service, DoS y Distributed Denial of Service, DDoS). Para ello:</p>
@@ -3491,8 +3051,8 @@ examen: si
 <p>– Nivel BAJO: no aplica.</p>
 <p>– Nivel MEDIO: mp.s.4.</p>
 <p>– Nivel ALTO: mp.s.4+ R1.</p>
-</div><h3 class="ley-grupo">Anexo III ENS: auditoría de la seguridad</h3>
-<div class="articulo" id="anexo-iii-ens-apartado-1-objeto-de-la-auditoria" tabindex="-1"><h4>Anexo III ENS: apartado 1. Objeto de la auditoría</h4>
+</div><h4 class="ley-grupo">Anexo III ENS: auditoría de la seguridad</h4>
+<div class="articulo" id="anexo-iii-ens-apartado-1-objeto-de-la-auditoria" tabindex="-1"><h5 class="art-titulo">Anexo III ENS: apartado 1. Objeto de la auditoría</h5>
 <p>1.1 La seguridad de los sistemas de información de una organización será auditada en los siguientes términos, al objeto de constatar:</p>
 <p>a) Que la política de seguridad define los roles y funciones de los responsables del sistema, la información, los servicios y la seguridad del sistema de información.</p>
 <p>b) Que existen procedimientos para resolución de conflictos entre dichos responsables.</p>
@@ -3506,7 +3066,7 @@ examen: si
 <p>c) Examen del personal afectado: conocimiento y praxis de las medidas que le afectan.</p>
 <p>d) Productos certificados. Se considerará evidencia suficiente el empleo de productos que satisfagan lo establecido en artículo 19 «Adquisición de productos de seguridad y contratación de servicios de seguridad».</p>
 <p>1.3 Se dispondrá de un programa o plan de auditorías documentado. Las actividades de auditoría que impliquen comprobaciones en los sistemas operativos deberán ser planificadas y acordadas previamente.</p>
-</div><div class="articulo" id="anexo-iii-ens-apartado-2-niveles-de-auditoria" tabindex="-1"><h4>Anexo III ENS: apartado 2. Niveles de auditoría</h4>
+</div><div class="articulo" id="anexo-iii-ens-apartado-2-niveles-de-auditoria" tabindex="-1"><h5 class="art-titulo">Anexo III ENS: apartado 2. Niveles de auditoría</h5>
 <p>Los niveles de auditoría que se realizan a los sistemas de información serán los siguientes:</p>
 <p>2.1 Auditoría a sistemas de categoría BÁSICA.</p>
 <p>a) Los sistemas de información de categoría BÁSICA no necesitarán realizar una auditoría. Bastará una autoevaluación realizada por el mismo personal que administra el sistema de información o en quien éste delegue.</p>
@@ -3515,10 +3075,10 @@ examen: si
 <p>2.2 Auditoría a sistemas de categoría MEDIA O ALTA.</p>
 <p>a) El informe de auditoría dictaminará sobre el grado de cumplimiento de este real decreto e identificando los hallazgos de conformidad y no conformidad. Deberá, igualmente, incluir los criterios metodológicos de auditoría utilizados, el alcance y el objetivo de la auditoría, y los datos, hechos y observaciones en que se basen las conclusiones formuladas.</p>
 <p>b) Los informes de auditoría serán analizados por el responsable de la seguridad competente, que presentará sus conclusiones al responsable del sistema para que adopte las medidas correctoras adecuadas.</p>
-</div><div class="articulo" id="anexo-iii-ens-apartado-3-interpretacion" tabindex="-1"><h4>Anexo III ENS: apartado 3. Interpretación</h4>
+</div><div class="articulo" id="anexo-iii-ens-apartado-3-interpretacion" tabindex="-1"><h5 class="art-titulo">Anexo III ENS: apartado 3. Interpretación</h5>
 <p>La interpretación de este anexo se realizará según el sentido propio de sus palabras, en relación con el contexto, antecedentes históricos y legislativos, entre los que figura lo dispuesto en la Instrucción Técnica de Seguridad de Auditoría de la Seguridad de los sistemas de información y en la guía CCN-STIC que sea de aplicación, atendiendo al espíritu y finalidad de aquellas.</p>
-</div><h3 class="ley-grupo">Anexo IV ENS: glosario</h3>
-<div class="articulo" id="anexo-iv-ens-glosario-definiciones-citadas" tabindex="-1"><h4>Anexo IV ENS: glosario (definiciones citadas)</h4>
+</div><h4 class="ley-grupo">Anexo IV ENS: glosario</h4>
+<div class="articulo" id="anexo-iv-ens-glosario-definiciones-citadas" tabindex="-1"><h5 class="art-titulo">Anexo IV ENS: glosario (definiciones citadas)</h5>
 <p>– Auditoría de la seguridad: es un proceso sistemático, independiente y documentado que persigue la obtención de evidencias objetivas y su evaluación objetiva para determinar en qué medida se cumplen los criterios de auditoría en relación con la idoneidad de los controles de seguridad adoptados, el cumplimiento de la política de seguridad, las normas y los procedimientos operativos establecidos, y detectando desviaciones a los antedichos criterios.</p>
 <p>– Categoría de seguridad de un sistema: es un grado, dentro de la escala Básica-Media-Alta, con el que se adjetiva un sistema de información a fin de seleccionar las medidas de seguridad necesarias para el mismo. La categoría de seguridad del sistema recoge la visión holística del conjunto de activos como un todo armónico, orientado a la prestación de unos servicios.</p>
 <p>– Ciberataque: cualquier conducta dolosa de individuos u organizaciones, conocidos o no, desarrollada a través del ciberespacio contra sistemas de información, con el propósito de sustraer, alterar, abusar, desestabilizar, inutilizar, destruir o eliminar activos.</p>
@@ -3532,6 +3092,484 @@ examen: si
 <p>– Medidas de seguridad: conjunto de disposiciones encaminadas a proteger al sistema de información de los riesgos a los que estuviere sometido, con el fin de asegurar sus objetivos de seguridad. Puede tratarse de medidas de prevención, de disuasión, de protección, de detección y reacción, o de recuperación.</p>
 <p>– Perfil de cumplimiento específico: conjunto de medidas de seguridad, comprendidas o no en el anexo II de este real decreto, que, como consecuencia del preceptivo análisis de riesgos, resulten de aplicación a una entidad o sector de actividad concreta y para una determinada categoría de seguridad, y que haya sido habilitado por el CCN.</p>
 </div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-las-medidas-del-anexo-ii">1. Las medidas del anexo II</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: las medidas del anexo II
+? Dentro de un sistema de categoría MEDIA hay un subsistema que necesita medidas de un nivel distinto, y su información y servicios se pueden delimitar. ¿Qué permite el anexo II?
++ Segregarlo, con su propio nivel de medidas
+- Subir todo el sistema a categoría ALTA
+- Dejarlo con las medidas del sistema principal
+- Sacar ese subsistema del ámbito del ENS
+&gt; Anexo II ENS, apartado 2.2: los subsistemas que requieran un nivel de medidas diferente «podrán segregarse» del sistema principal, con su nivel y refuerzos, siempre que puedan delimitarse la información y los servicios afectados. No obliga a subir todo el sistema ni lo saca del ENS.
+~ Anexo II ENS, apartado 2.2.
+
+? ¿En cuántos ámbitos se dividen las medidas de protección [mp] del anexo II?
++ Ocho
+- Siete
+- Cuatro
+- Cinco
+&gt; Anexo II ENS, apartado 5: instalaciones (mp.if), personal (mp.per), equipos (mp.eq), comunicaciones (mp.com), soportes (mp.si), aplicaciones (mp.sw), información (mp.info) y servicios (mp.s). Siete son los bloques del marco operacional y cuatro las medidas del organizativo.
+~ Anexo II ENS, apartado 5.
+
+? En un sistema, los procedimientos de seguridad tienen que estar validados por la autoridad correspondiente. ¿Qué es esa exigencia?
++ El refuerzo R1 de org.3, procedimientos
+- Un requisito base de la política (org.1)
+- Parte del proceso de autorización (org.4)
+- Un requisito de la normativa (org.2)
+&gt; Anexo II ENS, org.3.r1.1: «Se requerirá la validación de los procedimientos de seguridad por la autoridad correspondiente». La política fija el marco, el proceso de autorización aprueba usos y entradas en producción, y la normativa regula el uso correcto e indebido.
+~ Anexo II ENS, org.3.
+
+? Un sistema de categoría BÁSICA compra un cortafuegos que no está en el catálogo CPSTIC del CCN. ¿Incumple op.pl.5?
++ No: op.pl.5 no se aplica en BÁSICA
+- Sí: el CPSTIC es obligatorio en todo sistema
+- Sí, salvo que el producto lleve marcado CE
+- No: op.pl.5 solo afecta a la nube
+&gt; Anexo II ENS, op.pl.5: «Categoría BÁSICA: no aplica»; en MEDIA y ALTA, sí. El marcado CE no es lo que pide la medida, y op.pl.5 no se limita a la nube: trata los productos y servicios de seguridad de la arquitectura del sistema.
+~ Anexo II ENS, op.pl.5.
+
+? Un organismo va a donar ordenadores usados a una ONG. ¿Qué medida exige un borrado seguro que no permita recuperar la información?
++ mp.si.5, borrado y destrucción
+- mp.si.2, criptografía
+- mp.eq.3, dispositivos portátiles
+- op.exp.1, inventario de activos
+&gt; Anexo II ENS, mp.si.5.1: los soportes que se reutilicen o se entreguen a otra organización pasan un borrado seguro que no permita recuperar su contenido; si no se puede, no se reutilizan. Se exige por la confidencialidad. Cifrar (mp.si.2) protege la información mientras se usa, la de portátiles trata su protección fuera de las instalaciones y el inventario solo lista los activos.
+~ Anexo II ENS, mp.si.5.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="2-auditoría-y-autoevaluación">2. Auditoría y autoevaluación</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: auditoría y autoevaluación
+? Según el anexo III ENS, la auditoría comprueba que se ha hecho un análisis de riesgos con revisión y aprobación…
++ anual
+- bienal, como la auditoría
+- semestral
+- solo tras cada cambio sustancial
+&gt; Anexo III ENS, apartado 1.1.d: hay que constatar «que se ha realizado un análisis de riesgos, con revisión y aprobación anual». Los dos años son de la auditoría ordinaria (art. 31.1 ENS), no del análisis.
+~ Anexo III ENS, apartado 1.1.
+
+? ¿Qué considera el anexo III ENS evidencia suficiente en cuanto a los productos de seguridad?
++ Usar productos que cumplan el art. 19 ENS
+- Que los recomiende su fabricante
+- Que se hayan comprado hace menos de dos años
+- Que los haya revisado el propio auditor
+&gt; Anexo III ENS, apartado 1.2.d: «Se considerará evidencia suficiente el empleo de productos que satisfagan lo establecido en artículo 19», sobre adquisición de productos y contratación de servicios de seguridad. La recomendación del fabricante, la antigüedad o la revisión del auditor no lo son.
+~ Anexo III ENS, apartado 1.2.
+
+? El auditor quiere lanzar pruebas sobre los sistemas operativos de producción sin avisar a nadie. ¿Qué dice el anexo III ENS?
++ Deben planificarse y acordarse antes
+- Están prohibidas en una auditoría ENS
+- Solo puede hacerlas el CCN-CERT
+- Puede: el factor sorpresa da objetividad
+&gt; Anexo III ENS, apartado 1.3: habrá un programa o plan de auditorías documentado, y las actividades que impliquen comprobaciones en los sistemas operativos «deberán ser planificadas y acordadas previamente». No están prohibidas ni reservadas al CCN-CERT.
+~ Anexo III ENS, apartado 1.3.
+
+? En un sistema de categoría BÁSICA, ¿quién puede hacer la autoevaluación?
++ Quien administra el sistema, o en quien delegue
+- Un auditor externo, independiente de la entidad
+- Solo una entidad de certificación
+- El CCN, a petición de la entidad
+&gt; Anexo III ENS, apartado 2.1.a: los BÁSICOS no necesitan auditoría; basta una autoevaluación «realizada por el mismo personal que administra el sistema de información o en quien éste delegue», documentada con sus evidencias. No hace falta nadie externo.
+~ Anexo III ENS, apartado 2.1.
+
+? ¿Qué criterios aplica una auditoría de la seguridad, según el art. 31.3 ENS?
++ Los generalmente reconocidos y las normas aplicables
+- Solo los que fije cada auditor en su propio contrato
+- Solo las guías de los fabricantes
+- Los que elija el responsable del sistema
+&gt; Art. 31.3 ENS: se usan «los criterios, métodos de trabajo y de conducta generalmente reconocidos, así como la normalización nacional e internacional aplicables». No los decide el auditor por su cuenta, ni el fabricante, ni el auditado.
+~ Art. 31.3 ENS.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="3-conformidad-y-distintivos">3. Conformidad y distintivos</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: conformidad y distintivos
+? ¿Quién firma o sella el distintivo de declaración de conformidad de un sistema de categoría BÁSICA?
++ La entidad responsable del sistema
+- La entidad de certificación
+- El Centro Criptológico Nacional
+- La Comisión Sectorial de Administración Electrónica
+&gt; Anexo IV ENS: el distintivo de declaración es un PDF-A «firmado o sellado electrónicamente por la entidad bajo cuya responsabilidad se encuentre el sistema». El de certificación lo firma la entidad de certificación. Ni el CCN ni la Comisión Sectorial firman distintivos.
+~ Anexo IV ENS, distintivos.
+
+? ¿Qué norma concreta los requisitos exigibles a las entidades certificadoras del ENS?
++ Una Instrucción Técnica de Seguridad
+- El propio art. 38 ENS, con una lista
+- Una guía CCN-STIC de la serie 800
+- La Declaración de Aplicabilidad de cada sistema
+&gt; Art. 38.1 ENS, segundo párrafo: la autoevaluación y la auditoría de certificación se hacen en los términos de la Instrucción Técnica de Seguridad correspondiente, «que concretará asimismo los requisitos exigibles a las entidades certificadoras». El art. 38 no los enumera, una guía orienta pero no los fija, y la Declaración de Aplicabilidad lista medidas.
+~ Art. 38.1 ENS.
+
+? Según el anexo III ENS, ¿en qué se basa el sistema de gestión de la seguridad que la auditoría comprueba?
++ En la Declaración de Aplicabilidad
+- En el informe del estado de la seguridad
+- En la última alerta publicada por el CCN-CERT
+- En el perfil de cumplimiento de su sector
+&gt; Anexo III ENS, apartado 1.1.f: la auditoría constata que existe un sistema de gestión de la seguridad de la información «documentado y con un proceso regular de aprobación por la dirección, tomando como base la Declaración de Aplicabilidad regulada en el artículo 28». El informe del estado es general (art. 32), las alertas no son su base y un perfil de cumplimiento es un conjunto de medidas, no el sistema de gestión.
+~ Anexo III ENS, apartado 1.1.
+
+? Un organismo diseña un sistema nuevo en 2026. ¿Desde cuándo aplica el RD 311/2022?
++ Desde su concepción
+- En los 24 meses siguientes a su puesta en marcha
+- Desde su primera auditoría
+- Desde que lo categorice el CCN
+&gt; Disposición transitoria única ENS, apartado 3: «Los nuevos sistemas de información aplicarán lo establecido en este real decreto desde su concepción». Los 24 meses eran solo para los sistemas que ya existían. La categoría no la fija el CCN.
+~ Disposición transitoria única ENS.
+
+? ¿Qué órgano es competente para garantizar la interoperabilidad en ciberseguridad y criptografía en relación con el Esquema Nacional de Interoperabilidad?
++ El CCN
+- La Comisión Sectorial de Administración Electrónica
+- El INCIBE
+- La Agencia Española de Protección de Datos
+&gt; Art. 35.2 ENS: «El CCN es el órgano competente para garantizar la debida interoperabilidad en materia de ciberseguridad y criptografía», en relación con el RD 4/2010 (ENI). Los demás no tienen esa competencia.
+~ Art. 35 ENS.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="4-incidentes">4. Incidentes</h4>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: incidentes
+? Un operador esencial designado como operador crítico sufre un incidente. ¿Con quién se coordinan los CSIRT de referencia?
++ Con el Ministerio del Interior
+- Con la Secretaría General de Administración Digital
+- Con la Agencia Española de Protección de Datos
+- Con la Comisión Sectorial de Administración Electrónica
+&gt; Art. 33.3 ENS: los CSIRT de referencia se coordinan con el Ministerio del Interior, a través de su Oficina de Coordinación de Ciberseguridad, según el RDL 12/2018. La SGAD autoriza reconexiones, la AEPD vigila los datos personales y la Comisión Sectorial recoge información para el informe del estado de la seguridad.
+~ Art. 33.3 ENS.
+
+? Un operador con incidencia en la Defensa Nacional sufre un incidente que podría afectar a las Fuerzas Armadas. ¿A qué capacidad de respuesta de referencia para la Defensa informa su CSIRT?
++ Al ESPDEF-CERT del Mando Conjunto del Ciberespacio
+- Al CCN-CERT, del Centro Criptológico Nacional del CNI
+- A la Oficina de Seguridad del Internauta
+- Al CSIRT de la comunidad autónoma
+&gt; Art. 33.4 ENS: el operador con incidencia en la Defensa Nacional lo pone de inmediato en conocimiento de su CSIRT de referencia, que informa al ESPDEF-CERT del Mando Conjunto del Ciberespacio. Los demás no son la referencia para la Defensa.
+~ Art. 33.4 ENS.
+
+? Un sistema registra varios intentos de acceso fallidos que podrían indicar que falla un control, pero sin consecuencias por ahora. Según el glosario del ENS, ¿qué es?
++ Un evento de seguridad
+- Un incidente de seguridad
+- Un ciberataque consumado
+- Una brecha de datos personales
+&gt; Anexo IV ENS: un evento es una «ocurrencia identificada» que indica un posible incumplimiento de la política o un fallo de los controles. Un incidente exige un suceso con consecuencias en detrimento de la seguridad; un ciberataque es una conducta dolosa; y no consta que haya datos personales afectados.
+~ Anexo IV ENS, glosario.
+
+? Un incidente en un sistema del ENS expone datos personales de ciudadanos. ¿Qué tiene en cuenta su gestión, según op.exp.7?
++ También el RGPD y la LOPDGDD
+- Solo el ENS, que desplaza al RGPD
+- Solo el RGPD: el ENS deja de aplicarse
+- Lo que diga la entidad certificadora
+&gt; Anexo II ENS, op.exp.7.2: la gestión de incidentes con datos personales tiene en cuenta el RGPD y la LOPDGDD (en especial su disposición adicional primera), «sin perjuicio de los requisitos establecidos en este real decreto». Las dos vías se suman: ninguna desplaza a la otra.
+~ Anexo II ENS, op.exp.7.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+</section>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
+<p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
+<ol>
+<li>¿Qué tres cosas tiene en cuenta el art. 28.1 ENS para elegir medidas, y qué es la Declaración de Aplicabilidad?</li>
+<li>Di las cuatro medidas org (P-N-P-A) y los siete bloques op (P-A-E-E-N-C-M).</li>
+<li>Di los ocho ámbitos mp (I-P-E-C-S-A-I-S) y una medida de cada dimensión: C, I, T, A y D.</li>
+<li>¿Cada cuánto se audita, cuándo hay auditoría extraordinaria y cuánto puede prorrogarse el plazo?</li>
+<li>¿Quién recibe el informe de auditoría, quién lo analiza y quién corrige?</li>
+<li>¿Cómo acredita su conformidad un sistema BÁSICO y uno MEDIO o ALTO (B-D / M-A-C), y dónde se publica?</li>
+<li>¿A quién notifica un incidente una entidad pública y a quién una empresa privada que le presta servicios?</li>
+<li>¿Qué cuatro servicios presta el CCN-CERT, y quién autoriza la reconexión a un servicio común?</li>
+</ol>
+<details class="respuesta">
+<summary>Mira las respuestas</summary>
+<ol>
+<li>Los activos, la categoría y las decisiones para gestionar los riesgos. La Declaración de Aplicabilidad recoge las medidas elegidas y la firma el responsable de la seguridad (art. 28 ENS).</li>
+<li>Política, normativa, procedimientos y proceso de autorización. Planificación, control de acceso, explotación, recursos externos, nube, continuidad y monitorización.</li>
+<li>Instalaciones, personal, equipos, comunicaciones, soportes, aplicaciones, información y servicios. C: criptografía o borrado. I: firma electrónica. T: sellos de tiempo o registro de la actividad. A: bloqueo de puesto. D: copias, análisis de impacto o denegación de servicio.</li>
+<li>Al menos una vez cada dos años; extraordinaria si hay modificaciones sustanciales, y desde ella se cuentan los dos años; prórroga de tres meses por fuerza mayor (art. 31.1 ENS).</li>
+<li>Se presenta al responsable del sistema y al de la seguridad; lo analiza el de la seguridad, que lleva sus conclusiones al del sistema, que adopta las medidas correctoras (art. 31.5 ENS).</li>
+<li>BÁSICA: autoevaluación y declaración (puede pedir certificación). MEDIA y ALTA: auditoría y certificación de una entidad certificadora. Se publica en su sede electrónica o portal (art. 38 ENS).</li>
+<li>La entidad pública, al CCN (CCN-CERT), si el impacto es significativo. La empresa privada, al INCIBE-CERT, que avisa de inmediato al CCN-CERT (art. 33 ENS).</li>
+<li>Soporte y coordinación, divulgación de buenas prácticas (CCN-STIC), formación y avisos de vulnerabilidades (art. 34 ENS). La reconexión la autoriza la SGAD con el informe del CCN-CERT (art. 33.6 ENS).</li>
+</ol>
+</details>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
+<p>Escribe la cifra o el número de artículo.</p>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
+? Según el anexo III ENS, ¿cada cuántos meses se revisa y aprueba el análisis de riesgos?
+= 12
+! 24 | Dos años es el plazo de la auditoría ordinaria, no el del análisis de riesgos.
+! 6 | Es más: la revisión y aprobación es anual.
+&gt; Anexo III ENS, apartado 1.1.d: la auditoría constata que hay un análisis de riesgos «con revisión y aprobación anual».
+~ Anexo III ENS, apartado 1.1.
+
+? ¿Cuántos meses, como máximo, puede extenderse ese plazo por fuerza mayor?
+= 3
+! 6 | Es menos: tres meses.
+! 1 | Es más: tres meses.
+&gt; Art. 31.1 ENS, tercer párrafo: tres meses, si la fuerza mayor no es imputable a la entidad.
+~ Art. 31.1 ENS.
+
+? ¿Cuántos meses tenían los sistemas anteriores para adecuarse al RD 311/2022?
+= 24
+! 12 | Es el doble: veinticuatro meses.
+! 18 | Son veinticuatro meses.
+&gt; Disposición transitoria única ENS: veinticuatro meses.
+~ Disposición transitoria única ENS.
+
+? ¿En qué artículo del ENS se regula la auditoría de la seguridad?
+= 31
+! 32 | El art. 32 es el informe del estado de la seguridad.
+! 38 | El art. 38 es el procedimiento de determinación de la conformidad.
+&gt; Art. 31 ENS: auditoría de la seguridad, ordinaria y extraordinaria.
+~ Art. 31 ENS.
+
+? ¿En qué artículo del ENS se regula la respuesta a incidentes de seguridad (CCN-CERT y CSIRT)?
+= 33
+! 34 | El art. 34 trata los servicios de respuesta que presta el CCN-CERT.
+! 31 | El art. 31 es la auditoría.
+&gt; Art. 33 ENS: capacidad de respuesta a incidentes de seguridad.
+~ Art. 33 ENS.
+
+? ¿Qué artículo del ENS regula la auditoría de la seguridad?
+= artículo 31
+= art 31
+= 31
+! 38 | El 38 regula la conformidad.
+! 33 | El 33 regula la respuesta a incidentes.
+&gt; Art. 31 ENS: auditoría de la seguridad.
+~ Capítulo IV del ENS.
+
+? ¿Qué artículo del ENS regula los procedimientos de determinación de la conformidad?
+= artículo 38
+= art 38
+= 38
+! 31 | El 31 es la auditoría de la seguridad.
+! 37 | El 37 son los mecanismos de control.
+&gt; Art. 38 ENS: conformidad.
+~ Capítulo V del ENS.
+
+? ¿Qué artículo del ENS crea la Declaración de Aplicabilidad?
+= artículo 28
+= art 28
+= 28
+! 30 | El 30 trata los perfiles de cumplimiento específicos.
+! 38 | El 38 es la conformidad.
+&gt; Art. 28.2 ENS: la relación de medidas seleccionadas se formaliza en la Declaración de Aplicabilidad.
+~ Busca el artículo sobre el cumplimiento de los requisitos mínimos.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
+<p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
+<div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
+? Según el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Trazabilidad? (TAI 2019, libre)
+- Copias de seguridad.
++ Sellos de tiempo.
+- Cifrado.
+- Firma electrónica.
+&gt; Anexo II ENS, mp.info.4: los sellos de tiempo se exigen «por trazabilidad» (solo en nivel ALTO). Las copias (mp.info.6) van por disponibilidad, el cifrado de soportes (mp.si.2) por confidencialidad e integridad y la firma (mp.info.3) por integridad y autenticidad. Se preguntó con el RD 3/2010 y la respuesta sigue valiendo con el RD 311/2022. La misma pregunta salió como pregunta de reserva en la promoción interna de 2019.
+~ Anexo II ENS, mp.info.4.
+
+? Según el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de Confidencialidad? (TAI 2020-22, libre)
+- Bloqueo de puesto de trabajo.
+- Firma electrónica.
+- Registro de la actividad.
++ Criptografía.
+&gt; Anexo II ENS, mp.si.2: la criptografía de los soportes se exige «por confidencialidad e integridad». El bloqueo de puesto (mp.eq.2) va por autenticidad, la firma (mp.info.3) por integridad y autenticidad y el registro de la actividad (op.exp.8) por trazabilidad.
+~ Anexo II ENS, mp.si.2.
+
+? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique qué se define como un incidente de seguridad en el que, debido a una violación de las medidas técnicas u organizativas de seguridad, una información o un servicio quedan expuestos, o potencialmente expuestos, a un acceso no autorizado. (TAI 2025, libre)
+- Ciberincidente.
+- Ciberataque.
++ Compromiso de la seguridad.
+- Categoría de seguridad de un sistema.
+&gt; Anexo IV ENS: es la definición literal de «compromiso de la seguridad». Un ciberincidente es un incidente TIC en el ciberespacio, un ciberataque es una conducta dolosa contra sistemas y la categoría es un grado de la escala BÁSICA-MEDIA-ALTA. La misma pregunta salió en la promoción interna de 2025.
+~ Anexo IV ENS, glosario.
+
+? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, indique cuál de las siguientes medidas de seguridad pertenece al marco operacional: (TAI 2025, libre, llamamiento extraordinario)
+- Protección del correo electrónico.
+- Protección de la integridad y de la autenticidad.
++ Protección frente a código dañino.
+- Protección de dispositivos portátiles.
+&gt; Anexo II ENS: la protección frente a código dañino es op.exp.6, del bloque de explotación del marco operacional. Las otras tres son medidas de protección: mp.s.1 (correo), mp.com.3 (integridad y autenticidad de las comunicaciones) y mp.eq.3 (portátiles).
+~ Anexo II ENS, op.exp.6.
+
+? Con base en el Real Decreto 311/2022, de 3 de mayo, por el que se regula el Esquema Nacional de Seguridad, ¿cuál de las siguientes medidas de seguridad afecta a la dimensión de disponibilidad? (TAI 2025, promoción interna)
+- Registro de la actividad.
++ Análisis de impacto.
+- Requisitos de acceso.
+- Bloqueo de puesto de trabajo.
+&gt; Anexo II ENS, op.cont.1: el análisis de impacto se exige «por disponibilidad» (niveles MEDIO y ALTO). El registro de la actividad va por trazabilidad, los requisitos de acceso (op.acc.2) por confidencialidad, integridad, trazabilidad y autenticidad, y el bloqueo de puesto por autenticidad.
+~ Anexo II ENS, op.cont.1.
+
+? La Declaración de Conformidad con el ENS es de aplicación a sistemas de información de categoría: (TAI 2017, libre)
+- Alta
+- Media
++ Básica
+- Media o alta
+&gt; Art. 38.1 ENS: los sistemas de categoría BÁSICA «solo requerirán de una autoevaluación para su declaración de la conformidad»; los de MEDIA o ALTA necesitan una auditoría para su certificación. Se preguntó con el RD 3/2010 y la respuesta sigue valiendo con el RD 311/2022. La misma pregunta salió en la promoción interna de 2017.
+~ Art. 38.1 ENS.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
+</section>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
+<p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
+<div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 33
+examen: si
+? El art. 28.1 ENS manda adoptar las medidas del anexo II teniendo en cuenta tres elementos. ¿Cuál NO es uno de ellos?
++ El presupuesto disponible de la entidad
+- Los activos de los sistemas de información
+- La categoría del sistema
+- Las decisiones para gestionar los riesgos
+&gt; Art. 28.1 ENS: activos (a), categoría del sistema (b) y decisiones para gestionar los riesgos identificados (c). El presupuesto no aparece: las medidas son mínimos exigibles.
+~ Art. 28.1 ENS.
+
+? Según el anexo II ENS, ¿qué grupo de medidas se centra en proteger activos concretos según su naturaleza?
++ Las medidas de protección [mp]
+- El marco operacional [op]
+- El marco organizativo [org]
+- Los perfiles de cumplimiento específicos
+&gt; Anexo II ENS, apartado 1.2.c: las medidas de protección «se centran en proteger activos concretos, según su naturaleza». El marco operacional protege la operación del sistema y el organizativo, la organización global de la seguridad; los perfiles son conjuntos de medidas para un sector.
+~ Anexo II ENS, apartado 1.
+
+? ¿Quién valida y publica los perfiles de cumplimiento específicos del ENS?
++ El CCN
+- La Secretaría General de Administración Digital
+- Cada entidad, para sus propios sistemas
+- La Comisión Sectorial de Administración Electrónica
+&gt; Art. 30.3 ENS: «El CCN, en el ejercicio de sus competencias, validará y publicará los correspondientes perfiles de cumplimiento específicos». Ni la SGAD, ni la Comisión Sectorial, ni cada entidad por su cuenta.
+~ Art. 30.3 ENS.
+
+? En las tablas del anexo II del BOE, ¿qué indica el color rojo?
++ Que solo se aplica en categoría ALTA
+- Que se aplica desde categoría BÁSICA
+- Que empieza a aplicarse en categoría MEDIA
+- Que la medida no es exigible
+&gt; Anexo II ENS, apartado 2.5.f: verde, desde BÁSICA; amarillo, desde MEDIA; rojo, solo en ALTA o con un esfuerzo superior al de MEDIA. Lo no exigible se marca «n.a.», no con un color.
+~ Anexo II ENS, apartado 2.5.
+
+? Un sistema con disponibilidad de nivel ALTO tiene previstos medios alternativos (op.cont.4). ¿Qué exige el anexo II de esos medios?
++ Que tengan la misma seguridad que los originales
+- Que se ubiquen fuera de la provincia del CPD
+- Que entren en servicio en menos de 24 horas
+- Que los preste un proveedor certificado por ENAC
+&gt; Anexo II ENS, op.cont.4.3: los medios alternativos «estarán sometidos a las mismas garantías de seguridad que los originales». El anexo pide fijar un tiempo máximo para que entren en funcionamiento (op.cont.4.2), pero no dice cuál, ni exige otra provincia ni un proveedor certificado.
+~ Anexo II ENS, op.cont.4.
+
+? En categoría MEDIA, la gestión de incidentes (op.exp.7) se refuerza con R1. ¿En qué consiste?
++ Una ventanilla única para notificar al CCN-CERT
+- Reconfigurar en caliente cortafuegos y rutas
+- Herramientas que automaticen la respuesta
+- Una auditoría extraordinaria tras cada incidente
+&gt; Anexo II ENS, op.exp.7.r1.1: «soluciones de ventanilla única para la notificación de incidentes al CCN-CERT», con distribución federada. La reconfiguración dinámica es R3 (ALTA), la automatización es R4 (opcional) y un incidente no obliga a una auditoría extraordinaria.
+~ Anexo II ENS, op.exp.7.
+
+? La detección de intrusión (op.mon.1) pertenece a…
++ el marco operacional, monitorización
+- las medidas de protección de comunicaciones
+- el marco organizativo, procedimientos
+- las medidas de protección de servicios
+&gt; Anexo II ENS, apartado 4.7: op.mon.1 está en el bloque de monitorización del sistema del marco operacional, con el sistema de métricas y la vigilancia. No es una medida mp (mp.com, mp.s) ni organizativa.
+~ Anexo II ENS, op.mon.
+
+? ¿Por el nivel de qué dimensión se exige la protección frente a incendios (mp.if.5)?
++ Disponibilidad
+- Integridad
+- Confidencialidad
+- Trazabilidad
+&gt; Anexo II ENS, mp.if.5: «Aplicación de la medida (por disponibilidad)», en los tres niveles. Un incendio deja el sistema sin servicio: por eso cuenta la disponibilidad.
+~ Anexo II ENS, mp.if.5.
+
+? Un sistema de categoría BÁSICA, ¿tiene que formar a su personal en detección y reacción ante incidentes (mp.per.4)?
++ Sí, en todas las categorías
+- No, solo desde la categoría MEDIA
+- No, en BÁSICA basta la concienciación
+- Solo si lo recomienda el auditor
+&gt; Anexo II ENS, mp.per.4: se aplica en BÁSICA, MEDIA y ALTA, e incluye la detección y reacción ante incidentes (letra b). La concienciación (mp.per.3) es otra medida que no la sustituye.
+~ Anexo II ENS, mp.per.4.
+
+? ¿Por el nivel de qué dimensión se exige la calificación de la información (mp.info.2)?
++ Confidencialidad
+- Autenticidad
+- Disponibilidad
+- Integridad
+&gt; Anexo II ENS, mp.info.2: «Aplicación de la medida (por confidencialidad)», en niveles MEDIO y ALTO. Calificar es decidir cuánto se protege la información frente a quien no debe verla (por ejemplo, USO OFICIAL).
+~ Anexo II ENS, mp.info.2.
+
+? ¿Qué NO tiene que incluir el informe de auditoría según el art. 31.4 ENS?
++ El visto bueno previo del CCN
+- Los criterios metodológicos utilizados
+- El alcance y el objetivo de la auditoría
+- Los hallazgos de cumplimiento e incumplimiento
+&gt; Art. 31.4 ENS: el informe dictamina el grado de cumplimiento con sus hallazgos e incluye los criterios metodológicos, el alcance, el objetivo y los datos, hechos y observaciones de sus conclusiones. No necesita ningún visto bueno del CCN.
+~ Art. 31.4 ENS.
+
+? Además de presentarse a los responsables del sistema y de la seguridad, ¿quién puede requerir los informes de auditoría?
++ El CCN
+- El INCIBE
+- La entidad certificadora
+- El Defensor del Pueblo
+&gt; Art. 31.7 ENS: pueden requerirlos los responsables de cada organización con competencias sobre seguridad TIC «y por el CCN». Los demás no aparecen en el artículo.
+~ Art. 31.7 ENS.
+
+? Un sistema de categoría ALTA acaba de pasar su auditoría ordinaria del art. 31 ENS. Para certificar su conformidad…
++ puede servirle esa misma auditoría
+- necesita otra auditoría distinta y posterior
+- le basta una autoevaluación documentada
+- necesita además una resolución del CCN
+&gt; Art. 38.1 ENS: MEDIA y ALTA precisan una auditoría para la certificación, «sin perjuicio de la auditoría de la seguridad prevista en el artículo 31 que podrá servir asimismo para los fines de la certificación». La autoevaluación solo vale para BÁSICA, y el CCN no resuelve nada.
+~ Art. 38.1 ENS.
+
+? ¿Qué artículo del ENS obliga a cada entidad titular a establecer sus mecanismos de control para garantizar de forma real y efectiva el cumplimiento del ENS?
++ El art. 37
+- El art. 36
+- El art. 38
+- El art. 31
+&gt; Art. 37 ENS, «Mecanismos de control». El art. 36 lleva la seguridad al ciclo de vida, el 38 regula la conformidad y el 31, la auditoría.
+~ Capítulo V del ENS.
+
+? Para el informe del estado de la seguridad, ¿quién articula los procedimientos de recogida y consolidación de la información y su metodología?
++ El CCN
+- La Secretaría General de Administración Digital
+- El Instituto Nacional de Administración Pública
+- Cada ministerio por separado
+&gt; Art. 32.2 ENS: «El CCN articulará los procedimientos necesarios para la recogida y consolidación de la información, así como los aspectos metodológicos», con grupos de trabajo de la Comisión Sectorial y de los órganos colegiados de la AGE. La SGAD, el INAP y cada ministerio no tienen ese papel.
+~ Art. 32.2 ENS.
+
+? Una comunidad autónoma tiene su propio equipo de respuesta a incidentes. Según el art. 33.1 ENS, ¿qué pasa con él?
++ Sigue actuando, sin perjuicio del CCN-CERT
+- Desaparece: toda respuesta pasa a ser estatal
+- Solo puede actuar en sistemas de categoría BÁSICA
+- Pasa a depender orgánicamente del CNI
+&gt; Art. 33.1 ENS: el CCN-CERT actúa «sin perjuicio de las capacidades de respuesta a incidentes de seguridad que pueda tener cada administración pública». No desaparece, no se limita a una categoría y no cambia de dependencia.
+~ Art. 33.1 ENS.
+
+? ¿Dónde manda incluir el art. 36 ENS las especificaciones de seguridad?
++ En el ciclo de vida de servicios y sistemas
+- Solo en los contratos firmados con los proveedores
+- Solo en la Declaración de Aplicabilidad
+- En el informe de auditoría de cada sistema
+&gt; Art. 36 ENS: «Las especificaciones de seguridad se incluirán en el ciclo de vida de los servicios y sistemas, acompañadas de los correspondientes procedimientos de control». No solo en contratos ni en documentos concretos.
+~ Art. 36 ENS.
+
+? Una empresa privada que gestiona el centro de datos de un ministerio sufre un incidente. ¿A quién lo notifica, según el art. 33.7 ENS?
++ Al INCIBE-CERT, que avisa al CCN-CERT
+- Al CCN-CERT directamente
+- Solo al ministerio que la contrató
+- A la Agencia Española de Protección de Datos
+&gt; Art. 33.7 ENS: las organizaciones privadas que prestan servicios a entidades públicas notifican al INCIBE-CERT, que «lo pondrá inmediatamente en conocimiento del CCN-CERT». No van directas al CCN-CERT, y la AEPD solo entra si hay una brecha de datos personales.
+~ Art. 33.7 ENS.
+
+? ¿Quién aprueba las instrucciones técnicas de seguridad de obligado cumplimiento del ENS?
++ El titular del ministerio de transformación digital
+- El director del CCN, por resolución propia
+- La Comisión Sectorial de Administración Electrónica
+- El Consejo de Ministros, por real decreto
+&gt; Disposición adicional segunda ENS: las aprueba la persona titular del Ministerio para la Transformación Digital y de la Función Pública, a propuesta de la Comisión Sectorial de Administración Electrónica y a iniciativa del CCN, y se publican por resolución de la Secretaría de Estado de Función Pública. La Comisión propone y el CCN impulsa, pero no aprueban.
+~ Disposición adicional segunda ENS.
+
+? Según la disposición adicional primera ENS, ¿quiénes desarrollan programas de sensibilización, concienciación y formación en ciberseguridad para el personal del sector público?
++ El CCN y el INAP
+- El CCN y el INCIBE
+- El INAP y la SGAD
+- La AEPD y el CCN-CERT
+&gt; Disposición adicional primera ENS: «El CCN y el Instituto Nacional de Administración Pública desarrollarán programas de sensibilización, concienciación y formación». INCIBE, SGAD y AEPD no aparecen.
+~ Disposición adicional primera ENS.
+</pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
+<p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
+<p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
+<details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
+<p>Si contestas al azar entre 4 opciones, de media ni ganas ni pierdes: aciertas 1 de cada 4 (+1) y fallas 3 (−3 × 1/3 = −1). Si descartas una opción, ya ganas de media al contestar; si descartas dos, todavía más.</p>
+<p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
+</details>
+</section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-32/index.html"><small>Tema anterior · 32</small><strong>Esquema Nacional de Seguridad (I): marco, principios y categorización</strong></a><a class="siguiente" href="../unidad-34/index.html"><small>Tema siguiente · 34</small><strong>Esquema Nacional de Interoperabilidad (RD 4/2010)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3912,7 +3950,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3931,7 +3970,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3947,11 +3986,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

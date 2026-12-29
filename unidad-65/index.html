@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una dirección IPv4 y qué hace la máscara</span></a></li><li><a href="#las-clases-históricas-de-ipv4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las clases históricas de IPv4</span></a></li><li><a href="#direcciones-privadas-y-especiales"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Direcciones privadas y especiales</span></a></li><li><a href="#calcular-red-broadcast-y-hosts"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Calcular red, broadcast y hosts</span></a></li><li><a href="#dividir-una-red-en-subredes-iguales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dividir una red en subredes iguales</span></a></li><li><a href="#vlsm-y-resumen-de-rutas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">VLSM y resumen de rutas</span></a></li><li><a href="#nat-muchas-direcciones-privadas-una-pública"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NAT: muchas direcciones privadas, una pública</span></a></li><li><a href="#ipv6-formato-y-cómo-abreviarlo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">IPv6: formato y cómo abreviarlo</span></a></li><li><a href="#ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">IPv6: tipos de dirección, cabecera y autoconfiguración</span></a></li><li><a href="#dhcp-configurar-equipos-sin-tocarlos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">DHCP: configurar equipos sin tocarlos</span></a></li><li><a href="#dns-el-directorio-de-nombres-de-internet"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">DNS: el directorio de nombres de Internet</span></a></li><li><a href="#enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Enrutamiento: cómo decide un router por dónde mandar un paquete</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El modelo TCP/IP y el modelo de referencia de interconexión de sistemas abiertos (OSI) de ISO"><span>Bloque IV</span><span>Tema oficial IV.7</span><span>Tema 65</span></p>
 <h1>Direccionamiento IP (IPv4 e IPv6), subredes, NAT, DHCP, DNS y enrutamiento</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una dirección IPv4 y qué hace la máscara</span></a></li><li><a href="#las-clases-históricas-de-ipv4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las clases históricas de IPv4</span></a></li><li><a href="#direcciones-privadas-y-especiales"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Direcciones privadas y especiales</span></a></li><li><a href="#calcular-red-broadcast-y-hosts"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Calcular red, broadcast y hosts</span></a></li><li><a href="#dividir-una-red-en-subredes-iguales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dividir una red en subredes iguales</span></a></li><li><a href="#vlsm-y-resumen-de-rutas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">VLSM y resumen de rutas</span></a></li><li><a href="#nat-muchas-direcciones-privadas-una-pública"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NAT: muchas direcciones privadas, una pública</span></a></li><li><a href="#ipv6-formato-y-cómo-abreviarlo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">IPv6: formato y cómo abreviarlo</span></a></li><li><a href="#ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">IPv6: tipos de dirección, cabecera y autoconfiguración</span></a></li><li><a href="#dhcp-configurar-equipos-sin-tocarlos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">DHCP: configurar equipos sin tocarlos</span></a></li><li><a href="#dns-el-directorio-de-nombres-de-internet"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">DNS: el directorio de nombres de Internet</span></a></li><li><a href="#enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Enrutamiento: cómo decide un router por dónde mandar un paquete</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una dirección IPv4 y qué hace la máscara</span></a></li><li><a href="#las-clases-históricas-de-ipv4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las clases históricas de IPv4</span></a></li><li><a href="#direcciones-privadas-y-especiales"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Direcciones privadas y especiales</span></a></li><li><a href="#calcular-red-broadcast-y-hosts"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Calcular red, broadcast y hosts</span></a></li><li><a href="#dividir-una-red-en-subredes-iguales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dividir una red en subredes iguales</span></a></li><li><a href="#vlsm-y-resumen-de-rutas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">VLSM y resumen de rutas</span></a></li><li><a href="#nat-muchas-direcciones-privadas-una-pública"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NAT: muchas direcciones privadas, una pública</span></a></li><li><a href="#ipv6-formato-y-cómo-abreviarlo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">IPv6: formato y cómo abreviarlo</span></a></li><li><a href="#ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">IPv6: tipos de dirección, cabecera y autoconfiguración</span></a></li><li><a href="#dhcp-configurar-equipos-sin-tocarlos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">DHCP: configurar equipos sin tocarlos</span></a></li><li><a href="#dns-el-directorio-de-nombres-de-internet"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">DNS: el directorio de nombres de Internet</span></a></li><li><a href="#enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Enrutamiento: cómo decide un router por dónde mandar un paquete</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> calculas la red, el broadcast y los hosts de cualquier dirección IPv4, divides una red en subredes iguales y con VLSM, abrevias y clasificas direcciones IPv6, y sitúas NAT, DHCP, DNS y el enrutamiento en una red real.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Cálculos de subredes: dirección de red, broadcast, número de hosts y máscara (los más repetidos de todo el bloque técnico).</li>
 <li>Clases, rangos privados y direcciones especiales de IPv4, y los prefijos de IPv6 (sobre todo el multicast).</li>
 <li>Registros DNS (MX, SOA, A, AAAA), el intercambio DORA y la diferencia entre protocolos de enrutamiento (RIP, OSPF, BGP).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es una dirección IPv4 y qué hace la máscara</span></a></li><li><a href="#las-clases-históricas-de-ipv4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las clases históricas de IPv4</span></a></li><li><a href="#direcciones-privadas-y-especiales"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Direcciones privadas y especiales</span></a></li><li><a href="#calcular-red-broadcast-y-hosts"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Calcular red, broadcast y hosts</span></a></li><li><a href="#dividir-una-red-en-subredes-iguales"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Dividir una red en subredes iguales</span></a></li><li><a href="#vlsm-y-resumen-de-rutas"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">VLSM y resumen de rutas</span></a></li><li><a href="#nat-muchas-direcciones-privadas-una-pública"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">NAT: muchas direcciones privadas, una pública</span></a></li><li><a href="#ipv6-formato-y-cómo-abreviarlo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">IPv6: formato y cómo abreviarlo</span></a></li><li><a href="#ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">IPv6: tipos de dirección, cabecera y autoconfiguración</span></a></li><li><a href="#dhcp-configurar-equipos-sin-tocarlos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">DHCP: configurar equipos sin tocarlos</span></a></li><li><a href="#dns-el-directorio-de-nombres-de-internet"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">DNS: el directorio de nombres de Internet</span></a></li><li><a href="#enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Enrutamiento: cómo decide un router por dónde mandar un paquete</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><h2 id="qué-es-una-dirección-ipv4-y-qué-hace-la-máscara" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una dirección IPv4 y qué hace la máscara</h2><p>Una dirección IP es el «domicilio» de una interfaz de red. Funciona como una dirección postal: una parte dice <strong>la calle</strong> (la red) y otra <strong>el número de portal</strong> (el host, el equipo concreto).</p>
+<section class="seccion apartado" aria-labelledby="qué-es-una-dirección-ipv4-y-qué-hace-la-máscara"><h3 id="qué-es-una-dirección-ipv4-y-qué-hace-la-máscara" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es una dirección IPv4 y qué hace la máscara</h3><p>Una dirección IP es el «domicilio» de una interfaz de red. Funciona como una dirección postal: una parte dice <strong>la calle</strong> (la red) y otra <strong>el número de portal</strong> (el host, el equipo concreto).</p>
 <p>IPv4 usa <strong>32 bits</strong>, escritos en cuatro bloques de 8 bits (<strong>octetos</strong>) con su valor decimal separado por puntos, como <code>192.168.1.10</code>. Cada octeto va de 0 a 255, porque 8 bits dan 2⁸ = 256 valores. En total hay 2³² = 4.294.967.296 direcciones, unos 4.300 millones, y IANA agotó su reserva en 2011.</p>
 <p>La <strong>máscara</strong> dice dónde acaba la calle y empieza el portal: los bits a 1 son de red y los bits a 0 son de host. Se escribe en decimal (<code>255.255.255.192</code>) o como <strong>prefijo</strong> <code>/n</code>, el número de unos.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De máscara decimal a prefijo, resuelto
@@ -888,7 +924,7 @@ paso: Total: 24 + 2 = 26 unos. La máscara es /26 y quedan 32 − 26 = 6 bits pa
 <li><strong>Hosts asignables:</strong> 2ᵐ − 2, siendo m los bits de host. Excepciones: un <code>/31</code> en un enlace punto a punto usa sus dos direcciones (RFC 3021) y un <code>/32</code> es una sola dirección.</li>
 </ul>
 </section>
-<section class="seccion apartado" aria-labelledby="las-clases-históricas-de-ipv4"><h2 id="las-clases-históricas-de-ipv4" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las clases históricas de IPv4</h2><p>Al principio, Internet repartía las direcciones por <strong>clases</strong>, según los primeros bits del primer octeto. Cada clase llevaba una máscara fija. Ahora solo sirve como referencia histórica, pero sigue saliendo en el examen.</p>
+<section class="seccion apartado" aria-labelledby="las-clases-históricas-de-ipv4"><h3 id="las-clases-históricas-de-ipv4" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las clases históricas de IPv4</h3><p>Al principio, Internet repartía las direcciones por <strong>clases</strong>, según los primeros bits del primer octeto. Cada clase llevaba una máscara fija. Ahora solo sirve como referencia histórica, pero sigue saliendo en el examen.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -961,7 +997,7 @@ paso: Total: 24 + 2 = 26 unos. La máscara es /26 y quedan 32 − 26 = 6 bits pa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/65-clases-ipv4.png"><img class="ampliable" width="1500" height="876" src="img/65-clases-ipv4.png" alt="Cinco filas con las clases A a E de IPv4: los primeros bits del primer octeto resaltados, el rango del primer octeto, la máscara por defecto y el uso; debajo, un recuadro sobre CIDR y otro sobre las redes 0.0.0.0/8 y 127.0.0.0/8 de uso especial"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="direcciones-privadas-y-especiales"><h2 id="direcciones-privadas-y-especiales" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Direcciones privadas y especiales</h2><p>No todas las direcciones IPv4 se pueden usar en Internet. La RFC 1918 reserva tres bloques <strong>privados</strong>: cualquiera puede usarlos dentro de su red, y no se enrutan por Internet. Se mira cada bloque como un prefijo.</p>
+<section class="seccion apartado" aria-labelledby="direcciones-privadas-y-especiales"><h3 id="direcciones-privadas-y-especiales" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Direcciones privadas y especiales</h3><p>No todas las direcciones IPv4 se pueden usar en Internet. La RFC 1918 reserva tres bloques <strong>privados</strong>: cualquiera puede usarlos dentro de su red, y no se enrutan por Internet. Se mira cada bloque como un prefijo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1049,7 +1085,7 @@ paso: Total: 24 + 2 = 26 unos. La máscara es /26 y quedan 32 − 26 = 6 bits pa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/65-privadas-especiales.png"><img loading="lazy" class="ampliable" width="1500" height="898" src="img/65-privadas-especiales.png" alt="Los tres bloques privados de la RFC 1918, 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16, con su rango completo, y siete direcciones especiales: loopback, enlace local, espacio de los operadores, 0.0.0.0, ruta por defecto, broadcast limitado y multicast; con un aviso de que el bloque 172.16 termina en 172.31.255.255"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="calcular-red-broadcast-y-hosts"><h2 id="calcular-red-broadcast-y-hosts" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Calcular red, broadcast y hosts</h2><p>Este es el cálculo que más sale en el examen. Hay un método único: pasar a binario solo el <strong>octeto donde cae el corte</strong> y trabajar con él.</p>
+<section class="seccion apartado" aria-labelledby="calcular-red-broadcast-y-hosts"><h3 id="calcular-red-broadcast-y-hosts" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Calcular red, broadcast y hosts</h3><p>Este es el cálculo que más sale en el examen. Hay un método único: pasar a binario solo el <strong>octeto donde cae el corte</strong> y trabajar con él.</p>
 <figure class="figura"><a class="ampliar" href="img/65-mascara-26.png"><img loading="lazy" class="ampliable" width="1500" height="775" src="img/65-mascara-26.png" alt="Ejemplo resuelto de la dirección 192.168.10.77 con máscara /26: la dirección, la máscara, la dirección de red y el broadcast escritos en binario, con los 26 bits de red en azul y los 6 bits de host en naranja"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Red, broadcast y hosts de 192.168.10.77/26, resuelto
 paso: El prefijo es /26: 26 bits de red y 6 de host. El corte cae en el cuarto octeto (24 + 2).
@@ -1133,7 +1169,7 @@ paso: Atajo sin binario: el tamaño del bloque es 256 − 192 = 64. Los bloques 
 ~ Busca la que no es red, ni broadcast, ni de otra red.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="dividir-una-red-en-subredes-iguales"><h2 id="dividir-una-red-en-subredes-iguales" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Dividir una red en subredes iguales</h2><p><strong>Subnetting</strong> es trocear una red en redes más pequeñas. Se «roban» n bits al campo de host y se convierten en bits de red: salen <strong>2ⁿ subredes</strong>, cada una con el prefijo más largo.</p>
+<section class="seccion apartado" aria-labelledby="dividir-una-red-en-subredes-iguales"><h3 id="dividir-una-red-en-subredes-iguales" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Dividir una red en subredes iguales</h3><p><strong>Subnetting</strong> es trocear una red en redes más pequeñas. Se «roban» n bits al campo de host y se convierten en bits de red: salen <strong>2ⁿ subredes</strong>, cada una con el prefijo más largo.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Dividir 192.168.10.0/24 en 4 subredes iguales, resuelto
 paso: Se necesitan 4 subredes: 2ⁿ = 4, así que n = 2 bits robados.
 paso: El prefijo nuevo es 24 + 2 = /26 y quedan 6 bits de host: 2⁶ − 2 = 62 hosts por subred.
@@ -1168,7 +1204,7 @@ paso: Subred 3 = 192.168.10.128/26 (hosts .129 a .190, broadcast .191). Subred 4
 ~ Cuenta cuántos bits pasan de host a red.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="vlsm-y-resumen-de-rutas"><h2 id="vlsm-y-resumen-de-rutas" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>VLSM y resumen de rutas</h2><p>Con subredes iguales se desperdicia mucho: un enlace entre dos routers necesita 2 direcciones, no 62. <strong>VLSM</strong> (<em>Variable Length Subnet Mask</em>) permite usar máscaras distintas dentro de la misma red, cada una ajustada a lo que necesita. La regla es <strong>ordenar de la subred más grande a la más pequeña</strong> y asignar en orden, una detrás de otra.</p>
+<section class="seccion apartado" aria-labelledby="vlsm-y-resumen-de-rutas"><h3 id="vlsm-y-resumen-de-rutas" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>VLSM y resumen de rutas</h3><p>Con subredes iguales se desperdicia mucho: un enlace entre dos routers necesita 2 direcciones, no 62. <strong>VLSM</strong> (<em>Variable Length Subnet Mask</em>) permite usar máscaras distintas dentro de la misma red, cada una ajustada a lo que necesita. La regla es <strong>ordenar de la subred más grande a la más pequeña</strong> y asignar en orden, una detrás de otra.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: VLSM en 192.168.20.0/24, resuelto
 paso: Necesidades: A = 100 hosts, B = 50, C = 20 y D = enlace con 2. Se añaden 2 (red y broadcast) y se sube a la potencia de 2: 128, 64, 32 y 4.
 paso: A = 192.168.20.0/25 (126 hosts, de .1 a .126, broadcast .127). Es la más grande y va primero.
@@ -1211,7 +1247,7 @@ paso: Con 192.168.4.0, .5.0, .6.0 y .8.0 no se puede en una sola: el 8 queda fue
 ~ Cuántos bits «vale» agrupar cuatro redes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="nat-muchas-direcciones-privadas-una-pública"><h2 id="nat-muchas-direcciones-privadas-una-pública" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>NAT: muchas direcciones privadas, una pública</h2><p>Las direcciones privadas no se enrutan por Internet, y las públicas escasean. <strong>NAT</strong> (<em>Network Address Translation</em>, RFC 3022) es el truco: el router que une la red interna con Internet <strong>reescribe las direcciones</strong> de los paquetes al cruzarlo.</p>
+<section class="seccion apartado" aria-labelledby="nat-muchas-direcciones-privadas-una-pública"><h3 id="nat-muchas-direcciones-privadas-una-pública" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>NAT: muchas direcciones privadas, una pública</h3><p>Las direcciones privadas no se enrutan por Internet, y las públicas escasean. <strong>NAT</strong> (<em>Network Address Translation</em>, RFC 3022) es el truco: el router que une la red interna con Internet <strong>reescribe las direcciones</strong> de los paquetes al cruzarlo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1268,7 +1304,7 @@ paso: Con 192.168.4.0, .5.0, .6.0 y .8.0 no se puede en una sola: el 8 queda fue
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/65-nat-pat.png"><img loading="lazy" class="ampliable" width="1500" height="1008" src="img/65-nat-pat.png" alt="Un equipo interno 192.168.1.10 puerto 51000 sale por un router con PAT que guarda una tabla de traducciones y aparece en Internet como 203.0.113.5 puerto 40001 hacia el servidor 93.184.216.34 puerto 443; debajo, las cuatro clases de NAT: estático, dinámico, PAT o NAPT y DNAT, y un aviso de que NAT no es routing ni cortafuegos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="ipv6-formato-y-cómo-abreviarlo"><h2 id="ipv6-formato-y-cómo-abreviarlo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>IPv6: formato y cómo abreviarlo</h2><p>IPv4 se quedó corto. <strong>IPv6</strong> (RFC 8200, de julio de 2017) usa <strong>128 bits</strong>: 2¹²⁸ direcciones, unos 3,4 × 10³⁸. Se escribe en <strong>8 grupos de 16 bits</strong>, cada uno con 4 cifras hexadecimales y separados por dos puntos: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>.</p>
+<section class="seccion apartado" aria-labelledby="ipv6-formato-y-cómo-abreviarlo"><h3 id="ipv6-formato-y-cómo-abreviarlo" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>IPv6: formato y cómo abreviarlo</h3><p>IPv4 se quedó corto. <strong>IPv6</strong> (RFC 8200, de julio de 2017) usa <strong>128 bits</strong>: 2¹²⁸ direcciones, unos 3,4 × 10³⁸. Se escribe en <strong>8 grupos de 16 bits</strong>, cada uno con 4 cifras hexadecimales y separados por dos puntos: <code>2001:0db8:85a3:0000:0000:8a2e:0370:7334</code>.</p>
 <figure class="figura"><a class="ampliar" href="img/65-ipv6-abreviar.png"><img loading="lazy" class="ampliable" width="1500" height="778" src="img/65-ipv6-abreviar.png" alt="Una dirección IPv6 completa se abrevia en dos pasos: se quitan los ceros de la izquierda de cada grupo y se sustituye una tirada de grupos de ceros por dos puntos seguidos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Para <strong>abreviar</strong>: primero se quitan los ceros de la izquierda de cada grupo; después se sustituye la tirada más larga de grupos que valen 0 por <code>::</code>. Y para <strong>expandir</strong>, se hace al revés: se cuentan los grupos que se ven y <code>::</code> pone los ceros hasta completar 8.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Leer y escribir IPv6
@@ -1297,7 +1333,7 @@ paso: Con 192.168.4.0, .5.0, .6.0 y .8.0 no se puede en una sola: el 8 queda fue
 ~ Cuenta grupos y mira dónde van los ceros de relleno.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><h2 id="ipv6-tipos-de-dirección-cabecera-y-autoconfiguración" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>IPv6: tipos de dirección, cabecera y autoconfiguración</h2><p>En IPv6 <strong>no existe el broadcast</strong>. Hay tres tipos: <strong>unicast</strong> (a un equipo), <strong>multicast</strong> (a un grupo, y ocupa el lugar del broadcast) y <strong>anycast</strong> (la misma dirección en varios equipos, y llega al más cercano).</p>
+<section class="seccion apartado" aria-labelledby="ipv6-tipos-de-dirección-cabecera-y-autoconfiguración"><h3 id="ipv6-tipos-de-dirección-cabecera-y-autoconfiguración" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>IPv6: tipos de dirección, cabecera y autoconfiguración</h3><p>En IPv6 <strong>no existe el broadcast</strong>. Hay tres tipos: <strong>unicast</strong> (a un equipo), <strong>multicast</strong> (a un grupo, y ocupa el lugar del broadcast) y <strong>anycast</strong> (la misma dirección en varios equipos, y llega al más cercano).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1369,7 +1405,7 @@ paso: Se agrupa de a 16 bits: 021a:2bff:fe3c:4d5e. Con el prefijo de enlace loca
 ~ Resta los dos prefijos y eleva 2 a esa diferencia.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="dhcp-configurar-equipos-sin-tocarlos"><h2 id="dhcp-configurar-equipos-sin-tocarlos" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>DHCP: configurar equipos sin tocarlos</h2><p><strong>DHCP</strong> (<em>Dynamic Host Configuration Protocol</em>, RFC 2131) reparte la configuración de red a los equipos para no teclearla a mano en cada uno. Entrega la <strong>IP</strong>, la <strong>máscara</strong>, la <strong>puerta de enlace</strong> (el router de salida), los <strong>servidores DNS</strong> y otros datos, siempre con un tiempo de uso llamado <strong>lease</strong> (concesión).</p>
+<section class="seccion apartado" aria-labelledby="dhcp-configurar-equipos-sin-tocarlos"><h3 id="dhcp-configurar-equipos-sin-tocarlos" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>DHCP: configurar equipos sin tocarlos</h3><p><strong>DHCP</strong> (<em>Dynamic Host Configuration Protocol</em>, RFC 2131) reparte la configuración de red a los equipos para no teclearla a mano en cada uno. Entrega la <strong>IP</strong>, la <strong>máscara</strong>, la <strong>puerta de enlace</strong> (el router de salida), los <strong>servidores DNS</strong> y otros datos, siempre con un tiempo de uso llamado <strong>lease</strong> (concesión).</p>
 <figure class="figura"><a class="ampliar" href="img/65-dhcp-dora.png"><img loading="lazy" class="ampliable" width="1500" height="845" src="img/65-dhcp-dora.png" alt="Los cuatro mensajes de DHCP entre un cliente sin dirección y el servidor: Discover, Offer, Request y Acknowledge, con los puertos UDP 68 del cliente y 67 del servidor"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La secuencia se recuerda como <strong>DORA</strong>: Discover, Offer, Request, Acknowledge. Un servidor puede asignar de forma <strong>automática</strong> (permanente), <strong>dinámica</strong> (con lease) o <strong>manual</strong> (una <strong>reserva</strong> vinculada a la MAC del equipo, que siempre recibe la misma IP). Si el cliente no logra respuesta, se autoconfigura con una dirección 169.254.x.x.</p>
 <p>El lease se renueva antes de caducar. Si el servidor no indica otra cosa, el cliente intenta renovar al <strong>50 %</strong> del lease (T1, con el mismo servidor y por unicast) y, si no lo consigue, entra en <em>rebinding</em> al <strong>87,5 %</strong> (T2) y pide a cualquier servidor. Si caduca sin renovar, deja de usar la dirección.</p>
@@ -1414,7 +1450,7 @@ paso: A las 8 horas sin renovación válida, el cliente deja de usar la direcci�
 ~ Qué identifica de forma única a la tarjeta de red.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="dns-el-directorio-de-nombres-de-internet"><h2 id="dns-el-directorio-de-nombres-de-internet" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>DNS: el directorio de nombres de Internet</h2><p>Las personas recordamos nombres y las máquinas usan números. <strong>DNS</strong> (<em>Domain Name System</em>, RFC 1034 y 1035, de 1987) traduce un nombre como <code>www.ejemplo.com</code> a una IP, y también al revés. Es una base de datos <strong>jerárquica y repartida</strong>, en forma de árbol invertido.</p>
+<section class="seccion apartado" aria-labelledby="dns-el-directorio-de-nombres-de-internet"><h3 id="dns-el-directorio-de-nombres-de-internet" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>DNS: el directorio de nombres de Internet</h3><p>Las personas recordamos nombres y las máquinas usan números. <strong>DNS</strong> (<em>Domain Name System</em>, RFC 1034 y 1035, de 1987) traduce un nombre como <code>www.ejemplo.com</code> a una IP, y también al revés. Es una base de datos <strong>jerárquica y repartida</strong>, en forma de árbol invertido.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1507,7 +1543,7 @@ paso: A las 8 horas sin renovación válida, el cliente deja de usar la direcci�
 </table></div>
 <p>El <strong>SOA</strong> escribe el correo del administrador cambiando la arroba por un punto (<code>admin.ejemplo.com</code>). DNS usa el puerto <strong>53</strong>, normalmente por UDP y por TCP para respuestas grandes y transferencias de zona. <strong>DNSSEC</strong> firma las respuestas (registros DNSKEY, RRSIG y DS) para garantizar su autenticidad e integridad, pero no su confidencialidad. En Windows, <code>ipconfig /flushdns</code> vacía la caché de resolución del equipo, y <code>nslookup</code> consulta un nombre: si la respuesta sale de la caché de un resolver y no del servidor oficial de la zona, la marca como «no autoritativa». Un <strong>DNS sinkhole</strong> redirige a propósito nombres maliciosos a una dirección controlada para analizarlos y bloquearlos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><h2 id="enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Enrutamiento: cómo decide un router por dónde mandar un paquete</h2><p>Un router tiene una <strong>tabla de rutas</strong>: lista de redes de destino, con su siguiente salto, su interfaz de salida y una métrica. Al llegar un paquete, el router mira su IP de destino y busca en la tabla. Si varias rutas coinciden, gana la de <strong>prefijo más largo</strong> (la más específica). La ruta por defecto 0.0.0.0/0 solo se usa si no hay otra.</p>
+<section class="seccion apartado" aria-labelledby="enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete"><h3 id="enrutamiento-cómo-decide-un-router-por-dónde-mandar-un-paquete" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Enrutamiento: cómo decide un router por dónde mandar un paquete</h3><p>Un router tiene una <strong>tabla de rutas</strong>: lista de redes de destino, con su siguiente salto, su interfaz de salida y una métrica. Al llegar un paquete, el router mira su IP de destino y busca en la tabla. Si varias rutas coinciden, gana la de <strong>prefijo más largo</strong> (la más específica). La ruta por defecto 0.0.0.0/0 solo se usa si no hay otra.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Prefijo más largo, resuelto
 paso: Tabla: 10.0.0.0/8 vía A, 10.1.0.0/16 vía B, 10.1.2.0/24 vía C y 0.0.0.0/0 vía D. Llega un paquete para 10.1.2.3.
 paso: Coinciden las cuatro: 10.1.2.3 está en la /24, en la /16, en la /8 y en la /0.
@@ -1585,8 +1621,36 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 ~ Cuántos caminos posibles hay.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-direcciones-clases-y-rangos-especiales">1. Direcciones, clases y rangos especiales</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No te salen los bloques de la subred</th>
+<td>Calcula 256 menos el octeto de la máscara: es el tamaño del bloque. La red es el múltiplo que queda por debajo y el broadcast, el siguiente múltiplo menos 1</td>
+</tr>
+<tr><th scope="row">Dudas cuántos hosts caben</th>
+<td>Cuenta los bits de host (32 menos el prefijo), calcula 2 elevado a ese número y resta 2</td>
+</tr>
+<tr><th scope="row">En VLSM los bloques no encajan</th>
+<td>Ordena las necesidades de mayor a menor, suma 2 a cada una, sube a la potencia de 2 y asigna cada bloque justo donde acabó el anterior</td>
+</tr>
+<tr><th scope="row">Confundes los registros DNS</th>
+<td>Piensa en la pregunta: ¿IPv4? A. ¿IPv6? AAAA. ¿Alias? CNAME. ¿Correo? MX. ¿Quién manda en la zona? NS y SOA. ¿IP a nombre? PTR</td>
+</tr>
+<tr><th scope="row">Mezclas los protocolos de enrutamiento</th>
+<td>Pregúntate: ¿interior o exterior? ¿cuenta saltos (vector de distancia) o tiene el mapa (estado de enlace)? Solo BGP es exterior</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-direcciones-clases-y-rangos-especiales">1. Direcciones, clases y rangos especiales</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Direcciones IPv4
 ? ¿Cuál de estas direcciones es privada según la RFC 1918?
 + 172.20.4.1
@@ -1620,7 +1684,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; Con el bit inicial 0 el primer octeto iría de 0 a 127 (128 valores), pero el 0 y el 127 son bloques especiales, así que quedan 126. El 254 son los hosts de una clase C.
 ~ Quita los dos bloques especiales.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-subredes-cálculos">2. Subredes: cálculos</h3>
+<h4 class="n3" id="2-subredes-cálculos">2. Subredes: cálculos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Red, broadcast y máscara
 ? Calcula la red y el broadcast de 10.8.200.9 con la máscara 255.255.248.0.
 + Red 10.8.200.0 y broadcast 10.8.207.255
@@ -1670,7 +1734,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; /20 = 255.255.240.0; la wildcard es su inversa: 0.0.15.255. La 0.0.255.255 es la de un /16, la 0.15.255.255 la de un /12 y la 0.0.240.0 es una mezcla sin sentido.
 ~ Invierte cada bit de la máscara.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-vlsm-y-resumen">3. VLSM y resumen</h3>
+<h4 class="n3" id="3-vlsm-y-resumen">3. VLSM y resumen</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: VLSM y resumen en la práctica
 ? Para un enlace entre dos routers, sin usar el caso especial de la RFC 3021, ¿qué prefijo desperdicia menos direcciones?
 + /30
@@ -1696,7 +1760,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; Un /22 llega hasta la 10.10.19.255 y deja fuera la red 10.10.20.0. El /21 cubre de la 16 a la 23 e incluye las cuatro (y de paso las 19, 21, 22 y 23), y el /20 llega hasta la 31, que es demasiado. El /23 solo cubre la 16 y la 17.
 ~ Busca el primer bloque alineado que llegue hasta la 20.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-nat">4. NAT</h3>
+<h4 class="n3" id="4-nat">4. NAT</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: NAT en la práctica
 ? Un servidor de Internet recibe una conexión de un PC que está tras un router con PAT. ¿Qué origen ve?
 + La IP pública del router y un puerto nuevo
@@ -1722,7 +1786,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; NAT nació por el agotamiento de IPv4. Con 2¹²⁸ direcciones, cada equipo puede tener una global. No tiene que ver con el cifrado (IPsec no es obligatorio en la práctica), ni con el multicast ni con DNS, que sigue haciendo falta.
 ~ NAT nació para ahorrar direcciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-ipv6">5. IPv6</h3>
+<h4 class="n3" id="5-ipv6">5. IPv6</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: IPv6 con detalle
 ? La MAC de una tarjeta es 00:0C:29:AB:CD:EF. ¿Qué identificador de interfaz EUI-64 sale?
 + 020c:29ff:feab:cdef
@@ -1764,7 +1828,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; Las direcciones locales únicas (ULA) se usan dentro de una organización y no se enrutan por Internet, como las privadas de IPv4. El loopback de IPv6 es ::1, no existe broadcast y el CG-NAT es otra cosa.
 ~ Local, no global.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-dhcp">6. DHCP</h3>
+<h4 class="n3" id="6-dhcp">6. DHCP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: DHCP con detalle
 ? ¿Qué puertos UDP usan el servidor y el cliente DHCP?
 + Servidor 67 y cliente 68
@@ -1798,7 +1862,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; En T2 pasa a rebinding: pregunta (por broadcast) a cualquier servidor. Si el lease caduca sin respuesta, deja de usar la dirección. La 169.254.x.x aparece después, cuando no hay servidor alguno.
 ~ T1 es con el servidor original; T2 es con otro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-dns">7. DNS</h3>
+<h4 class="n3" id="7-dns">7. DNS</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: DNS con detalle
 ? Un dominio tiene «MX 10 mail1.ejemplo.com» y «MX 20 mail2.ejemplo.com». ¿A cuál se entrega primero el correo?
 + mail1, el de número más bajo
@@ -1840,7 +1904,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; AAAA lleva una IPv6 (cuatro veces más bits que el A). A es para IPv4, PTR para la inversa y CNAME para un alias.
 ~ El nombre de la letra se repite según el tamaño.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-enrutamiento">8. Enrutamiento</h3>
+<h4 class="n3" id="8-enrutamiento">8. Enrutamiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Enrutamiento con detalle
 ? Un router tiene una ruta estática a 10.20.0.0/24 y otra aprendida por OSPF a 10.20.0.0/16. ¿Por cuál sale un paquete a 10.20.0.7?
 + Por la /24, la más específica
@@ -1883,7 +1947,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 ~ Exterior, no interior.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di cuántos bits tiene IPv4 y cómo se obtienen la dirección de red, el broadcast y los hosts asignables con una máscara /n.</li>
@@ -1910,7 +1974,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 <li>Gana la ruta coincidente con la máscara más larga. RIP: vector de distancia, saltos hasta 15. OSPF: estado de enlace, Dijkstra, áreas. EIGRP: vector de distancia avanzado de Cisco. BGP: vector de camino entre sistemas autónomos. IGP es interior (dentro de una organización) y EGP, exterior (entre sistemas autónomos).</li>
 </ol>
 </details>
-<h3 id="2-cálculos">2. Cálculos</h3>
+<h4 class="n3" id="2-cálculos">2. Cálculos</h4>
 <p>Haz las cuentas en un papel. Todas están comprobadas con Python.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Comprueba tus cálculos
 ? ¿Cuántos hosts asignables tiene una subred /26?
@@ -1984,9 +2048,9 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; 2⁹ − 2 = 510 no llega; 2¹⁰ − 2 = 1.022 sí. Hacen falta 10 bits de host (un /22).
 ~ Prueba con potencias de 2 menos 2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una. Los cálculos de subredes son las más repetidas.</p>
-<h4 id="clases-y-direcciones-ipv4">Clases y direcciones IPv4</h4>
+<h5 class="n4" id="clases-y-direcciones-ipv4">Clases y direcciones IPv4</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: clases y direcciones IPv4
 ? Señale la respuesta correcta. La longitud de una dirección IP en la versión: (TAI 2015, libre)
 - IPv4 es de 32 bytes.
@@ -2060,7 +2124,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; La 192.168.255.25 es válida y asignable. 0.0.0.0 es «esta dirección» (sin asignar), 255.255.255.255 es el broadcast limitado y 10.12.256.33 no es válida porque 256 no cabe en un octeto.
 ~ Descarta las direcciones especiales y las que tienen un octeto fuera de rango.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="subredes-máscara-hosts-y-dirección-de-red">Subredes: máscara, hosts y dirección de red</h4>
+<h5 class="n4" id="subredes-máscara-hosts-y-dirección-de-red">Subredes: máscara, hosts y dirección de red</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: hosts, máscara y red
 ? Si se utilizan 5 bits en el protocolo IP para identificar los hosts de una subred, ¿cuántos hosts pueden direccionarse? (TAI 2015, libre)
 - 29
@@ -2118,7 +2182,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; Se hace el AND del segundo octeto: 100 = 01100100 y 240 = 11110000 dan 01100000 = 96. Red 100.96.0.0 (un /12). La 100.100.0.0 no aplica el AND y la 100.64.0.0 corresponde a un /10.
 ~ Pasa el segundo octeto a binario.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="subredes-broadcast-y-rango-de-hosts">Subredes: broadcast y rango de hosts</h4>
+<h5 class="n4" id="subredes-broadcast-y-rango-de-hosts">Subredes: broadcast y rango de hosts</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: broadcast y rangos
 ? Indicar las direcciones IP de red y de broadcast para la siguiente subred 132.27.31.77/26: (TAI 2015, promoción interna)
 - red: 132.27.31.0/26 y broadcast: 132.27.31.127
@@ -2192,7 +2256,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; Un /26 tiene 64 direcciones: la red es la .0 y el broadcast la .63. La primera opción es de un /24, la segunda son el primer y el último host, y la cuarta es la subred siguiente.
 ~ Un /26 son 64 direcciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="vlsm-y-subredes-en-supuestos">VLSM y subredes en supuestos</h4>
+<h5 class="n4" id="vlsm-y-subredes-en-supuestos">VLSM y subredes en supuestos</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: dividir redes
 ? Dada la red 10.0.0.0/8, se necesitan crear 600 subredes. ¿Cuál es la máscara de subred mínima que satisface este requisito? (TAI 2025, libre)
 - /17
@@ -2226,7 +2290,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; 100 hosts necesitan 7 bits (2⁷ − 2 = 126): /25. Un /26 da 62, un /27 da 30 y un /28 da 14, todos insuficientes.
 ~ Busca el prefijo con 126 hosts.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="ipv6">IPv6</h4>
+<h5 class="n4" id="ipv6">IPv6</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: IPv6
 ? ¿Cuántos bits tiene el campo Clase de Tráfico en IPv6? (TAI 2015, libre)
 - 6.
@@ -2276,7 +2340,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; El multicast es ff00::/8. FE80::/10 es el enlace local, FC00::/7 es la local única y FEC0::/10 es un antiguo rango local de sitio, abandonado.
 ~ Los multicast empiezan por una letra repetida.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="nat-dns-y-servicios">NAT, DNS y servicios</h4>
+<h5 class="n4" id="nat-dns-y-servicios">NAT, DNS y servicios</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: NAT y DNS
 ? La técnica que permite dar acceso a Internet a todos los equipos de una red interna a través de una única IP externa es: (TAI 2017, libre)
 - IP Mask
@@ -2350,7 +2414,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 &gt; ipconfig /flushdns vacía la caché de resolución del equipo. /release libera la concesión DHCP, y /cleardns y /purgedns no existen.
 ~ Una palabra inglesa para «vaciar con agua».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h4 id="enrutamiento">Enrutamiento</h4>
+<h5 class="n4" id="enrutamiento">Enrutamiento</h5>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: enrutamiento
 ? ¿Cuál de las siguientes afirmaciones sobre el protocolo de encaminamiento OSPF es verdadera? (TAI 2015, libre)
 - OSPF responde a las siglas Open Software Path First.
@@ -2401,33 +2465,7 @@ paso: Para 10.1.3.9 ya no coincide la /24: gana la /16 y sale por B. Para 8.8.8.
 ~ Protocolo antiguo de Cisco.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No te salen los bloques de la subred</th>
-<td>Calcula 256 menos el octeto de la máscara: es el tamaño del bloque. La red es el múltiplo que queda por debajo y el broadcast, el siguiente múltiplo menos 1</td>
-</tr>
-<tr><th scope="row">Dudas cuántos hosts caben</th>
-<td>Cuenta los bits de host (32 menos el prefijo), calcula 2 elevado a ese número y resta 2</td>
-</tr>
-<tr><th scope="row">En VLSM los bloques no encajan</th>
-<td>Ordena las necesidades de mayor a menor, suma 2 a cada una, sube a la potencia de 2 y asigna cada bloque justo donde acabó el anterior</td>
-</tr>
-<tr><th scope="row">Confundes los registros DNS</th>
-<td>Piensa en la pregunta: ¿IPv4? A. ¿IPv6? AAAA. ¿Alias? CNAME. ¿Correo? MX. ¿Quién manda en la zona? NS y SOA. ¿IP a nombre? PTR</td>
-</tr>
-<tr><th scope="row">Mezclas los protocolos de enrutamiento</th>
-<td>Pregúntate: ¿interior o exterior? ¿cuenta saltos (vector de distancia) o tiene el mapa (estado de enlace)? Solo BGP es exterior</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 65
 examen: si
@@ -2591,7 +2629,7 @@ examen: si
 &gt; El área 0 es el backbone (la troncal): las demás áreas se conectan a ella. El 1 y el 255 son áreas ordinarias, y las áreas no son todas equivalentes.
 ~ Es la que une a las demás.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas">
@@ -2600,7 +2638,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-64/index.html"><small>Tema anterior · 64</small><strong>Modelos OSI y TCP/IP: capas, encapsulación y protocolos</strong></a><a class="siguiente" href="../unidad-66/index.html"><small>Tema siguiente · 66</small><strong>Internet: arquitectura, origen, servicios y protocolos HTTP, HTTPS y SSL/TLS</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2981,7 +3019,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3000,7 +3039,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3016,11 +3055,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

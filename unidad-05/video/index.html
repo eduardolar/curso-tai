@@ -7,20 +7,28 @@
 <main>
 <h1>Cortes Generales (arts. 66–96)</h1>
 <div class="modos" role="group" aria-label="Elige el vídeo">
-<button class="modo" data-f="a"><b>Primera vez</b><span>La explicación, con dibujos y preguntas</span></button>
-<button class="modo" data-f="b"><b>Repaso</b><span>Una conversación, sin tocar nada</span></button>
-<button class="modo" data-f="c"><b>Antes del examen</b><span>Solo retos, cada vez en otro orden</span></button>
+<button class="modo" data-f="a"><b>Primera vez</b></button>
+<button class="modo" data-f="b"><b>Repaso</b></button>
+<button class="modo" data-f="c"><b>Antes del examen</b></button>
 </div>
-<div class="rep">
 <section class="cine" id="cine" aria-label="Vídeo">
 <div class="tira"><b id="cap"></b><span class="m"></span></div>
+<div class="escenario">
 <div class="esce"><div class="lienzo"><svg class="esc" viewBox="0 0 800 640" role="img" aria-label="Dibujo que acompaña a la voz"></svg><div id="panel" class="panel" hidden></div></div><div id="pal" aria-hidden="true"></div><svg id="gente" viewBox="0 0 600 178" aria-hidden="true"></svg></div>
-<div class="barra"><input id="pos" type="range" min="0" step="0.1" value="0" aria-label="Avance del vídeo"></div>
-<div class="mandos"><button class="b play" id="play">▶ Ver</button><button class="b" id="atras" aria-label="Repetir los últimos segundos">↺ Repetir</button><button class="b" id="sigue" hidden>Desde el principio</button><button class="b" id="subs" aria-pressed="false">Subtítulos</button><button class="b" id="mus" aria-pressed="true">Música</button><button class="b" id="parar" aria-pressed="true">Parar en preguntas</button><button class="b" id="vel" aria-label="Velocidad">1×</button></div>
-</section>
-<aside><h2>Capítulos</h2><ol class="caps" id="caps"></ol></aside>
+<div class="portada" id="portada" hidden><p class="p-titulo" aria-hidden="true"></p><p class="p-formato" aria-hidden="true"></p><div class="p-ver"></div><button class="b" id="sigue" hidden>Desde el principio</button></div>
 </div>
-<details><summary>Leer el texto del vídeo</summary><div id="texto"></div></details>
+<div class="barra"><input id="pos" type="range" min="0" step="0.1" value="0" aria-label="Avance del vídeo"></div>
+<div class="mandos"><div class="centro"><button class="b salto" id="atras" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12l-8.500-6zM21 6v12l-8.500-6z"/></svg></button><button class="b play" id="play">▶ Ver</button><button class="b salto" id="adelante" aria-label="Adelante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l8.500-6zM13 6v12l8.500-6z"/></svg></button></div><button class="b ico" id="abre" aria-label="Ajustes" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.3 2h3.4l.5 2.7 1.6.7 2.3-1.6 2.4 2.4-1.6 2.3.7 1.6 2.7.5v3.4l-2.7.5-.7 1.6 1.6 2.3-2.4 2.4-2.3-1.6-1.6.7-.5 2.7h-3.4l-.5-2.7-1.6-.7-2.3 1.6-2.4-2.4 1.6-2.3-.7-1.6-2.7-.5v-3.4l2.7-.5.7-1.6-1.6-2.3 2.4-2.4 2.3 1.6 1.6-.7zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z"/></svg></button></div>
+</section>
+<dialog id="ajustes" aria-labelledby="aj-titulo"><div class="aj">
+<div class="aj-cab"><h2 id="aj-titulo">Ajustes</h2><button class="b ico" id="cierra" aria-label="Cerrar"><span aria-hidden="true">✕</span></button></div>
+<button class="opc" id="subs" aria-pressed="false">Subtítulos</button>
+<button class="opc" id="mus" aria-pressed="true">Música</button>
+<button class="opc" id="parar" aria-pressed="true">Parar en preguntas</button>
+<button class="opc" id="vel">1×</button>
+<aside><details><summary>Capítulos</summary><ol class="caps" id="caps"></ol></details></aside>
+<details><summary>Texto del vídeo</summary><div id="texto"></div></details>
+</div></dialog>
 <audio preload="auto"></audio>
 </main>
 <script src="a.js"></script><script src="b.js"></script><script src="c.js"></script><script src="../../herramientas/videos/munecos.js"></script><script src="../../herramientas/videos/dibujos.js"></script><script src="escenas.js"></script><script src="../../herramientas/videos/reproductor.js"></script>

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-la-sociedad-de-la-información"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la sociedad de la información</span></a></li><li><a href="#las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las leyes de la sociedad de la información: LSSI y Ley 56/2007</span></a></li><li><a href="#de-info-xxi-a-la-agenda-digital-para-españa-2013"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">De Info XXI a la Agenda Digital para España (2013)</span></a></li><li><a href="#españa-digital-de-2025-a-2026"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">España Digital: de 2025 a 2026</span></a></li><li><a href="#los-doce-ejes-y-los-ocho-planes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Los doce ejes y los ocho planes</span></a></li><li><a href="#ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</span></a></li><li><a href="#ejes-5-a-10-administración-empresas-sectores-y-personas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ejes 5 a 10: Administración, empresas, sectores y personas</span></a></li><li><a href="#los-ejes-transversales-perte-y-retech"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los ejes transversales: PERTE y RETECH</span></a></li><li><a href="#las-metas-de-2025-y-el-gobierno-de-la-agenda"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las metas de 2025 y el gobierno de la agenda</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="La sociedad de la información"><span>Bloque I</span><span>Tema oficial I.6</span><span>Tema 24</span></p>
 <h1>La sociedad de la información y la Agenda Digital para España</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-la-sociedad-de-la-información"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la sociedad de la información</span></a></li><li><a href="#las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las leyes de la sociedad de la información: LSSI y Ley 56/2007</span></a></li><li><a href="#de-info-xxi-a-la-agenda-digital-para-españa-2013"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">De Info XXI a la Agenda Digital para España (2013)</span></a></li><li><a href="#españa-digital-de-2025-a-2026"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">España Digital: de 2025 a 2026</span></a></li><li><a href="#los-doce-ejes-y-los-ocho-planes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Los doce ejes y los ocho planes</span></a></li><li><a href="#ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</span></a></li><li><a href="#ejes-5-a-10-administración-empresas-sectores-y-personas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ejes 5 a 10: Administración, empresas, sectores y personas</span></a></li><li><a href="#los-ejes-transversales-perte-y-retech"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los ejes transversales: PERTE y RETECH</span></a></li><li><a href="#las-metas-de-2025-y-el-gobierno-de-la-agenda"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las metas de 2025 y el gobierno de la agenda</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-la-sociedad-de-la-información"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la sociedad de la información</span></a></li><li><a href="#las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las leyes de la sociedad de la información: LSSI y Ley 56/2007</span></a></li><li><a href="#de-info-xxi-a-la-agenda-digital-para-españa-2013"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">De Info XXI a la Agenda Digital para España (2013)</span></a></li><li><a href="#españa-digital-de-2025-a-2026"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">España Digital: de 2025 a 2026</span></a></li><li><a href="#los-doce-ejes-y-los-ocho-planes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Los doce ejes y los ocho planes</span></a></li><li><a href="#ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</span></a></li><li><a href="#ejes-5-a-10-administración-empresas-sectores-y-personas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ejes 5 a 10: Administración, empresas, sectores y personas</span></a></li><li><a href="#los-ejes-transversales-perte-y-retech"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los ejes transversales: PERTE y RETECH</span></a></li><li><a href="#las-metas-de-2025-y-el-gobierno-de-la-agenda"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las metas de 2025 y el gobierno de la agenda</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sitúas cada agenda digital en su fecha, colocas cualquier medida en su eje de España Digital 2026 y sabes qué exige la LSSI a quien presta servicios por Internet.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras de las agendas: 6 objetivos y 106 líneas (2013), 10 ejes (2025), 10 + 2 ejes (2026) y las metas para 2025.</li>
 <li>Qué eje es cada cosa (PERTE, RETECH, ciberseguridad, competencias…) y qué piezas son distintas aunque suenen parecido (ALIA, AESIA, espacios de datos).</li>
 <li>La LSSI: qué es un servicio de la sociedad de la información, el correo publicitario, las cookies y los contratos electrónicos.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-la-sociedad-de-la-información"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es la sociedad de la información</span></a></li><li><a href="#las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Las leyes de la sociedad de la información: LSSI y Ley 56/2007</span></a></li><li><a href="#de-info-xxi-a-la-agenda-digital-para-españa-2013"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">De Info XXI a la Agenda Digital para España (2013)</span></a></li><li><a href="#españa-digital-de-2025-a-2026"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">España Digital: de 2025 a 2026</span></a></li><li><a href="#los-doce-ejes-y-los-ocho-planes"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Los doce ejes y los ocho planes</span></a></li><li><a href="#ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</span></a></li><li><a href="#ejes-5-a-10-administración-empresas-sectores-y-personas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Ejes 5 a 10: Administración, empresas, sectores y personas</span></a></li><li><a href="#los-ejes-transversales-perte-y-retech"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Los ejes transversales: PERTE y RETECH</span></a></li><li><a href="#las-metas-de-2025-y-el-gobierno-de-la-agenda"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Las metas de 2025 y el gobierno de la agenda</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-la-sociedad-de-la-información"><h2 id="qué-es-la-sociedad-de-la-información" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es la sociedad de la información</h2><p>En la sociedad de la información, crear, tratar, transmitir y usar información con tecnología digital es esencial para la economía, los servicios públicos y la vida de cada persona. El teletrabajo, la compra en línea o un trámite desde el móvil son caras del mismo cambio.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-la-sociedad-de-la-información"><h3 id="qué-es-la-sociedad-de-la-información" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es la sociedad de la información</h3><p>En la sociedad de la información, crear, tratar, transmitir y usar información con tecnología digital es esencial para la economía, los servicios públicos y la vida de cada persona. El teletrabajo, la compra en línea o un trámite desde el móvil son caras del mismo cambio.</p>
 <p>No basta con tener ordenadores. Mira la diferencia entre digitalizar y transformar.</p>
 <figure class="figura"><a class="ampliar" href="img/24-digitalizar-transformar.png"><img class="ampliable" width="1500" height="749" src="img/24-digitalizar-transformar.png" alt="Digitalizar no es transformar: el ejemplo de una biblioteca municipal; digitalizar cambia el soporte, las fichas de cartón pasan a un fichero electrónico y el servicio sigue igual; transformar cambia el servicio y la forma de trabajar, con catálogo en línea, reservas, avisos y análisis de la demanda; debajo, las cinco caras de la brecha digital: territorial, socioeconómica, generacional, de género y de capacidades; y un aviso en naranja de que tener red no basta si falta equipo, habilidades, accesibilidad o confianza"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La tecnología también trae riesgos: ciberataques, pérdida de privacidad, dependencia tecnológica, sesgos de los algoritmos y consumo de energía. La respuesta de las agendas es una digitalización <strong>humanista e inclusiva</strong>, con la persona y sus derechos en el centro.</p>
@@ -886,7 +922,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> digitalizar no equivale a transformar. Escanear un formulario cambia su soporte; hay transformación cuando cambian también el servicio, los procesos, la organización y el uso de los datos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><h2 id="las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las leyes de la sociedad de la información: LSSI y Ley 56/2007</h2><p>Las agendas son planes; las reglas las ponen las leyes. La principal es la <strong>Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI)</strong>. Su anexo define el servicio de la sociedad de la información con cuatro rasgos.</p>
+<section class="seccion apartado" aria-labelledby="las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007"><h3 id="las-leyes-de-la-sociedad-de-la-información-lssi-y-ley-562007" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Las leyes de la sociedad de la información: LSSI y Ley 56/2007</h3><p>Las agendas son planes; las reglas las ponen las leyes. La principal es la <strong>Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI)</strong>. Su anexo define el servicio de la sociedad de la información con cuatro rasgos.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -989,7 +1025,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="de-info-xxi-a-la-agenda-digital-para-españa-2013"><h2 id="de-info-xxi-a-la-agenda-digital-para-españa-2013" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>De Info XXI a la Agenda Digital para España (2013)</h2><p>España lleva más de veinte años encadenando planes digitales: el <strong>Plan Info XXI</strong>, el <strong>Programa España.es</strong>, el <strong>Plan Avanza</strong> y la <strong>Agenda Digital para España</strong>. Todos trabajaron sobre redes, economía digital, Administración electrónica y competencias.</p>
+<section class="seccion apartado" aria-labelledby="de-info-xxi-a-la-agenda-digital-para-españa-2013"><h3 id="de-info-xxi-a-la-agenda-digital-para-españa-2013" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>De Info XXI a la Agenda Digital para España (2013)</h3><p>España lleva más de veinte años encadenando planes digitales: el <strong>Plan Info XXI</strong>, el <strong>Programa España.es</strong>, el <strong>Plan Avanza</strong> y la <strong>Agenda Digital para España</strong>. Todos trabajaron sobre redes, economía digital, Administración electrónica y competencias.</p>
 <figure class="figura"><a class="ampliar" href="img/24-linea-tiempo.png"><img loading="lazy" class="ampliable" width="1500" height="597" src="img/24-linea-tiempo.png" alt="Línea de tiempo de las agendas digitales españolas: antes de 2013, el Plan Info XXI, el Programa España.es y el Plan Avanza; el 15 de febrero de 2013, la Agenda Digital para España; en julio de 2020, España Digital 2025; en julio de 2021, la Unión Europea aprueba el Plan de Recuperación; en julio de 2022, España Digital 2026; abajo, en verde, que todas son estrategias del Gobierno y no leyes, y en naranja, que España Digital 2026 no es una agenda nueva sino la actualización de la de 2025"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Según el temario y la web del Ministerio, el Consejo de Ministros aprobó la <strong>Agenda Digital para España el 15 de febrero de 2013</strong>, a propuesta de los ministros de Industria y de Hacienda y Administraciones Públicas. Era la hoja de ruta española para los objetivos de la Agenda Digital para Europa de 2015 y 2020, con <strong>106 líneas de actuación en seis objetivos</strong>:</p>
 <div class="tabla"><table>
@@ -1067,7 +1103,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Según el temario, la dirigían a la vez los departamentos de telecomunicaciones y sociedad de la información y el de Administración pública. La ejecutaban los ministerios competentes con planes anuales y específicos, coordinándose entre ellos y con comunidades autónomas y entidades locales. El seguimiento iba con indicadores (los del ONTSI) y con la actualización de la hoja de ruta: <strong>dirigir, coordinar, participar y medir</strong>.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="españa-digital-de-2025-a-2026"><h2 id="españa-digital-de-2025-a-2026" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>España Digital: de 2025 a 2026</h2><p>Según los documentos de las dos agendas, en <strong>julio de 2020</strong> el Gobierno lanzó <strong>España Digital 2025</strong>: unas 50 medidas en <strong>10 ejes estratégicos</strong>, como hoja de ruta digital y palanca para salir de la crisis de la pandemia. En <strong>julio de 2022</strong> (se presentó el 8 de julio) llegó <strong>España Digital 2026</strong>: hace balance, lleva el horizonte a 2026, <strong>conserva los 10 ejes, reordena algunos y añade 2 transversales (PERTE y RETECH)</strong>. Actúa en <strong>tres dimensiones</strong> (infraestructuras y tecnología, economía y personas) y su anexo I tiene <strong>42 medidas</strong> numeradas para los 10 ejes.</p>
+<section class="seccion apartado" aria-labelledby="españa-digital-de-2025-a-2026"><h3 id="españa-digital-de-2025-a-2026" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>España Digital: de 2025 a 2026</h3><p>Según los documentos de las dos agendas, en <strong>julio de 2020</strong> el Gobierno lanzó <strong>España Digital 2025</strong>: unas 50 medidas en <strong>10 ejes estratégicos</strong>, como hoja de ruta digital y palanca para salir de la crisis de la pandemia. En <strong>julio de 2022</strong> (se presentó el 8 de julio) llegó <strong>España Digital 2026</strong>: hace balance, lleva el horizonte a 2026, <strong>conserva los 10 ejes, reordena algunos y añade 2 transversales (PERTE y RETECH)</strong>. Actúa en <strong>tres dimensiones</strong> (infraestructuras y tecnología, economía y personas) y su anexo I tiene <strong>42 medidas</strong> numeradas para los 10 ejes.</p>
 <p>El cambio que más se pregunta es el número de cada eje. Síguelo paso a paso.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Los ejes de 2025 y su número en 2026
 tabla ejes:
@@ -1127,7 +1163,7 @@ marcar: C12:C13
 <p>Según España Digital 2025, para 2020-2022 se preveían unos 70.000 millones: en torno a 20.000 de inversión pública (de ellos, unos 15.000 de programas e instrumentos de la Unión Europea) y unos 50.000 de inversión privada. La aprobación europea del Plan de Recuperación, en julio de 2021, dio el impulso financiero con los fondos Next Generation EU.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="los-doce-ejes-y-los-ocho-planes"><h2 id="los-doce-ejes-y-los-ocho-planes" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Los doce ejes y los ocho planes</h2><p>España Digital 2026 ordena sus doce ejes con la pauta <strong>4 + 4 + 2 + 2</strong>: cuatro de tecnología, cuatro de economía, dos de personas y dos transversales.</p>
+<section class="seccion apartado" aria-labelledby="los-doce-ejes-y-los-ocho-planes"><h3 id="los-doce-ejes-y-los-ocho-planes" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Los doce ejes y los ocho planes</h3><p>España Digital 2026 ordena sus doce ejes con la pauta <strong>4 + 4 + 2 + 2</strong>: cuatro de tecnología, cuatro de economía, dos de personas y dos transversales.</p>
 <figure class="figura"><a class="ampliar" href="img/24-doce-ejes.png"><img loading="lazy" class="ampliable" width="1500" height="855" src="img/24-doce-ejes.png" alt="Los doce ejes de España Digital 2026 como un edificio: los cimientos, infraestructuras y tecnología, con los ejes 1 conectividad digital, 2 impulso a la tecnología 5G, 3 ciberseguridad y 4 economía del dato e inteligencia artificial; los espacios de actividad, economía, con los ejes 5 transformación digital del sector público, 6 de la empresa y emprendimiento, 7 España hub audiovisual y 8 transformación digital sectorial y sostenible; las personas, con los ejes 9 competencias digitales y 10 derechos digitales; y las vigas transversales, ejes 11 PERTE y 12 RETECH; abajo, en verde, la pauta 4 más 4 más 2 más 2, y en naranja, que el número de un eje depende de la versión"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Para llevar los ejes a la práctica se pusieron en marcha <strong>ocho planes específicos</strong>. Un eje marca una dirección; un plan reúne actuaciones con dinero.</p>
 <div class="tabla"><table>
@@ -1192,7 +1228,7 @@ marcar: C12:C13
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el orden de los ejes 7 y 8 no es igual en todas las fuentes oficiales. El documento de España Digital 2026 pone el hub audiovisual en el 7 y lo sectorial en el 8 (así va su anexo de medidas: la 27 es audiovisual y la 28, agroalimentaria), y la web del Ministerio los lista al revés. Aprende que los dos son de <strong>economía</strong>.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><h2 id="ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia"><h3 id="ejes-1-a-4-conectividad-5g-ciberseguridad-dato-e-ia" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Ejes 1 a 4: conectividad, 5G, ciberseguridad, dato e IA</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Eje</th>
@@ -1294,7 +1330,7 @@ marcar: C12:C13
 <p>Según espanadigital.gob.es, la Estrategia de IA 2024 (mayo de 2024) prevé 1.500 millones de inversión pública hasta 2026.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="ejes-5-a-10-administración-empresas-sectores-y-personas"><h2 id="ejes-5-a-10-administración-empresas-sectores-y-personas" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ejes 5 a 10: Administración, empresas, sectores y personas</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="ejes-5-a-10-administración-empresas-sectores-y-personas"><h3 id="ejes-5-a-10-administración-empresas-sectores-y-personas" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Ejes 5 a 10: Administración, empresas, sectores y personas</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Eje</th>
@@ -1365,7 +1401,7 @@ marcar: C12:C13
 <figure class="figura"><a class="ampliar" href="img/24-ejes-5-10.png"><img loading="lazy" class="ampliable" width="1500" height="776" src="img/24-ejes-5-10.png" alt="Seis tarjetas de ejes: eje 5, sector público, medidas 18 a 22; eje 6, empresa y emprendimiento, medidas 23 a 26; eje 7, hub audiovisual, medida 27; eje 8, sectorial y sostenible, medidas 28 a 36; eje 9, competencias digitales, medidas 37 a 40; eje 10, derechos digitales, medidas 41 y 42; en verde, acceso no es competencia: conectividad es el eje 1 y competencias, el 9"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> acceso no es competencia. Una casa conectada puede tener personas que no saben hacer un trámite seguro: por eso conectividad es el eje 1 y competencias digitales el 9.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-ejes-transversales-perte-y-retech"><h2 id="los-ejes-transversales-perte-y-retech" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los ejes transversales: PERTE y RETECH</h2><p>Los dos ejes nuevos de 2026 no son un sector más: cruzan a los demás.</p>
+<section class="seccion apartado" aria-labelledby="los-ejes-transversales-perte-y-retech"><h3 id="los-ejes-transversales-perte-y-retech" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Los ejes transversales: PERTE y RETECH</h3><p>Los dos ejes nuevos de 2026 no son un sector más: cruzan a los demás.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1427,7 +1463,7 @@ marcar: C12:C13
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="las-metas-de-2025-y-el-gobierno-de-la-agenda"><h2 id="las-metas-de-2025-y-el-gobierno-de-la-agenda" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Las metas de 2025 y el gobierno de la agenda</h2><p>Las diez metas de España Digital 2025 resumen cada eje en una cifra (anexo II). Son metas: a dónde se quería llegar, no resultados ya alcanzados.</p>
+<section class="seccion apartado" aria-labelledby="las-metas-de-2025-y-el-gobierno-de-la-agenda"><h3 id="las-metas-de-2025-y-el-gobierno-de-la-agenda" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Las metas de 2025 y el gobierno de la agenda</h3><p>Las diez metas de España Digital 2025 resumen cada eje en una cifra (anexo II). Son metas: a dónde se quería llegar, no resultados ya alcanzados.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1519,8 +1555,217 @@ marcar: C12:C13
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> meta, inversión y dato de situación son cosas distintas. El 100 % de cobertura y el 80 % de competencias eran metas; los 20.000 millones, inversión pública prevista; el noveno puesto en el DESI, un dato de situación.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-sociedad-de-la-información-y-lssi">1. Sociedad de la información y LSSI</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas las agendas</th>
+<td>2013: Agenda Digital para España, 6 objetivos y 106 líneas. 2020: España Digital 2025, 10 ejes. 2022: España Digital 2026, 10 + 2 ejes</td>
+</tr>
+<tr><th scope="row">No sabes en qué eje va una medida</th>
+<td>Pregúntate sobre qué actúa: la red o la tecnología (1 a 4), una actividad económica (5 a 8), las personas (9 y 10) o une sectores y territorios (11 y 12)</td>
+</tr>
+<tr><th scope="row">Te bailan los números de los ejes</th>
+<td>Mira la versión: el paso a paso del apartado 4 de la Sesión 1 tiene la tabla de 2025 a 2026</td>
+</tr>
+<tr><th scope="row">Confundes ALIA, AESIA y espacios de datos</th>
+<td>ALIA da modelos de IA, la AESIA supervisa y un espacio de datos gobierna el intercambio de datos</td>
+</tr>
+<tr><th scope="row">Dudas con una cifra</th>
+<td>Pregúntate si es una meta (a dónde ir), una inversión (cuánto dinero) o un dato de situación (dónde se está)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lssi"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de las dos leyes que cita el tema: de la Ley 34/2002 (LSSI), los arts. 1, 6, 10, 21, 22, 23, 28 y 29 y las letras a) a d) de las definiciones de su anexo; y de la Ley 56/2007, el art. 1. Bajo cada artículo va la nota del BOE que explica sus cambios. Las agendas digitales (2013, 2025 y 2026) no son normas: sus datos están en las sesiones, con su fuente.</p>
+<details class="ley-todo"><summary>Ver los 9 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Ley 34/2002, de servicios de la sociedad de la información (LSSI): objeto y libre prestación (arts. 1, 6 y 10)</h4>
+<div class="articulo" id="art-1-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 1 LSSI</h5>
+<ol>
+<li>
+<p>Es objeto de la presente Ley la regulación del régimen jurídico de los servicios de la sociedad de la información y de la contratación por vía electrónica, en lo referente a las obligaciones de los prestadores de servicios incluidos los que actúan como intermediarios en la transmisión de contenidos por las redes de telecomunicaciones, las comunicaciones comerciales por vía electrónica, la información previa y posterior a la celebración de contratos electrónicos, las condiciones relativas a su validez y eficacia y el régimen sancionador aplicable a los prestadores de servicios de la sociedad de la información.</p>
+</li>
+<li>
+<p>Las disposiciones contenidas en esta Ley se entenderán sin perjuicio de lo dispuesto en otras normas estatales o autonómicas ajenas al ámbito normativo coordinado, o que tengan como finalidad la protección de la salud y seguridad pública, incluida la salvaguarda de la defensa nacional, los intereses del consumidor, el régimen tributario aplicable a los servicios de la sociedad de la información, la protección de datos personales y la normativa reguladora de defensa de la competencia.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se deja sin efecto el apartado 3 por Resolución de 22 de enero de 2025, que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 9/2024, de 23 de diciembre, que lo añadía. Ref. BOE-A-2025-1136</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 3 por la disposición final 2.1 del Real Decreto-ley 9/2024, de 23 de diciembre. Ref. BOE-A-2024-26915#df-2</p>
+</blockquote>
+</div><div class="articulo" id="art-6-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 6 LSSI</h5>
+<p>La prestación de servicios de la sociedad de la información no estará sujeta a autorización previa.</p>
+<p>Esta norma no afectará a los regímenes de autorización previstos en el ordenamiento jurídico que no tengan por objeto específico y exclusivo la prestación por vía electrónica de los correspondientes servicios.</p>
+</div><div class="articulo" id="art-10-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 10 LSSI</h5>
+<ol>
+<li>Sin perjuicio de los requisitos que en materia de información se establecen en la normativa vigente, el prestador de servicios de la sociedad de la información estará obligado a disponer de los medios que permitan, tanto a los destinatarios del servicio como a los órganos competentes, acceder por medios electrónicos, de forma permanente, fácil, directa y gratuita, a la siguiente información:</li>
+</ol>
+<p>a) Su nombre o denominación social; su residencia o domicilio o, en su defecto, la dirección de uno de sus establecimientos permanentes en España; su dirección de correo electrónico y cualquier otro dato que permita establecer con él una comunicación directa y efectiva.</p>
+<p>b) Los datos de su inscripción en el Registro Mercantil en el que, en su caso, se encuentren inscritos o de aquel otro registro público en el que lo estuvieran para la adquisición de personalidad jurídica o a los solos efectos de publicidad.</p>
+<p>c) En el caso de que su actividad estuviese sujeta a un régimen de autorización administrativa previa, los datos relativos a dicha autorización y los identificativos del órgano competente encargado de su supervisión.</p>
+<p>d) Si ejerce una profesión regulada deberá indicar:</p>
+<p>1.º Los datos del Colegio profesional al que, en su caso, pertenezca y número de colegiado.</p>
+<p>2.º El título académico oficial o profesional con el que cuente.</p>
+<p>3.º El Estado de la Unión Europea o del Espacio Económico Europeo en el que se expidió dicho título y, en su caso, la correspondiente homologación o reconocimiento.</p>
+<p>4.º Las normas profesionales aplicables al ejercicio de su profesión y los medios a través de los cuales se puedan conocer, incluidos los electrónicos.</p>
+<p>e) El número de identificación fiscal que le corresponda.</p>
+<p>f) Cuando el servicio de la sociedad de la información haga referencia a precios, se facilitará información clara y exacta sobre el precio del producto o servicio, indicando si incluye o no los impuestos aplicables y, en su caso, sobre los gastos de envío.</p>
+<p>g) Los códigos de conducta a los que, en su caso, esté adherido y la manera de consultarlos electrónicamente.</p>
+<ol start="2">
+<li>
+<p>La obligación de facilitar esta información se dará por cumplida si el prestador la incluye en su página o sitio de Internet en las condiciones señaladas en el apartado 1.</p>
+</li>
+<li>
+<p>Cuando se haya atribuido un rango de numeración telefónica a servicios de tarificación adicional en el que se permita el acceso a servicios de la sociedad de la información y se requiera su utilización por parte del prestador de servicios, esta utilización y la descarga de programas informáticos que efectúen funciones de marcación, deberán realizarse con el consentimiento previo, informado y expreso del usuario.</p>
+</li>
+</ol>
+<p>A tal efecto, el prestador del servicio deberá proporcionar al menos la siguiente información:</p>
+<p>a) Las características del servicio que se va a proporcionar.</p>
+<p>b) Las funciones que efectuarán los programas informáticos que se descarguen, incluyendo el número telefónico que se marcará.</p>
+<p>c) El procedimiento para dar fin a la conexión de tarificación adicional, incluyendo una explicación del momento concreto en que se producirá dicho fin, y</p>
+<p>d) El procedimiento necesario para restablecer el número de conexión previo a la conexión de tarificación adicional.</p>
+<p>La información anterior deberá estar disponible de manera claramente visible e identificable.</p>
+<p>Lo dispuesto en este apartado se entiende sin perjuicio de lo establecido en la normativa de telecomunicaciones, en especial, en relación con los requisitos aplicables para el acceso por parte de los usuarios a los rangos de numeración telefónica, en su caso, atribuidos a los servicios de tarificación adicional.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1.f) por la disposición final 2.1 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1.b) y f) por el art. 4.4 de la Ley 56/2007, de 28 de diciembre. Ref. BOE-A-2007-22440#a4</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 3 por la disposición adicional 8.1 de la Ley 59/2003, de 19 de diciembre. Ref. BOE-A-2003-23399</p>
+</blockquote>
+</div><h4 class="ley-grupo">LSSI: comunicaciones comerciales y cookies (arts. 21 y 22)</h4>
+<div class="articulo" id="art-21-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 21 LSSI</h5>
+<ol>
+<li>
+<p>Queda prohibido el envío de comunicaciones publicitarias o promocionales por correo electrónico u otro medio de comunicación electrónica equivalente que previamente no hubieran sido solicitadas o expresamente autorizadas por los destinatarios de las mismas.</p>
+</li>
+<li>
+<p>Lo dispuesto en el apartado anterior no será de aplicación cuando exista una relación contractual previa, siempre que el prestador hubiera obtenido de forma lícita los datos de contacto del destinatario y los empleara para el envío de comunicaciones comerciales referentes a productos o servicios de su propia empresa que sean similares a los que inicialmente fueron objeto de contratación con el cliente.</p>
+</li>
+</ol>
+<p>En todo caso, el prestador deberá ofrecer al destinatario la posibilidad de oponerse al tratamiento de sus datos con fines promocionales mediante un procedimiento sencillo y gratuito, tanto en el momento de recogida de los datos como en cada una de las comunicaciones comerciales que le dirija.</p>
+<p>Cuando las comunicaciones hubieran sido remitidas por correo electrónico, dicho medio deberá consistir necesariamente en la inclusión de una dirección de correo electrónico u otra dirección electrónica válida donde pueda ejercitarse este derecho, quedando prohibido el envío de comunicaciones que no incluyan dicha dirección.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por la disposición final 2.4 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade un párrafo al apartado 2 por el art. 4.2 del Real Decreto-ley 13/2012, de 30 de marzo. Ref. BOE-A-2012-4442.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 1.1 de la Ley 32/2003, de 3 de noviembre. Ref. BOE-A-2003-20253</p>
+</blockquote>
+</div><div class="articulo" id="art-22-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 22 LSSI</h5>
+<ol>
+<li>El destinatario podrá revocar en cualquier momento el consentimiento prestado a la recepción de comunicaciones comerciales con la simple notificación de su voluntad al remitente.</li>
+</ol>
+<p>A tal efecto, los prestadores de servicios deberán habilitar procedimientos sencillos y gratuitos para que los destinatarios de servicios puedan revocar el consentimiento que hubieran prestado. Cuando las comunicaciones hubieran sido remitidas por correo electrónico dicho medio deberá consistir necesariamente en la inclusión de una dirección de correo electrónico u otra dirección electrónica válida donde pueda ejercitarse este derecho quedando prohibido el envío de comunicaciones que no incluyan dicha dirección.</p>
+<p>Asimismo, deberán facilitar información accesible por medios electrónicos sobre dichos procedimientos.</p>
+<ol start="2">
+<li>Los prestadores de servicios podrán utilizar dispositivos de almacenamiento y recuperación de datos en equipos terminales de los destinatarios, a condición de que los mismos hayan dado su consentimiento después de que se les haya facilitado información clara y completa sobre su utilización, en particular, sobre los fines del tratamiento de los datos, con arreglo a lo dispuesto en la Ley Orgánica 15/1999, de 13 de diciembre, de protección de datos de carácter personal.</li>
+</ol>
+<p>Cuando sea técnicamente posible y eficaz, el consentimiento del destinatario para aceptar el tratamiento de los datos podrá facilitarse mediante el uso de los parámetros adecuados del navegador o de otras aplicaciones.</p>
+<p>Lo anterior no impedirá el posible almacenamiento o acceso de índole técnica al solo fin de efectuar la transmisión de una comunicación por una red de comunicaciones electrónicas o, en la medida que resulte estrictamente necesario, para la prestación de un servicio de la sociedad de la información expresamente solicitado por el destinatario.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 2.5 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 4.3 del Real Decreto-ley 13/2012, de 30 de marzo. Ref. BOE-A-2012-4442.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 1.2 de la Ley 32/2003, de 3 de noviembre. Ref. BOE-A-2003-20253</p>
+</blockquote>
+</div><h4 class="ley-grupo">LSSI: contratación por vía electrónica (arts. 23, 28 y 29)</h4>
+<div class="articulo" id="art-23-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 23 LSSI</h5>
+<ol>
+<li>Los contratos celebrados por vía electrónica producirán todos los efectos previstos por el ordenamiento jurídico, cuando concurran el consentimiento y los demás requisitos necesarios para su validez.</li>
+</ol>
+<p>Los contratos electrónicos se regirán por lo dispuesto en este Título, por los Códigos Civil y de Comercio y por las restantes normas civiles o mercantiles sobre contratos, en especial, las normas de protección de los consumidores y usuarios y de ordenación de la actividad comercial.</p>
+<ol start="2">
+<li>
+<p>Para que sea válida la celebración de contratos por vía electrónica no será necesario el previo acuerdo de las partes sobre la utilización de medios electrónicos.</p>
+</li>
+<li>
+<p>Siempre que la Ley exija que el contrato o cualquier información relacionada con el mismo conste por escrito, este requisito se entenderá satisfecho si el contrato o la información se contiene en un soporte electrónico.</p>
+</li>
+<li>
+<p>No será de aplicación lo dispuesto en el presente Título a los contratos relativos al Derecho de familia y sucesiones.</p>
+</li>
+</ol>
+<p>Los contratos, negocios o actos jurídicos en los que la Ley determine para su validez o para la producción de determinados efectos la forma documental pública, o que requieran por Ley la intervención de órganos jurisdiccionales, notarios, registradores de la propiedad y mercantiles o autoridades públicas, se regirán por su legislación específica.</p>
+</div><div class="articulo" id="art-28-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 28 LSSI</h5>
+<ol>
+<li>El oferente está obligado a confirmar la recepción de la aceptación al que la hizo por alguno de los siguientes medios:</li>
+</ol>
+<p>a) El envío de un acuse de recibo por correo electrónico u otro medio de comunicación electrónica equivalente a la dirección que el aceptante haya señalado, en el plazo de las veinticuatro horas siguientes a la recepción de la aceptación, o</p>
+<p>b) La confirmación, por un medio equivalente al utilizado en el procedimiento de contratación, de la aceptación recibida, tan pronto como el aceptante haya completado dicho procedimiento, siempre que la confirmación pueda ser archivada por su destinatario.</p>
+<p>En los casos en que la obligación de confirmación corresponda a un destinatario de servicios, el prestador facilitará el cumplimiento de dicha obligación, poniendo a disposición del destinatario alguno de los medios indicados en este apartado. Esta obligación será exigible tanto si la confirmación debiera dirigirse al propio prestador o a otro destinatario.</p>
+<ol start="2">
+<li>Se entenderá que se ha recibido la aceptación y su confirmación cuando las partes a que se dirijan puedan tener constancia de ello.</li>
+</ol>
+<p>En el caso de que la recepción de la aceptación se confirme mediante acuse de recibo, se presumirá que su destinatario puede tener la referida constancia desde que aquél haya sido almacenado en el servidor en que esté dada de alta su cuenta de correo electrónico, o en el dispositivo utilizado para la recepción de comunicaciones.</p>
+<ol start="3">
+<li>No será necesario confirmar la recepción de la aceptación de una oferta cuando:</li>
+</ol>
+<p>a) Ambos contratantes así lo acuerden y ninguno de ellos tenga la consideración de consumidor, o</p>
+<p>b) El contrato se haya celebrado exclusivamente mediante intercambio de correo electrónico u otro tipo de comunicación electrónica equivalente, cuando estos medios no sean empleados con el exclusivo propósito de eludir el cumplimiento de tal obligación.</p>
+</div><div class="articulo" id="art-29-lssi" tabindex="-1"><h5 class="art-titulo">Artículo 29 LSSI</h5>
+<p>Los contratos celebrados por vía electrónica en los que intervenga como parte un consumidor se presumirán celebrados en el lugar en que éste tenga su residencia habitual.</p>
+<p>Los contratos electrónicos entre empresarios o profesionales, en defecto de pacto entre las partes, se presumirán celebrados en el lugar en que esté establecido el prestador de servicios.</p>
+</div><h4 class="ley-grupo">LSSI: anexo de definiciones (letras a a d)</h4>
+<div class="articulo" id="anexo-lssi" tabindex="-1"><h5 class="art-titulo">Anexo LSSI</h5>
+<p>A los efectos de esta Ley, se entenderá por:</p>
+<p>a) &quot;Servicios de la sociedad de la información&quot; o &quot;servicios&quot;: todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario.</p>
+<p>El concepto de servicio de la sociedad de la información comprende también los servicios no remunerados por sus destinatarios, en la medida en que constituyan una actividad económica para el prestador de servicios.</p>
+<p>Son servicios de la sociedad de la información, entre otros y siempre que representen una actividad económica, los siguientes:</p>
+<p>1.º La contratación de bienes o servicios por vía electrónica.</p>
+<p>2.º La organización y gestión de subastas por medios electrónicos o de mercados y centros comerciales virtuales.</p>
+<p>3.º La gestión de compras en la red por grupos de personas.</p>
+<p>4.º El envío de comunicaciones comerciales.</p>
+<p>5.º El suministro de información por vía telemática.</p>
+<p>No tendrán la consideración de servicios de la sociedad de la información los que no reúnan las características señaladas en el primer párrafo de este apartado y, en particular, los siguientes:</p>
+<p>1.º Los servicios prestados por medio de telefonía vocal, fax o télex.</p>
+<p>2.º El intercambio de información por medio de correo electrónico u otro medio de comunicación electrónica equivalente para fines ajenos a la actividad económica de quienes lo utilizan.</p>
+<p>3.º Los servicios de radiodifusión televisiva (incluidos los servicios de cuasivídeo a la carta), contemplados en el artículo 3.ª) de la Ley 25/1994, de 12 de julio, por la que se incorpora al ordenamiento jurídico español la Directiva 89/552/CEE, del Consejo, de 3 de octubre, sobre la coordinación de determinadas disposiciones legales, reglamentarias y administrativas de los Estados miembros relativas al ejercicio de actividades de radiodifusión televisiva, o cualquier otra que la sustituya.</p>
+<p>4.º Los servicios de radiodifusión sonora, y</p>
+<p>5.º El teletexto televisivo y otros servicios equivalentes como las guías electrónicas de programas ofrecidas a través de las plataformas televisivas.</p>
+<p>b) &quot;Servicio de intermediación&quot;: servicio de la sociedad de la información por el que se facilita la prestación o utilización de otros servicios de la sociedad de la información o el acceso a la información.</p>
+<p>Son servicios de intermediación la provisión de servicios de acceso a Internet, la transmisión de datos por redes de telecomunicaciones, la realización de copia temporal de las páginas de Internet solicitadas por los usuarios, el alojamiento en los propios servidores de datos, aplicaciones o servicios suministrados por otros y la provisión de instrumentos de búsqueda, acceso y recopilación de datos o de enlaces a otros sitios de Internet.</p>
+<p>c) &quot;Prestador de servicios&quot; o &quot;prestador&quot;: persona física o jurídica que proporciona un servicio de la sociedad de la información.</p>
+<p>d) &quot;Destinatario del servicio&quot; o &quot;destinatario&quot;: persona física o jurídica que utiliza, sea o no por motivos profesionales, un servicio de la sociedad de la información.</p>
+</div><h4 class="ley-grupo">Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información (art. 1)</h4>
+<div class="articulo" id="art-1-ley-56-2007" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 56/2007</h5>
+<ol>
+<li>La facturación electrónica en el marco de la contratación con el sector público estatal será obligatoria en los términos que se establezcan en la Ley reguladora de la contratación en el sector público y en su normativa de desarrollo.</li>
+</ol>
+<p>A estos efectos, se entenderá que la factura electrónica es un documento electrónico que cumple con los requisitos legal y reglamentariamente exigibles a las facturas y que, además, garantiza la autenticidad de su origen y la integridad de su contenido, lo que impide el repudio de la factura por su emisor.</p>
+<ol start="2">
+<li>El Gobierno determinará el órgano competente de la Administración General del Estado que impulsará el empleo de la factura electrónica entre empresarios, profesionales y demás agentes del mercado, en particular, entre las pequeñas y medianas empresas y en las denominadas microempresas, con el fin de fomentar el desarrollo del comercio electrónico. Las Comunidades Autónomas, de acuerdo con las competencias que tengan reconocidas por sus Estatutos, colaborarán en coordinación con la Administración del Estado en el impulso del empleo de la factura electrónica.</li>
+</ol>
+<p>El Gobierno, o en su caso las Comunidades Autónomas en el ámbito de sus competencias, establecerán, en un plazo máximo de nueve meses desde la entrada en vigor de esta Ley -o en el plazo que en su lugar establezca la Administración competente-, en coordinación con las Comunidades Autónomas -cuando no les corresponda la elaboración propia- y previa consulta a las asociaciones relevantes representativas de las entidades proveedoras de soluciones técnicas de facturación electrónica, a las asociaciones relevantes de usuarios de las mismas y a los colegios profesionales que agrupen a técnicos del sector de la Sociedad de la Información y de las Telecomunicaciones, un plan para la generalización del uso de la factura electrónica en España.</p>
+<p>El citado Plan contendrá, entre otros, los criterios de accesibilidad y promoverá la interoperabilidad de las distintas soluciones de facturación electrónica. El Plan de la Administración General del Estado establecerá esquemas específicos de ayudas económicas para la implantación de la factura electrónica, en los cuales se contemplarán unos fondos generales para las Comunidades Autónomas que desarrollen su propio Plan para la generalización del uso de la factura electrónica, y serán estas últimas las que precisarán los destinos y condiciones de tramitación y concesión de las ayudas derivadas de estos fondos.</p>
+<ol start="3">
+<li>Los Ministerios de Industria, Turismo y Comercio y de Economía y Hacienda, teniendo en cuenta las competencias reconocidas a las Comunidades Autónomas, aprobarán, en un plazo máximo de 6 meses desde la entrada en vigor de esta Ley, las normas sobre formatos estructurados estándar de facturas electrónicas que sean necesarias para facilitar la interoperabilidad del sector público con el sector privado y favorecer y potenciar el tratamiento automatizado de las mismas. Estas normas no serán restrictivas y fomentarán que el sector público adopte los formatos de amplia implantación definidos por las organizaciones de estandarización globales pertinentes.</li>
+</ol>
+<p>Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.</p>
+<ol start="4">
+<li>
+<p>Además, las diversas Administraciones Públicas promoverán en el ámbito de sus competencias y según su criterio la incorporación de la factura electrónica en las diferentes actuaciones públicas distintas de la contratación, en particular, en materia de justificación de ayudas y subvenciones.</p>
+</li>
+<li>
+<p>Será de aplicación al tratamiento y conservación de los datos necesarios para la facturación electrónica lo dispuesto en la Ley Orgánica 15/1999, de 13 de diciembre, de protección de datos de carácter personal y sus normas de desarrollo.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-sociedad-de-la-información-y-lssi">1. Sociedad de la información y LSSI</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: sociedad de la información y LSSI
 ? ¿Qué rasgo NO forma parte de la definición de servicio de la sociedad de la información del anexo de la LSSI?
 + Prestado en presencia física de las dos partes
@@ -1570,7 +1815,7 @@ marcar: C12:C13
 &gt; El temario cita la brecha territorial, socioeconómica, generacional, de género y de capacidades. No habla de una brecha «legislativa».
 ~ Repasa las cinco caras del apartado 1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-agenda-digital-para-españa-y-nacimiento-de-españa-digital">2. Agenda Digital para España y nacimiento de España Digital</h3>
+<h4 class="n3" id="2-agenda-digital-para-españa-y-nacimiento-de-españa-digital">2. Agenda Digital para España y nacimiento de España Digital</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: de la Agenda de 2013 a España Digital
 ? ¿Qué naturaleza tenía la Agenda Digital para España de 2013?
 + Una estrategia del Consejo de Ministros
@@ -1628,7 +1873,7 @@ marcar: C12:C13
 &gt; España Digital 2026: 20.000 millones de inversión pública en la primera fase, «aproximadamente un 30 %» de las inversiones previstas con las transferencias del Plan. No confundas los 20.000 millones con un 20 %.
 ~ La cifra en millones no es el porcentaje.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-arquitectura-y-ejes-de-españa-digital-2026">3. Arquitectura y ejes de España Digital 2026</h3>
+<h4 class="n3" id="3-arquitectura-y-ejes-de-españa-digital-2026">3. Arquitectura y ejes de España Digital 2026</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: los ejes de España Digital 2026
 ? En España Digital 2026, ¿qué número tiene el eje de competencias digitales?
 + 9
@@ -1678,7 +1923,7 @@ marcar: C12:C13
 &gt; La Agencia Española de Supervisión de Inteligencia Artificial forma parte del marco normativo y ético de la medida 13 (eje 4). Los modelos abiertos son ALIA, el ordenador cuántico es Quantum Spain y el espacio sanitario es una medida de salud del eje sectorial.
 ~ Medida 13 del eje 4.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-transversales-metas-y-gobernanza">4. Transversales, metas y gobernanza</h3>
+<h4 class="n3" id="4-transversales-metas-y-gobernanza">4. Transversales, metas y gobernanza</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: transversales, metas y gobernanza
 ? ¿Qué significan las siglas RETECH?
 + Redes Territoriales de Especialización Tecnológica
@@ -1729,7 +1974,7 @@ marcar: C12:C13
 ~ Mira la imagen de la gobernanza.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué diferencia hay entre digitalizar y transformar digitalmente? Pon un ejemplo de cada una.</li>
@@ -1754,7 +1999,7 @@ marcar: C12:C13
 <li>100 % con más de 100 Mbps, 100 % del espectro para 5G, 80 % con competencias básicas (la mitad, mujeres), 20.000 especialistas, 50 % de servicios públicos en app móvil, 25 % de comercio electrónico en pymes y de empresas con IA, 30 % más de producción audiovisual. Meta es a dónde ir; inversión, el dinero (20.000 millones); dato de situación, dónde se está (noveno en el DESI).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra o la fecha.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y fechas del tema
 ? ¿En qué fecha aprobó el Consejo de Ministros la Agenda Digital para España?
@@ -1835,7 +2080,7 @@ marcar: C12:C13
 &gt; Art. 28.1.a LSSI: en las veinticuatro horas siguientes a la recepción de la aceptación.
 ~ Art. 28.1 LSSI.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas son las preguntas que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley y los documentos vigentes. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Según el artículo 10 de la Ley 34/2002 de servicios de la Sociedad de la Información y de comercio electrónico, expone qué información está obligado el prestador de servicios de la sociedad de la información a poner a disposición por medios electrónicos, señale la FALSA entre las siguientes: (TAI 2015, libre)
@@ -1887,33 +2132,7 @@ marcar: C12:C13
 ~ Repasa los doce ejes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas las agendas</th>
-<td>2013: Agenda Digital para España, 6 objetivos y 106 líneas. 2020: España Digital 2025, 10 ejes. 2022: España Digital 2026, 10 + 2 ejes</td>
-</tr>
-<tr><th scope="row">No sabes en qué eje va una medida</th>
-<td>Pregúntate sobre qué actúa: la red o la tecnología (1 a 4), una actividad económica (5 a 8), las personas (9 y 10) o une sectores y territorios (11 y 12)</td>
-</tr>
-<tr><th scope="row">Te bailan los números de los ejes</th>
-<td>Mira la versión: el paso a paso del apartado 4 de la Sesión 1 tiene la tabla de 2025 a 2026</td>
-</tr>
-<tr><th scope="row">Confundes ALIA, AESIA y espacios de datos</th>
-<td>ALIA da modelos de IA, la AESIA supervisa y un espacio de datos gobierna el intercambio de datos</td>
-</tr>
-<tr><th scope="row">Dudas con una cifra</th>
-<td>Pregúntate si es una meta (a dónde ir), una inversión (cuánto dinero) o un dato de situación (dónde se está)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 24
 examen: si
@@ -2077,7 +2296,7 @@ examen: si
 &gt; España Digital 2026 cita más de 109.000 incidentes gestionados por INCIBE en 2021. Las más de 69.000 son las personas que atendió la línea 017; 20.000 son los especialistas de la meta 4 (o los millones de la primera fase); y 140.000, los millones de inversión estimada por España Digital 2025.
 ~ Apartado 6.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2085,188 +2304,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lssi"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de las dos leyes que cita el tema: de la Ley 34/2002 (LSSI), los arts. 1, 6, 10, 21, 22, 23, 28 y 29 y las letras a) a d) de las definiciones de su anexo; y de la Ley 56/2007, el art. 1. Bajo cada artículo va la nota del BOE que explica sus cambios. Las agendas digitales (2013, 2025 y 2026) no son normas: sus datos están en las sesiones, con su fuente.</p>
-<details class="ley-todo"><summary>Ver los 9 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Ley 34/2002, de servicios de la sociedad de la información (LSSI): objeto y libre prestación (arts. 1, 6 y 10)</h3>
-<div class="articulo" id="art-1-lssi" tabindex="-1"><h4>Artículo 1 LSSI</h4>
-<ol>
-<li>
-<p>Es objeto de la presente Ley la regulación del régimen jurídico de los servicios de la sociedad de la información y de la contratación por vía electrónica, en lo referente a las obligaciones de los prestadores de servicios incluidos los que actúan como intermediarios en la transmisión de contenidos por las redes de telecomunicaciones, las comunicaciones comerciales por vía electrónica, la información previa y posterior a la celebración de contratos electrónicos, las condiciones relativas a su validez y eficacia y el régimen sancionador aplicable a los prestadores de servicios de la sociedad de la información.</p>
-</li>
-<li>
-<p>Las disposiciones contenidas en esta Ley se entenderán sin perjuicio de lo dispuesto en otras normas estatales o autonómicas ajenas al ámbito normativo coordinado, o que tengan como finalidad la protección de la salud y seguridad pública, incluida la salvaguarda de la defensa nacional, los intereses del consumidor, el régimen tributario aplicable a los servicios de la sociedad de la información, la protección de datos personales y la normativa reguladora de defensa de la competencia.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se deja sin efecto el apartado 3 por Resolución de 22 de enero de 2025, que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 9/2024, de 23 de diciembre, que lo añadía. Ref. BOE-A-2025-1136</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 3 por la disposición final 2.1 del Real Decreto-ley 9/2024, de 23 de diciembre. Ref. BOE-A-2024-26915#df-2</p>
-</blockquote>
-</div><div class="articulo" id="art-6-lssi" tabindex="-1"><h4>Artículo 6 LSSI</h4>
-<p>La prestación de servicios de la sociedad de la información no estará sujeta a autorización previa.</p>
-<p>Esta norma no afectará a los regímenes de autorización previstos en el ordenamiento jurídico que no tengan por objeto específico y exclusivo la prestación por vía electrónica de los correspondientes servicios.</p>
-</div><div class="articulo" id="art-10-lssi" tabindex="-1"><h4>Artículo 10 LSSI</h4>
-<ol>
-<li>Sin perjuicio de los requisitos que en materia de información se establecen en la normativa vigente, el prestador de servicios de la sociedad de la información estará obligado a disponer de los medios que permitan, tanto a los destinatarios del servicio como a los órganos competentes, acceder por medios electrónicos, de forma permanente, fácil, directa y gratuita, a la siguiente información:</li>
-</ol>
-<p>a) Su nombre o denominación social; su residencia o domicilio o, en su defecto, la dirección de uno de sus establecimientos permanentes en España; su dirección de correo electrónico y cualquier otro dato que permita establecer con él una comunicación directa y efectiva.</p>
-<p>b) Los datos de su inscripción en el Registro Mercantil en el que, en su caso, se encuentren inscritos o de aquel otro registro público en el que lo estuvieran para la adquisición de personalidad jurídica o a los solos efectos de publicidad.</p>
-<p>c) En el caso de que su actividad estuviese sujeta a un régimen de autorización administrativa previa, los datos relativos a dicha autorización y los identificativos del órgano competente encargado de su supervisión.</p>
-<p>d) Si ejerce una profesión regulada deberá indicar:</p>
-<p>1.º Los datos del Colegio profesional al que, en su caso, pertenezca y número de colegiado.</p>
-<p>2.º El título académico oficial o profesional con el que cuente.</p>
-<p>3.º El Estado de la Unión Europea o del Espacio Económico Europeo en el que se expidió dicho título y, en su caso, la correspondiente homologación o reconocimiento.</p>
-<p>4.º Las normas profesionales aplicables al ejercicio de su profesión y los medios a través de los cuales se puedan conocer, incluidos los electrónicos.</p>
-<p>e) El número de identificación fiscal que le corresponda.</p>
-<p>f) Cuando el servicio de la sociedad de la información haga referencia a precios, se facilitará información clara y exacta sobre el precio del producto o servicio, indicando si incluye o no los impuestos aplicables y, en su caso, sobre los gastos de envío.</p>
-<p>g) Los códigos de conducta a los que, en su caso, esté adherido y la manera de consultarlos electrónicamente.</p>
-<ol start="2">
-<li>
-<p>La obligación de facilitar esta información se dará por cumplida si el prestador la incluye en su página o sitio de Internet en las condiciones señaladas en el apartado 1.</p>
-</li>
-<li>
-<p>Cuando se haya atribuido un rango de numeración telefónica a servicios de tarificación adicional en el que se permita el acceso a servicios de la sociedad de la información y se requiera su utilización por parte del prestador de servicios, esta utilización y la descarga de programas informáticos que efectúen funciones de marcación, deberán realizarse con el consentimiento previo, informado y expreso del usuario.</p>
-</li>
-</ol>
-<p>A tal efecto, el prestador del servicio deberá proporcionar al menos la siguiente información:</p>
-<p>a) Las características del servicio que se va a proporcionar.</p>
-<p>b) Las funciones que efectuarán los programas informáticos que se descarguen, incluyendo el número telefónico que se marcará.</p>
-<p>c) El procedimiento para dar fin a la conexión de tarificación adicional, incluyendo una explicación del momento concreto en que se producirá dicho fin, y</p>
-<p>d) El procedimiento necesario para restablecer el número de conexión previo a la conexión de tarificación adicional.</p>
-<p>La información anterior deberá estar disponible de manera claramente visible e identificable.</p>
-<p>Lo dispuesto en este apartado se entiende sin perjuicio de lo establecido en la normativa de telecomunicaciones, en especial, en relación con los requisitos aplicables para el acceso por parte de los usuarios a los rangos de numeración telefónica, en su caso, atribuidos a los servicios de tarificación adicional.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1.f) por la disposición final 2.1 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1.b) y f) por el art. 4.4 de la Ley 56/2007, de 28 de diciembre. Ref. BOE-A-2007-22440#a4</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 3 por la disposición adicional 8.1 de la Ley 59/2003, de 19 de diciembre. Ref. BOE-A-2003-23399</p>
-</blockquote>
-</div><h3 class="ley-grupo">LSSI: comunicaciones comerciales y cookies (arts. 21 y 22)</h3>
-<div class="articulo" id="art-21-lssi" tabindex="-1"><h4>Artículo 21 LSSI</h4>
-<ol>
-<li>
-<p>Queda prohibido el envío de comunicaciones publicitarias o promocionales por correo electrónico u otro medio de comunicación electrónica equivalente que previamente no hubieran sido solicitadas o expresamente autorizadas por los destinatarios de las mismas.</p>
-</li>
-<li>
-<p>Lo dispuesto en el apartado anterior no será de aplicación cuando exista una relación contractual previa, siempre que el prestador hubiera obtenido de forma lícita los datos de contacto del destinatario y los empleara para el envío de comunicaciones comerciales referentes a productos o servicios de su propia empresa que sean similares a los que inicialmente fueron objeto de contratación con el cliente.</p>
-</li>
-</ol>
-<p>En todo caso, el prestador deberá ofrecer al destinatario la posibilidad de oponerse al tratamiento de sus datos con fines promocionales mediante un procedimiento sencillo y gratuito, tanto en el momento de recogida de los datos como en cada una de las comunicaciones comerciales que le dirija.</p>
-<p>Cuando las comunicaciones hubieran sido remitidas por correo electrónico, dicho medio deberá consistir necesariamente en la inclusión de una dirección de correo electrónico u otra dirección electrónica válida donde pueda ejercitarse este derecho, quedando prohibido el envío de comunicaciones que no incluyan dicha dirección.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por la disposición final 2.4 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade un párrafo al apartado 2 por el art. 4.2 del Real Decreto-ley 13/2012, de 30 de marzo. Ref. BOE-A-2012-4442.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 1.1 de la Ley 32/2003, de 3 de noviembre. Ref. BOE-A-2003-20253</p>
-</blockquote>
-</div><div class="articulo" id="art-22-lssi" tabindex="-1"><h4>Artículo 22 LSSI</h4>
-<ol>
-<li>El destinatario podrá revocar en cualquier momento el consentimiento prestado a la recepción de comunicaciones comerciales con la simple notificación de su voluntad al remitente.</li>
-</ol>
-<p>A tal efecto, los prestadores de servicios deberán habilitar procedimientos sencillos y gratuitos para que los destinatarios de servicios puedan revocar el consentimiento que hubieran prestado. Cuando las comunicaciones hubieran sido remitidas por correo electrónico dicho medio deberá consistir necesariamente en la inclusión de una dirección de correo electrónico u otra dirección electrónica válida donde pueda ejercitarse este derecho quedando prohibido el envío de comunicaciones que no incluyan dicha dirección.</p>
-<p>Asimismo, deberán facilitar información accesible por medios electrónicos sobre dichos procedimientos.</p>
-<ol start="2">
-<li>Los prestadores de servicios podrán utilizar dispositivos de almacenamiento y recuperación de datos en equipos terminales de los destinatarios, a condición de que los mismos hayan dado su consentimiento después de que se les haya facilitado información clara y completa sobre su utilización, en particular, sobre los fines del tratamiento de los datos, con arreglo a lo dispuesto en la Ley Orgánica 15/1999, de 13 de diciembre, de protección de datos de carácter personal.</li>
-</ol>
-<p>Cuando sea técnicamente posible y eficaz, el consentimiento del destinatario para aceptar el tratamiento de los datos podrá facilitarse mediante el uso de los parámetros adecuados del navegador o de otras aplicaciones.</p>
-<p>Lo anterior no impedirá el posible almacenamiento o acceso de índole técnica al solo fin de efectuar la transmisión de una comunicación por una red de comunicaciones electrónicas o, en la medida que resulte estrictamente necesario, para la prestación de un servicio de la sociedad de la información expresamente solicitado por el destinatario.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 2.5 de la Ley 9/2014, de 9 de mayo. Ref. BOE-A-2014-4950.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 4.3 del Real Decreto-ley 13/2012, de 30 de marzo. Ref. BOE-A-2012-4442.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 1.2 de la Ley 32/2003, de 3 de noviembre. Ref. BOE-A-2003-20253</p>
-</blockquote>
-</div><h3 class="ley-grupo">LSSI: contratación por vía electrónica (arts. 23, 28 y 29)</h3>
-<div class="articulo" id="art-23-lssi" tabindex="-1"><h4>Artículo 23 LSSI</h4>
-<ol>
-<li>Los contratos celebrados por vía electrónica producirán todos los efectos previstos por el ordenamiento jurídico, cuando concurran el consentimiento y los demás requisitos necesarios para su validez.</li>
-</ol>
-<p>Los contratos electrónicos se regirán por lo dispuesto en este Título, por los Códigos Civil y de Comercio y por las restantes normas civiles o mercantiles sobre contratos, en especial, las normas de protección de los consumidores y usuarios y de ordenación de la actividad comercial.</p>
-<ol start="2">
-<li>
-<p>Para que sea válida la celebración de contratos por vía electrónica no será necesario el previo acuerdo de las partes sobre la utilización de medios electrónicos.</p>
-</li>
-<li>
-<p>Siempre que la Ley exija que el contrato o cualquier información relacionada con el mismo conste por escrito, este requisito se entenderá satisfecho si el contrato o la información se contiene en un soporte electrónico.</p>
-</li>
-<li>
-<p>No será de aplicación lo dispuesto en el presente Título a los contratos relativos al Derecho de familia y sucesiones.</p>
-</li>
-</ol>
-<p>Los contratos, negocios o actos jurídicos en los que la Ley determine para su validez o para la producción de determinados efectos la forma documental pública, o que requieran por Ley la intervención de órganos jurisdiccionales, notarios, registradores de la propiedad y mercantiles o autoridades públicas, se regirán por su legislación específica.</p>
-</div><div class="articulo" id="art-28-lssi" tabindex="-1"><h4>Artículo 28 LSSI</h4>
-<ol>
-<li>El oferente está obligado a confirmar la recepción de la aceptación al que la hizo por alguno de los siguientes medios:</li>
-</ol>
-<p>a) El envío de un acuse de recibo por correo electrónico u otro medio de comunicación electrónica equivalente a la dirección que el aceptante haya señalado, en el plazo de las veinticuatro horas siguientes a la recepción de la aceptación, o</p>
-<p>b) La confirmación, por un medio equivalente al utilizado en el procedimiento de contratación, de la aceptación recibida, tan pronto como el aceptante haya completado dicho procedimiento, siempre que la confirmación pueda ser archivada por su destinatario.</p>
-<p>En los casos en que la obligación de confirmación corresponda a un destinatario de servicios, el prestador facilitará el cumplimiento de dicha obligación, poniendo a disposición del destinatario alguno de los medios indicados en este apartado. Esta obligación será exigible tanto si la confirmación debiera dirigirse al propio prestador o a otro destinatario.</p>
-<ol start="2">
-<li>Se entenderá que se ha recibido la aceptación y su confirmación cuando las partes a que se dirijan puedan tener constancia de ello.</li>
-</ol>
-<p>En el caso de que la recepción de la aceptación se confirme mediante acuse de recibo, se presumirá que su destinatario puede tener la referida constancia desde que aquél haya sido almacenado en el servidor en que esté dada de alta su cuenta de correo electrónico, o en el dispositivo utilizado para la recepción de comunicaciones.</p>
-<ol start="3">
-<li>No será necesario confirmar la recepción de la aceptación de una oferta cuando:</li>
-</ol>
-<p>a) Ambos contratantes así lo acuerden y ninguno de ellos tenga la consideración de consumidor, o</p>
-<p>b) El contrato se haya celebrado exclusivamente mediante intercambio de correo electrónico u otro tipo de comunicación electrónica equivalente, cuando estos medios no sean empleados con el exclusivo propósito de eludir el cumplimiento de tal obligación.</p>
-</div><div class="articulo" id="art-29-lssi" tabindex="-1"><h4>Artículo 29 LSSI</h4>
-<p>Los contratos celebrados por vía electrónica en los que intervenga como parte un consumidor se presumirán celebrados en el lugar en que éste tenga su residencia habitual.</p>
-<p>Los contratos electrónicos entre empresarios o profesionales, en defecto de pacto entre las partes, se presumirán celebrados en el lugar en que esté establecido el prestador de servicios.</p>
-</div><h3 class="ley-grupo">LSSI: anexo de definiciones (letras a a d)</h3>
-<div class="articulo" id="anexo-lssi" tabindex="-1"><h4>Anexo LSSI</h4>
-<p>A los efectos de esta Ley, se entenderá por:</p>
-<p>a) &quot;Servicios de la sociedad de la información&quot; o &quot;servicios&quot;: todo servicio prestado normalmente a título oneroso, a distancia, por vía electrónica y a petición individual del destinatario.</p>
-<p>El concepto de servicio de la sociedad de la información comprende también los servicios no remunerados por sus destinatarios, en la medida en que constituyan una actividad económica para el prestador de servicios.</p>
-<p>Son servicios de la sociedad de la información, entre otros y siempre que representen una actividad económica, los siguientes:</p>
-<p>1.º La contratación de bienes o servicios por vía electrónica.</p>
-<p>2.º La organización y gestión de subastas por medios electrónicos o de mercados y centros comerciales virtuales.</p>
-<p>3.º La gestión de compras en la red por grupos de personas.</p>
-<p>4.º El envío de comunicaciones comerciales.</p>
-<p>5.º El suministro de información por vía telemática.</p>
-<p>No tendrán la consideración de servicios de la sociedad de la información los que no reúnan las características señaladas en el primer párrafo de este apartado y, en particular, los siguientes:</p>
-<p>1.º Los servicios prestados por medio de telefonía vocal, fax o télex.</p>
-<p>2.º El intercambio de información por medio de correo electrónico u otro medio de comunicación electrónica equivalente para fines ajenos a la actividad económica de quienes lo utilizan.</p>
-<p>3.º Los servicios de radiodifusión televisiva (incluidos los servicios de cuasivídeo a la carta), contemplados en el artículo 3.ª) de la Ley 25/1994, de 12 de julio, por la que se incorpora al ordenamiento jurídico español la Directiva 89/552/CEE, del Consejo, de 3 de octubre, sobre la coordinación de determinadas disposiciones legales, reglamentarias y administrativas de los Estados miembros relativas al ejercicio de actividades de radiodifusión televisiva, o cualquier otra que la sustituya.</p>
-<p>4.º Los servicios de radiodifusión sonora, y</p>
-<p>5.º El teletexto televisivo y otros servicios equivalentes como las guías electrónicas de programas ofrecidas a través de las plataformas televisivas.</p>
-<p>b) &quot;Servicio de intermediación&quot;: servicio de la sociedad de la información por el que se facilita la prestación o utilización de otros servicios de la sociedad de la información o el acceso a la información.</p>
-<p>Son servicios de intermediación la provisión de servicios de acceso a Internet, la transmisión de datos por redes de telecomunicaciones, la realización de copia temporal de las páginas de Internet solicitadas por los usuarios, el alojamiento en los propios servidores de datos, aplicaciones o servicios suministrados por otros y la provisión de instrumentos de búsqueda, acceso y recopilación de datos o de enlaces a otros sitios de Internet.</p>
-<p>c) &quot;Prestador de servicios&quot; o &quot;prestador&quot;: persona física o jurídica que proporciona un servicio de la sociedad de la información.</p>
-<p>d) &quot;Destinatario del servicio&quot; o &quot;destinatario&quot;: persona física o jurídica que utiliza, sea o no por motivos profesionales, un servicio de la sociedad de la información.</p>
-</div><h3 class="ley-grupo">Ley 56/2007, de Medidas de Impulso de la Sociedad de la Información (art. 1)</h3>
-<div class="articulo" id="art-1-ley-56-2007" tabindex="-1"><h4>Artículo 1 Ley 56/2007</h4>
-<ol>
-<li>La facturación electrónica en el marco de la contratación con el sector público estatal será obligatoria en los términos que se establezcan en la Ley reguladora de la contratación en el sector público y en su normativa de desarrollo.</li>
-</ol>
-<p>A estos efectos, se entenderá que la factura electrónica es un documento electrónico que cumple con los requisitos legal y reglamentariamente exigibles a las facturas y que, además, garantiza la autenticidad de su origen y la integridad de su contenido, lo que impide el repudio de la factura por su emisor.</p>
-<ol start="2">
-<li>El Gobierno determinará el órgano competente de la Administración General del Estado que impulsará el empleo de la factura electrónica entre empresarios, profesionales y demás agentes del mercado, en particular, entre las pequeñas y medianas empresas y en las denominadas microempresas, con el fin de fomentar el desarrollo del comercio electrónico. Las Comunidades Autónomas, de acuerdo con las competencias que tengan reconocidas por sus Estatutos, colaborarán en coordinación con la Administración del Estado en el impulso del empleo de la factura electrónica.</li>
-</ol>
-<p>El Gobierno, o en su caso las Comunidades Autónomas en el ámbito de sus competencias, establecerán, en un plazo máximo de nueve meses desde la entrada en vigor de esta Ley -o en el plazo que en su lugar establezca la Administración competente-, en coordinación con las Comunidades Autónomas -cuando no les corresponda la elaboración propia- y previa consulta a las asociaciones relevantes representativas de las entidades proveedoras de soluciones técnicas de facturación electrónica, a las asociaciones relevantes de usuarios de las mismas y a los colegios profesionales que agrupen a técnicos del sector de la Sociedad de la Información y de las Telecomunicaciones, un plan para la generalización del uso de la factura electrónica en España.</p>
-<p>El citado Plan contendrá, entre otros, los criterios de accesibilidad y promoverá la interoperabilidad de las distintas soluciones de facturación electrónica. El Plan de la Administración General del Estado establecerá esquemas específicos de ayudas económicas para la implantación de la factura electrónica, en los cuales se contemplarán unos fondos generales para las Comunidades Autónomas que desarrollen su propio Plan para la generalización del uso de la factura electrónica, y serán estas últimas las que precisarán los destinos y condiciones de tramitación y concesión de las ayudas derivadas de estos fondos.</p>
-<ol start="3">
-<li>Los Ministerios de Industria, Turismo y Comercio y de Economía y Hacienda, teniendo en cuenta las competencias reconocidas a las Comunidades Autónomas, aprobarán, en un plazo máximo de 6 meses desde la entrada en vigor de esta Ley, las normas sobre formatos estructurados estándar de facturas electrónicas que sean necesarias para facilitar la interoperabilidad del sector público con el sector privado y favorecer y potenciar el tratamiento automatizado de las mismas. Estas normas no serán restrictivas y fomentarán que el sector público adopte los formatos de amplia implantación definidos por las organizaciones de estandarización globales pertinentes.</li>
-</ol>
-<p>Los formatos estructurados de las facturas electrónicas permitirán su visualización y emisión en las distintas lenguas oficiales existentes, con la finalidad de garantizar los derechos de los usuarios.</p>
-<ol start="4">
-<li>
-<p>Además, las diversas Administraciones Públicas promoverán en el ámbito de sus competencias y según su criterio la incorporación de la factura electrónica en las diferentes actuaciones públicas distintas de la contratación, en particular, en materia de justificación de ayudas y subvenciones.</p>
-</li>
-<li>
-<p>Será de aplicación al tratamiento y conservación de los datos necesarios para la facturación electrónica lo dispuesto en la Ley Orgánica 15/1999, de 13 de diciembre, de protección de datos de carácter personal y sus normas de desarrollo.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-23/index.html"><small>Tema anterior · 23</small><strong>Identidad y firma electrónica (Ley 6/2020, eIDAS y DNIe)</strong></a><a class="siguiente" href="../unidad-25/index.html"><small>Tema siguiente · 25</small><strong>Protección de datos: principios, bases y derechos (RGPD)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2647,7 +2685,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2666,7 +2705,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2682,11 +2721,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

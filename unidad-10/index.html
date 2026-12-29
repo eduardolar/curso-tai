@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-trebep-y-a-quién-se-aplica-arts-1-a-7"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TREBEP y a quién se aplica (arts. 1 a 7)</span></a></li><li><a href="#empleado-público-y-las-cuatro-clases-art-8"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Empleado público y las cuatro clases (art. 8)</span></a></li><li><a href="#el-funcionario-de-carrera-art-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El funcionario de carrera (art. 9)</span></a></li><li><a href="#el-funcionario-interino-art-10"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El funcionario interino (art. 10)</span></a></li><li><a href="#el-personal-laboral-art-11"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El personal laboral (art. 11)</span></a></li><li><a href="#personal-eventual-y-personal-directivo-arts-12-y-13"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Personal eventual y personal directivo (arts. 12 y 13)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 10</span></p>
 <h1>Clases de personal (TREBEP, arts. 1–13)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-trebep-y-a-quién-se-aplica-arts-1-a-7"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TREBEP y a quién se aplica (arts. 1 a 7)</span></a></li><li><a href="#empleado-público-y-las-cuatro-clases-art-8"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Empleado público y las cuatro clases (art. 8)</span></a></li><li><a href="#el-funcionario-de-carrera-art-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El funcionario de carrera (art. 9)</span></a></li><li><a href="#el-funcionario-interino-art-10"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El funcionario interino (art. 10)</span></a></li><li><a href="#el-personal-laboral-art-11"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El personal laboral (art. 11)</span></a></li><li><a href="#personal-eventual-y-personal-directivo-arts-12-y-13"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Personal eventual y personal directivo (arts. 12 y 13)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-trebep-y-a-quién-se-aplica-arts-1-a-7"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TREBEP y a quién se aplica (arts. 1 a 7)</span></a></li><li><a href="#empleado-público-y-las-cuatro-clases-art-8"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Empleado público y las cuatro clases (art. 8)</span></a></li><li><a href="#el-funcionario-de-carrera-art-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El funcionario de carrera (art. 9)</span></a></li><li><a href="#el-funcionario-interino-art-10"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El funcionario interino (art. 10)</span></a></li><li><a href="#el-personal-laboral-art-11"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El personal laboral (art. 11)</span></a></li><li><a href="#personal-eventual-y-personal-directivo-arts-12-y-13"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Personal eventual y personal directivo (arts. 12 y 13)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues las cuatro clases de empleados públicos y el personal directivo, y aplicas a un caso los supuestos, plazos y causas de cese del funcionario interino.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cuatro clases del art. 8.2 y por qué el personal directivo no es una quinta.</li>
 <li>Los cuatro supuestos del interino, con sus plazos, y cuándo cesa.</li>
 <li>A quién se aplica el TREBEP: dentro, con ley propia o de forma supletoria.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-trebep-y-a-quién-se-aplica-arts-1-a-7"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El TREBEP y a quién se aplica (arts. 1 a 7)</span></a></li><li><a href="#empleado-público-y-las-cuatro-clases-art-8"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Empleado público y las cuatro clases (art. 8)</span></a></li><li><a href="#el-funcionario-de-carrera-art-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El funcionario de carrera (art. 9)</span></a></li><li><a href="#el-funcionario-interino-art-10"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El funcionario interino (art. 10)</span></a></li><li><a href="#el-personal-laboral-art-11"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El personal laboral (art. 11)</span></a></li><li><a href="#personal-eventual-y-personal-directivo-arts-12-y-13"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Personal eventual y personal directivo (arts. 12 y 13)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-trebep-y-a-quién-se-aplica-arts-1-a-7"><h2 id="el-trebep-y-a-quién-se-aplica-arts-1-a-7" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El TREBEP y a quién se aplica (arts. 1 a 7)</h2><p>El TREBEP es el <strong>texto refundido de la Ley del Estatuto Básico del Empleado Público</strong>, aprobado por el Real Decreto Legislativo 5/2015, de 30 de octubre. El Gobierno lo hizo con una delegación de las Cortes para juntar en un solo texto el Estatuto de 2007 (Ley 7/2007) y sus reformas. Por eso tiene <strong>rango de ley</strong>.</p>
+<section class="seccion apartado" aria-labelledby="el-trebep-y-a-quién-se-aplica-arts-1-a-7"><h3 id="el-trebep-y-a-quién-se-aplica-arts-1-a-7" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El TREBEP y a quién se aplica (arts. 1 a 7)</h3><p>El TREBEP es el <strong>texto refundido de la Ley del Estatuto Básico del Empleado Público</strong>, aprobado por el Real Decreto Legislativo 5/2015, de 30 de octubre. El Gobierno lo hizo con una delegación de las Cortes para juntar en un solo texto el Estatuto de 2007 (Ley 7/2007) y sus reformas. Por eso tiene <strong>rango de ley</strong>.</p>
 <p>Lo primero es saber a quién se aplica. Mira las tres capas.</p>
 <figure class="figura"><a class="ampliar" href="img/10-ambito.png"><img class="ampliable" width="1500" height="954" src="img/10-ambito.png" alt="Tres columnas sobre a quién se aplica el TREBEP: a la izquierda, dentro del ámbito por el artículo 2.1, la Administración General del Estado, las comunidades autónomas con Ceuta y Melilla, las entidades locales, los organismos públicos y entidades de derecho público y las universidades públicas; en el centro, con legislación específica propia por el artículo 4, ocho colectivos de la letra a a la h, desde el personal funcionario de las Cortes hasta el Banco de España, a los que el Estatuto solo se aplica directamente cuando lo dice su ley; a la derecha, el personal de las Administraciones no incluido, para el que el TREBEP es supletorio por el artículo 2.5; abajo, un aviso en naranja: directo, condicionado y supletorio son tres mecanismos distintos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: a quién se aplica
@@ -894,7 +930,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="empleado-público-y-las-cuatro-clases-art-8"><h2 id="empleado-público-y-las-cuatro-clases-art-8" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Empleado público y las cuatro clases (art. 8)</h2><p>El art. 8 define al empleado público y lo clasifica. Mira cómo se llega a cada clase.</p>
+<section class="seccion apartado" aria-labelledby="empleado-público-y-las-cuatro-clases-art-8"><h3 id="empleado-público-y-las-cuatro-clases-art-8" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Empleado público y las cuatro clases (art. 8)</h3><p>El art. 8 define al empleado público y lo clasifica. Mira cómo se llega a cada clase.</p>
 <figure class="figura"><a class="ampliar" href="img/10-clases.png"><img loading="lazy" class="ampliable" width="1500" height="730" src="img/10-clases.png" alt="Árbol de decisión de las clases de personal: primero, cómo se vincula a la Administración; si es por contrato de trabajo, personal laboral del artículo 11; si es por nombramiento, según para qué: servicios permanentes, funcionario de carrera del artículo 9; necesidad y urgencia con carácter temporal, funcionario interino del artículo 10; confianza o asesoramiento especial, personal eventual del artículo 12; aparte, en naranja, el personal directivo profesional del artículo 13, que no está en la lista del artículo 8.2"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: empleado público y clases
 ? Un voluntario de Protección Civil colabora sin cobrar con su ayuntamiento. ¿Qué pieza del art. 8.1 le falta para ser empleado público?
@@ -924,7 +960,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p><strong>Regla CILE:</strong> las cuatro clases del art. 8.2, en el orden de sus artículos: <strong>C</strong>arrera (9), <strong>I</strong>nterino (10), <strong>L</strong>aboral (11) y <strong>E</strong>ventual (12). El directivo (13) no entra en CILE.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> si una pregunta dice que el TREBEP tiene «cinco clases» con el directivo, es falsa. Y fijo, indefinido y temporal son modalidades del laboral, no clases distintas.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-funcionario-de-carrera-art-9"><h2 id="el-funcionario-de-carrera-art-9" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El funcionario de carrera (art. 9)</h2><p>El art. 9.1 tiene tres piezas. <strong>Nombramiento legal:</strong> la Administración nombra, es un acto suyo, no un contrato que se pacta.</p>
+<section class="seccion apartado" aria-labelledby="el-funcionario-de-carrera-art-9"><h3 id="el-funcionario-de-carrera-art-9" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El funcionario de carrera (art. 9)</h3><p>El art. 9.1 tiene tres piezas. <strong>Nombramiento legal:</strong> la Administración nombra, es un acto suyo, no un contrato que se pacta.</p>
 <p><strong>Relación estatutaria</strong>, regulada por el Derecho Administrativo: sus derechos y deberes los fija la ley, no un acuerdo individual. <strong>Servicios profesionales retribuidos de carácter permanente:</strong> eso lo separa del interino.</p>
 <p>Sigue cómo se llega a ser funcionario de carrera.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo se adquiere la condición de funcionario de carrera (art. 62.1)
@@ -989,7 +1025,7 @@ marcar: A5
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la reserva del art. 9.2 cubre la participación <strong>directa o indirecta</strong> en las potestades públicas. Detrás está el art. 103.3 de la Constitución: una ley regula el estatuto de los funcionarios y el acceso a la función pública por mérito y capacidad.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> inamovilidad en la <strong>condición</strong> no es inamovilidad en el <strong>puesto</strong>. Al funcionario se le puede trasladar, sancionar o suspender.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-funcionario-interino-art-10"><h2 id="el-funcionario-interino-art-10" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El funcionario interino (art. 10)</h2><p>El interino se nombra por <strong>razones expresamente justificadas de necesidad y urgencia</strong>, con carácter temporal, para hacer funciones propias de los funcionarios de carrera. Solo en cuatro supuestos, cada uno con su reloj. Míralos.</p>
+<section class="seccion apartado" aria-labelledby="el-funcionario-interino-art-10"><h3 id="el-funcionario-interino-art-10" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El funcionario interino (art. 10)</h3><p>El interino se nombra por <strong>razones expresamente justificadas de necesidad y urgencia</strong>, con carácter temporal, para hacer funciones propias de los funcionarios de carrera. Solo en cuatro supuestos, cada uno con su reloj. Míralos.</p>
 <figure class="figura"><a class="ampliar" href="img/10-interino-plazos.png"><img loading="lazy" class="ampliable" width="1500" height="807" src="img/10-interino-plazos.png" alt="Los cuatro supuestos del funcionario interino del artículo 10.1, cada uno con una barra de tiempo: a, plaza vacante, hasta 3 años; b, sustitución transitoria del titular, el tiempo estrictamente necesario, sin cifra; c, programa temporal, hasta 3 años, ampliable 12 meses más por ley de Función Pública; d, exceso o acumulación de tareas, 9 meses dentro de un período de 18; abajo, un aviso en naranja: los 18 meses son el período en el que se cuentan los 9, no la duración"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el funcionario interino
 ? Un ayuntamiento nombra a un interino por acumulación de tareas el 1 de marzo de 2026. ¿Hasta cuándo puede durar, como máximo, ese nombramiento?
@@ -1056,7 +1092,7 @@ marcar: B6
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-personal-laboral-art-11"><h2 id="el-personal-laboral-art-11" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El personal laboral (art. 11)</h2><p>El laboral entra por <strong>contrato de trabajo formalizado por escrito</strong>, en cualquiera de las modalidades de la legislación laboral. Su relación no es estatutaria: la rigen la legislación laboral, las normas convencionales y los preceptos del TREBEP que así lo digan (art. 7). Prueba antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="el-personal-laboral-art-11"><h3 id="el-personal-laboral-art-11" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El personal laboral (art. 11)</h3><p>El laboral entra por <strong>contrato de trabajo formalizado por escrito</strong>, en cualquiera de las modalidades de la legislación laboral. Su relación no es estatutaria: la rigen la legislación laboral, las normas convencionales y los preceptos del TREBEP que así lo digan (art. 7). Prueba antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: el personal laboral
 ? Un ayuntamiento tiene a un técnico laboral cuyo contrato no tiene fecha de fin, pero no entró por el proceso del personal fijo. ¿Cómo lo llama el TREBEP?
 + Personal laboral por tiempo indefinido
@@ -1094,7 +1130,7 @@ marcar: B6
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «por tiempo indefinido» no es «fijo». El TREBEP los nombra por separado.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la selección del laboral es pública, con igualdad, mérito y capacidad. El <strong>temporal</strong> añade la <strong>celeridad</strong>, para atender razones de necesidad y urgencia (art. 11.3).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="personal-eventual-y-personal-directivo-arts-12-y-13"><h2 id="personal-eventual-y-personal-directivo-arts-12-y-13" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Personal eventual y personal directivo (arts. 12 y 13)</h2><p>Tres figuras que se confunden en el examen. Míralas juntas.</p>
+<section class="seccion apartado" aria-labelledby="personal-eventual-y-personal-directivo-arts-12-y-13"><h3 id="personal-eventual-y-personal-directivo-arts-12-y-13" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Personal eventual y personal directivo (arts. 12 y 13)</h3><p>Tres figuras que se confunden en el examen. Míralas juntas.</p>
 <figure class="figura"><a class="ampliar" href="img/10-interino-eventual-directivo.png"><img loading="lazy" class="ampliable" width="1500" height="707" src="img/10-interino-eventual-directivo.png" alt="Tres columnas para no confundir al interino, al eventual y al directivo: el funcionario interino del artículo 10 hace funciones propias de funcionarios de carrera, entra por un procedimiento público con celeridad y nunca se hace funcionario de carrera; el personal eventual del artículo 12 solo hace funciones de confianza o asesoramiento especial, se nombra libremente y su condición no puede ser mérito para el acceso ni la promoción interna; el personal directivo del artículo 13 hace funciones directivas profesionales, se designa por mérito, capacidad e idoneidad con publicidad y concurrencia, y sus condiciones de empleo no se negocian colectivamente"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: eventual y directivo
 ? Cesa un ministro. ¿Qué pasa con la asesora eventual de su gabinete?
@@ -1158,8 +1194,391 @@ marcar: B6
 </table></div>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-a-quién-se-aplica-el-trebep">1. A quién se aplica el TREBEP</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Dudas de cuántas clases hay</th>
+<td>Regla CILE: Carrera, Interino, Laboral y Eventual, arts. 9 a 12. El directivo (13) es una función</td>
+</tr>
+<tr><th scope="row">Mezclas los plazos del interino</th>
+<td>Regla VSPE: Vacante 3 años, Sustitución lo necesario, Programa 3 + 1, Exceso 9 de 18</td>
+</tr>
+<tr><th scope="row">Confundes interino y eventual</th>
+<td>El interino hace trabajo de funcionario por urgencia; el eventual, solo confianza, y cesa con su autoridad</td>
+</tr>
+<tr><th scope="row">No sabes si el TREBEP se aplica a un colectivo</th>
+<td>Tres caminos: dentro (art. 2), con ley propia (art. 4) o supletorio (art. 2.5). Docentes y sanitarios, dentro</td>
+</tr>
+<tr><th scope="row">Olvidas cómo se llega a funcionario</th>
+<td>Regla SNAT: Superación, Nombramiento, Acatamiento y Toma de posesión</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="trebep"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: los Títulos I y II del TREBEP enteros (arts. 1 a 13), los demás artículos del TREBEP que se citan y el art. 103 de la Constitución. Abre cada bloque y busca con Ctrl + F.</p>
+<details class="ley-todo"><summary>Ver los 21 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">TREBEP, Título I: Objeto y ámbito de aplicación (arts. 1 a 7)</h4>
+<div class="articulo" id="art-1-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 1 TREBEP</h5>
+<ol>
+<li>
+<p>El presente Estatuto tiene por objeto establecer las bases del régimen estatutario de los funcionarios públicos incluidos en su ámbito de aplicación.</p>
+</li>
+<li>
+<p>Asimismo tiene por objeto determinar las normas aplicables al personal laboral al servicio de las Administraciones Públicas.</p>
+</li>
+<li>
+<p>Este Estatuto refleja, del mismo modo, los siguientes fundamentos de actuación:</p>
+</li>
+</ol>
+<p>a) Servicio a los ciudadanos y a los intereses generales.</p>
+<p>b) Igualdad, mérito y capacidad en el acceso y en la promoción profesional.</p>
+<p>c) Sometimiento pleno a la ley y al Derecho.</p>
+<p>d) Igualdad de trato entre mujeres y hombres.</p>
+<p>e) Objetividad, profesionalidad e imparcialidad en el servicio garantizadas con la inamovilidad en la condición de funcionario de carrera.</p>
+<p>f) Eficacia en la planificación y gestión de los recursos humanos.</p>
+<p>g) Desarrollo y cualificación profesional permanente de los empleados públicos.</p>
+<p>h) Transparencia.</p>
+<p>i) Evaluación y responsabilidad en la gestión.</p>
+<p>j) Jerarquía en la atribución, ordenación y desempeño de las funciones y tareas.</p>
+<p>k) Negociación colectiva y participación, a través de los representantes, en la determinación de las condiciones de empleo.</p>
+<p>l) Cooperación entre las Administraciones Públicas en la regulación y gestión del empleo público.</p>
+</div><div class="articulo" id="art-2-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 2 TREBEP</h5>
+<ol>
+<li>Este Estatuto se aplica al personal funcionario y en lo que proceda al personal laboral al servicio de las siguientes Administraciones Públicas:</li>
+</ol>
+<p>a) La Administración General del Estado.</p>
+<p>b) Las Administraciones de las comunidades autónomas y de las ciudades de Ceuta y Melilla.</p>
+<p>c) Las Administraciones de las entidades locales.</p>
+<p>d) Los organismos públicos, agencias y demás entidades de derecho público con personalidad jurídica propia, vinculadas o dependientes de cualquiera de las Administraciones Públicas.</p>
+<p>e) Las Universidades Públicas.</p>
+<ol start="2">
+<li>
+<p>En la aplicación de este Estatuto al personal de investigación se podrán dictar normas singulares para adecuarlo a sus peculiaridades.</p>
+</li>
+<li>
+<p>El personal docente y el personal estatutario de los Servicios de Salud se regirán por la legislación específica dictada por el Estado y por las comunidades autónomas en el ámbito de sus respectivas competencias y por lo previsto en el presente Estatuto, excepto el capítulo II del título III, salvo el artículo 20, y los artículos 22.3, 24 y 84.</p>
+</li>
+<li>
+<p>Cada vez que este Estatuto haga mención al personal funcionario de carrera se entenderá comprendido el personal estatutario de los Servicios de Salud.</p>
+</li>
+<li>
+<p>El presente Estatuto tiene carácter supletorio para todo el personal de las Administraciones Públicas no incluido en su ámbito de aplicación.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por la disposición final 3 de la Ley 17/2022, de 5 de septiembre. Ref. BOE-A-2022-14581#df-3</p>
+</blockquote>
+</div><div class="articulo" id="art-3-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 3 TREBEP</h5>
+<ol>
+<li>
+<p>El personal funcionario de las entidades locales se rige por la legislación estatal que resulte de aplicación, de la que forma parte este Estatuto y por la legislación de las comunidades autónomas, con respeto a la autonomía local.</p>
+</li>
+<li>
+<p>Los Cuerpos de Policía Local se rigen también por este Estatuto y por la legislación de las comunidades autónomas, excepto en lo establecido para ellos en la Ley Orgánica 2/1986, de 13 de marzo, de Fuerzas y Cuerpos de Seguridad.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-4-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 4 TREBEP</h5>
+<p>Las disposiciones de este Estatuto sólo se aplicarán directamente cuando así lo disponga su legislación específica al siguiente personal:</p>
+<p>a) Personal funcionario de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
+<p>b) Personal funcionario de los demás Órganos Constitucionales del Estado y de los órganos estatutarios de las comunidades autónomas.</p>
+<p>c) Jueces, Magistrados, Fiscales y demás personal funcionario al servicio de la Administración de Justicia.</p>
+<p>d) Personal militar de las Fuerzas Armadas.</p>
+<p>e) Personal de las Fuerzas y Cuerpos de Seguridad.</p>
+<p>f) Personal retribuido por arancel.</p>
+<p>g) Personal del Centro Nacional de Inteligencia.</p>
+<p>h) Personal del Banco de España y del Fondo de Garantía de Depósitos de Entidades de Crédito.</p>
+</div><div class="articulo" id="art-5-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 5 TREBEP</h5>
+<p>El personal funcionario de la Sociedad Estatal Correos y Telégrafos se regirá por sus normas específicas y supletoriamente por lo dispuesto en este Estatuto.</p>
+<p>Su personal laboral se regirá por la legislación laboral y demás normas convencionalmente aplicables.</p>
+</div><div class="articulo" id="art-6-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 6 TREBEP</h5>
+<p>En desarrollo de este Estatuto, las Cortes Generales y las asambleas legislativas de las comunidades autónomas aprobarán, en el ámbito de sus competencias, las leyes reguladoras de la Función Pública de la Administración General del Estado y de las comunidades autónomas.</p>
+</div><div class="articulo" id="art-7-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 7 TREBEP</h5>
+<p>El personal laboral al servicio de las Administraciones públicas se rige, además de por la legislación laboral y por las demás normas convencionalmente aplicables, por los preceptos de este Estatuto que así lo dispongan.</p>
+<p>No obstante, en materia de permisos de nacimiento, adopción, del progenitor diferente de la madre biológica, de lactancia y parental, el personal laboral al servicio de las Administraciones públicas se regirá por lo previsto en el presente Estatuto, no siendo de aplicación a este personal, por tanto, las previsiones del texto refundido de la Ley del Estatuto de los Trabajadores sobre las suspensiones de los contratos de trabajo que, en su caso, corresponderían por los mismos supuestos de hecho.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica el párrafo segundo por el art. 2.1 del Real Decreto-ley 9/2025, de 29 de julio. Ref. BOE-A-2025-15741</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 3.1 del Real Decreto-ley 6/2019, de 1 de marzo. Ref. BOE-A-2019-3244#a3</p>
+</blockquote>
+</div><h4 class="ley-grupo">TREBEP, Título II, Capítulo I: Clases de personal (arts. 8 a 12)</h4>
+<div class="articulo" id="art-8-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 8 TREBEP</h5>
+<ol>
+<li>
+<p>Son empleados públicos quienes desempeñan funciones retribuidas en las Administraciones Públicas al servicio de los intereses generales.</p>
+</li>
+<li>
+<p>Los empleados públicos se clasifican en:</p>
+</li>
+</ol>
+<p>a) Funcionarios de carrera.</p>
+<p>b) Funcionarios interinos.</p>
+<p>c) Personal laboral, ya sea fijo, por tiempo indefinido o temporal.</p>
+<p>d) Personal eventual.</p>
+</div><div class="articulo" id="art-9-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 9 TREBEP</h5>
+<ol>
+<li>
+<p>Son funcionarios de carrera quienes, en virtud de nombramiento legal, están vinculados a una Administración Pública por una relación estatutaria regulada por el Derecho Administrativo para el desempeño de servicios profesionales retribuidos de carácter permanente.</p>
+</li>
+<li>
+<p>En todo caso, el ejercicio de las funciones que impliquen la participación directa o indirecta en el ejercicio de las potestades públicas o en la salvaguardia de los intereses generales del Estado y de las Administraciones Públicas corresponden exclusivamente a los funcionarios públicos, en los términos que en la ley de desarrollo de cada Administración Pública se establezca.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-10-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 10 TREBEP</h5>
+<ol>
+<li>Son funcionarios interinos los que, por razones expresamente justificadas de necesidad y urgencia, son nombrados como tales con carácter temporal para el desempeño de funciones propias de funcionarios de carrera, cuando se dé alguna de las siguientes circunstancias:</li>
+</ol>
+<p>a) La existencia de plazas vacantes, cuando no sea posible su cobertura por funcionarios de carrera, por un máximo de tres años, en los términos previstos en el apartado 4.</p>
+<p>b) La sustitución transitoria de los titulares, durante el tiempo estrictamente necesario.</p>
+<p>c) La ejecución de programas de carácter temporal, que no podrán tener una duración superior a tres años, ampliable hasta doce meses más por las leyes de Función Pública que se dicten en desarrollo de este Estatuto.</p>
+<p>d) El exceso o acumulación de tareas por plazo máximo de nueve meses, dentro de un periodo de dieciocho meses.</p>
+<ol start="2">
+<li>
+<p>Los procedimientos de selección del personal funcionario interino serán públicos, rigiéndose en todo caso por los principios de igualdad, mérito, capacidad, publicidad y celeridad, y tendrán por finalidad la cobertura inmediata del puesto. El nombramiento derivado de estos procedimientos de selección en ningún caso dará lugar al reconocimiento de la condición de funcionario de carrera.</p>
+</li>
+<li>
+<p>En todo caso, la Administración formalizará de oficio la finalización de la relación de interinidad por cualquiera de las siguientes causas, además de por las previstas en el artículo 63, sin derecho a compensación alguna:</p>
+</li>
+</ol>
+<p>a) Por la cobertura reglada del puesto por personal funcionario de carrera a través de cualquiera de los procedimientos legalmente establecidos.</p>
+<p>b) Por razones organizativas que den lugar a la supresión o a la amortización de los puestos asignados.</p>
+<p>c) Por la finalización del plazo autorizado expresamente recogido en su nombramiento.</p>
+<p>d) Por la finalización de la causa que dio lugar a su nombramiento.</p>
+<ol start="4">
+<li>En el supuesto previsto en el apartado 1.a), las plazas vacantes desempeñadas por personal funcionario interino deberán ser objeto de cobertura mediante cualquiera de los mecanismos de provisión o movilidad previstos en la normativa de cada Administración Pública.</li>
+</ol>
+<p>No obstante, transcurridos tres años desde el nombramiento del personal funcionario interino se producirá el fin de la relación de interinidad, y la vacante solo podrá ser ocupada por personal funcionario de carrera, salvo que el correspondiente proceso selectivo quede desierto, en cuyo caso se podrá efectuar otro nombramiento de personal funcionario interino.</p>
+<p>Excepcionalmente, el personal funcionario interino podrá permanecer en la plaza que ocupe temporalmente, siempre que se haya publicado la correspondiente convocatoria dentro del plazo de los tres años, a contar desde la fecha del nombramiento del funcionario interino y sea resuelta conforme a los plazos establecidos en el artículo 70 del TREBEP. En este supuesto podrá permanecer hasta la resolución de la convocatoria, sin que su cese dé lugar a compensación económica.</p>
+<ol start="5">
+<li>Al personal funcionario interino le será aplicable el régimen general del personal funcionario de carrera en cuanto sea adecuado a la naturaleza de su condición temporal y al carácter extraordinario y urgente de su nombramiento, salvo aquellos derechos inherentes a la condición de funcionario de carrera.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 1.1 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 1.1 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
+</blockquote>
+</div><div class="articulo" id="art-11-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 11 TREBEP</h5>
+<ol>
+<li>
+<p>Es personal laboral el que en virtud de contrato de trabajo formalizado por escrito, en cualquiera de las modalidades de contratación de personal previstas en la legislación laboral, presta servicios retribuidos por las Administraciones Públicas. En función de la duración del contrato éste podrá ser fijo, por tiempo indefinido o temporal.</p>
+</li>
+<li>
+<p>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto establecerán los criterios para la determinación de los puestos de trabajo que pueden ser desempeñados por personal laboral, respetando en todo caso lo establecido en el artículo 9.2.</p>
+</li>
+<li>
+<p>Los procedimientos de selección del personal laboral serán públicos, rigiéndose en todo caso por los principios de igualdad, mérito y capacidad. En el caso del personal laboral temporal se regirá igualmente por el principio de celeridad, teniendo por finalidad atender razones expresamente justificadas de necesidad y urgencia.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 3 por el art. 1.2 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta que este apartado 3 ya fue añadido por el Real Decreto-ley 14/2021, de 6 de julio.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 3 por el art. 1.2 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
+</blockquote>
+</div><div class="articulo" id="art-12-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 12 TREBEP</h5>
+<ol>
+<li>
+<p>Es personal eventual el que, en virtud de nombramiento y con carácter no permanente, sólo realiza funciones expresamente calificadas como de confianza o asesoramiento especial, siendo retribuido con cargo a los créditos presupuestarios consignados para este fin.</p>
+</li>
+<li>
+<p>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto determinarán los órganos de gobierno de las Administraciones Públicas que podrán disponer de este tipo de personal. El número máximo se establecerá por los respectivos órganos de gobierno. Este número y las condiciones retributivas serán públicas.</p>
+</li>
+<li>
+<p>El nombramiento y cese serán libres. El cese tendrá lugar, en todo caso, cuando se produzca el de la autoridad a la que se preste la función de confianza o asesoramiento.</p>
+</li>
+<li>
+<p>La condición de personal eventual no podrá constituir mérito para el acceso a la Función Pública o para la promoción interna.</p>
+</li>
+<li>
+<p>Al personal eventual le será aplicable, en lo que sea adecuado a la naturaleza de su condición, el régimen general de los funcionarios de carrera.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">TREBEP, Título II, Capítulo II: Personal directivo (art. 13)</h4>
+<div class="articulo" id="art-13-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 13 TREBEP</h5>
+<p>El Gobierno y los órganos de gobierno de las comunidades autónomas podrán establecer, en desarrollo de este Estatuto, el régimen jurídico específico del personal directivo así como los criterios para determinar su condición, de acuerdo, entre otros, con los siguientes principios:</p>
+<ol>
+<li>
+<p>Es personal directivo el que desarrolla funciones directivas profesionales en las Administraciones Públicas, definidas como tales en las normas específicas de cada Administración.</p>
+</li>
+<li>
+<p>Su designación atenderá a principios de mérito y capacidad y a criterios de idoneidad, y se llevará a cabo mediante procedimientos que garanticen la publicidad y concurrencia.</p>
+</li>
+<li>
+<p>El personal directivo estará sujeto a evaluación con arreglo a los criterios de eficacia y eficiencia, responsabilidad por su gestión y control de resultados en relación con los objetivos que les hayan sido fijados.</p>
+</li>
+<li>
+<p>La determinación de las condiciones de empleo del personal directivo no tendrá la consideración de materia objeto de negociación colectiva a los efectos de esta ley. Cuando el personal directivo reúna la condición de personal laboral estará sometido a la relación laboral de carácter especial de alta dirección.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Otros artículos del TREBEP citados en el tema</h4>
+<div class="articulo" id="art-14-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 14 TREBEP</h5>
+<p>Los empleados públicos tienen los siguientes derechos de carácter individual en correspondencia con la naturaleza jurídica de su relación de servicio:</p>
+<p>a) A la inamovilidad en la condición de funcionario de carrera.</p>
+<p>b) Al desempeño efectivo de las funciones o tareas propias de su condición profesional y de acuerdo con la progresión alcanzada en su carrera profesional.</p>
+<p>c) A la progresión en la carrera profesional y promoción interna según principios constitucionales de igualdad, mérito y capacidad mediante la implantación de sistemas objetivos y transparentes de evaluación.</p>
+<p>d) A percibir las retribuciones y las indemnizaciones por razón del servicio.</p>
+<p>e) A participar en la consecución de los objetivos atribuidos a la unidad donde preste sus servicios y a ser informado por sus superiores de las tareas a desarrollar.</p>
+<p>f) A la defensa jurídica y protección de la Administración Pública en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos.</p>
+<p>g) A la formación continua y a la actualización permanente de sus conocimientos y capacidades profesionales, preferentemente en horario laboral.</p>
+<p>h) Al respeto de su intimidad, orientación e identidad sexual, expresión de género, características sexuales, propia imagen y dignidad en el trabajo, especialmente frente al acoso sexual y por razón de sexo, de orientación e identidad sexual, expresión de género o características sexuales, moral y laboral.</p>
+<p>i) A la no discriminación por razón de nacimiento, origen racial o étnico, género, sexo u orientación e identidad sexual, expresión de género, características sexuales, religión o convicciones, opinión, discapacidad, edad o cualquier otra condición o circunstancia personal o social.</p>
+<p>j) A la adopción de medidas que favorezcan la conciliación de la vida personal, familiar y laboral.</p>
+<p>j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
+<p>k) A la libertad de expresión dentro de los límites del ordenamiento jurídico.</p>
+<p>l) A recibir protección eficaz en materia de seguridad y salud en el trabajo.</p>
+<p>m) A las vacaciones, descansos, permisos y licencias.</p>
+<p>n) A la jubilación según los términos y condiciones establecidas en las normas aplicables.</p>
+<p>o) A las prestaciones de la Seguridad Social correspondientes al régimen que les sea de aplicación.</p>
+<p>p) A la libre asociación profesional.</p>
+<p>q) A los demás derechos reconocidos por el ordenamiento jurídico.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican las letras h) e i) por la disposición final 16.1 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade la letra j bis) por la disposición final 14 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-14</p>
+</blockquote>
+</div><div class="articulo" id="art-57-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 57 TREBEP</h5>
+<ol>
+<li>Los nacionales de los Estados miembros de la Unión Europea podrán acceder, como personal funcionario, en igualdad de condiciones que los españoles a los empleos públicos, con excepción de aquellos que directa o indirectamente impliquen una participación en el ejercicio del poder público o en las funciones que tienen por objeto la salvaguardia de los intereses del Estado o de las Administraciones Públicas.</li>
+</ol>
+<p>A tal efecto, los órganos de gobierno de las Administraciones Públicas determinarán las agrupaciones de funcionarios contempladas en el artículo 76 a las que no puedan acceder los nacionales de otros Estados.</p>
+<ol start="2">
+<li>
+<p>Las previsiones del apartado anterior serán de aplicación, cualquiera que sea su nacionalidad, al cónyuge de los españoles y de los nacionales de otros Estados miembros de la Unión Europea, siempre que no estén separados de derecho y a sus descendientes y a los de su cónyuge siempre que no estén separados de derecho, sean menores de veintiún años o mayores de dicha edad dependientes.</p>
+</li>
+<li>
+<p>El acceso al empleo público como personal funcionario, se extenderá igualmente a las personas incluidas en el ámbito de aplicación de los Tratados Internacionales celebrados por la Unión Europea y ratificados por España en los que sea de aplicación la libre circulación de trabajadores, en los términos establecidos en el apartado 1 de este artículo.</p>
+</li>
+<li>
+<p>Los extranjeros a los que se refieren los apartados anteriores, así como los extranjeros con residencia legal en España podrán acceder a las Administraciones Públicas, como personal laboral, en igualdad de condiciones que los españoles.</p>
+</li>
+<li>
+<p>Sólo por ley de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas podrá eximirse del requisito de la nacionalidad por razones de interés general para el acceso a la condición de personal funcionario.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-62-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 62 TREBEP</h5>
+<ol>
+<li>La condición de funcionario de carrera se adquiere por el cumplimiento sucesivo de los siguientes requisitos:</li>
+</ol>
+<p>a) Superación del proceso selectivo.</p>
+<p>b) Nombramiento por el órgano o autoridad competente, que será publicado en el Diario Oficial correspondiente.</p>
+<p>c) Acto de acatamiento de la Constitución y, en su caso, del Estatuto de Autonomía correspondiente y del resto del Ordenamiento Jurídico.</p>
+<p>d) Toma de posesión dentro del plazo que se establezca.</p>
+<ol start="2">
+<li>A efectos de lo dispuesto en el apartado 1.b) anterior, no podrán ser funcionarios y quedarán sin efecto las actuaciones relativas a quienes no acrediten, una vez superado el proceso selectivo, que reúnen los requisitos y condiciones exigidos en la convocatoria.</li>
+</ol>
+</div><div class="articulo" id="art-63-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 63 TREBEP</h5>
+<p>Son causas de pérdida de la condición de funcionario de carrera:</p>
+<p>a) La renuncia a la condición de funcionario.</p>
+<p>b) La pérdida de la nacionalidad.</p>
+<p>c) La jubilación total del funcionario.</p>
+<p>d) La sanción disciplinaria de separación del servicio que tuviere carácter firme.</p>
+<p>e) La pena principal o accesoria de inhabilitación absoluta o especial para cargo público que tuviere carácter firme.</p>
+</div><div class="articulo" id="art-70-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 70 TREBEP</h5>
+<ol>
+<li>
+<p>Las necesidades de recursos humanos, con asignación presupuestaria, que deban proveerse mediante la incorporación de personal de nuevo ingreso serán objeto de la Oferta de empleo público, o a través de otro instrumento similar de gestión de la provisión de las necesidades de personal, lo que comportará la obligación de convocar los correspondientes procesos selectivos para las plazas comprometidas y hasta un diez por cien adicional, fijando el plazo máximo para la convocatoria de los mismos. En todo caso, la ejecución de la oferta de empleo público o instrumento similar deberá desarrollarse dentro del plazo improrrogable de tres años.</p>
+</li>
+<li>
+<p>La Oferta de empleo público o instrumento similar, que se aprobará anualmente por los órganos de Gobierno de las Administraciones Públicas, deberá ser publicada en el Diario oficial correspondiente.</p>
+</li>
+<li>
+<p>La Oferta de empleo público o instrumento similar podrá contener medidas derivadas de la planificación de recursos humanos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-71-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 71 TREBEP</h5>
+<ol>
+<li>
+<p>Cada Administración Pública constituirá un Registro en el que se inscribirán los datos relativos al personal contemplado en los artículos 2 y 5 del presente Estatuto y que tendrá en cuenta las peculiaridades de determinados colectivos.</p>
+</li>
+<li>
+<p>Los Registros podrán disponer también de la información agregada sobre los restantes recursos humanos de su respectivo sector público.</p>
+</li>
+<li>
+<p>Mediante convenio de Conferencia Sectorial se establecerán los contenidos mínimos comunes de los Registros de personal y los criterios que permitan el intercambio homogéneo de la información entre Administraciones, con respeto a lo establecido en la legislación de protección de datos de carácter personal.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas impulsarán la gestión integrada de recursos humanos.</p>
+</li>
+<li>
+<p>Cuando las Entidades Locales no cuenten con la suficiente capacidad financiera o técnica, la Administración General del Estado y las Comunidades Autónomas cooperarán con aquéllas a los efectos contemplados en este artículo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-74-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 74 TREBEP</h5>
+<p>Las Administraciones Públicas estructurarán su organización a través de relaciones de puestos de trabajo u otros instrumentos organizativos similares que comprenderán, al menos, la denominación de los puestos, los grupos de clasificación profesional, los cuerpos o escalas, en su caso, a que estén adscritos, los sistemas de provisión y las retribuciones complementarias. Dichos instrumentos serán públicos.</p>
+</div><div class="articulo" id="disposicion-adicional-decimoseptima-trebep" tabindex="-1"><h5 class="art-titulo">Disposición adicional decimoséptima TREBEP</h5>
+<ol>
+<li>Las Administraciones Públicas serán responsables del cumplimiento de las previsiones contenidas en la presente norma y, en especial, velarán por evitar cualquier tipo de irregularidad en la contratación laboral temporal y los nombramientos de personal funcionario interino.</li>
+</ol>
+<p>Asimismo, las Administraciones Públicas promoverán, en sus ámbitos respectivos, el desarrollo de criterios de actuación que permitan asegurar el cumplimiento de esta disposición, así como una actuación coordinada de los distintos órganos con competencia en materia de personal.</p>
+<ol start="2">
+<li>
+<p>Las actuaciones irregulares en la presente materia darán lugar a la exigencia de las responsabilidades que procedan de conformidad con la normativa vigente en cada una de las Administraciones Públicas.</p>
+</li>
+<li>
+<p>Todo acto, pacto, acuerdo o disposición reglamentaria, así como las medidas que se adopten en su cumplimiento o desarrollo, cuyo contenido directa o indirectamente suponga el incumplimiento por parte de la Administración de los plazos máximos de permanencia como personal temporal será nulo de pleno derecho.</p>
+</li>
+<li>
+<p>El incumplimiento del plazo máximo de permanencia dará lugar a una compensación económica para el personal funcionario interino afectado, que será equivalente a veinte días de sus retribuciones fijas por año de servicio, prorrateándose por meses los períodos de tiempo inferiores a un año, hasta un máximo de doce mensualidades. El derecho a esta compensación nacerá a partir de la fecha del cese efectivo y la cuantía estará referida exclusivamente al nombramiento del que traiga causa el incumplimiento. No habrá derecho a compensación en caso de que la finalización de la relación de servicio sea por causas disciplinarias ni por renuncia voluntaria.</p>
+</li>
+<li>
+<p>En el caso del personal laboral temporal, el incumplimiento de los plazos máximos de permanencia dará derecho a percibir la compensación económica prevista en este apartado, sin perjuicio de la indemnización que pudiera corresponder por vulneración de la normativa laboral específica.</p>
+</li>
+</ol>
+<p>Dicha compensación consistirá, en su caso, en la diferencia entre el máximo de veinte días de su salario fijo por año de servicio, con un máximo de doce mensualidades, y la indemnización que le correspondiera percibir por la extinción de su contrato, prorrateándose por meses los períodos de tiempo inferiores a un año. El derecho a esta compensación nacerá a partir de la fecha del cese efectivo, y la cuantía estará referida exclusivamente al contrato del que traiga causa el incumplimiento. En caso de que la citada indemnización fuere reconocida en vía judicial, se procederá a la compensación de cantidades.</p>
+<p>No habrá derecho a la compensación descrita en caso de que la finalización de la relación de servicio sea por despido disciplinario declarado procedente o por renuncia voluntaria.</p>
+<blockquote>
+<p>Nota del BOE: Se añade por el art. 1.3 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta que esta disposición ya fue añadida por el Real Decreto-ley 14/2021, de 6 de julio.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade por el art. 1.3 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Constitución Española (art. 103)</h4>
+<div class="articulo" id="art-103" tabindex="-1"><h5 class="art-titulo">Artículo 103</h5>
+<ol>
+<li>
+<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
+</li>
+<li>
+<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-a-quién-se-aplica-el-trebep">1. A quién se aplica el TREBEP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el ámbito
 ? Un fiscal destinado en una fiscalía provincial. ¿Cómo se le aplica el TREBEP?
 + Directamente, solo si su ley específica lo dispone
@@ -1201,7 +1620,7 @@ marcar: B6
 &gt; Art. 4.a: «Personal funcionario de las Cortes Generales». No regula a los parlamentarios: su estatuto está en las normas de su cargo.
 ~ Art. 4.a: lee el sujeto.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-clases-y-funcionario-de-carrera">2. Clases y funcionario de carrera</h3>
+<h4 class="n3" id="2-clases-y-funcionario-de-carrera">2. Clases y funcionario de carrera</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: clases y funcionario de carrera
 ? ¿En qué se diferencia el nombramiento de un funcionario del contrato de un laboral?
 + El nombramiento es un acto unilateral de la Administración
@@ -1243,7 +1662,7 @@ marcar: B6
 &gt; Art. 63.e: es causa de pérdida la pena principal o accesoria de inhabilitación **absoluta o especial** para cargo público que tenga carácter firme. No hace falta que sea absoluta ni que haya también separación disciplinaria.
 ~ Art. 63.e.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-el-funcionario-interino">3. El funcionario interino</h3>
+<h4 class="n3" id="3-el-funcionario-interino">3. El funcionario interino</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: el interino
 ? Un interino es nombrado para una vacante el 15 de enero de 2023. La convocatoria de la plaza se publica el 10 de diciembre de 2025 y se resuelve en los plazos del art. 70. ¿Qué pasa el 15 de enero de 2026?
 + Puede seguir hasta que se resuelva la convocatoria
@@ -1293,7 +1712,7 @@ marcar: B6
 &gt; Art. 10.1.d: «por plazo máximo de nueve meses, dentro de un periodo de dieciocho meses». El nombramiento dura como mucho 9 meses; los 18 son la ventana de referencia.
 ~ Art. 10.1.d.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-el-personal-laboral">4. El personal laboral</h3>
+<h4 class="n3" id="4-el-personal-laboral">4. El personal laboral</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: el personal laboral
 ? ¿A qué personal laboral exige el art. 11.3, además, el principio de celeridad?
 + Al temporal
@@ -1327,7 +1746,7 @@ marcar: B6
 &gt; Art. 57.1: los nacionales de la Unión Europea acceden como funcionarios en igualdad con los españoles, salvo a los empleos que impliquen participar directa o indirectamente en el poder público o en la salvaguardia de los intereses del Estado. Lo de «solo laboral» es para los demás extranjeros con residencia legal (art. 57.4).
 ~ Art. 57.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-eventual-directivo-e-instrumentos">5. Eventual, directivo e instrumentos</h3>
+<h4 class="n3" id="5-eventual-directivo-e-instrumentos">5. Eventual, directivo e instrumentos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: eventual, directivo e instrumentos
 ? ¿Qué funciones puede hacer el personal eventual?
 + Solo las de confianza o asesoramiento especial
@@ -1370,7 +1789,7 @@ marcar: B6
 ~ Art. 70.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Cuáles son las tres piezas del concepto de empleado público?</li>
@@ -1395,7 +1814,7 @@ marcar: B6
 <li>Eventual: solo confianza o asesoramiento especial; nombramiento y cese libres; cesa en todo caso con su autoridad; no es mérito (art. 12). Directivo: funciones directivas profesionales; mérito, capacidad e idoneidad, con publicidad y concurrencia; evaluación por eficacia, eficiencia y resultados; sin negociación colectiva (art. 13).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Cuántas clases de empleados públicos enumera el art. 8.2?
@@ -1475,33 +1894,7 @@ marcar: B6
 ~ Art. 70.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Dudas de cuántas clases hay</th>
-<td>Regla CILE: Carrera, Interino, Laboral y Eventual, arts. 9 a 12. El directivo (13) es una función</td>
-</tr>
-<tr><th scope="row">Mezclas los plazos del interino</th>
-<td>Regla VSPE: Vacante 3 años, Sustitución lo necesario, Programa 3 + 1, Exceso 9 de 18</td>
-</tr>
-<tr><th scope="row">Confundes interino y eventual</th>
-<td>El interino hace trabajo de funcionario por urgencia; el eventual, solo confianza, y cesa con su autoridad</td>
-</tr>
-<tr><th scope="row">No sabes si el TREBEP se aplica a un colectivo</th>
-<td>Tres caminos: dentro (art. 2), con ley propia (art. 4) o supletorio (art. 2.5). Docentes y sanitarios, dentro</td>
-</tr>
-<tr><th scope="row">Olvidas cómo se llega a funcionario</th>
-<td>Regla SNAT: Superación, Nombramiento, Acatamiento y Toma de posesión</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 10
 examen: si
@@ -1665,7 +2058,7 @@ examen: si
 &gt; Art. 13.4: «no tendrá la consideración de materia objeto de negociación colectiva a los efectos de esta ley».
 ~ Art. 13.4.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1673,362 +2066,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="trebep"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente, copiado literal del BOE (texto consolidado), de todos los artículos que usa este tema: los Títulos I y II del TREBEP enteros (arts. 1 a 13), los demás artículos del TREBEP que se citan y el art. 103 de la Constitución. Abre cada bloque y busca con Ctrl + F.</p>
-<details class="ley-todo"><summary>Ver los 21 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">TREBEP, Título I: Objeto y ámbito de aplicación (arts. 1 a 7)</h3>
-<div class="articulo" id="art-1-trebep" tabindex="-1"><h4>Artículo 1 TREBEP</h4>
-<ol>
-<li>
-<p>El presente Estatuto tiene por objeto establecer las bases del régimen estatutario de los funcionarios públicos incluidos en su ámbito de aplicación.</p>
-</li>
-<li>
-<p>Asimismo tiene por objeto determinar las normas aplicables al personal laboral al servicio de las Administraciones Públicas.</p>
-</li>
-<li>
-<p>Este Estatuto refleja, del mismo modo, los siguientes fundamentos de actuación:</p>
-</li>
-</ol>
-<p>a) Servicio a los ciudadanos y a los intereses generales.</p>
-<p>b) Igualdad, mérito y capacidad en el acceso y en la promoción profesional.</p>
-<p>c) Sometimiento pleno a la ley y al Derecho.</p>
-<p>d) Igualdad de trato entre mujeres y hombres.</p>
-<p>e) Objetividad, profesionalidad e imparcialidad en el servicio garantizadas con la inamovilidad en la condición de funcionario de carrera.</p>
-<p>f) Eficacia en la planificación y gestión de los recursos humanos.</p>
-<p>g) Desarrollo y cualificación profesional permanente de los empleados públicos.</p>
-<p>h) Transparencia.</p>
-<p>i) Evaluación y responsabilidad en la gestión.</p>
-<p>j) Jerarquía en la atribución, ordenación y desempeño de las funciones y tareas.</p>
-<p>k) Negociación colectiva y participación, a través de los representantes, en la determinación de las condiciones de empleo.</p>
-<p>l) Cooperación entre las Administraciones Públicas en la regulación y gestión del empleo público.</p>
-</div><div class="articulo" id="art-2-trebep" tabindex="-1"><h4>Artículo 2 TREBEP</h4>
-<ol>
-<li>Este Estatuto se aplica al personal funcionario y en lo que proceda al personal laboral al servicio de las siguientes Administraciones Públicas:</li>
-</ol>
-<p>a) La Administración General del Estado.</p>
-<p>b) Las Administraciones de las comunidades autónomas y de las ciudades de Ceuta y Melilla.</p>
-<p>c) Las Administraciones de las entidades locales.</p>
-<p>d) Los organismos públicos, agencias y demás entidades de derecho público con personalidad jurídica propia, vinculadas o dependientes de cualquiera de las Administraciones Públicas.</p>
-<p>e) Las Universidades Públicas.</p>
-<ol start="2">
-<li>
-<p>En la aplicación de este Estatuto al personal de investigación se podrán dictar normas singulares para adecuarlo a sus peculiaridades.</p>
-</li>
-<li>
-<p>El personal docente y el personal estatutario de los Servicios de Salud se regirán por la legislación específica dictada por el Estado y por las comunidades autónomas en el ámbito de sus respectivas competencias y por lo previsto en el presente Estatuto, excepto el capítulo II del título III, salvo el artículo 20, y los artículos 22.3, 24 y 84.</p>
-</li>
-<li>
-<p>Cada vez que este Estatuto haga mención al personal funcionario de carrera se entenderá comprendido el personal estatutario de los Servicios de Salud.</p>
-</li>
-<li>
-<p>El presente Estatuto tiene carácter supletorio para todo el personal de las Administraciones Públicas no incluido en su ámbito de aplicación.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por la disposición final 3 de la Ley 17/2022, de 5 de septiembre. Ref. BOE-A-2022-14581#df-3</p>
-</blockquote>
-</div><div class="articulo" id="art-3-trebep" tabindex="-1"><h4>Artículo 3 TREBEP</h4>
-<ol>
-<li>
-<p>El personal funcionario de las entidades locales se rige por la legislación estatal que resulte de aplicación, de la que forma parte este Estatuto y por la legislación de las comunidades autónomas, con respeto a la autonomía local.</p>
-</li>
-<li>
-<p>Los Cuerpos de Policía Local se rigen también por este Estatuto y por la legislación de las comunidades autónomas, excepto en lo establecido para ellos en la Ley Orgánica 2/1986, de 13 de marzo, de Fuerzas y Cuerpos de Seguridad.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-4-trebep" tabindex="-1"><h4>Artículo 4 TREBEP</h4>
-<p>Las disposiciones de este Estatuto sólo se aplicarán directamente cuando así lo disponga su legislación específica al siguiente personal:</p>
-<p>a) Personal funcionario de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
-<p>b) Personal funcionario de los demás Órganos Constitucionales del Estado y de los órganos estatutarios de las comunidades autónomas.</p>
-<p>c) Jueces, Magistrados, Fiscales y demás personal funcionario al servicio de la Administración de Justicia.</p>
-<p>d) Personal militar de las Fuerzas Armadas.</p>
-<p>e) Personal de las Fuerzas y Cuerpos de Seguridad.</p>
-<p>f) Personal retribuido por arancel.</p>
-<p>g) Personal del Centro Nacional de Inteligencia.</p>
-<p>h) Personal del Banco de España y del Fondo de Garantía de Depósitos de Entidades de Crédito.</p>
-</div><div class="articulo" id="art-5-trebep" tabindex="-1"><h4>Artículo 5 TREBEP</h4>
-<p>El personal funcionario de la Sociedad Estatal Correos y Telégrafos se regirá por sus normas específicas y supletoriamente por lo dispuesto en este Estatuto.</p>
-<p>Su personal laboral se regirá por la legislación laboral y demás normas convencionalmente aplicables.</p>
-</div><div class="articulo" id="art-6-trebep" tabindex="-1"><h4>Artículo 6 TREBEP</h4>
-<p>En desarrollo de este Estatuto, las Cortes Generales y las asambleas legislativas de las comunidades autónomas aprobarán, en el ámbito de sus competencias, las leyes reguladoras de la Función Pública de la Administración General del Estado y de las comunidades autónomas.</p>
-</div><div class="articulo" id="art-7-trebep" tabindex="-1"><h4>Artículo 7 TREBEP</h4>
-<p>El personal laboral al servicio de las Administraciones públicas se rige, además de por la legislación laboral y por las demás normas convencionalmente aplicables, por los preceptos de este Estatuto que así lo dispongan.</p>
-<p>No obstante, en materia de permisos de nacimiento, adopción, del progenitor diferente de la madre biológica, de lactancia y parental, el personal laboral al servicio de las Administraciones públicas se regirá por lo previsto en el presente Estatuto, no siendo de aplicación a este personal, por tanto, las previsiones del texto refundido de la Ley del Estatuto de los Trabajadores sobre las suspensiones de los contratos de trabajo que, en su caso, corresponderían por los mismos supuestos de hecho.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica el párrafo segundo por el art. 2.1 del Real Decreto-ley 9/2025, de 29 de julio. Ref. BOE-A-2025-15741</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 3.1 del Real Decreto-ley 6/2019, de 1 de marzo. Ref. BOE-A-2019-3244#a3</p>
-</blockquote>
-</div><h3 class="ley-grupo">TREBEP, Título II, Capítulo I: Clases de personal (arts. 8 a 12)</h3>
-<div class="articulo" id="art-8-trebep" tabindex="-1"><h4>Artículo 8 TREBEP</h4>
-<ol>
-<li>
-<p>Son empleados públicos quienes desempeñan funciones retribuidas en las Administraciones Públicas al servicio de los intereses generales.</p>
-</li>
-<li>
-<p>Los empleados públicos se clasifican en:</p>
-</li>
-</ol>
-<p>a) Funcionarios de carrera.</p>
-<p>b) Funcionarios interinos.</p>
-<p>c) Personal laboral, ya sea fijo, por tiempo indefinido o temporal.</p>
-<p>d) Personal eventual.</p>
-</div><div class="articulo" id="art-9-trebep" tabindex="-1"><h4>Artículo 9 TREBEP</h4>
-<ol>
-<li>
-<p>Son funcionarios de carrera quienes, en virtud de nombramiento legal, están vinculados a una Administración Pública por una relación estatutaria regulada por el Derecho Administrativo para el desempeño de servicios profesionales retribuidos de carácter permanente.</p>
-</li>
-<li>
-<p>En todo caso, el ejercicio de las funciones que impliquen la participación directa o indirecta en el ejercicio de las potestades públicas o en la salvaguardia de los intereses generales del Estado y de las Administraciones Públicas corresponden exclusivamente a los funcionarios públicos, en los términos que en la ley de desarrollo de cada Administración Pública se establezca.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-10-trebep" tabindex="-1"><h4>Artículo 10 TREBEP</h4>
-<ol>
-<li>Son funcionarios interinos los que, por razones expresamente justificadas de necesidad y urgencia, son nombrados como tales con carácter temporal para el desempeño de funciones propias de funcionarios de carrera, cuando se dé alguna de las siguientes circunstancias:</li>
-</ol>
-<p>a) La existencia de plazas vacantes, cuando no sea posible su cobertura por funcionarios de carrera, por un máximo de tres años, en los términos previstos en el apartado 4.</p>
-<p>b) La sustitución transitoria de los titulares, durante el tiempo estrictamente necesario.</p>
-<p>c) La ejecución de programas de carácter temporal, que no podrán tener una duración superior a tres años, ampliable hasta doce meses más por las leyes de Función Pública que se dicten en desarrollo de este Estatuto.</p>
-<p>d) El exceso o acumulación de tareas por plazo máximo de nueve meses, dentro de un periodo de dieciocho meses.</p>
-<ol start="2">
-<li>
-<p>Los procedimientos de selección del personal funcionario interino serán públicos, rigiéndose en todo caso por los principios de igualdad, mérito, capacidad, publicidad y celeridad, y tendrán por finalidad la cobertura inmediata del puesto. El nombramiento derivado de estos procedimientos de selección en ningún caso dará lugar al reconocimiento de la condición de funcionario de carrera.</p>
-</li>
-<li>
-<p>En todo caso, la Administración formalizará de oficio la finalización de la relación de interinidad por cualquiera de las siguientes causas, además de por las previstas en el artículo 63, sin derecho a compensación alguna:</p>
-</li>
-</ol>
-<p>a) Por la cobertura reglada del puesto por personal funcionario de carrera a través de cualquiera de los procedimientos legalmente establecidos.</p>
-<p>b) Por razones organizativas que den lugar a la supresión o a la amortización de los puestos asignados.</p>
-<p>c) Por la finalización del plazo autorizado expresamente recogido en su nombramiento.</p>
-<p>d) Por la finalización de la causa que dio lugar a su nombramiento.</p>
-<ol start="4">
-<li>En el supuesto previsto en el apartado 1.a), las plazas vacantes desempeñadas por personal funcionario interino deberán ser objeto de cobertura mediante cualquiera de los mecanismos de provisión o movilidad previstos en la normativa de cada Administración Pública.</li>
-</ol>
-<p>No obstante, transcurridos tres años desde el nombramiento del personal funcionario interino se producirá el fin de la relación de interinidad, y la vacante solo podrá ser ocupada por personal funcionario de carrera, salvo que el correspondiente proceso selectivo quede desierto, en cuyo caso se podrá efectuar otro nombramiento de personal funcionario interino.</p>
-<p>Excepcionalmente, el personal funcionario interino podrá permanecer en la plaza que ocupe temporalmente, siempre que se haya publicado la correspondiente convocatoria dentro del plazo de los tres años, a contar desde la fecha del nombramiento del funcionario interino y sea resuelta conforme a los plazos establecidos en el artículo 70 del TREBEP. En este supuesto podrá permanecer hasta la resolución de la convocatoria, sin que su cese dé lugar a compensación económica.</p>
-<ol start="5">
-<li>Al personal funcionario interino le será aplicable el régimen general del personal funcionario de carrera en cuanto sea adecuado a la naturaleza de su condición temporal y al carácter extraordinario y urgente de su nombramiento, salvo aquellos derechos inherentes a la condición de funcionario de carrera.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 1.1 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 1.1 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
-</blockquote>
-</div><div class="articulo" id="art-11-trebep" tabindex="-1"><h4>Artículo 11 TREBEP</h4>
-<ol>
-<li>
-<p>Es personal laboral el que en virtud de contrato de trabajo formalizado por escrito, en cualquiera de las modalidades de contratación de personal previstas en la legislación laboral, presta servicios retribuidos por las Administraciones Públicas. En función de la duración del contrato éste podrá ser fijo, por tiempo indefinido o temporal.</p>
-</li>
-<li>
-<p>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto establecerán los criterios para la determinación de los puestos de trabajo que pueden ser desempeñados por personal laboral, respetando en todo caso lo establecido en el artículo 9.2.</p>
-</li>
-<li>
-<p>Los procedimientos de selección del personal laboral serán públicos, rigiéndose en todo caso por los principios de igualdad, mérito y capacidad. En el caso del personal laboral temporal se regirá igualmente por el principio de celeridad, teniendo por finalidad atender razones expresamente justificadas de necesidad y urgencia.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 3 por el art. 1.2 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta que este apartado 3 ya fue añadido por el Real Decreto-ley 14/2021, de 6 de julio.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 3 por el art. 1.2 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
-</blockquote>
-</div><div class="articulo" id="art-12-trebep" tabindex="-1"><h4>Artículo 12 TREBEP</h4>
-<ol>
-<li>
-<p>Es personal eventual el que, en virtud de nombramiento y con carácter no permanente, sólo realiza funciones expresamente calificadas como de confianza o asesoramiento especial, siendo retribuido con cargo a los créditos presupuestarios consignados para este fin.</p>
-</li>
-<li>
-<p>Las leyes de Función Pública que se dicten en desarrollo de este Estatuto determinarán los órganos de gobierno de las Administraciones Públicas que podrán disponer de este tipo de personal. El número máximo se establecerá por los respectivos órganos de gobierno. Este número y las condiciones retributivas serán públicas.</p>
-</li>
-<li>
-<p>El nombramiento y cese serán libres. El cese tendrá lugar, en todo caso, cuando se produzca el de la autoridad a la que se preste la función de confianza o asesoramiento.</p>
-</li>
-<li>
-<p>La condición de personal eventual no podrá constituir mérito para el acceso a la Función Pública o para la promoción interna.</p>
-</li>
-<li>
-<p>Al personal eventual le será aplicable, en lo que sea adecuado a la naturaleza de su condición, el régimen general de los funcionarios de carrera.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">TREBEP, Título II, Capítulo II: Personal directivo (art. 13)</h3>
-<div class="articulo" id="art-13-trebep" tabindex="-1"><h4>Artículo 13 TREBEP</h4>
-<p>El Gobierno y los órganos de gobierno de las comunidades autónomas podrán establecer, en desarrollo de este Estatuto, el régimen jurídico específico del personal directivo así como los criterios para determinar su condición, de acuerdo, entre otros, con los siguientes principios:</p>
-<ol>
-<li>
-<p>Es personal directivo el que desarrolla funciones directivas profesionales en las Administraciones Públicas, definidas como tales en las normas específicas de cada Administración.</p>
-</li>
-<li>
-<p>Su designación atenderá a principios de mérito y capacidad y a criterios de idoneidad, y se llevará a cabo mediante procedimientos que garanticen la publicidad y concurrencia.</p>
-</li>
-<li>
-<p>El personal directivo estará sujeto a evaluación con arreglo a los criterios de eficacia y eficiencia, responsabilidad por su gestión y control de resultados en relación con los objetivos que les hayan sido fijados.</p>
-</li>
-<li>
-<p>La determinación de las condiciones de empleo del personal directivo no tendrá la consideración de materia objeto de negociación colectiva a los efectos de esta ley. Cuando el personal directivo reúna la condición de personal laboral estará sometido a la relación laboral de carácter especial de alta dirección.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Otros artículos del TREBEP citados en el tema</h3>
-<div class="articulo" id="art-14-trebep" tabindex="-1"><h4>Artículo 14 TREBEP</h4>
-<p>Los empleados públicos tienen los siguientes derechos de carácter individual en correspondencia con la naturaleza jurídica de su relación de servicio:</p>
-<p>a) A la inamovilidad en la condición de funcionario de carrera.</p>
-<p>b) Al desempeño efectivo de las funciones o tareas propias de su condición profesional y de acuerdo con la progresión alcanzada en su carrera profesional.</p>
-<p>c) A la progresión en la carrera profesional y promoción interna según principios constitucionales de igualdad, mérito y capacidad mediante la implantación de sistemas objetivos y transparentes de evaluación.</p>
-<p>d) A percibir las retribuciones y las indemnizaciones por razón del servicio.</p>
-<p>e) A participar en la consecución de los objetivos atribuidos a la unidad donde preste sus servicios y a ser informado por sus superiores de las tareas a desarrollar.</p>
-<p>f) A la defensa jurídica y protección de la Administración Pública en los procedimientos que se sigan ante cualquier orden jurisdiccional como consecuencia del ejercicio legítimo de sus funciones o cargos públicos.</p>
-<p>g) A la formación continua y a la actualización permanente de sus conocimientos y capacidades profesionales, preferentemente en horario laboral.</p>
-<p>h) Al respeto de su intimidad, orientación e identidad sexual, expresión de género, características sexuales, propia imagen y dignidad en el trabajo, especialmente frente al acoso sexual y por razón de sexo, de orientación e identidad sexual, expresión de género o características sexuales, moral y laboral.</p>
-<p>i) A la no discriminación por razón de nacimiento, origen racial o étnico, género, sexo u orientación e identidad sexual, expresión de género, características sexuales, religión o convicciones, opinión, discapacidad, edad o cualquier otra condición o circunstancia personal o social.</p>
-<p>j) A la adopción de medidas que favorezcan la conciliación de la vida personal, familiar y laboral.</p>
-<p>j bis) A la intimidad en el uso de dispositivos digitales puestos a su disposición y frente al uso de dispositivos de videovigilancia y geolocalización, así como a la desconexión digital en los términos establecidos en la legislación vigente en materia de protección de datos personales y garantía de los derechos digitales.</p>
-<p>k) A la libertad de expresión dentro de los límites del ordenamiento jurídico.</p>
-<p>l) A recibir protección eficaz en materia de seguridad y salud en el trabajo.</p>
-<p>m) A las vacaciones, descansos, permisos y licencias.</p>
-<p>n) A la jubilación según los términos y condiciones establecidas en las normas aplicables.</p>
-<p>o) A las prestaciones de la Seguridad Social correspondientes al régimen que les sea de aplicación.</p>
-<p>p) A la libre asociación profesional.</p>
-<p>q) A los demás derechos reconocidos por el ordenamiento jurídico.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican las letras h) e i) por la disposición final 16.1 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade la letra j bis) por la disposición final 14 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-14</p>
-</blockquote>
-</div><div class="articulo" id="art-57-trebep" tabindex="-1"><h4>Artículo 57 TREBEP</h4>
-<ol>
-<li>Los nacionales de los Estados miembros de la Unión Europea podrán acceder, como personal funcionario, en igualdad de condiciones que los españoles a los empleos públicos, con excepción de aquellos que directa o indirectamente impliquen una participación en el ejercicio del poder público o en las funciones que tienen por objeto la salvaguardia de los intereses del Estado o de las Administraciones Públicas.</li>
-</ol>
-<p>A tal efecto, los órganos de gobierno de las Administraciones Públicas determinarán las agrupaciones de funcionarios contempladas en el artículo 76 a las que no puedan acceder los nacionales de otros Estados.</p>
-<ol start="2">
-<li>
-<p>Las previsiones del apartado anterior serán de aplicación, cualquiera que sea su nacionalidad, al cónyuge de los españoles y de los nacionales de otros Estados miembros de la Unión Europea, siempre que no estén separados de derecho y a sus descendientes y a los de su cónyuge siempre que no estén separados de derecho, sean menores de veintiún años o mayores de dicha edad dependientes.</p>
-</li>
-<li>
-<p>El acceso al empleo público como personal funcionario, se extenderá igualmente a las personas incluidas en el ámbito de aplicación de los Tratados Internacionales celebrados por la Unión Europea y ratificados por España en los que sea de aplicación la libre circulación de trabajadores, en los términos establecidos en el apartado 1 de este artículo.</p>
-</li>
-<li>
-<p>Los extranjeros a los que se refieren los apartados anteriores, así como los extranjeros con residencia legal en España podrán acceder a las Administraciones Públicas, como personal laboral, en igualdad de condiciones que los españoles.</p>
-</li>
-<li>
-<p>Sólo por ley de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas podrá eximirse del requisito de la nacionalidad por razones de interés general para el acceso a la condición de personal funcionario.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-62-trebep" tabindex="-1"><h4>Artículo 62 TREBEP</h4>
-<ol>
-<li>La condición de funcionario de carrera se adquiere por el cumplimiento sucesivo de los siguientes requisitos:</li>
-</ol>
-<p>a) Superación del proceso selectivo.</p>
-<p>b) Nombramiento por el órgano o autoridad competente, que será publicado en el Diario Oficial correspondiente.</p>
-<p>c) Acto de acatamiento de la Constitución y, en su caso, del Estatuto de Autonomía correspondiente y del resto del Ordenamiento Jurídico.</p>
-<p>d) Toma de posesión dentro del plazo que se establezca.</p>
-<ol start="2">
-<li>A efectos de lo dispuesto en el apartado 1.b) anterior, no podrán ser funcionarios y quedarán sin efecto las actuaciones relativas a quienes no acrediten, una vez superado el proceso selectivo, que reúnen los requisitos y condiciones exigidos en la convocatoria.</li>
-</ol>
-</div><div class="articulo" id="art-63-trebep" tabindex="-1"><h4>Artículo 63 TREBEP</h4>
-<p>Son causas de pérdida de la condición de funcionario de carrera:</p>
-<p>a) La renuncia a la condición de funcionario.</p>
-<p>b) La pérdida de la nacionalidad.</p>
-<p>c) La jubilación total del funcionario.</p>
-<p>d) La sanción disciplinaria de separación del servicio que tuviere carácter firme.</p>
-<p>e) La pena principal o accesoria de inhabilitación absoluta o especial para cargo público que tuviere carácter firme.</p>
-</div><div class="articulo" id="art-70-trebep" tabindex="-1"><h4>Artículo 70 TREBEP</h4>
-<ol>
-<li>
-<p>Las necesidades de recursos humanos, con asignación presupuestaria, que deban proveerse mediante la incorporación de personal de nuevo ingreso serán objeto de la Oferta de empleo público, o a través de otro instrumento similar de gestión de la provisión de las necesidades de personal, lo que comportará la obligación de convocar los correspondientes procesos selectivos para las plazas comprometidas y hasta un diez por cien adicional, fijando el plazo máximo para la convocatoria de los mismos. En todo caso, la ejecución de la oferta de empleo público o instrumento similar deberá desarrollarse dentro del plazo improrrogable de tres años.</p>
-</li>
-<li>
-<p>La Oferta de empleo público o instrumento similar, que se aprobará anualmente por los órganos de Gobierno de las Administraciones Públicas, deberá ser publicada en el Diario oficial correspondiente.</p>
-</li>
-<li>
-<p>La Oferta de empleo público o instrumento similar podrá contener medidas derivadas de la planificación de recursos humanos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-71-trebep" tabindex="-1"><h4>Artículo 71 TREBEP</h4>
-<ol>
-<li>
-<p>Cada Administración Pública constituirá un Registro en el que se inscribirán los datos relativos al personal contemplado en los artículos 2 y 5 del presente Estatuto y que tendrá en cuenta las peculiaridades de determinados colectivos.</p>
-</li>
-<li>
-<p>Los Registros podrán disponer también de la información agregada sobre los restantes recursos humanos de su respectivo sector público.</p>
-</li>
-<li>
-<p>Mediante convenio de Conferencia Sectorial se establecerán los contenidos mínimos comunes de los Registros de personal y los criterios que permitan el intercambio homogéneo de la información entre Administraciones, con respeto a lo establecido en la legislación de protección de datos de carácter personal.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas impulsarán la gestión integrada de recursos humanos.</p>
-</li>
-<li>
-<p>Cuando las Entidades Locales no cuenten con la suficiente capacidad financiera o técnica, la Administración General del Estado y las Comunidades Autónomas cooperarán con aquéllas a los efectos contemplados en este artículo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-74-trebep" tabindex="-1"><h4>Artículo 74 TREBEP</h4>
-<p>Las Administraciones Públicas estructurarán su organización a través de relaciones de puestos de trabajo u otros instrumentos organizativos similares que comprenderán, al menos, la denominación de los puestos, los grupos de clasificación profesional, los cuerpos o escalas, en su caso, a que estén adscritos, los sistemas de provisión y las retribuciones complementarias. Dichos instrumentos serán públicos.</p>
-</div><div class="articulo" id="disposicion-adicional-decimoseptima-trebep" tabindex="-1"><h4>Disposición adicional decimoséptima TREBEP</h4>
-<ol>
-<li>Las Administraciones Públicas serán responsables del cumplimiento de las previsiones contenidas en la presente norma y, en especial, velarán por evitar cualquier tipo de irregularidad en la contratación laboral temporal y los nombramientos de personal funcionario interino.</li>
-</ol>
-<p>Asimismo, las Administraciones Públicas promoverán, en sus ámbitos respectivos, el desarrollo de criterios de actuación que permitan asegurar el cumplimiento de esta disposición, así como una actuación coordinada de los distintos órganos con competencia en materia de personal.</p>
-<ol start="2">
-<li>
-<p>Las actuaciones irregulares en la presente materia darán lugar a la exigencia de las responsabilidades que procedan de conformidad con la normativa vigente en cada una de las Administraciones Públicas.</p>
-</li>
-<li>
-<p>Todo acto, pacto, acuerdo o disposición reglamentaria, así como las medidas que se adopten en su cumplimiento o desarrollo, cuyo contenido directa o indirectamente suponga el incumplimiento por parte de la Administración de los plazos máximos de permanencia como personal temporal será nulo de pleno derecho.</p>
-</li>
-<li>
-<p>El incumplimiento del plazo máximo de permanencia dará lugar a una compensación económica para el personal funcionario interino afectado, que será equivalente a veinte días de sus retribuciones fijas por año de servicio, prorrateándose por meses los períodos de tiempo inferiores a un año, hasta un máximo de doce mensualidades. El derecho a esta compensación nacerá a partir de la fecha del cese efectivo y la cuantía estará referida exclusivamente al nombramiento del que traiga causa el incumplimiento. No habrá derecho a compensación en caso de que la finalización de la relación de servicio sea por causas disciplinarias ni por renuncia voluntaria.</p>
-</li>
-<li>
-<p>En el caso del personal laboral temporal, el incumplimiento de los plazos máximos de permanencia dará derecho a percibir la compensación económica prevista en este apartado, sin perjuicio de la indemnización que pudiera corresponder por vulneración de la normativa laboral específica.</p>
-</li>
-</ol>
-<p>Dicha compensación consistirá, en su caso, en la diferencia entre el máximo de veinte días de su salario fijo por año de servicio, con un máximo de doce mensualidades, y la indemnización que le correspondiera percibir por la extinción de su contrato, prorrateándose por meses los períodos de tiempo inferiores a un año. El derecho a esta compensación nacerá a partir de la fecha del cese efectivo, y la cuantía estará referida exclusivamente al contrato del que traiga causa el incumplimiento. En caso de que la citada indemnización fuere reconocida en vía judicial, se procederá a la compensación de cantidades.</p>
-<p>No habrá derecho a la compensación descrita en caso de que la finalización de la relación de servicio sea por despido disciplinario declarado procedente o por renuncia voluntaria.</p>
-<blockquote>
-<p>Nota del BOE: Se añade por el art. 1.3 de la Ley 20/2021, de 28 de diciembre. Ref. BOE-A-2021-21651#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta que esta disposición ya fue añadida por el Real Decreto-ley 14/2021, de 6 de julio.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Véase, en cuanto a los efectos, lo establecido en la disposición transitoria segunda de la citada Ley.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade por el art. 1.3 del Real Decreto-ley 14/2021, de 6 de julio. Ref. BOE-A-2021-11233#a1</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta, en cuanto a los efectos, lo establecido en la disposición transitoria segunda del citado Real Decreto-ley.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Constitución Española (art. 103)</h3>
-<div class="articulo" id="art-103" tabindex="-1"><h4>Artículo 103</h4>
-<ol>
-<li>
-<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
-</li>
-<li>
-<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-09/index.html"><small>Tema anterior · 9</small><strong>TREBEP: derechos, deberes, retribuciones y permisos (arts. 14–54)</strong></a><a class="siguiente" href="../unidad-11/index.html"><small>Tema siguiente · 11</small><strong>Acceso al empleo público y carrera profesional</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2409,7 +2447,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2428,7 +2467,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2444,11 +2483,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

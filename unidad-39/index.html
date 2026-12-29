@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#un-número-varias-bases"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Un número, varias bases</span></a></li><li><a href="#conversiones-paso-a-paso"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Conversiones paso a paso</span></a></li><li><a href="#aritmética-binaria"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Aritmética binaria</span></a></li><li><a href="#enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Enteros con signo: del signo-magnitud al complemento a 2</span></a></li><li><a href="#el-orden-de-los-bytes-endianness"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El orden de los bytes (endianness)</span></a></li><li><a href="#números-reales-coma-flotante-ieee-754"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Números reales: coma flotante (IEEE 754)</span></a></li><li><a href="#otros-códigos-numéricos-bcd-exceso-3-y-gray"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Otros códigos numéricos: BCD, exceso 3 y Gray</span></a></li><li><a href="#caracteres-ascii-latin-1-unicode-y-utf-8"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Caracteres: ASCII, Latin-1, Unicode y UTF-8</span></a></li><li><a href="#detección-y-corrección-de-errores"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Detección y corrección de errores</span></a></li><li><a href="#unidades-de-capacidad-si-frente-a-iec"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Unidades de capacidad: SI frente a IEC</span></a></li><li><a href="#álgebra-de-boole"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Álgebra de Boole</span></a></li><li><a href="#puertas-lógicas"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Puertas lógicas</span></a></li><li><a href="#simplificar-funciones"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Simplificar funciones</span></a></li><li><a href="#circuitos-combinacionales-y-secuenciales"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Circuitos combinacionales y secuenciales</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Informática básica"><span>Bloque II</span><span>Tema oficial II.1</span><span>Tema 39</span></p>
 <h1>Representación de la información y álgebra de Boole</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#un-número-varias-bases"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Un número, varias bases</span></a></li><li><a href="#conversiones-paso-a-paso"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Conversiones paso a paso</span></a></li><li><a href="#aritmética-binaria"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Aritmética binaria</span></a></li><li><a href="#enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Enteros con signo: del signo-magnitud al complemento a 2</span></a></li><li><a href="#el-orden-de-los-bytes-endianness"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El orden de los bytes (endianness)</span></a></li><li><a href="#números-reales-coma-flotante-ieee-754"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Números reales: coma flotante (IEEE 754)</span></a></li><li><a href="#otros-códigos-numéricos-bcd-exceso-3-y-gray"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Otros códigos numéricos: BCD, exceso 3 y Gray</span></a></li><li><a href="#caracteres-ascii-latin-1-unicode-y-utf-8"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Caracteres: ASCII, Latin-1, Unicode y UTF-8</span></a></li><li><a href="#detección-y-corrección-de-errores"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Detección y corrección de errores</span></a></li><li><a href="#unidades-de-capacidad-si-frente-a-iec"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Unidades de capacidad: SI frente a IEC</span></a></li><li><a href="#álgebra-de-boole"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Álgebra de Boole</span></a></li><li><a href="#puertas-lógicas"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Puertas lógicas</span></a></li><li><a href="#simplificar-funciones"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Simplificar funciones</span></a></li><li><a href="#circuitos-combinacionales-y-secuenciales"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Circuitos combinacionales y secuenciales</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#un-número-varias-bases"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Un número, varias bases</span></a></li><li><a href="#conversiones-paso-a-paso"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Conversiones paso a paso</span></a></li><li><a href="#aritmética-binaria"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Aritmética binaria</span></a></li><li><a href="#enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Enteros con signo: del signo-magnitud al complemento a 2</span></a></li><li><a href="#el-orden-de-los-bytes-endianness"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El orden de los bytes (endianness)</span></a></li><li><a href="#números-reales-coma-flotante-ieee-754"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Números reales: coma flotante (IEEE 754)</span></a></li><li><a href="#otros-códigos-numéricos-bcd-exceso-3-y-gray"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Otros códigos numéricos: BCD, exceso 3 y Gray</span></a></li><li><a href="#caracteres-ascii-latin-1-unicode-y-utf-8"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Caracteres: ASCII, Latin-1, Unicode y UTF-8</span></a></li><li><a href="#detección-y-corrección-de-errores"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Detección y corrección de errores</span></a></li><li><a href="#unidades-de-capacidad-si-frente-a-iec"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Unidades de capacidad: SI frente a IEC</span></a></li><li><a href="#álgebra-de-boole"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Álgebra de Boole</span></a></li><li><a href="#puertas-lógicas"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Puertas lógicas</span></a></li><li><a href="#simplificar-funciones"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Simplificar funciones</span></a></li><li><a href="#circuitos-combinacionales-y-secuenciales"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Circuitos combinacionales y secuenciales</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> conviertes números entre binario, octal, decimal y hexadecimal, representas enteros y reales como lo hace un ordenador, lees códigos de texto y de errores, y simplificas funciones con álgebra de Boole y puertas lógicas.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Conversiones de base y aritmética binaria, con las trampas del orden de los restos y de las agrupaciones de bits.</li>
 <li>Complemento a 2, rangos, desbordamiento e IEEE 754 (campos, sesgo y casos especiales).</li>
 <li>ASCII, Unicode y UTF-8, BCD, paridad y Hamming, unidades (KB frente a KiB) y puertas lógicas con su simplificación.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#un-número-varias-bases"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Un número, varias bases</span></a></li><li><a href="#conversiones-paso-a-paso"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Conversiones paso a paso</span></a></li><li><a href="#aritmética-binaria"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Aritmética binaria</span></a></li><li><a href="#enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Enteros con signo: del signo-magnitud al complemento a 2</span></a></li><li><a href="#el-orden-de-los-bytes-endianness"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El orden de los bytes (endianness)</span></a></li><li><a href="#números-reales-coma-flotante-ieee-754"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Números reales: coma flotante (IEEE 754)</span></a></li><li><a href="#otros-códigos-numéricos-bcd-exceso-3-y-gray"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Otros códigos numéricos: BCD, exceso 3 y Gray</span></a></li><li><a href="#caracteres-ascii-latin-1-unicode-y-utf-8"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Caracteres: ASCII, Latin-1, Unicode y UTF-8</span></a></li><li><a href="#detección-y-corrección-de-errores"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Detección y corrección de errores</span></a></li><li><a href="#unidades-de-capacidad-si-frente-a-iec"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Unidades de capacidad: SI frente a IEC</span></a></li><li><a href="#álgebra-de-boole"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Álgebra de Boole</span></a></li><li><a href="#puertas-lógicas"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Puertas lógicas</span></a></li><li><a href="#simplificar-funciones"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Simplificar funciones</span></a></li><li><a href="#circuitos-combinacionales-y-secuenciales"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Circuitos combinacionales y secuenciales</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="un-número-varias-bases"><h2 id="un-número-varias-bases" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Un número, varias bases</h2><p>Un ordenador solo distingue dos estados (hay tensión o no hay), así que guarda todo con ceros y unos: es el sistema <strong>binario</strong>. Las cadenas largas de ceros y unos son difíciles de leer para una persona; por eso se usan como atajo el <strong>octal</strong> y el <strong>hexadecimal</strong>. Mira cómo cuenta cada base.</p>
+<section class="seccion apartado" aria-labelledby="un-número-varias-bases"><h3 id="un-número-varias-bases" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Un número, varias bases</h3><p>Un ordenador solo distingue dos estados (hay tensión o no hay), así que guarda todo con ceros y unos: es el sistema <strong>binario</strong>. Las cadenas largas de ceros y unos son difíciles de leer para una persona; por eso se usan como atajo el <strong>octal</strong> y el <strong>hexadecimal</strong>. Mira cómo cuenta cada base.</p>
 <figure class="figura"><a class="ampliar" href="img/01-bases.png"><img class="ampliable" width="1500" height="1086" src="img/01-bases.png" alt="Tabla del 0 al 16 en decimal, binario, octal y hexadecimal; resalta en naranja los números 8 y 16, donde octal y hexadecimal pasan a dos cifras de forma distinta, y en verde del 10 al 15, que en hexadecimal se escriben A a F"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>En cualquier base, cada cifra vale según su posición. En decimal, 345 = 3×100 + 4×10 + 5×1. En binario los pesos son 1, 2, 4, 8, 16…: 1011₂ = 8 + 2 + 1 = 11. En una base <em>b</em> solo valen las cifras de 0 a <em>b</em>−1; por eso en octal no existen el 8 ni el 9 y el hexadecimal añade las letras A a F.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿en qué base está?
@@ -909,7 +945,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> los dígitos A, B, C, D, E y F valen 10, 11, 12, 13, 14 y 15. Se escriben igual en mayúsculas que en minúsculas (0xB6A = 0xb6a) y el prefijo <code>0x</code> indica base 16 en C, Java y Python.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="conversiones-paso-a-paso"><h2 id="conversiones-paso-a-paso" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Conversiones paso a paso</h2><p>Hay tres operaciones y no hacen falta más: <strong>dividir entre 2</strong> (de decimal a binario), <strong>agrupar bits</strong> (entre binario y octal o hexadecimal) y <strong>sumar pesos</strong> (de cualquier base a decimal).</p>
+<section class="seccion apartado" aria-labelledby="conversiones-paso-a-paso"><h3 id="conversiones-paso-a-paso" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Conversiones paso a paso</h3><p>Hay tres operaciones y no hacen falta más: <strong>dividir entre 2</strong> (de decimal a binario), <strong>agrupar bits</strong> (entre binario y octal o hexadecimal) y <strong>sumar pesos</strong> (de cualquier base a decimal).</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De decimal a binario: 45
 tabla divisiones:
 División;Cociente;Resto
@@ -991,7 +1027,7 @@ paso: Si el último grupo de la izquierda se queda corto, se rellena con ceros a
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la parte entera y la parte fraccionaria no se convierten igual. En la parte entera se divide y se leen los restos al revés (de abajo arriba); en la parte fraccionaria se multiplica y los bits se leen tal como salen.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="aritmética-binaria"><h2 id="aritmética-binaria" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Aritmética binaria</h2><p>Se suma y se resta como en decimal, pero con solo dos cifras. Sumar: 0+0 = 0, 0+1 = 1, 1+1 = 10 (escribo 0 y <strong>llevo 1</strong>) y 1+1+1 = 11 (escribo 1 y llevo 1). Restar: 1−1 = 0 y 0−1 pide prestado (10−1 = 1). Multiplicar es más sencillo que en decimal: cada cifra solo puede valer 0 o 1.</p>
+<section class="seccion apartado" aria-labelledby="aritmética-binaria"><h3 id="aritmética-binaria" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Aritmética binaria</h3><p>Se suma y se resta como en decimal, pero con solo dos cifras. Sumar: 0+0 = 0, 0+1 = 1, 1+1 = 10 (escribo 0 y <strong>llevo 1</strong>) y 1+1+1 = 11 (escribo 1 y llevo 1). Restar: 1−1 = 0 y 0−1 pide prestado (10−1 = 1). Multiplicar es más sencillo que en decimal: cada cifra solo puede valer 0 o 1.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Sumar 1011 + 0110 columna a columna
 tabla suma:
 Columna, de derecha a izquierda;Suma de la columna;Escribo;Llevo
@@ -1056,7 +1092,7 @@ marcar: C2:C6
 ~ Cada desplazamiento a la izquierda multiplica por una constante.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><h2 id="enteros-con-signo-del-signo-magnitud-al-complemento-a-2" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Enteros con signo: del signo-magnitud al complemento a 2</h2><p>Con <em>n</em> bits hay 2ⁿ patrones, pero un entero puede ser negativo. Hay cuatro formas históricas de guardar un negativo. Mira cómo queda −5 en 8 bits con cada una.</p>
+<section class="seccion apartado" aria-labelledby="enteros-con-signo-del-signo-magnitud-al-complemento-a-2"><h3 id="enteros-con-signo-del-signo-magnitud-al-complemento-a-2" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Enteros con signo: del signo-magnitud al complemento a 2</h3><p>Con <em>n</em> bits hay 2ⁿ patrones, pero un entero puede ser negativo. Hay cuatro formas históricas de guardar un negativo. Mira cómo queda −5 en 8 bits con cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/02-menos-cinco.png"><img loading="lazy" class="ampliable" width="1500" height="657" src="img/02-menos-cinco.png" alt="Cuatro filas con el número −5 en 8 bits: signo-magnitud 1000 0101, complemento a 1 1111 1010, complemento a 2 1111 1011 y exceso 128 0111 1011, con el primer bit en azul"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1135,11 +1171,11 @@ paso: Comprueba: en C2 el primer bit pesa −128 y los demás conservan su peso,
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> desbordamiento no es acarreo. En C2 el acarreo que sale del bit más significativo se descarta y no indica error por sí solo; hay desbordamiento cuando dos positivos dan un negativo o dos negativos dan un positivo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-orden-de-los-bytes-endianness"><h2 id="el-orden-de-los-bytes-endianness" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El orden de los bytes (endianness)</h2><p>Un entero de más de un byte necesita un convenio: ¿qué byte va primero? En <strong>big-endian</strong> va primero el byte más significativo; en <strong>little-endian</strong>, el menos significativo. El entero 4660 es 0x1234, con byte alto 12 y byte bajo 34. En big-endian se almacena 12 34 y en little-endian, 34 12. Los bytes son los mismos; cambia cómo se reconstruye el valor al leerlos. Si 12 34 se lee como little-endian, sale 0x3412 = 13.330 en vez de 4.660.</p>
+<section class="seccion apartado" aria-labelledby="el-orden-de-los-bytes-endianness"><h3 id="el-orden-de-los-bytes-endianness" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El orden de los bytes (endianness)</h3><p>Un entero de más de un byte necesita un convenio: ¿qué byte va primero? En <strong>big-endian</strong> va primero el byte más significativo; en <strong>little-endian</strong>, el menos significativo. El entero 4660 es 0x1234, con byte alto 12 y byte bajo 34. En big-endian se almacena 12 34 y en little-endian, 34 12. Los bytes son los mismos; cambia cómo se reconstruye el valor al leerlos. Si 12 34 se lee como little-endian, sale 0x3412 = 13.330 en vez de 4.660.</p>
 <figure class="figura"><a class="ampliar" href="img/39-endianness.png"><img loading="lazy" class="ampliable" width="1500" height="776" src="img/39-endianness.png" alt="Endianness: el entero 4660 es 0x1234, con byte alto 12 y byte bajo 34. En big-endian se almacena primero el byte más significativo, 12 34; en little-endian primero el menos significativo, 34 12. Si 12 34 se lee como little-endian sale 0x3412, que es 13.330 en vez de 4.660. En naranja: es el orden de los bytes, no el de los bits ni la codificación del texto."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el orden de los bytes no es el orden de los bits dentro de cada byte ni tiene que ver con la codificación del texto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="números-reales-coma-flotante-ieee-754"><h2 id="números-reales-coma-flotante-ieee-754" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Números reales: coma flotante (IEEE 754)</h2><p>Un entero, incluso de 64 bits, no llega a números como 10³⁰⁰ ni a 10⁻³⁰⁰, ni guarda fracciones como 0,1 de forma exacta. La solución se parece a la notación científica: se guarda por separado el signo, el exponente y los dígitos (la <strong>mantisa</strong>). El estándar <strong>IEEE 754</strong> fija cómo se reparten los bits.</p>
+<section class="seccion apartado" aria-labelledby="números-reales-coma-flotante-ieee-754"><h3 id="números-reales-coma-flotante-ieee-754" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Números reales: coma flotante (IEEE 754)</h3><p>Un entero, incluso de 64 bits, no llega a números como 10³⁰⁰ ni a 10⁻³⁰⁰, ni guarda fracciones como 0,1 de forma exacta. La solución se parece a la notación científica: se guarda por separado el signo, el exponente y los dígitos (la <strong>mantisa</strong>). El estándar <strong>IEEE 754</strong> fija cómo se reparten los bits.</p>
 <figure class="figura"><a class="ampliar" href="img/03-ieee754.png"><img loading="lazy" class="ampliable" width="1500" height="780" src="img/03-ieee754.png" alt="Dos barras con los campos de IEEE 754: simple de 32 bits con 1 bit de signo, 8 de exponente y 23 de mantisa, y doble de 64 bits con 1, 11 y 52; debajo la fórmula del valor normalizado y los sesgos 127 y 1023"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1258,7 +1294,7 @@ marcar: B7
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="otros-códigos-numéricos-bcd-exceso-3-y-gray"><h2 id="otros-códigos-numéricos-bcd-exceso-3-y-gray" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Otros códigos numéricos: BCD, exceso 3 y Gray</h2><p>El <strong>BCD</strong> (decimal codificado en binario) no convierte el número entero, sino <strong>cada cifra decimal por separado en 4 bits</strong>. 27 se separa en 2 y 7 y se guarda como 0010 0111 (no como 11011, el binario puro). Solo se usan las combinaciones 0000 a 1001; de 1010 a 1111 no son válidas. Un byte guarda dos dígitos (BCD empaquetado).</p>
+<section class="seccion apartado" aria-labelledby="otros-códigos-numéricos-bcd-exceso-3-y-gray"><h3 id="otros-códigos-numéricos-bcd-exceso-3-y-gray" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Otros códigos numéricos: BCD, exceso 3 y Gray</h3><p>El <strong>BCD</strong> (decimal codificado en binario) no convierte el número entero, sino <strong>cada cifra decimal por separado en 4 bits</strong>. 27 se separa en 2 y 7 y se guarda como 0010 0111 (no como 11011, el binario puro). Solo se usan las combinaciones 0000 a 1001; de 1010 a 1111 no son válidas. Un byte guarda dos dígitos (BCD empaquetado).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1356,7 +1392,7 @@ marcar: B7
 </details>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> BCD ≠ binario puro. El 27 en BCD es 0010 0111, no 11011.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="caracteres-ascii-latin-1-unicode-y-utf-8"><h2 id="caracteres-ascii-latin-1-unicode-y-utf-8" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Caracteres: ASCII, Latin-1, Unicode y UTF-8</h2><p>Un ordenador solo maneja números, así que un texto es una convención: a cada carácter se le asigna un código. El <strong>ASCII</strong> usa 7 bits para 128 caracteres: 33 de control (no imprimibles, como el retorno de carro) y 95 imprimibles. Sus códigos clave son el espacio (32), las cifras «0» a «9» (48 a 57), las mayúsculas (65 a 90) y las minúsculas (97 a 122). Una mayúscula y su minúscula se diferencian siempre en 32.</p>
+<section class="seccion apartado" aria-labelledby="caracteres-ascii-latin-1-unicode-y-utf-8"><h3 id="caracteres-ascii-latin-1-unicode-y-utf-8" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Caracteres: ASCII, Latin-1, Unicode y UTF-8</h3><p>Un ordenador solo maneja números, así que un texto es una convención: a cada carácter se le asigna un código. El <strong>ASCII</strong> usa 7 bits para 128 caracteres: 33 de control (no imprimibles, como el retorno de carro) y 95 imprimibles. Sus códigos clave son el espacio (32), las cifras «0» a «9» (48 a 57), las mayúsculas (65 a 90) y las minúsculas (97 a 122). Una mayúscula y su minúscula se diferencian siempre en 32.</p>
 <p>El <strong>ISO-8859-1 (Latin-1)</strong> usa 8 bits: los 128 primeros códigos son los del ASCII y los 128 siguientes añaden letras como la ñ o las vocales con tilde. Pero ninguna de las variantes de Latin cubre todos los idiomas a la vez. Para eso nació <strong>Unicode</strong>: asigna a cada carácter abstracto un <strong>punto de código</strong> (de U+0000 a U+10FFFF, 1.114.112 posiciones). Unicode <strong>no</strong> es una codificación: dice qué número tiene cada carácter, pero no cómo guardarlo en bytes. Eso lo hacen las codificaciones UTF.</p>
 <div class="tabla"><table>
 <thead>
@@ -1438,7 +1474,7 @@ marcar: B7
 <figure class="figura"><a class="ampliar" href="img/39-unicode-utf8.png"><img loading="lazy" class="ampliable" width="1500" height="981" src="img/39-unicode-utf8.png" alt="De carácter a bytes: Unicode asigna un punto de código a cada carácter, de U+0000 a U+10FFFF, y no es una codificación; UTF-8, UTF-16 y UTF-32 deciden cómo guardarlo en bytes. Tabla de UTF-8 con 1 byte para U+0000 a U+007F, 2 bytes hasta U+07FF, 3 bytes hasta U+FFFF y 4 bytes hasta U+10FFFF, con sus patrones de bits, y los ejemplos A igual a 41 y ñ igual a C3 B1. Abajo, ASCII de 7 bits y Latin-1 de 8 bits. En naranja: Unicode no es UTF-8."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> Unicode no es UTF-8. Unicode asigna puntos de código; UTF-8 es una forma de codificarlos en bytes.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="detección-y-corrección-de-errores"><h2 id="detección-y-corrección-de-errores" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Detección y corrección de errores</h2><p>Al transmitir o guardar datos pueden cambiar bits (ruido, sectores defectuosos). Se añade información redundante para <strong>detectar</strong> el error y, a veces, <strong>corregirlo</strong>.</p>
+<section class="seccion apartado" aria-labelledby="detección-y-corrección-de-errores"><h3 id="detección-y-corrección-de-errores" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Detección y corrección de errores</h3><p>Al transmitir o guardar datos pueden cambiar bits (ruido, sectores defectuosos). Se añade información redundante para <strong>detectar</strong> el error y, a veces, <strong>corregirlo</strong>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1527,7 +1563,7 @@ marcar: F5
 ~ Suma los pesos de los grupos que fallan.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="unidades-de-capacidad-si-frente-a-iec"><h2 id="unidades-de-capacidad-si-frente-a-iec" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Unidades de capacidad: SI frente a IEC</h2><p>La unidad mínima es el <strong>bit</strong>. <strong>4 bits</strong> forman un <em>nibble</em>, <strong>8 bits</strong> forman un <strong>byte</strong> y la <em>palabra</em> depende del procesador. Para capacidades hay dos familias de prefijos que se confunden mucho: los <strong>decimales del SI</strong> (kilo = 1.000) y los <strong>binarios de la IEC</strong> (kibi = 1.024, de la norma IEC 80000-13).</p>
+<section class="seccion apartado" aria-labelledby="unidades-de-capacidad-si-frente-a-iec"><h3 id="unidades-de-capacidad-si-frente-a-iec" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Unidades de capacidad: SI frente a IEC</h3><p>La unidad mínima es el <strong>bit</strong>. <strong>4 bits</strong> forman un <em>nibble</em>, <strong>8 bits</strong> forman un <strong>byte</strong> y la <em>palabra</em> depende del procesador. Para capacidades hay dos familias de prefijos que se confunden mucho: los <strong>decimales del SI</strong> (kilo = 1.000) y los <strong>binarios de la IEC</strong> (kibi = 1.024, de la norma IEC 80000-13).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1592,7 +1628,7 @@ marcar: F5
 <figure class="figura"><a class="ampliar" href="img/39-unidades.png"><img loading="lazy" class="ampliable" width="1500" height="879" src="img/39-unidades.png" alt="Capacidad con dos familias de prefijos: el SI decimal, con kB igual a 1.000 bytes, MB a 10 a la 6 y GB a 10 a la 9, donde cada escalón multiplica por 1.000; y el IEC binario, con KiB igual a 1.024 bytes, MiB a 1.048.576 y GiB a 1.073.741.824, donde cada escalón multiplica por 1.024. Un disco de 1 TB se ve como 931,3 GiB y uno de 500 GB como 465,7 GiB. En naranja: MB no es MiB."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> KB, MB y GB (SI) no son KiB, MiB y GiB. Un MB son 1.000.000 de bytes y un MiB, 1.048.576.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="álgebra-de-boole"><h2 id="álgebra-de-boole" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Álgebra de Boole</h2><p>George Boole (1854) formalizó un álgebra de solo dos valores, 0 y 1, y Claude Shannon (1937) demostró que describe los circuitos de conmutación. Tiene tres operaciones: <strong>AND</strong> (·), que vale 1 solo si ambos operandos valen 1; <strong>OR</strong> (+), que vale 1 si al menos uno vale 1; y <strong>NOT</strong> (′), que invierte el valor.</p>
+<section class="seccion apartado" aria-labelledby="álgebra-de-boole"><h3 id="álgebra-de-boole" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Álgebra de Boole</h3><p>George Boole (1854) formalizó un álgebra de solo dos valores, 0 y 1, y Claude Shannon (1937) demostró que describe los circuitos de conmutación. Tiene tres operaciones: <strong>AND</strong> (·), que vale 1 solo si ambos operandos valen 1; <strong>OR</strong> (+), que vale 1 si al menos uno vale 1; y <strong>NOT</strong> (′), que invierte el valor.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1739,7 +1775,7 @@ marcar: F5
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/39-boole.png"><img loading="lazy" class="ampliable" width="1500" height="709" src="img/39-boole.png" alt="Álgebra de Boole: AND vale 1 solo si ambos operandos valen 1, OR vale 1 si al menos uno vale 1 y NOT invierte; leyes de De Morgan. Tabla de verdad de F igual a A·B más C negado, con 8 filas: F vale 1 en las filas 0, 2, 4, 6 y 7 y vale 0 en las 1, 3 y 5. La suma de productos suma los mintérminos de las filas con 1, con la variable directa si su bit es 1; el producto de sumas multiplica los maxtérminos de las filas con 0, con la regla al revés."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="puertas-lógicas"><h2 id="puertas-lógicas" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Puertas lógicas</h2><p>Las puertas son los componentes que realizan físicamente las operaciones booleanas. A las tres básicas se añaden <strong>NAND</strong> y <strong>NOR</strong> (AND y OR seguidas de una negación) y <strong>XOR</strong> (vale 1 si las entradas son <strong>distintas</strong>) y <strong>XNOR</strong> (vale 1 si son <strong>iguales</strong>). Mira los símbolos.</p>
+<section class="seccion apartado" aria-labelledby="puertas-lógicas"><h3 id="puertas-lógicas" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Puertas lógicas</h3><p>Las puertas son los componentes que realizan físicamente las operaciones booleanas. A las tres básicas se añaden <strong>NAND</strong> y <strong>NOR</strong> (AND y OR seguidas de una negación) y <strong>XOR</strong> (vale 1 si las entradas son <strong>distintas</strong>) y <strong>XNOR</strong> (vale 1 si son <strong>iguales</strong>). Mira los símbolos.</p>
 <figure class="figura"><a class="ampliar" href="img/04-puertas.png"><img loading="lazy" class="ampliable" width="1500" height="812" src="img/04-puertas.png" alt="Siete puertas lógicas con su símbolo, nombre y función: AND, OR, NOT, NAND, NOR, XOR y XNOR; NAND y NOR aparecen resaltadas en azul"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1836,7 +1872,7 @@ marcar: F5
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="simplificar-funciones"><h2 id="simplificar-funciones" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Simplificar funciones</h2><p>Simplificar es obtener una expresión con menos términos y menos variables: un circuito más barato. Hay dos métodos. El <strong>algebraico</strong> aplica las propiedades de la tabla. Se parte de la SOP canónica del ejemplo anterior.</p>
+<section class="seccion apartado" aria-labelledby="simplificar-funciones"><h3 id="simplificar-funciones" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Simplificar funciones</h3><p>Simplificar es obtener una expresión con menos términos y menos variables: un circuito más barato. Hay dos métodos. El <strong>algebraico</strong> aplica las propiedades de la tabla. Se parte de la SOP canónica del ejemplo anterior.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Simplificar F = A′B′C′ + A′BC′ + AB′C′ + ABC′ + ABC
 tabla alg:
 Paso;Expresión;Propiedad usada
@@ -1899,7 +1935,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 ~ Qué valor tiene A en las filas 0 a 3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="circuitos-combinacionales-y-secuenciales"><h2 id="circuitos-combinacionales-y-secuenciales" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Circuitos combinacionales y secuenciales</h2><p>Un circuito <strong>combinacional</strong> no tiene memoria: su salida depende solo de las entradas actuales (una calculadora que muestra la suma). Un circuito <strong>secuencial</strong> tiene memoria: su salida depende también del estado anterior (un contador que avanza al pulsar un botón).</p>
+<section class="seccion apartado" aria-labelledby="circuitos-combinacionales-y-secuenciales"><h3 id="circuitos-combinacionales-y-secuenciales" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Circuitos combinacionales y secuenciales</h3><p>Un circuito <strong>combinacional</strong> no tiene memoria: su salida depende solo de las entradas actuales (una calculadora que muestra la suma). Un circuito <strong>secuencial</strong> tiene memoria: su salida depende también del estado anterior (un contador que avanza al pulsar un botón).</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1976,8 +2012,33 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/39-circuitos.png"><img loading="lazy" class="ampliable" width="1500" height="722" src="img/39-circuitos.png" alt="Circuitos combinacionales, sin memoria, cuya salida depende solo de las entradas actuales, frente a secuenciales, con memoria, cuya salida depende también del estado anterior. Combinacionales: semisumador, sumador completo, multiplexor, demultiplexor, decodificador y codificador. Biestables, que guardan un bit: SR, D, JK y T; el latch sigue las entradas mientras está habilitado y el flip-flop cambia solo en el flanco del reloj."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-sistemas-de-numeración-y-conversiones">1. Sistemas de numeración y conversiones</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Lees los restos al revés (o los bits de una fracción)</th>
+<td>Entera: divide y lee de abajo arriba. Fracción: multiplica y lee en el orden en que salen</td>
+</tr>
+<tr><th scope="row">Confundes C1, C2 y signo-magnitud</th>
+<td>Haz siempre −5 en 8 bits: 1000 0101, 1111 1010 y 1111 1011</td>
+</tr>
+<tr><th scope="row">Dudas entre KB y KiB</th>
+<td>KB, MB y GB son potencias de 1.000; KiB, MiB y GiB, de 1.024</td>
+</tr>
+<tr><th scope="row">No simplificas una función</th>
+<td>Prueba la tabla de verdad o el mapa de Karnaugh y comprueba con A = 0 y A = 1</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-sistemas-de-numeración-y-conversiones">1. Sistemas de numeración y conversiones</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: bases y conversiones
 ? ¿Cuál de estos números NO puede estar escrito en octal?
 + 2918
@@ -2019,7 +2080,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; 1010 = A y 1111 = F, en el mismo orden: AF. FA invierte los dígitos; AB lee 1111 como 1011; y 175 es el valor decimal del byte, no su escritura hexadecimal.
 ~ Un dígito hexadecimal por cada 4 bits.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-aritmética-binaria-y-enteros-con-signo">2. Aritmética binaria y enteros con signo</h3>
+<h4 class="n3" id="2-aritmética-binaria-y-enteros-con-signo">2. Aritmética binaria y enteros con signo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: aritmética y signo
 ? En 8 bits C2 se suma 1111 1111 (−1) y 0000 0001 (+1): sale 0000 0000 con acarreo de salida. ¿Hay desbordamiento?
 + No: −1 + 1 = 0 es correcto y el acarreo se descarta
@@ -2077,7 +2138,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; En little-endian el primer byte es el bajo: el valor es 0x0FA0 = 4.000. Leído al revés sale 0xA00F = 40.975. El 175 suma los dos bytes (160 + 15) sin pesos y el 2.560 multiplica 160 por 16 en vez de por 256.
 ~ El primer byte de la secuencia es el menos significativo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-coma-flotante-ieee-754">3. Coma flotante IEEE 754</h3>
+<h4 class="n3" id="3-coma-flotante-ieee-754">3. Coma flotante IEEE 754</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: coma flotante
 ? ¿Cómo se reparten los 32 bits del formato simple de IEEE 754?
 + 1 de signo, 8 de exponente y 23 de mantisa
@@ -2127,7 +2188,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; Las fracciones periódicas en binario se cortan y se redondean al número de bits disponible. La ALU no falla; el formato guarda el signo en su propio bit y los números reales sí caben en IEEE 754.
 ~ Piensa en 1/3 en decimal.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-caracteres-ascii-latin-1-unicode-y-utf-8">4. Caracteres: ASCII, Latin-1, Unicode y UTF-8</h3>
+<h4 class="n3" id="4-caracteres-ascii-latin-1-unicode-y-utf-8">4. Caracteres: ASCII, Latin-1, Unicode y UTF-8</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: caracteres
 ? La «m» minúscula es el 109 en ASCII. ¿Cuál es el código de la «M» mayúscula?
 + 77
@@ -2185,7 +2246,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; Quien ocupa de 1 a 4 bytes es UTF-8. Unicode es el repertorio de puntos de código; UTF-32 usa 4 bytes fijos, pero eso es una codificación, no Unicode.
 ~ Distingue repertorio y codificación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-bcd-exceso-3-y-gray">5. BCD, exceso 3 y Gray</h3>
+<h4 class="n3" id="5-bcd-exceso-3-y-gray">5. BCD, exceso 3 y Gray</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: BCD, exceso 3 y Gray
 ? ¿Cuántos bytes ocupa el número 2025 en BCD empaquetado (dos dígitos por byte)?
 + 2
@@ -2211,7 +2272,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; En Gray dos valores consecutivos difieren en un solo bit, lo que evita lecturas intermedias falsas cuando el sensor cambia. No ahorra bits, no se diseñó para sumar y no es una codificación BCD.
 ~ Piensa en lo que ocurre durante el cambio de posición.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-detección-y-corrección-de-errores">6. Detección y corrección de errores</h3>
+<h4 class="n3" id="6-detección-y-corrección-de-errores">6. Detección y corrección de errores</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: paridad, CRC y Hamming
 ? Se recibe 10110111 con paridad impar (8 bits en total). ¿Qué concluye el receptor?
 + Error detectado: el número de unos es par
@@ -2253,7 +2314,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; Con dos errores el síndrome apunta a una posición equivocada y la «corrección» introduce un tercer error. Para distinguir uno de dos errores se añade una paridad global (SEC-DED). La paridad simple es la que ignora los errores pares, no el Hamming.
 ~ Qué añade la variante SEC-DED.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-unidades-de-capacidad">7. Unidades de capacidad</h3>
+<h4 class="n3" id="7-unidades-de-capacidad">7. Unidades de capacidad</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: KB y KiB
 ? Un disco de 1 TB (prefijo SI) se muestra en un sistema que cuenta en GiB. ¿Cuánto indica aproximadamente?
 + 931 GiB
@@ -2295,7 +2356,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; 16 × 2³⁰ = 2³⁴ = 17.179.869.184. El 16.000.000.000 serían 16 GB; el 16.384.000.000 mezcla escalones; el 16.777.216 es 16 MiB (16 × 2²⁰).
 ~ Gi significa 2³⁰.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-álgebra-de-boole">8. Álgebra de Boole</h3>
+<h4 class="n3" id="8-álgebra-de-boole">8. Álgebra de Boole</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: Boole
 ? ¿A qué es igual (A·B·C)′?
 + A′ + B′ + C′
@@ -2345,7 +2406,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; 2⁶ = 64. El 36 es 6²; el 12 es 6 × 2; y el 32 corresponde a 5 variables.
 ~ Cada variable dobla las filas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-puertas-simplificación-y-circuitos">9. Puertas, simplificación y circuitos</h3>
+<h4 class="n3" id="9-puertas-simplificación-y-circuitos">9. Puertas, simplificación y circuitos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: puertas, mapas y circuitos
 ? ¿Cómo se obtiene A OR B usando solo puertas NOR?
 + NOR(A,B) y otra NOR con entradas unidas
@@ -2412,7 +2473,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 ~ Un AND es una NAND más una negación.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Pasa 37 a binario y 0,6875 a binario, y di en qué orden lees los bits en cada caso.</li>
@@ -2437,7 +2498,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 <li>De Morgan: (A·B)′ = A′ + B′ y (A + B)′ = A′·B′. Absorción: A + A·B = A y A·(A + B) = A. Con NAND (o NOR) unida por las entradas se obtiene NOT y de ahí AND y OR; por eso una sola puerta basta para cualquier función.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-cálculos">2. Cifras y cálculos</h3>
+<h4 class="n3" id="2-cifras-y-cálculos">2. Cifras y cálculos</h4>
 <p>Escribe el resultado sin espacios (los bits seguidos, por ejemplo 100101). Los números grandes valen con o sin puntos.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cálculos del tema
 ? Escribe 37 en binario.
@@ -2529,7 +2590,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 &gt; 0110111 tiene 5 unos; con el bit de paridad a 1 son 6, par.
 ~ Cuenta los unos de los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas por cálculo. Entre paréntesis tienes de qué examen sale cada una. En las de unidades de capacidad, los exámenes antiguos usan 1 KB = 1.024 bytes; si el enunciado mezcla convenciones, la explicación lo dice.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 
@@ -2638,30 +2699,7 @@ paso: Se suman los términos de los grupos. Resultado: F = B′D′ + ABD. Los c
 ~ Doble precisión: el doble que la simple.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Lees los restos al revés (o los bits de una fracción)</th>
-<td>Entera: divide y lee de abajo arriba. Fracción: multiplica y lee en el orden en que salen</td>
-</tr>
-<tr><th scope="row">Confundes C1, C2 y signo-magnitud</th>
-<td>Haz siempre −5 en 8 bits: 1000 0101, 1111 1010 y 1111 1011</td>
-</tr>
-<tr><th scope="row">Dudas entre KB y KiB</th>
-<td>KB, MB y GB son potencias de 1.000; KiB, MiB y GiB, de 1.024</td>
-</tr>
-<tr><th scope="row">No simplificas una función</th>
-<td>Prueba la tabla de verdad o el mapa de Karnaugh y comprueba con A = 0 y A = 1</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 39
 examen: si
@@ -2825,7 +2863,7 @@ examen: si
 &gt; Cada biestable guarda un bit: con n biestables se cuentan 2ⁿ estados, y 2⁴ = 16. Con 2 solo hay 4 estados; con 8, 256; y 16 sería un biestable por estado.
 ~ Cada biestable duplica los estados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2833,7 +2871,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-38/index.html"><small>Tema anterior · 38</small><strong>Conceptos generales de informática: hardware, software y sistema de información</strong></a><a class="siguiente" href="../unidad-40/index.html"><small>Tema siguiente · 40</small><strong>Arquitectura de ordenadores y componentes internos</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3214,7 +3252,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3233,7 +3272,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3249,11 +3288,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

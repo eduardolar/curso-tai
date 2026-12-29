@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-el-alto-comisionado-de-las-cortes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es: el alto comisionado de las Cortes</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#incompatibilidades-y-prerrogativas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Incompatibilidades y prerrogativas</span></a></li><li><a href="#cómo-cesa-y-quién-le-sustituye"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo cesa y quién le sustituye</span></a></li><li><a href="#la-queja-paso-a-paso"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La queja, paso a paso</span></a></li><li><a href="#qué-puede-hacer-con-lo-que-descubre"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Qué puede hacer con lo que descubre</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado"><span>Bloque I</span><span>Tema oficial I.2</span><span>Tema 7</span></p>
 <h1>Defensor del Pueblo</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-el-alto-comisionado-de-las-cortes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es: el alto comisionado de las Cortes</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#incompatibilidades-y-prerrogativas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Incompatibilidades y prerrogativas</span></a></li><li><a href="#cómo-cesa-y-quién-le-sustituye"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo cesa y quién le sustituye</span></a></li><li><a href="#la-queja-paso-a-paso"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La queja, paso a paso</span></a></li><li><a href="#qué-puede-hacer-con-lo-que-descubre"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Qué puede hacer con lo que descubre</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-el-alto-comisionado-de-las-cortes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es: el alto comisionado de las Cortes</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#incompatibilidades-y-prerrogativas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Incompatibilidades y prerrogativas</span></a></li><li><a href="#cómo-cesa-y-quién-le-sustituye"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo cesa y quién le sustituye</span></a></li><li><a href="#la-queja-paso-a-paso"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La queja, paso a paso</span></a></li><li><a href="#qué-puede-hacer-con-lo-que-descubre"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Qué puede hacer con lo que descubre</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sigues una queja de principio a fin y sabes cómo se elige y cómo cesa el Defensor.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las mayorías y los plazos de la elección, y quién declara cada causa de cese.</li>
 <li>Los plazos de la queja y del informe, y lo que el Defensor puede y no puede hacer.</li>
 <li>Su relación con las Cortes y su legitimación ante el Tribunal Constitucional.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-el-alto-comisionado-de-las-cortes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es: el alto comisionado de las Cortes</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#incompatibilidades-y-prerrogativas"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Incompatibilidades y prerrogativas</span></a></li><li><a href="#cómo-cesa-y-quién-le-sustituye"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Cómo cesa y quién le sustituye</span></a></li><li><a href="#la-queja-paso-a-paso"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La queja, paso a paso</span></a></li><li><a href="#qué-puede-hacer-con-lo-que-descubre"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Qué puede hacer con lo que descubre</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-el-alto-comisionado-de-las-cortes"><h2 id="qué-es-el-alto-comisionado-de-las-cortes" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es: el alto comisionado de las Cortes</h2><p>Mira de quién depende el Defensor, qué vigila y a quién informa.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-el-alto-comisionado-de-las-cortes"><h3 id="qué-es-el-alto-comisionado-de-las-cortes" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es: el alto comisionado de las Cortes</h3><p>Mira de quién depende el Defensor, qué vigila y a quién informa.</p>
 <figure class="figura"><a class="ampliar" href="img/07-alto-comisionado.png"><img class="ampliable" width="1500" height="755" src="img/07-alto-comisionado.png" alt="Esquema del Defensor del Pueblo: las Cortes Generales lo eligen y él les da cuenta; defiende todos los derechos del Título I, artículos 10 a 55; supervisa la Administración estatal, autonómica, local y militar, sin tocar el mando de la Defensa; su modelo, según el temario, es el Ombudsman sueco; en verde, que es una institución parlamentaria que actúa con autonomía; en naranja, que no depende del Gobierno ni forma parte del Poder Judicial"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el alto comisionado
 ? ¿Dónde están las mayorías que se exigen para elegir al Defensor?
@@ -892,7 +928,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-elige"><h2 id="cómo-se-elige" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se elige</h2><p>Mira el camino de la elección. Fíjate en qué Cámara baja la mayoría si la primera propuesta fracasa.</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-elige"><h3 id="cómo-se-elige" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Cómo se elige</h3><p>Mira el camino de la elección. Fíjate en qué Cámara baja la mayoría si la primera propuesta fracasa.</p>
 <figure class="figura"><a class="ampliar" href="img/07-eleccion.png"><img loading="lazy" class="ampliable" width="1500" height="788" src="img/07-eleccion.png" alt="Elección del Defensor en tres pasos: la Comisión Mixta Congreso-Senado propone por mayoría simple; el Pleno del Congreso, convocado en un plazo no inferior a 10 días, vota por 3/5 de sus miembros; el Senado ratifica en un plazo máximo de 20 días por 3/5; si no salen las mayorías, la Comisión hace sucesivas propuestas en un plazo máximo de 1 mes y basta con 3/5 del Congreso y la mayoría absoluta del Senado; al final, los Presidentes de las dos Cámaras firman el nombramiento, se publica en el BOE y toma posesión ante las Mesas de las dos Cámaras reunidas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: quién puede ser y cuánto dura
 ? ¿Quién de estas personas NO puede ser elegida Defensora del Pueblo?
@@ -923,7 +959,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Para las mayorías, <strong>3/5 + 3/5, luego 3/5 + absoluta</strong>: la rebaja es solo para el Senado. El Congreso exige siempre 3/5.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> elegir no es tomar posesión. Las Cámaras votan; después, el Defensor jura o promete ante las Mesas de las dos Cámaras reunidas (art. 4.2).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="incompatibilidades-y-prerrogativas"><h2 id="incompatibilidades-y-prerrogativas" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Incompatibilidades y prerrogativas</h2><p>Contesta antes de leer la tabla.</p>
+<section class="seccion apartado" aria-labelledby="incompatibilidades-y-prerrogativas"><h3 id="incompatibilidades-y-prerrogativas" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Incompatibilidades y prerrogativas</h3><p>Contesta antes de leer la tabla.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: ¿es compatible?
 ? Eligen Defensora a una catedrática, funcionaria en activo. ¿Qué tiene que hacer?
 + Dejar el servicio activo en 10 días y antes de la posesión
@@ -981,7 +1017,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </tbody>
 </table></div>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-cesa-y-quién-le-sustituye"><h2 id="cómo-cesa-y-quién-le-sustituye" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo cesa y quién le sustituye</h2><p>Las seis causas de cese se recuerdan con <strong>RE-MA-MU-IN-NE-CO</strong>. Mira quién declara cada una.</p>
+<section class="seccion apartado" aria-labelledby="cómo-cesa-y-quién-le-sustituye"><h3 id="cómo-cesa-y-quién-le-sustituye" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Cómo cesa y quién le sustituye</h3><p>Las seis causas de cese se recuerdan con <strong>RE-MA-MU-IN-NE-CO</strong>. Mira quién declara cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/07-cese.png"><img loading="lazy" class="ampliable" width="1500" height="850" src="img/07-cese.png" alt="Las seis causas de cese del artículo 5 de la LO 3/1981 en dos columnas: a la izquierda, renuncia, expiración del plazo del mandato y muerte, en las que declara la vacante el Presidente del Congreso, sin votación; a la derecha, incapacidad sobrevenida, notoria negligencia y condena por sentencia firme por delito doloso, que deciden las dos Cámaras, cada una por 3/5, con debate y audiencia; debajo, en naranja, que una condena no firme o por delito imprudente no encaja, y en verde, que la nueva elección se inicia en 1 mes como máximo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: los Adjuntos
 ? El Defensor dimite. ¿Quién ejerce sus funciones hasta que haya uno nuevo?
@@ -1020,7 +1056,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p><strong>El personal de la oficina (arts. 34 y 35 LO 3/1981):</strong> el Defensor designa libremente a sus asesores. Quien trabaja para él se considera personal al servicio de las Cortes, y al funcionario que viene de una Administración se le reserva su plaza y destino y se le computa ese tiempo a todos los efectos.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> hay dos plazos de 1 mes que no son el mismo. Uno es para las nuevas propuestas cuando fracasa una votación (art. 2.5); el otro, para iniciar una nueva elección cuando queda vacante el cargo (art. 5.3).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-queja-paso-a-paso"><h2 id="la-queja-paso-a-paso" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La queja, paso a paso</h2><p>Sigue una queja desde que se escribe hasta que acaba. Cada paso resalta su fila.</p>
+<section class="seccion apartado" aria-labelledby="la-queja-paso-a-paso"><h3 id="la-queja-paso-a-paso" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La queja, paso a paso</h3><p>Sigue una queja desde que se escribe hasta que acaba. Cada paso resalta su fila.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Tramitación de una queja
 tabla queja:
 Paso;Qué pasa;Artículo
@@ -1098,7 +1134,7 @@ resaltar: A8:C8
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="qué-puede-hacer-con-lo-que-descubre"><h2 id="qué-puede-hacer-con-lo-que-descubre" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Qué puede hacer con lo que descubre</h2><p>Mira la frontera entre lo que el Defensor no puede hacer y lo que sí.</p>
+<section class="seccion apartado" aria-labelledby="qué-puede-hacer-con-lo-que-descubre"><h3 id="qué-puede-hacer-con-lo-que-descubre" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Qué puede hacer con lo que descubre</h3><p>Mira la frontera entre lo que el Defensor no puede hacer y lo que sí.</p>
 <figure class="figura"><a class="ampliar" href="img/07-puede-no-puede.png"><img loading="lazy" class="ampliable" width="1500" height="827" src="img/07-puede-no-puede.png" alt="Dos columnas: el Defensor no puede anular ni modificar un acto de la Administración (artículo 28.1), imponer él mismo una sanción ni dictar sentencias u órdenes que obliguen; sí puede sugerir que cambien los criterios con los que se dictan esos actos (28.1), sugerir que se cambie una norma que aplicada al pie de la letra resulta injusta (28.2) y formular advertencias, recomendaciones, recordatorios de deberes legales y sugerencias (30.1); debajo, en naranja, que si el servicio lo presta un particular con licencia o concesión puede instar a la Administración a que inspeccione y sancione (28.3), y sanciona la Administración, no él"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: después de investigar
 ? El Defensor recomienda a una dirección general de un ministerio que cambie un procedimiento. ¿En qué plazo tiene que contestar?
@@ -1142,8 +1178,299 @@ resaltar: A8:C8
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-concepto-naturaleza-y-regulación">1. Concepto, naturaleza y regulación</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas las mayorías de la elección</th>
+<td>Repite «3/5 + 3/5, luego 3/5 + absoluta»: el Congreso nunca baja; el Senado, solo en las propuestas sucesivas</td>
+</tr>
+<tr><th scope="row">Confundes los plazos de la elección</th>
+<td>Regla 10-20-1: Congreso no antes de 10 días, Senado en 20 como máximo, nuevas propuestas en 1 mes</td>
+</tr>
+<tr><th scope="row">No sabes quién declara un cese</th>
+<td>RE-MA-MU son hechos y los constata el Presidente del Congreso; IN-NE-CO se valoran y los votan las Cámaras por 3/5</td>
+</tr>
+<tr><th scope="row">Dudas entre 10, 15 y 30 días en la queja</th>
+<td>15 días el informe del organismo, al menos 10 el funcionario afectado y 1 mes para contestar a las recomendaciones</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de los artículos que usa el tema, copiado del BOE (texto consolidado): los arts. 54 y 162 de la Constitución con los demás que cita el tema, la Ley Orgánica 3/1981, del Defensor del Pueblo, entera y los dos artículos de la LOTC sobre sus recursos. La LO 3/1981 numera sus artículos con letra («Artículo quinto»); aquí el título va en cifra para buscarlo mejor.</p>
+<details class="ley-todo"><summary>Ver los 48 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Constitución, Título I (arts. 47, 53, 54 y 55)</h4>
+<div class="articulo" id="art-47" tabindex="-1"><h5 class="art-titulo">Artículo 47</h5>
+<p>Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes para hacer efectivo este derecho, regulando la utilización del suelo de acuerdo con el interés general para impedir la especulación. La comunidad participará en las plusvalías que genere la acción urbanística de los entes públicos.</p>
+</div><div class="articulo" id="art-53" tabindex="-1"><h5 class="art-titulo">Artículo 53</h5>
+<ol>
+<li>
+<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
+</li>
+<li>
+<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
+</li>
+<li>
+<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-54" tabindex="-1"><h5 class="art-titulo">Artículo 54</h5>
+<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
+</div><div class="articulo" id="art-55" tabindex="-1"><h5 class="art-titulo">Artículo 55</h5>
+<ol>
+<li>
+<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
+</li>
+<li>
+<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
+</li>
+</ol>
+<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
+</div><h4 class="ley-grupo">Constitución, otros artículos citados (arts. 90 y 99)</h4>
+<div class="articulo" id="art-90" tabindex="-1"><h5 class="art-titulo">Artículo 90</h5>
+<ol>
+<li>
+<p>Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a la deliberación de éste.</p>
+</li>
+<li>
+<p>El Senado en el plazo de dos meses, a partir del día de la recepción del texto, puede, mediante mensaje motivado, oponer su veto o introducir enmiendas al mismo. El veto deberá ser aprobado por mayoría absoluta. El proyecto no podrá ser sometido al Rey para sanción sin que el Congreso ratifique por mayoría absoluta, en caso de veto, el texto inicial, o por mayoría simple, una vez transcurridos dos meses desde la interposición del mismo, o se pronuncie sobre las enmiendas, aceptándolas o no por mayoría simple.</p>
+</li>
+<li>
+<p>El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o por el Congreso de los Diputados.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-99" tabindex="-1"><h5 class="art-titulo">Artículo 99</h5>
+<ol>
+<li>
+<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
+</li>
+<li>
+<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
+</li>
+<li>
+<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
+</li>
+<li>
+<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
+</li>
+<li>
+<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Constitución, Título IX (arts. 161 a 163)</h4>
+<div class="articulo" id="art-161" tabindex="-1"><h5 class="art-titulo">Artículo 161</h5>
+<ol>
+<li>El Tribunal Constitucional tiene jurisdicción en todo el territorio español y es competente para conocer:</li>
+</ol>
+<p>a) Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada.</p>
+<p>b) Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca.</p>
+<p>c) De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí.</p>
+<p>d) De las demás materias que le atribuyan la Constitución o las leyes orgánicas.</p>
+<ol start="2">
+<li>El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y resoluciones adoptadas por los órganos de las Comunidades Autónomas. La impugnación producirá la suspensión de la disposición o resolución recurrida, pero el Tribunal, en su caso, deberá ratificarla o levantarla en un plazo no superior a cinco meses.</li>
+</ol>
+</div><div class="articulo" id="art-162" tabindex="-1"><h5 class="art-titulo">Artículo 162</h5>
+<ol>
+<li>Están legitimados:</li>
+</ol>
+<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
+<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<ol start="2">
+<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
+</ol>
+</div><div class="articulo" id="art-163" tabindex="-1"><h5 class="art-titulo">Artículo 163</h5>
+<p>Cuando un órgano judicial considere, en algún proceso, que una norma con rango de ley, aplicable al caso, de cuya validez dependa el fallo, pueda ser contraria a la Constitución, planteará la cuestión ante el Tribunal Constitucional en los supuestos, en la forma y con los efectos que establezca la ley, que en ningún caso serán suspensivos.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título I, Capítulo I. Carácter y elección (arts. 1 a 4)</h4>
+<div class="articulo" id="art-1-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 1 LO 3/1981</h5>
+<p>El Defensor del Pueblo es el alto comisionado de las Cortes Generales designado por éstas para la defensa de los derechos comprendidos en el Título I de la Constitución, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales. Ejercerá las funciones que le encomienda la Constitución y la presente Ley.</p>
+</div><div class="articulo" id="art-2-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 2 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo será elegido por las Cortes Generales para un periodo de cinco años, y se dirigirá a las mismas a través de los Presidentes del Congreso y del senado, respectivamente.</p>
+<p>Dos. Se designará en las Cortes Generales una Comisión Mixta Congreso-Senado encargada de relacionarse con el Defensor del Pueblo e informar a los respectivos Plenos en cuantas ocasiones sea necesario.</p>
+<p>Tres. Dicha Comisión se reunirá cuando así lo acuerden conjuntamente el Presidente del Congreso y del Senado, y en todo caso, para proponer a los Plenos de las Cámaras el candidato o candidatos a Defensor del Pueblo. Los acuerdos de la Comisión se adoptarán por mayoría simple.</p>
+<p>Cuatro. Propuesto el candidato o candidatos, se convocará en término no inferior a diez días al Pleno del Congreso para que proceda a su elección. Será designado quien obtuviese una votación favorable de las tres quintas partes de los miembros del Congreso y posteriormente, en un plazo máximo de veinte días, fuese ratificado por esta misma mayoría del Senado.</p>
+<p>Cinco. Caso de no alcanzarse las mencionadas mayorías, se procederá en nueva sesión de la Comisión, y en el plazo máximo de un mes, a formular sucesivas propuestas. En tales casos, una vez conseguida la mayoría de los tres quintos en el Congreso, la designación quedará realizada al alcanzarse la mayoría absoluta del Senado.</p>
+<p>Seis. Designado el Defensor del Pueblo se reunirá de nuevo la Comisión Mixta Congreso-Senado para otorgar su conformidad previa al nombramiento de los adjuntos que le sean propuestos por aquél.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 2, 3, 5 y 6 por el art. único.1 a 4 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
+</blockquote>
+</div><div class="articulo" id="art-3-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 3 LO 3/1981</h5>
+<p>Podrá ser elegido Defensor del Pueblo cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.</p>
+</div><div class="articulo" id="art-4-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 4 LO 3/1981</h5>
+<p>Uno. Los Presidentes del Congreso y del Senado acreditarán conjuntamente con sus firmas el nombramiento del Defensor del Pueblo que se publicará en el «Boletín Oficial del Estado».</p>
+<p>Dos. El Defensor del Pueblo tomará posesión de su cargo ante las Mesas de ambas Cámaras reunidas conjuntamente, prestando juramento o promesa de fiel desempeño de su función.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título I, Capítulo II. Cese y sustitución (art. 5)</h4>
+<div class="articulo" id="art-5-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 5 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo cesará por alguna de las siguientes causas:</p>
+<p>Uno) Por renuncia.</p>
+<p>Dos) Por expiración del plazo de su nombramiento.</p>
+<p>Tres) Por muerte o por incapacidad sobrevenida.</p>
+<p>Cuatro) Por actuar con notoria negligencia en el cumplimiento de las obligaciones y deberes del cargo.</p>
+<p>Cinco) Por haber sido condenado, mediante sentencia firme, por delito doloso.</p>
+<p>Dos. La vacante en el cargo se declarará por el Presidente del Congreso en los casos de muerte, renuncia y expiración del plazo del mandato. En los demás casos se decidirá, por mayoría de las tres quintas partes de los componentes de cada Cámara, mediante debate y previa audiencia del interesado.</p>
+<p>Tres. Vacante el cargo se iniciará el procedimiento para el nombramiento de nuevo Defensor del Pueblo en plazo no superior a un mes.</p>
+<p>Cuatro. En los casos de muerte, cese o incapacidad temporal o definitiva del Defensor del Pueblo y en tanto no procedan las Cortes Generales a una nueva designación desempeñarán sus funciones, interinamente, en su propio orden, los Adjuntos al Defensor del Pueblo.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título I, Capítulo III. Prerrogativas e incompatibilidades (arts. 6 y 7)</h4>
+<div class="articulo" id="art-6-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 6 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo no estará sujeto a mandato imperativo alguno. No recibirá instrucciones de ninguna Autoridad. Desempeñará sus funciones con autonomía y según su criterio.</p>
+<p>Dos. El Defensor del Pueblo gozará de inviolabilidad. No podrá ser detenido, expedientado, multado, perseguido o juzgado en razón a las opiniones que formule o a los actos que realice en el ejercicio de las competencias propias de su cargo.</p>
+<p>Tres. En los demás casos, y mientras permanezca en el ejercicio de sus funciones, el Defensor del Pueblo no podrá ser detenido ni retenido sino en caso de flagrante delito, correspondiendo la decisión sobre su inculpación, prisión, procesamiento y juicio exclusivamente a la Sala de lo Penal del Tribunal Supremo.</p>
+<p>Cuatro. Las anteriores reglas serán aplicables a los Adjuntos del Defensor del Pueblo en el cumplimiento de sus funciones.</p>
+</div><div class="articulo" id="art-7-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 7 LO 3/1981</h5>
+<p>Uno. La condición de Defensor del Pueblo es incompatible con todo mandato representativo; con todo cargo político o actividad de propaganda política; con la permanencia en el servicio activo de cualquier Administración pública; con la afiliación a un partido político o el desempeño de funciones directivas en un partido político o en un sindicato, asociación o fundación, y con el empleo al servicio de los mismos; con el ejercicio de las carreras judicial y fiscal, y con cualquier actividad profesional, liberal, mercantil o laboral.</p>
+<p>Dos. El Defensor del Pueblo deberá cesar, dentro de los diez días siguientes a su nombramiento y antes de tomar posesión, en toda situación de incompatibilidad que pudiera afectarle, entendiéndose en caso contrario que no acepta el nombramiento.</p>
+<p>Tres. Si la incompatibilidad fuere sobrevenida una vez posesionado del cargo, se entenderá que renuncia al mismo en la fecha en que aquélla se hubiere producido.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título I, Capítulo IV. De los Adjuntos del Defensor del Pueblo (art. 8)</h4>
+<div class="articulo" id="art-8-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 8 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo estará auxiliado por un Adjunto Primero y un Adjunto Segundo, en los que podrá delegar sus funciones y que le sustituirán por su orden, en el ejercicio de las mismas, en los supuestos de imposibilidad temporal y en los de cese.</p>
+<p>Dos. El Defensor del Pueblo nombrará y separará a sus Adjuntos previa conformidad de las Cámaras en la forma que determinen sus Reglamentos.</p>
+<p>Tres. El nombramiento de los Adjuntos será publicado en el «Boletín Oficial del Estado».</p>
+<p>Cuatro. A los Adjuntos les será de aplicación lo dispuesto para el Defensor del Pueblo en los artículos tercero, sexto y séptimo de la presente Ley.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo I. Iniciación y contenido de la investigación (arts. 9 a 11)</h4>
+<div class="articulo" id="art-9-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 9 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo podrá iniciar y proseguir de oficio o a petición de parte, cualquier investigación conducente al esclarecimiento de los actos y resoluciones de la Administración pública y sus agentes, en relación con los ciudadanos, a la luz de lo dispuesto en el artículo ciento tres, uno, de la Constitución, y el respeto debido a los Derechos proclamados en su Título primero.</p>
+<p>Dos. Las atribuciones del Defensor del Pueblo se extienden a la actividad de los ministros, autoridades administrativas, funcionarios y cualquier persona que actúe al servicio de las Administraciones públicas.</p>
+</div><div class="articulo" id="art-10-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 10 LO 3/1981</h5>
+<p>Uno. Podrá dirigirse al Defensor del Pueblo toda persona natural o jurídica que invoque un interés legítimo, sin restricción alguna. No podrán constituir impedimento para ello la nacionalidad, residencia, sexo, minoría de edad, la incapacidad legal del sujeto, el internamiento en un centro penitenciario o de reclusión o, en general, cualquier relación especial de sujeción o dependencia de una Administración o Poder público.</p>
+<p>Dos. Los Diputados y Senadores individualmente, las comisiones de investigación o relacionadas con la defensa general o parcial de los derechos y libertades públicas y, principalmente, la Comisión Mixta Congreso-Senado de relaciones con el Defensor del Pueblo podrán solicitar, mediante escrito motivado, la intervención del Defensor del Pueblo para la investigación o esclarecimiento de actos, resoluciones y conductas concretas producidas en las Administraciones públicas, que afecten a un ciudadano o grupo de ciudadanos, en el ámbito de sus competencias.</p>
+<p>Tres. No podrá presentar quejas ante el Defensor del Pueblo ninguna autoridad administrativa en asuntos de su competencia.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 por el art. único.5 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
+</blockquote>
+</div><div class="articulo" id="art-11-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 11 LO 3/1981</h5>
+<p>Uno. La actividad del Defensor del Pueblo no se verá interrumpida en los casos en que las Cortes Generales no se encuentren reunidas, hubieren sido disueltas o hubiere expirado su mandato.</p>
+<p>Dos. En las situaciones previstas en el apartado anterior, el Defensor del Pueblo se dirigirá a las Diputaciones Permanentes de las Cámaras.</p>
+<p>Tres. La declaración de los estados de excepción o de sitio no interrumpirán la actividad del Defensor del Pueblo, ni el derecho de los ciudadanos de acceder al mismo, sin perjuicio de lo dispuesto en el artículo cincuenta y cinco de la Constitución.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo II. Ámbito de competencias (arts. 12 a 14)</h4>
+<div class="articulo" id="art-12-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 12 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo podrá, en todo caso, de oficio o a instancia de parte, supervisar por sí mismo la actividad de la Comunidad Autónoma en el ámbito de competencias definido por esta Ley.</p>
+<p>Dos. A los efectos de lo previsto en el párrafo anterior, los órganos similares de las Comunidades Autónomas coordinarán sus funciones con las del Defensor del Pueblo y éste podrá solicitar su cooperación.</p>
+</div><div class="articulo" id="art-13-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 13 LO 3/1981</h5>
+<p>Cuando el Defensor del Pueblo reciba quejas referidas al funcionamiento de la Administración de Justicia, deberá dirigirlas al Ministerio Fiscal para que éste investigue su realidad y adopte las medidas oportunas con arreglo a la ley, o bien dé traslado de las mismas al Consejo General del Poder Judicial, según el tipo de reclamación de que se trate; todo ello sin perjuicio de la referencia que en su informe general a las Cortes Generales pueda hacer al tema.</p>
+</div><div class="articulo" id="art-14-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 14 LO 3/1981</h5>
+<p>El Defensor del Pueblo velará por el respeto de los derechos proclamados en el título primero de la Constitución en el ámbito de la Administración Militar, sin que ella pueda entrañar una interferencia en el mando de la Defensa Nacional.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo III. Tramitación de las quejas (arts. 15 a 18)</h4>
+<div class="articulo" id="art-15-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 15 LO 3/1981</h5>
+<p>Uno. Toda queja se presentará firmada por el interesado, con indicación de su nombre, apellidos y domicilio, en escrito razonado en papel común y en el plazo máximo de un año, contado a partir del momento en que tuviera conocimiento de los hechos objeto de la misma.</p>
+<p>Dos. Todas las actuaciones del Defensor del Pueblo son gratuitas para el interesado y no será preceptiva la asistencia de Letrado ni de Procurador. De toda queja se acusará recibo.</p>
+</div><div class="articulo" id="art-16-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 16 LO 3/1981</h5>
+<p>Uno. La correspondencia dirigida al Defensor del Pueblo y que sea remitida desde cualquier centro de detención, internamiento o custodia de las personas no podrá ser objeto de censura de ningún tipo.</p>
+<p>Dos. Tampoco podrán ser objeto de escucha o interferencia las conversaciones que se produzcan entre el Defensor del Pueblo o sus delegados y cualquier otra persona de las enumeradas en el apartado anterior.</p>
+</div><div class="articulo" id="art-17-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 17 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo registrará y acusará recibo de las quejas que se formulen, que tramitará o rechazará. En este último caso lo hará en escrito motivado pudiendo informar al interesado sobre las vías más oportunas para ejercitar su acción, caso de que a su entender hubiese alguna y sin perjuicio de que el interesado pueda utilizar las que considere más pertinentes.</p>
+<p>Dos. El Defensor del Pueblo no entrará en el examen individual de aquellas quejas sobre las que esté pendiente resolución judicial y lo suspenderá si, iniciada su actuación, se interpusiere por persona interesada demanda o recurso ante las Tribunales ordinarios o el Tribunal Constitucional. Ello no impedirá, sin embargo, la investigación sobre los problemas generales planteados en las quejas presentadas. En cualquier caso velará por que la Administración resuelva expresamente, en tiempo y forma, las peticiones y recursos que le hayan sido formulados.</p>
+<p>Tres. El Defensor del Pueblo rechazará las quejas anónimas y podrá rechazar aquellas en las que advierta mala fe, carencia de fundamento, inexistencia de pretensión, así como aquellas otras cuya tramitación irrogue perjuicio al legítimo derecho de tercera persona. Sus decisiones no serán susceptibles de recurso.</p>
+</div><div class="articulo" id="art-18-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 18 LO 3/1981</h5>
+<p>Uno. Admitida la queja, el Defensor del Pueblo promoverá la oportuna investigación sumaria e informal para el esclarecimiento de los supuestos de la misma. En todo caso dará cuenta del contenido sustancial de la solicitud al Organismo o a la Dependencia administrativa procedente con el fin de que por su Jefe en el plazo máximo de quince días, se remita informe escrito. Tal plazo será ampliable cuando concurran circunstancias que lo aconsejen a juicio del Defensor del Pueblo.</p>
+<p>Dos. La negativa o negligencia del funcionario o de sus superiores responsables al envío del informe inicial solicitado podrá ser considerada por el Defensor del Pueblo como hostil y entorpecedora de sus funciones, haciéndola pública de inmediato y destacando tal calificación en su informe anual o especial, en su caso, a las Cortes Generales.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo IV. Obligación de colaboración de los organismos requeridos (arts. 19 a 21)</h4>
+<div class="articulo" id="art-19-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 19 LO 3/1981</h5>
+<p>Uno. Todos los poderes públicos están obligados a auxiliar, con carácter preferente y urgente, al Defensor del Pueblo en sus investigaciones e inspecciones.</p>
+<p>Dos. En la fase de comprobación e investigación de una queja o en expediente iniciado de oficio, el Defensor del Pueblo su Adjunto, o la persona en quien él delegue, podrán personarse en cualquier centro de la Administración pública, dependientes de la misma a afectos a un servicio público, para comprobar cuantos datos fueren menester, hacer las entrevistas personales pertinentes o proceder al estudio de los expedientes y documentación necesaria.</p>
+<p>Tres. A estos efectos no podrá negársele el acceso a ningún expediente o documentación administrativa o que se encuentre relacionada con la actividad o servicio objeto de la investigación, sin perjuicio de lo que se dispone en el artículo veintidós de esta Ley.</p>
+</div><div class="articulo" id="art-20-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 20 LO 3/1981</h5>
+<p>Uno. Cuando la queja a investigar afectare a la conducta de las personas al servicio de la Administración, en relación con la función que desempeñan, el Defensor del Pueblo dará cuenta de la misma al afectado y a su inmediato superior u Organismo de quien aquél dependiera.</p>
+<p>Dos. El afectado responderá por escrito, y con la aportación de cuantos documentos y testimonios considere oportunos, en el plazo que se le haya fijado, que en ningún caso será inferior a diez días, pudiendo ser prorrogado, a instancia de parte, por la mitad del concedido.</p>
+<p>Tres. El Defensor del Pueblo podrá comprobar la veracidad de los mismos y proponer al funcionario afectado una entrevista ampliatoria de datos. Los funcionarios que se negaren a ello podrán ser requeridos por aquél para que manifiesten por escrito las razones que justifiquen tal decisión.</p>
+<p>Cuatro. La información que en el curso de una investigación pueda aportar un funcionario a través de su testimonio personal tendrá el carácter de reservada, sin perjuicio de lo dispuesto en la Ley de Enjuiciamiento Criminal sobre la denuncia de hechos que pudiesen revestir carácter delictivo.</p>
+</div><div class="articulo" id="art-21-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 21 LO 3/1981</h5>
+<p>El superior jerárquico u Organismo que prohíba al funcionario a sus órdenes o servicio responder a la requisitoria del Defensor del Pueblo o entrevistarse con él, deberá manifestarlo por escrito, debidamente motivado, dirigido al funcionario y al propio Defensor del Pueblo. El Defensor del Pueblo dirigirá en adelante cuantas actuaciones investigadoras sean necesarias al referido superior jerárquico.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo V. Sobre documentos reservados (art. 22)</h4>
+<div class="articulo" id="art-22-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 22 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo podrá solicitar a los poderes públicos todos los documentos que considere necesarios para el desarrollo de su función, incluidos aquéllos clasificados con el carácter de secretos de acuerdo con la ley. En este último supuesto la no remisión de dichos documentos deberá ser acordada por el Consejo de Ministros y se acompañará una certificación acreditativa del acuerdo denegatorio.</p>
+<p>Dos. Las investigaciones que realice el Defensor del Pueblo y el personal dependiente del mismo, así como los trámites procedimentales, se verificarán dentro de la más absoluta reserva, tanto con respecto a los particulares como a las dependencias y demás Organismos públicos, sin perjuicio de las consideraciones que el Defensor del Pueblo considere oportuno incluir en sus informes a las Cortes Generales. Se dispondrán medidas especiales de protección en relación con los documentos clasificados como secretos.</p>
+<p>Tres. Cuando entienda que un documento declarado secreto y no remitido por la Administración pudiera afectar de forma decisiva a la buena marcha de su investigación, lo pondrá en conocimiento de la Comisión Mixta Congreso-Senado a que se refiere el artículo 2.° de esta Ley.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 3 por el art. único.6 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
+</blockquote>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo VI. Responsabilidades de las autoridades y funcionarios (arts. 23 a 26)</h4>
+<div class="articulo" id="art-23-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 23 LO 3/1981</h5>
+<p>Cuando las actuaciones practicadas revelen que la queja ha sido originada presumiblemente por el abuso, arbitrariedad, discriminación, error, negligencia u omisión de un funcionario, el Defensor del Pueblo podrá dirigirse al afectado haciéndole constar su criterio al respecto. Con la misma fecha dará traslado de dicho escrito al superior jerárquico, formulando las sugerencias que considere oportunas.</p>
+</div><div class="articulo" id="art-24-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 24 LO 3/1981</h5>
+<p>Uno. La persistencia en una actitud hostil o entorpecedora de la labor de investigación del Defensor del Pueblo por parte de cualquier Organismo, funcionarios, directivo o persona al servicio de la Administración pública podrá ser objeto de un informe especial, además de destacarlo en la sección correspondiente de su informe anual.</p>
+<p>Dos. (Derogado)</p>
+<blockquote>
+<p>Nota del BOE: Se deroga el apartado 2 por la disposición derogatoria única.1 f) de la Ley Orgánica 10/1995, de 23 de noviembre. Ref. BOE-A-1995-25444.</p>
+</blockquote>
+</div><div class="articulo" id="art-25-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 25 LO 3/1981</h5>
+<p>Uno. Cuando el Defensor del Pueblo, en razón del ejercicio de las funciones propias de su cargo, tenga conocimiento de una conducta o hechos presumiblemente delictivos lo pondrá de inmediato en conocimiento del Fiscal General del Estado.</p>
+<p>Dos. En cualquier caso, el Fiscal General del Estado informará periódicamente al Defensor del Pueblo, o cuando éste lo solicite, del trámite en que se hallen las actuaciones iniciadas a su instancia.</p>
+<p>Tres. El Fiscal General del Estado pondrá en conocimiento del Defensor del Pueblo todas aquellas posibles irregularidades administrativas de que tenga conocimiento el Ministerio Fiscal en el ejercicio de sus funciones.</p>
+</div><div class="articulo" id="art-26-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 26 LO 3/1981</h5>
+<p>El Defensor del Pueblo podrá, de oficio, ejercitar la acción de responsabilidad contra todas las autoridades, funcionarios y agentes civiles del orden gubernativo o administrativo, incluso local, sin que sea necesaria en ningún caso la previa reclamación por escrito.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título II, Capítulo VII. Gastos causados a particulares (art. 27)</h4>
+<div class="articulo" id="art-27-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 27 LO 3/1981</h5>
+<p>Los gastos efectuados o perjuicios materiales causados a los particulares que no hayan promovido la queja al ser llamados a informar por el Defensor del Pueblo, serán correspondidos con cargo a su presupuesto una vez justificados debidamente.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título III, Capítulo I. Contenido de las resoluciones (arts. 28 a 30)</h4>
+<div class="articulo" id="art-28-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 28 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo, aun no siendo competente para modificar o anular los actos y resoluciones de la Administración Pública, podrá, sin embargo, sugerir la modificación de los criterios utilizados para la producción de aquéllos.</p>
+<p>Dos. Si como consecuencia de sus investigaciones llegase al convencimiento de que el cumplimiento riguroso de la norma puede provocar situaciones injustas o perjudiciales para los administrados, podrá sugerir al órgano legislativo competente o a la Administración la modificación de la misma.</p>
+<p>Tres. Si las actuaciones se hubiesen realizado con ocasión de servicios prestados por particulares en virtud de acto administrativo habilitante, el Defensor del Pueblo podrá instar de las autoridades administrativas competentes el ejercicio de sus potestades de inspección y sanción.</p>
+</div><div class="articulo" id="art-29-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 29 LO 3/1981</h5>
+<p>El Defensor del Pueblo está legitimado para interponer los recursos de inconstitucionalidad y de amparo, de acuerdo con lo dispuesto en la Constitución y en la Ley Orgánica del Tribunal Constitucional.</p>
+</div><div class="articulo" id="art-30-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 30 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo, con ocasión de sus investigaciones, podrá formular a las autoridades y funcionarios de las Administraciones Públicas advertencias, recomendaciones, recordatorios de sus deberes legales y sugerencias para la adopción de nuevas medidas. En todos los casos, las autoridades y los funcionarios vendrán obligados a responder por escrito en término no superior al de un mes.</p>
+<p>Dos. Si formuladas sus recomendaciones dentro de un plazo razonable no se produce una medida adecuada en tal sentido por la autoridad administrativa afectada o éste no informa al Defensor del Pueblo de las razones que estime para no adoptarlas, el Defensor del Pueblo podrá poner en conocimiento del Ministro del Departamento afectado, o sobre la máxima autoridad de la Administración afectada, los antecedentes del asunto y las recomendaciones presentadas. Si tampoco obtuviera una justificación adecuada, incluirá tal asunto en su informe anual o especial con mención de los nombres de las autoridades o funcionarios que hayan adoptado tal actitud entre los casos en que considerando el Defensor del Pueblo que era posible una solución positiva, ésta no se ha conseguido.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título III, Capítulo II. Notificaciones y comunicaciones (art. 31)</h4>
+<div class="articulo" id="art-31-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 31 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo informará al interesado del resultado de sus investigaciones y gestión así como de la respuesta que hubiese dado la Administración o funcionario implicados, salvo en el caso de que éstas, por su naturaleza, fuesen consideradas como de carácter reservado o declaradas secretas.</p>
+<p>Dos. Cuando en intervención se hubiere iniciado de acuerdo con lo dispuesto en el apartado dos del artículo diez, el Defensor del Pueblo informará al parlamentario o Comisión competente que lo hubiese solicitado y al término de sus investigaciones, de los resultados alcanzados. Igualmente, cuando decida no intervenir informará razonando su desestimación.</p>
+<p>Tres. El Defensor del Pueblo comunicará el resultado positivo o negativo de sus investigaciones a la autoridad, funcionario o dependencia administrativa acerca de la cual se haya suscitado,</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título III, Capítulo III. Informe a las Cortes (arts. 32 y 33)</h4>
+<div class="articulo" id="art-32-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 32 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo dará cuenta anualmente a las Cortes Generales de la gestión realizada en un informe que presentará ante las mismas cuando se hallen reunidas en periodo ordinario de sesiones.</p>
+<p>Dos. Cuando la gravedad o urgencia de los hechos lo aconsejen podrá presentar un informe extraordinario que dirigirá a las Diputaciones Permanentes de las Cámaras si éstas no se encontraran reunidas.</p>
+<p>Tres. Los informes anuales y, en su caso los extraordinarios, serán publicados.</p>
+</div><div class="articulo" id="art-33-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 33 LO 3/1981</h5>
+<p>Uno. El Defensor del Pueblo en su informe anual dará cuenta del número y tipo de quejas presentadas; de aquellas que hubiesen sido rechazadas y sus causas, así como de las que fueron objeto de investigación y el resultado de las mismas, con especificación de las sugerencias o recomendaciones admitidas por las Administraciones Públicas.</p>
+<p>Dos. En el informe no constarán datos personales que permitan la pública identificación de los interesados en el procedimiento investigador, sin perjuicio de lo dispuesto en el artículo veinticuatro punto uno.</p>
+<p>Tres. El informe contendrá igualmente un anexo, cuyo destinatario serán las Cortes Generales, en el que se hará constar la liquidación del presupuesto de la institución en el periodo que corresponda.</p>
+<p>Cuatro. Un resumen del informe será expuesto oralmente por el Defensor del Pueblo ante los Plenos de ambas Cámaras, pudiendo intervenir los grupos parlamentarios a efectos de fijar su postura.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título IV, Capítulo I. Personal (arts. 34 a 36)</h4>
+<div class="articulo" id="art-34-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 34 LO 3/1981</h5>
+<p>El Defensor del Pueblo podrá designar libremente los asesores necesarios para el ejercicio de sus funciones, de acuerdo con el Reglamento y dentro de los límites presupuestarios.</p>
+</div><div class="articulo" id="art-35-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 35 LO 3/1981</h5>
+<p>Uno. Las personas que se encuentren al servicio del Defensor del Pueblo, y mientras permanezcan en el mismo, se considerarán como persona al servicio de las Cortes.</p>
+<p>Dos. En los casos de funcionarios provenientes de la Administración Pública se les reservará la plaza y destino que ocupasen con anterioridad a su adscripción a la oficina del Defensor del Pueblo, y se les computará, a todos los efectos, el tiempo transcurrido en esta situación.</p>
+</div><div class="articulo" id="art-36-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 36 LO 3/1981</h5>
+<p>Los adjuntos y asesores cesarán automáticamente en el momento de la toma de posesión de un nuevo Defensor del Pueblo destinado por las Cortes.</p>
+</div><h4 class="ley-grupo">LO 3/1981, Título IV, Capítulo II. Dotación económica (art. 37)</h4>
+<div class="articulo" id="art-37-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Artículo 37 LO 3/1981</h5>
+<p>La dotación económica necesaria para el funcionamiento de la institución constituirá una partida dentro de los Presupuestos de las Cortes Generales.</p>
+</div><h4 class="ley-grupo">LO 3/1981, disposiciones</h4>
+<div class="articulo" id="disposicion-transitoria-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Disposición transitoria LO 3/1981</h5>
+<p>A los cinco años de entrada en vigor de la presente Ley, el Defensor del Pueblo podrá proponer a las Cortes Generales y en informe razonado aquellas modificaciones que entienda que deben realizarse a la misma.</p>
+</div><div class="articulo" id="disposicion-final-unica-lo-3-1981" tabindex="-1"><h5 class="art-titulo">Disposición final única LO 3/1981</h5>
+<p>Primero. El Defensor del Pueblo ejercerá las funciones del Mecanismo Nacional de Prevención de la Tortura de conformidad con la Constitución, la presente Ley y el Protocolo facultativo de la Convención contra la tortura u otros tratos o penas crueles, inhumanos o degradantes.</p>
+<p>Segundo. Se crea un Consejo Asesor como órgano de cooperación técnica y jurídica en el ejercicio de las funciones propias del Mecanismo Nacional de Prevención, que será presidido por el Adjunto en el que el Defensor del Pueblo delegue las funciones previstas en esta disposición. El Reglamento determinará su estructura, composición y funcionamiento.</p>
+<blockquote>
+<p>Nota del BOE: Se añade por el art. 3 de la Ley Orgánica 1/2009, de 3 de noviembre. Ref. BOE-A-2009-17492.</p>
+</blockquote>
+</div><h4 class="ley-grupo">Ley Orgánica 2/1979, del Tribunal Constitucional (arts. 32 y 46)</h4>
+<div class="articulo" id="art-32-lotc" tabindex="-1"><h5 class="art-titulo">Artículo 32 LOTC</h5>
+<p>Uno. Están legitimados para el ejercicio del recurso de inconstitucionalidad cuando se trate de Estatutos de Autonomía y demás Leyes del Estado, orgánicas o en cualesquiera de sus formas, y disposiciones normativas y actos del Estado o de las Comunidades Autónomas con fuerza de ley, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales:</p>
+<p>a) El Presidente del Gobierno.</p>
+<p>b) El Defensor del Pueblo.</p>
+<blockquote>
+<p>Nota del BOE: Véase el artículo 29 de la Ley Orgánica 3/1981, de 6 de abril (Ref. BOE-A-1981-10325), del Defensor del Pueblo.</p>
+</blockquote>
+<p>c) Cincuenta Diputados.</p>
+<p>d) Cincuenta Senadores.</p>
+<p>Dos. Para el ejercicio del recurso de inconstitucionalidad contra las Leyes, disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía, están también legitimados los órganos colegiados ejecutivos y las Asambleas de las Comunidades Autónomas, previo acuerdo adoptado al efecto.</p>
+</div><div class="articulo" id="art-46-lotc" tabindex="-1"><h5 class="art-titulo">Artículo 46 LOTC</h5>
+<p>Uno. Están legitimados para interponer el recurso de amparo constitucional:</p>
+<p>a) En los casos de los artículos cuarenta y dos y cuarenta y cinco, la persona directamente afectada, el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<p>b) En los casos de los artículos cuarenta y tres y cuarenta y cuatro, quienes hayan sido parte en el proceso judicial correspondiente, el Defensor del Pueblo y el Ministerio Fiscal.</p>
+<p>Dos. Si el recurso se promueve por el Defensor del Pueblo o el Ministerio Fiscal, la Sala competente para conocer del amparo constitucional lo comunicara a los posibles agraviados que fueran conocidos y ordenará anunciar la interposición del recurso en el «Boletín Oficial del Estado» a efectos de comparecencia de otros posibles interesados. Dicha publicación tendrá carácter preferente.</p>
+<blockquote>
+<p>Nota del BOE: Véanse los artículos 124.1 y 162.1.b), de la Constitución, 29 de la Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo, y 3 de la Ley 50/1981, de 30 de diciembre, por la que se regula el Estatuto Orgánico del Ministerio Fiscal modificado por Ley 24/2007, de 9 de octubre (Ref. BOE-A-2007-17769).</p>
+</blockquote>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-concepto-naturaleza-y-regulación">1. Concepto, naturaleza y regulación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: qué es y qué ley lo regula
 ? Una asociación pide al Defensor que defienda el derecho a la vivienda (art. 47, un principio rector). ¿Puede actuar?
 + Sí: cubre todo el Título I
@@ -1193,7 +1520,7 @@ resaltar: A8:C8
 &gt; Disposición final única de la LO 3/1981, añadida por la LO 1/2009, de 3 de noviembre: es el Mecanismo Nacional de Prevención de la Tortura. La supervisión autonómica, la militar y el amparo ya estaban en el texto de 1981 (arts. 12, 14 y 29).
 ~ Mira la disposición final de la LO 3/1981.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-elección-mandato-e-incompatibilidades">2. Elección, mandato e incompatibilidades</h3>
+<h4 class="n3" id="2-elección-mandato-e-incompatibilidades">2. Elección, mandato e incompatibilidades</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: elección e incompatibilidades
 ? Primera propuesta: el candidato logra 3/5 del Congreso, pero en el Senado solo la mayoría absoluta. ¿Qué pasa?
 + No es designado: hay nueva propuesta
@@ -1243,7 +1570,7 @@ resaltar: A8:C8
 &gt; Art. 7.2: dentro de los 10 días siguientes al nombramiento **y** antes de tomar posesión. Se cumplen las dos condiciones a la vez: si la posesión llega antes de que pasen los 10 días, el límite es la posesión. Si no cesa, se entiende que no acepta.
 ~ Art. 7.2: hay dos condiciones.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-prerrogativas-cese-y-adjuntos">3. Prerrogativas, cese y Adjuntos</h3>
+<h4 class="n3" id="3-prerrogativas-cese-y-adjuntos">3. Prerrogativas, cese y Adjuntos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: cese y Adjuntos
 ? Se cumplen los 5 años de mandato. ¿Quién declara la vacante?
 + El Presidente del Congreso
@@ -1293,7 +1620,7 @@ resaltar: A8:C8
 &gt; Art. 8.1: está auxiliado por un Adjunto Primero y un Adjunto Segundo, «en los que podrá delegar sus funciones». Además, le sustituyen por su orden. La conformidad de las Cámaras es para nombrarlos, no para delegar.
 ~ Art. 8.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-funciones-y-quejas">4. Funciones y quejas</h3>
+<h4 class="n3" id="4-funciones-y-quejas">4. Funciones y quejas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: funciones y quejas
 ? Un ciudadano presenta una queja ante el Defensor y cree que así ya ha recurrido en amparo. ¿Qué falla?
 + El amparo lo resuelve el TC, no el Defensor
@@ -1360,7 +1687,7 @@ resaltar: A8:C8
 ~ Art. 32.1 LO 3/1981.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué es el Defensor según el art. 54 CE, qué derechos defiende y a quién da cuenta?</li>
@@ -1385,7 +1712,7 @@ resaltar: A8:C8
 <li>No anula ni modifica actos ni sanciona. Sugiere cambiar criterios y normas, formula advertencias, recomendaciones, recordatorios y sugerencias, e insta a la Administración a inspeccionar y sancionar a los particulares que prestan un servicio público. Puede interponer el recurso de inconstitucionalidad y el de amparo.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-fechas">2. Cifras y fechas</h3>
+<h4 class="n3" id="2-cifras-y-fechas">2. Cifras y fechas</h4>
 <p>Escribe la cifra o el dato. Las fechas valen como «6 de abril de 1981» o como «6/4/1981».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y fechas del tema
 ? ¿Qué artículo de la Constitución regula el Defensor del Pueblo?
@@ -1482,7 +1809,7 @@ resaltar: A8:C8
 &gt; Tres: incapacidad, negligencia y condena (art. 5.2).
 ~ Art. 5.2: cuenta las causas que se votan.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Respecto al artículo 54 de la Constitución española de 1978 y la figura del Defensor del Pueblo, señale la sentencia INCORRECTA: (TAI 2016, libre)
@@ -1510,30 +1837,7 @@ resaltar: A8:C8
 ~ Mira el art. 3 de la LO 3/1981.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas las mayorías de la elección</th>
-<td>Repite «3/5 + 3/5, luego 3/5 + absoluta»: el Congreso nunca baja; el Senado, solo en las propuestas sucesivas</td>
-</tr>
-<tr><th scope="row">Confundes los plazos de la elección</th>
-<td>Regla 10-20-1: Congreso no antes de 10 días, Senado en 20 como máximo, nuevas propuestas en 1 mes</td>
-</tr>
-<tr><th scope="row">No sabes quién declara un cese</th>
-<td>RE-MA-MU son hechos y los constata el Presidente del Congreso; IN-NE-CO se valoran y los votan las Cámaras por 3/5</td>
-</tr>
-<tr><th scope="row">Dudas entre 10, 15 y 30 días en la queja</th>
-<td>15 días el informe del organismo, al menos 10 el funcionario afectado y 1 mes para contestar a las recomendaciones</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 7
 examen: si
@@ -1697,7 +2001,7 @@ examen: si
 &gt; Art. 22.3: si un documento secreto no remitido puede afectar de forma decisiva a su investigación, lo pone en conocimiento de la Comisión Mixta Congreso-Senado. Al Fiscal General le comunica los hechos que pueden ser delito (art. 25.1).
 ~ Art. 22.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1705,273 +2009,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de los artículos que usa el tema, copiado del BOE (texto consolidado): los arts. 54 y 162 de la Constitución con los demás que cita el tema, la Ley Orgánica 3/1981, del Defensor del Pueblo, entera y los dos artículos de la LOTC sobre sus recursos. La LO 3/1981 numera sus artículos con letra («Artículo quinto»); aquí el título va en cifra para buscarlo mejor.</p>
-<details class="ley-todo"><summary>Ver los 48 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Constitución, Título I (arts. 47, 53, 54 y 55)</h3>
-<div class="articulo" id="art-47" tabindex="-1"><h4>Artículo 47</h4>
-<p>Todos los españoles tienen derecho a disfrutar de una vivienda digna y adecuada. Los poderes públicos promoverán las condiciones necesarias y establecerán las normas pertinentes para hacer efectivo este derecho, regulando la utilización del suelo de acuerdo con el interés general para impedir la especulación. La comunidad participará en las plusvalías que genere la acción urbanística de los entes públicos.</p>
-</div><div class="articulo" id="art-53" tabindex="-1"><h4>Artículo 53</h4>
-<ol>
-<li>
-<p>Los derechos y libertades reconocidos en el Capítulo segundo del presente Título vinculan a todos los poderes públicos. Sólo por ley, que en todo caso deberá respetar su contenido esencial, podrá regularse el ejercicio de tales derechos y libertades, que se tutelarán de acuerdo con lo previsto en el artículo 161, 1, a).</p>
-</li>
-<li>
-<p>Cualquier ciudadano podrá recabar la tutela de las libertades y derechos reconocidos en el artículo 14 y la Sección primera del Capítulo segundo ante los Tribunales ordinarios por un procedimiento basado en los principios de preferencia y sumariedad y, en su caso, a través del recurso de amparo ante el Tribunal Constitucional. Este último recurso será aplicable a la objeción de conciencia reconocida en el artículo 30.</p>
-</li>
-<li>
-<p>El reconocimiento, el respeto y la protección de los principios reconocidos en el Capítulo tercero informarán la legislación positiva, la práctica judicial y la actuación de los poderes públicos. Sólo podrán ser alegados ante la Jurisdicción ordinaria de acuerdo con lo que dispongan las leyes que los desarrollen.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-54" tabindex="-1"><h4>Artículo 54</h4>
-<p>Una ley orgánica regulará la institución del Defensor del Pueblo, como alto comisionado de las Cortes Generales, designado por éstas para la defensa de los derechos comprendidos en este Título, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales.</p>
-</div><div class="articulo" id="art-55" tabindex="-1"><h4>Artículo 55</h4>
-<ol>
-<li>
-<p>Los derechos reconocidos en los artículos 17, 18, apartados 2 y 3, artículos 19, 20, apartados 1, a) y d), y 5, artículos 21, 28, apartado 2, y artículo 37, apartado 2, podrán ser suspendidos cuando se acuerde la declaración del estado de excepción o de sitio en los términos previstos en la Constitución. Se exceptúa de lo establecido anteriormente el apartado 3 del artículo 17 para el supuesto de declaración de estado de excepción.</p>
-</li>
-<li>
-<p>Una ley orgánica podrá determinar la forma y los casos en los que, de forma individual y con la necesaria intervención judicial y el adecuado control parlamentario, los derechos reconocidos en los artículos 17, apartado 2, y 18, apartados 2 y 3, pueden ser suspendidos para personas determinadas, en relación con las investigaciones correspondientes a la actuación de bandas armadas o elementos terroristas.</p>
-</li>
-</ol>
-<p>La utilización injustificada o abusiva de las facultades reconocidas en dicha ley orgánica producirá responsabilidad penal, como violación de los derechos y libertades reconocidos por las leyes.</p>
-</div><h3 class="ley-grupo">Constitución, otros artículos citados (arts. 90 y 99)</h3>
-<div class="articulo" id="art-90" tabindex="-1"><h4>Artículo 90</h4>
-<ol>
-<li>
-<p>Aprobado un proyecto de ley ordinaria u orgánica por el Congreso de los Diputados, su Presidente dará inmediata cuenta del mismo al Presidente del Senado, el cual lo someterá a la deliberación de éste.</p>
-</li>
-<li>
-<p>El Senado en el plazo de dos meses, a partir del día de la recepción del texto, puede, mediante mensaje motivado, oponer su veto o introducir enmiendas al mismo. El veto deberá ser aprobado por mayoría absoluta. El proyecto no podrá ser sometido al Rey para sanción sin que el Congreso ratifique por mayoría absoluta, en caso de veto, el texto inicial, o por mayoría simple, una vez transcurridos dos meses desde la interposición del mismo, o se pronuncie sobre las enmiendas, aceptándolas o no por mayoría simple.</p>
-</li>
-<li>
-<p>El plazo de dos meses de que el Senado dispone para vetar o enmendar el proyecto se reducirá al de veinte días naturales en los proyectos declarados urgentes por el Gobierno o por el Congreso de los Diputados.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-99" tabindex="-1"><h4>Artículo 99</h4>
-<ol>
-<li>
-<p>Después de cada renovación del Congreso de los Diputados, y en los demás supuestos constitucionales en que así proceda, el Rey, previa consulta con los representantes designados por los Grupos políticos con representación parlamentaria, y a través del Presidente del Congreso, propondrá un candidato a la Presidencia del Gobierno.</p>
-</li>
-<li>
-<p>El candidato propuesto conforme a lo previsto en el apartado anterior expondrá ante el Congreso de los Diputados el programa político del Gobierno que pretenda formar y solicitará la confianza de la Cámara.</p>
-</li>
-<li>
-<p>Si el Congreso de los Diputados, por el voto de la mayoría absoluta de sus miembros, otorgare su confianza a dicho candidato, el Rey le nombrará Presidente. De no alcanzarse dicha mayoría, se someterá la misma propuesta a nueva votación cuarenta y ocho horas después de la anterior, y la confianza se entenderá otorgada si obtuviere la mayoría simple.</p>
-</li>
-<li>
-<p>Si efectuadas las citadas votaciones no se otorgase la confianza para la investidura, se tramitarán sucesivas propuestas en la forma prevista en los apartados anteriores.</p>
-</li>
-<li>
-<p>Si transcurrido el plazo de dos meses, a partir de la primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el Rey disolverá ambas Cámaras y convocará nuevas elecciones con el refrendo del Presidente del Congreso.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Constitución, Título IX (arts. 161 a 163)</h3>
-<div class="articulo" id="art-161" tabindex="-1"><h4>Artículo 161</h4>
-<ol>
-<li>El Tribunal Constitucional tiene jurisdicción en todo el territorio español y es competente para conocer:</li>
-</ol>
-<p>a) Del recurso de inconstitucionalidad contra leyes y disposiciones normativas con fuerza de ley. La declaración de inconstitucionalidad de una norma jurídica con rango de ley, interpretada por la jurisprudencia, afectará a ésta, si bien la sentencia o sentencias recaídas no perderán el valor de cosa juzgada.</p>
-<p>b) Del recurso de amparo por violación de los derechos y libertades referidos en el artículo 53, 2, de esta Constitución, en los casos y formas que la ley establezca.</p>
-<p>c) De los conflictos de competencia entre el Estado y las Comunidades Autónomas o de los de éstas entre sí.</p>
-<p>d) De las demás materias que le atribuyan la Constitución o las leyes orgánicas.</p>
-<ol start="2">
-<li>El Gobierno podrá impugnar ante el Tribunal Constitucional las disposiciones y resoluciones adoptadas por los órganos de las Comunidades Autónomas. La impugnación producirá la suspensión de la disposición o resolución recurrida, pero el Tribunal, en su caso, deberá ratificarla o levantarla en un plazo no superior a cinco meses.</li>
-</ol>
-</div><div class="articulo" id="art-162" tabindex="-1"><h4>Artículo 162</h4>
-<ol>
-<li>Están legitimados:</li>
-</ol>
-<p>a) Para interponer el recurso de inconstitucionalidad, el Presidente del Gobierno, el Defensor del Pueblo, 50 Diputados, 50 Senadores, los órganos colegiados ejecutivos de las Comunidades Autónomas y, en su caso, las Asambleas de las mismas.</p>
-<p>b) Para interponer el recurso de amparo, toda persona natural o jurídica que invoque un interés legítimo, así como el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<ol start="2">
-<li>En los demás casos, la ley orgánica determinará las personas y órganos legitimados.</li>
-</ol>
-</div><div class="articulo" id="art-163" tabindex="-1"><h4>Artículo 163</h4>
-<p>Cuando un órgano judicial considere, en algún proceso, que una norma con rango de ley, aplicable al caso, de cuya validez dependa el fallo, pueda ser contraria a la Constitución, planteará la cuestión ante el Tribunal Constitucional en los supuestos, en la forma y con los efectos que establezca la ley, que en ningún caso serán suspensivos.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título I, Capítulo I. Carácter y elección (arts. 1 a 4)</h3>
-<div class="articulo" id="art-1-lo-3-1981" tabindex="-1"><h4>Artículo 1 LO 3/1981</h4>
-<p>El Defensor del Pueblo es el alto comisionado de las Cortes Generales designado por éstas para la defensa de los derechos comprendidos en el Título I de la Constitución, a cuyo efecto podrá supervisar la actividad de la Administración, dando cuenta a las Cortes Generales. Ejercerá las funciones que le encomienda la Constitución y la presente Ley.</p>
-</div><div class="articulo" id="art-2-lo-3-1981" tabindex="-1"><h4>Artículo 2 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo será elegido por las Cortes Generales para un periodo de cinco años, y se dirigirá a las mismas a través de los Presidentes del Congreso y del senado, respectivamente.</p>
-<p>Dos. Se designará en las Cortes Generales una Comisión Mixta Congreso-Senado encargada de relacionarse con el Defensor del Pueblo e informar a los respectivos Plenos en cuantas ocasiones sea necesario.</p>
-<p>Tres. Dicha Comisión se reunirá cuando así lo acuerden conjuntamente el Presidente del Congreso y del Senado, y en todo caso, para proponer a los Plenos de las Cámaras el candidato o candidatos a Defensor del Pueblo. Los acuerdos de la Comisión se adoptarán por mayoría simple.</p>
-<p>Cuatro. Propuesto el candidato o candidatos, se convocará en término no inferior a diez días al Pleno del Congreso para que proceda a su elección. Será designado quien obtuviese una votación favorable de las tres quintas partes de los miembros del Congreso y posteriormente, en un plazo máximo de veinte días, fuese ratificado por esta misma mayoría del Senado.</p>
-<p>Cinco. Caso de no alcanzarse las mencionadas mayorías, se procederá en nueva sesión de la Comisión, y en el plazo máximo de un mes, a formular sucesivas propuestas. En tales casos, una vez conseguida la mayoría de los tres quintos en el Congreso, la designación quedará realizada al alcanzarse la mayoría absoluta del Senado.</p>
-<p>Seis. Designado el Defensor del Pueblo se reunirá de nuevo la Comisión Mixta Congreso-Senado para otorgar su conformidad previa al nombramiento de los adjuntos que le sean propuestos por aquél.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 2, 3, 5 y 6 por el art. único.1 a 4 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
-</blockquote>
-</div><div class="articulo" id="art-3-lo-3-1981" tabindex="-1"><h4>Artículo 3 LO 3/1981</h4>
-<p>Podrá ser elegido Defensor del Pueblo cualquier español mayor de edad que se encuentre en el pleno disfrute de sus derechos civiles y políticos.</p>
-</div><div class="articulo" id="art-4-lo-3-1981" tabindex="-1"><h4>Artículo 4 LO 3/1981</h4>
-<p>Uno. Los Presidentes del Congreso y del Senado acreditarán conjuntamente con sus firmas el nombramiento del Defensor del Pueblo que se publicará en el «Boletín Oficial del Estado».</p>
-<p>Dos. El Defensor del Pueblo tomará posesión de su cargo ante las Mesas de ambas Cámaras reunidas conjuntamente, prestando juramento o promesa de fiel desempeño de su función.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título I, Capítulo II. Cese y sustitución (art. 5)</h3>
-<div class="articulo" id="art-5-lo-3-1981" tabindex="-1"><h4>Artículo 5 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo cesará por alguna de las siguientes causas:</p>
-<p>Uno) Por renuncia.</p>
-<p>Dos) Por expiración del plazo de su nombramiento.</p>
-<p>Tres) Por muerte o por incapacidad sobrevenida.</p>
-<p>Cuatro) Por actuar con notoria negligencia en el cumplimiento de las obligaciones y deberes del cargo.</p>
-<p>Cinco) Por haber sido condenado, mediante sentencia firme, por delito doloso.</p>
-<p>Dos. La vacante en el cargo se declarará por el Presidente del Congreso en los casos de muerte, renuncia y expiración del plazo del mandato. En los demás casos se decidirá, por mayoría de las tres quintas partes de los componentes de cada Cámara, mediante debate y previa audiencia del interesado.</p>
-<p>Tres. Vacante el cargo se iniciará el procedimiento para el nombramiento de nuevo Defensor del Pueblo en plazo no superior a un mes.</p>
-<p>Cuatro. En los casos de muerte, cese o incapacidad temporal o definitiva del Defensor del Pueblo y en tanto no procedan las Cortes Generales a una nueva designación desempeñarán sus funciones, interinamente, en su propio orden, los Adjuntos al Defensor del Pueblo.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título I, Capítulo III. Prerrogativas e incompatibilidades (arts. 6 y 7)</h3>
-<div class="articulo" id="art-6-lo-3-1981" tabindex="-1"><h4>Artículo 6 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo no estará sujeto a mandato imperativo alguno. No recibirá instrucciones de ninguna Autoridad. Desempeñará sus funciones con autonomía y según su criterio.</p>
-<p>Dos. El Defensor del Pueblo gozará de inviolabilidad. No podrá ser detenido, expedientado, multado, perseguido o juzgado en razón a las opiniones que formule o a los actos que realice en el ejercicio de las competencias propias de su cargo.</p>
-<p>Tres. En los demás casos, y mientras permanezca en el ejercicio de sus funciones, el Defensor del Pueblo no podrá ser detenido ni retenido sino en caso de flagrante delito, correspondiendo la decisión sobre su inculpación, prisión, procesamiento y juicio exclusivamente a la Sala de lo Penal del Tribunal Supremo.</p>
-<p>Cuatro. Las anteriores reglas serán aplicables a los Adjuntos del Defensor del Pueblo en el cumplimiento de sus funciones.</p>
-</div><div class="articulo" id="art-7-lo-3-1981" tabindex="-1"><h4>Artículo 7 LO 3/1981</h4>
-<p>Uno. La condición de Defensor del Pueblo es incompatible con todo mandato representativo; con todo cargo político o actividad de propaganda política; con la permanencia en el servicio activo de cualquier Administración pública; con la afiliación a un partido político o el desempeño de funciones directivas en un partido político o en un sindicato, asociación o fundación, y con el empleo al servicio de los mismos; con el ejercicio de las carreras judicial y fiscal, y con cualquier actividad profesional, liberal, mercantil o laboral.</p>
-<p>Dos. El Defensor del Pueblo deberá cesar, dentro de los diez días siguientes a su nombramiento y antes de tomar posesión, en toda situación de incompatibilidad que pudiera afectarle, entendiéndose en caso contrario que no acepta el nombramiento.</p>
-<p>Tres. Si la incompatibilidad fuere sobrevenida una vez posesionado del cargo, se entenderá que renuncia al mismo en la fecha en que aquélla se hubiere producido.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título I, Capítulo IV. De los Adjuntos del Defensor del Pueblo (art. 8)</h3>
-<div class="articulo" id="art-8-lo-3-1981" tabindex="-1"><h4>Artículo 8 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo estará auxiliado por un Adjunto Primero y un Adjunto Segundo, en los que podrá delegar sus funciones y que le sustituirán por su orden, en el ejercicio de las mismas, en los supuestos de imposibilidad temporal y en los de cese.</p>
-<p>Dos. El Defensor del Pueblo nombrará y separará a sus Adjuntos previa conformidad de las Cámaras en la forma que determinen sus Reglamentos.</p>
-<p>Tres. El nombramiento de los Adjuntos será publicado en el «Boletín Oficial del Estado».</p>
-<p>Cuatro. A los Adjuntos les será de aplicación lo dispuesto para el Defensor del Pueblo en los artículos tercero, sexto y séptimo de la presente Ley.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo I. Iniciación y contenido de la investigación (arts. 9 a 11)</h3>
-<div class="articulo" id="art-9-lo-3-1981" tabindex="-1"><h4>Artículo 9 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo podrá iniciar y proseguir de oficio o a petición de parte, cualquier investigación conducente al esclarecimiento de los actos y resoluciones de la Administración pública y sus agentes, en relación con los ciudadanos, a la luz de lo dispuesto en el artículo ciento tres, uno, de la Constitución, y el respeto debido a los Derechos proclamados en su Título primero.</p>
-<p>Dos. Las atribuciones del Defensor del Pueblo se extienden a la actividad de los ministros, autoridades administrativas, funcionarios y cualquier persona que actúe al servicio de las Administraciones públicas.</p>
-</div><div class="articulo" id="art-10-lo-3-1981" tabindex="-1"><h4>Artículo 10 LO 3/1981</h4>
-<p>Uno. Podrá dirigirse al Defensor del Pueblo toda persona natural o jurídica que invoque un interés legítimo, sin restricción alguna. No podrán constituir impedimento para ello la nacionalidad, residencia, sexo, minoría de edad, la incapacidad legal del sujeto, el internamiento en un centro penitenciario o de reclusión o, en general, cualquier relación especial de sujeción o dependencia de una Administración o Poder público.</p>
-<p>Dos. Los Diputados y Senadores individualmente, las comisiones de investigación o relacionadas con la defensa general o parcial de los derechos y libertades públicas y, principalmente, la Comisión Mixta Congreso-Senado de relaciones con el Defensor del Pueblo podrán solicitar, mediante escrito motivado, la intervención del Defensor del Pueblo para la investigación o esclarecimiento de actos, resoluciones y conductas concretas producidas en las Administraciones públicas, que afecten a un ciudadano o grupo de ciudadanos, en el ámbito de sus competencias.</p>
-<p>Tres. No podrá presentar quejas ante el Defensor del Pueblo ninguna autoridad administrativa en asuntos de su competencia.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 por el art. único.5 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
-</blockquote>
-</div><div class="articulo" id="art-11-lo-3-1981" tabindex="-1"><h4>Artículo 11 LO 3/1981</h4>
-<p>Uno. La actividad del Defensor del Pueblo no se verá interrumpida en los casos en que las Cortes Generales no se encuentren reunidas, hubieren sido disueltas o hubiere expirado su mandato.</p>
-<p>Dos. En las situaciones previstas en el apartado anterior, el Defensor del Pueblo se dirigirá a las Diputaciones Permanentes de las Cámaras.</p>
-<p>Tres. La declaración de los estados de excepción o de sitio no interrumpirán la actividad del Defensor del Pueblo, ni el derecho de los ciudadanos de acceder al mismo, sin perjuicio de lo dispuesto en el artículo cincuenta y cinco de la Constitución.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo II. Ámbito de competencias (arts. 12 a 14)</h3>
-<div class="articulo" id="art-12-lo-3-1981" tabindex="-1"><h4>Artículo 12 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo podrá, en todo caso, de oficio o a instancia de parte, supervisar por sí mismo la actividad de la Comunidad Autónoma en el ámbito de competencias definido por esta Ley.</p>
-<p>Dos. A los efectos de lo previsto en el párrafo anterior, los órganos similares de las Comunidades Autónomas coordinarán sus funciones con las del Defensor del Pueblo y éste podrá solicitar su cooperación.</p>
-</div><div class="articulo" id="art-13-lo-3-1981" tabindex="-1"><h4>Artículo 13 LO 3/1981</h4>
-<p>Cuando el Defensor del Pueblo reciba quejas referidas al funcionamiento de la Administración de Justicia, deberá dirigirlas al Ministerio Fiscal para que éste investigue su realidad y adopte las medidas oportunas con arreglo a la ley, o bien dé traslado de las mismas al Consejo General del Poder Judicial, según el tipo de reclamación de que se trate; todo ello sin perjuicio de la referencia que en su informe general a las Cortes Generales pueda hacer al tema.</p>
-</div><div class="articulo" id="art-14-lo-3-1981" tabindex="-1"><h4>Artículo 14 LO 3/1981</h4>
-<p>El Defensor del Pueblo velará por el respeto de los derechos proclamados en el título primero de la Constitución en el ámbito de la Administración Militar, sin que ella pueda entrañar una interferencia en el mando de la Defensa Nacional.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo III. Tramitación de las quejas (arts. 15 a 18)</h3>
-<div class="articulo" id="art-15-lo-3-1981" tabindex="-1"><h4>Artículo 15 LO 3/1981</h4>
-<p>Uno. Toda queja se presentará firmada por el interesado, con indicación de su nombre, apellidos y domicilio, en escrito razonado en papel común y en el plazo máximo de un año, contado a partir del momento en que tuviera conocimiento de los hechos objeto de la misma.</p>
-<p>Dos. Todas las actuaciones del Defensor del Pueblo son gratuitas para el interesado y no será preceptiva la asistencia de Letrado ni de Procurador. De toda queja se acusará recibo.</p>
-</div><div class="articulo" id="art-16-lo-3-1981" tabindex="-1"><h4>Artículo 16 LO 3/1981</h4>
-<p>Uno. La correspondencia dirigida al Defensor del Pueblo y que sea remitida desde cualquier centro de detención, internamiento o custodia de las personas no podrá ser objeto de censura de ningún tipo.</p>
-<p>Dos. Tampoco podrán ser objeto de escucha o interferencia las conversaciones que se produzcan entre el Defensor del Pueblo o sus delegados y cualquier otra persona de las enumeradas en el apartado anterior.</p>
-</div><div class="articulo" id="art-17-lo-3-1981" tabindex="-1"><h4>Artículo 17 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo registrará y acusará recibo de las quejas que se formulen, que tramitará o rechazará. En este último caso lo hará en escrito motivado pudiendo informar al interesado sobre las vías más oportunas para ejercitar su acción, caso de que a su entender hubiese alguna y sin perjuicio de que el interesado pueda utilizar las que considere más pertinentes.</p>
-<p>Dos. El Defensor del Pueblo no entrará en el examen individual de aquellas quejas sobre las que esté pendiente resolución judicial y lo suspenderá si, iniciada su actuación, se interpusiere por persona interesada demanda o recurso ante las Tribunales ordinarios o el Tribunal Constitucional. Ello no impedirá, sin embargo, la investigación sobre los problemas generales planteados en las quejas presentadas. En cualquier caso velará por que la Administración resuelva expresamente, en tiempo y forma, las peticiones y recursos que le hayan sido formulados.</p>
-<p>Tres. El Defensor del Pueblo rechazará las quejas anónimas y podrá rechazar aquellas en las que advierta mala fe, carencia de fundamento, inexistencia de pretensión, así como aquellas otras cuya tramitación irrogue perjuicio al legítimo derecho de tercera persona. Sus decisiones no serán susceptibles de recurso.</p>
-</div><div class="articulo" id="art-18-lo-3-1981" tabindex="-1"><h4>Artículo 18 LO 3/1981</h4>
-<p>Uno. Admitida la queja, el Defensor del Pueblo promoverá la oportuna investigación sumaria e informal para el esclarecimiento de los supuestos de la misma. En todo caso dará cuenta del contenido sustancial de la solicitud al Organismo o a la Dependencia administrativa procedente con el fin de que por su Jefe en el plazo máximo de quince días, se remita informe escrito. Tal plazo será ampliable cuando concurran circunstancias que lo aconsejen a juicio del Defensor del Pueblo.</p>
-<p>Dos. La negativa o negligencia del funcionario o de sus superiores responsables al envío del informe inicial solicitado podrá ser considerada por el Defensor del Pueblo como hostil y entorpecedora de sus funciones, haciéndola pública de inmediato y destacando tal calificación en su informe anual o especial, en su caso, a las Cortes Generales.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo IV. Obligación de colaboración de los organismos requeridos (arts. 19 a 21)</h3>
-<div class="articulo" id="art-19-lo-3-1981" tabindex="-1"><h4>Artículo 19 LO 3/1981</h4>
-<p>Uno. Todos los poderes públicos están obligados a auxiliar, con carácter preferente y urgente, al Defensor del Pueblo en sus investigaciones e inspecciones.</p>
-<p>Dos. En la fase de comprobación e investigación de una queja o en expediente iniciado de oficio, el Defensor del Pueblo su Adjunto, o la persona en quien él delegue, podrán personarse en cualquier centro de la Administración pública, dependientes de la misma a afectos a un servicio público, para comprobar cuantos datos fueren menester, hacer las entrevistas personales pertinentes o proceder al estudio de los expedientes y documentación necesaria.</p>
-<p>Tres. A estos efectos no podrá negársele el acceso a ningún expediente o documentación administrativa o que se encuentre relacionada con la actividad o servicio objeto de la investigación, sin perjuicio de lo que se dispone en el artículo veintidós de esta Ley.</p>
-</div><div class="articulo" id="art-20-lo-3-1981" tabindex="-1"><h4>Artículo 20 LO 3/1981</h4>
-<p>Uno. Cuando la queja a investigar afectare a la conducta de las personas al servicio de la Administración, en relación con la función que desempeñan, el Defensor del Pueblo dará cuenta de la misma al afectado y a su inmediato superior u Organismo de quien aquél dependiera.</p>
-<p>Dos. El afectado responderá por escrito, y con la aportación de cuantos documentos y testimonios considere oportunos, en el plazo que se le haya fijado, que en ningún caso será inferior a diez días, pudiendo ser prorrogado, a instancia de parte, por la mitad del concedido.</p>
-<p>Tres. El Defensor del Pueblo podrá comprobar la veracidad de los mismos y proponer al funcionario afectado una entrevista ampliatoria de datos. Los funcionarios que se negaren a ello podrán ser requeridos por aquél para que manifiesten por escrito las razones que justifiquen tal decisión.</p>
-<p>Cuatro. La información que en el curso de una investigación pueda aportar un funcionario a través de su testimonio personal tendrá el carácter de reservada, sin perjuicio de lo dispuesto en la Ley de Enjuiciamiento Criminal sobre la denuncia de hechos que pudiesen revestir carácter delictivo.</p>
-</div><div class="articulo" id="art-21-lo-3-1981" tabindex="-1"><h4>Artículo 21 LO 3/1981</h4>
-<p>El superior jerárquico u Organismo que prohíba al funcionario a sus órdenes o servicio responder a la requisitoria del Defensor del Pueblo o entrevistarse con él, deberá manifestarlo por escrito, debidamente motivado, dirigido al funcionario y al propio Defensor del Pueblo. El Defensor del Pueblo dirigirá en adelante cuantas actuaciones investigadoras sean necesarias al referido superior jerárquico.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo V. Sobre documentos reservados (art. 22)</h3>
-<div class="articulo" id="art-22-lo-3-1981" tabindex="-1"><h4>Artículo 22 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo podrá solicitar a los poderes públicos todos los documentos que considere necesarios para el desarrollo de su función, incluidos aquéllos clasificados con el carácter de secretos de acuerdo con la ley. En este último supuesto la no remisión de dichos documentos deberá ser acordada por el Consejo de Ministros y se acompañará una certificación acreditativa del acuerdo denegatorio.</p>
-<p>Dos. Las investigaciones que realice el Defensor del Pueblo y el personal dependiente del mismo, así como los trámites procedimentales, se verificarán dentro de la más absoluta reserva, tanto con respecto a los particulares como a las dependencias y demás Organismos públicos, sin perjuicio de las consideraciones que el Defensor del Pueblo considere oportuno incluir en sus informes a las Cortes Generales. Se dispondrán medidas especiales de protección en relación con los documentos clasificados como secretos.</p>
-<p>Tres. Cuando entienda que un documento declarado secreto y no remitido por la Administración pudiera afectar de forma decisiva a la buena marcha de su investigación, lo pondrá en conocimiento de la Comisión Mixta Congreso-Senado a que se refiere el artículo 2.° de esta Ley.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 3 por el art. único.6 de la Ley Orgánica 2/1992, de 5 de marzo. Ref. BOE-A-1992-5304.</p>
-</blockquote>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo VI. Responsabilidades de las autoridades y funcionarios (arts. 23 a 26)</h3>
-<div class="articulo" id="art-23-lo-3-1981" tabindex="-1"><h4>Artículo 23 LO 3/1981</h4>
-<p>Cuando las actuaciones practicadas revelen que la queja ha sido originada presumiblemente por el abuso, arbitrariedad, discriminación, error, negligencia u omisión de un funcionario, el Defensor del Pueblo podrá dirigirse al afectado haciéndole constar su criterio al respecto. Con la misma fecha dará traslado de dicho escrito al superior jerárquico, formulando las sugerencias que considere oportunas.</p>
-</div><div class="articulo" id="art-24-lo-3-1981" tabindex="-1"><h4>Artículo 24 LO 3/1981</h4>
-<p>Uno. La persistencia en una actitud hostil o entorpecedora de la labor de investigación del Defensor del Pueblo por parte de cualquier Organismo, funcionarios, directivo o persona al servicio de la Administración pública podrá ser objeto de un informe especial, además de destacarlo en la sección correspondiente de su informe anual.</p>
-<p>Dos. (Derogado)</p>
-<blockquote>
-<p>Nota del BOE: Se deroga el apartado 2 por la disposición derogatoria única.1 f) de la Ley Orgánica 10/1995, de 23 de noviembre. Ref. BOE-A-1995-25444.</p>
-</blockquote>
-</div><div class="articulo" id="art-25-lo-3-1981" tabindex="-1"><h4>Artículo 25 LO 3/1981</h4>
-<p>Uno. Cuando el Defensor del Pueblo, en razón del ejercicio de las funciones propias de su cargo, tenga conocimiento de una conducta o hechos presumiblemente delictivos lo pondrá de inmediato en conocimiento del Fiscal General del Estado.</p>
-<p>Dos. En cualquier caso, el Fiscal General del Estado informará periódicamente al Defensor del Pueblo, o cuando éste lo solicite, del trámite en que se hallen las actuaciones iniciadas a su instancia.</p>
-<p>Tres. El Fiscal General del Estado pondrá en conocimiento del Defensor del Pueblo todas aquellas posibles irregularidades administrativas de que tenga conocimiento el Ministerio Fiscal en el ejercicio de sus funciones.</p>
-</div><div class="articulo" id="art-26-lo-3-1981" tabindex="-1"><h4>Artículo 26 LO 3/1981</h4>
-<p>El Defensor del Pueblo podrá, de oficio, ejercitar la acción de responsabilidad contra todas las autoridades, funcionarios y agentes civiles del orden gubernativo o administrativo, incluso local, sin que sea necesaria en ningún caso la previa reclamación por escrito.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título II, Capítulo VII. Gastos causados a particulares (art. 27)</h3>
-<div class="articulo" id="art-27-lo-3-1981" tabindex="-1"><h4>Artículo 27 LO 3/1981</h4>
-<p>Los gastos efectuados o perjuicios materiales causados a los particulares que no hayan promovido la queja al ser llamados a informar por el Defensor del Pueblo, serán correspondidos con cargo a su presupuesto una vez justificados debidamente.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título III, Capítulo I. Contenido de las resoluciones (arts. 28 a 30)</h3>
-<div class="articulo" id="art-28-lo-3-1981" tabindex="-1"><h4>Artículo 28 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo, aun no siendo competente para modificar o anular los actos y resoluciones de la Administración Pública, podrá, sin embargo, sugerir la modificación de los criterios utilizados para la producción de aquéllos.</p>
-<p>Dos. Si como consecuencia de sus investigaciones llegase al convencimiento de que el cumplimiento riguroso de la norma puede provocar situaciones injustas o perjudiciales para los administrados, podrá sugerir al órgano legislativo competente o a la Administración la modificación de la misma.</p>
-<p>Tres. Si las actuaciones se hubiesen realizado con ocasión de servicios prestados por particulares en virtud de acto administrativo habilitante, el Defensor del Pueblo podrá instar de las autoridades administrativas competentes el ejercicio de sus potestades de inspección y sanción.</p>
-</div><div class="articulo" id="art-29-lo-3-1981" tabindex="-1"><h4>Artículo 29 LO 3/1981</h4>
-<p>El Defensor del Pueblo está legitimado para interponer los recursos de inconstitucionalidad y de amparo, de acuerdo con lo dispuesto en la Constitución y en la Ley Orgánica del Tribunal Constitucional.</p>
-</div><div class="articulo" id="art-30-lo-3-1981" tabindex="-1"><h4>Artículo 30 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo, con ocasión de sus investigaciones, podrá formular a las autoridades y funcionarios de las Administraciones Públicas advertencias, recomendaciones, recordatorios de sus deberes legales y sugerencias para la adopción de nuevas medidas. En todos los casos, las autoridades y los funcionarios vendrán obligados a responder por escrito en término no superior al de un mes.</p>
-<p>Dos. Si formuladas sus recomendaciones dentro de un plazo razonable no se produce una medida adecuada en tal sentido por la autoridad administrativa afectada o éste no informa al Defensor del Pueblo de las razones que estime para no adoptarlas, el Defensor del Pueblo podrá poner en conocimiento del Ministro del Departamento afectado, o sobre la máxima autoridad de la Administración afectada, los antecedentes del asunto y las recomendaciones presentadas. Si tampoco obtuviera una justificación adecuada, incluirá tal asunto en su informe anual o especial con mención de los nombres de las autoridades o funcionarios que hayan adoptado tal actitud entre los casos en que considerando el Defensor del Pueblo que era posible una solución positiva, ésta no se ha conseguido.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título III, Capítulo II. Notificaciones y comunicaciones (art. 31)</h3>
-<div class="articulo" id="art-31-lo-3-1981" tabindex="-1"><h4>Artículo 31 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo informará al interesado del resultado de sus investigaciones y gestión así como de la respuesta que hubiese dado la Administración o funcionario implicados, salvo en el caso de que éstas, por su naturaleza, fuesen consideradas como de carácter reservado o declaradas secretas.</p>
-<p>Dos. Cuando en intervención se hubiere iniciado de acuerdo con lo dispuesto en el apartado dos del artículo diez, el Defensor del Pueblo informará al parlamentario o Comisión competente que lo hubiese solicitado y al término de sus investigaciones, de los resultados alcanzados. Igualmente, cuando decida no intervenir informará razonando su desestimación.</p>
-<p>Tres. El Defensor del Pueblo comunicará el resultado positivo o negativo de sus investigaciones a la autoridad, funcionario o dependencia administrativa acerca de la cual se haya suscitado,</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título III, Capítulo III. Informe a las Cortes (arts. 32 y 33)</h3>
-<div class="articulo" id="art-32-lo-3-1981" tabindex="-1"><h4>Artículo 32 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo dará cuenta anualmente a las Cortes Generales de la gestión realizada en un informe que presentará ante las mismas cuando se hallen reunidas en periodo ordinario de sesiones.</p>
-<p>Dos. Cuando la gravedad o urgencia de los hechos lo aconsejen podrá presentar un informe extraordinario que dirigirá a las Diputaciones Permanentes de las Cámaras si éstas no se encontraran reunidas.</p>
-<p>Tres. Los informes anuales y, en su caso los extraordinarios, serán publicados.</p>
-</div><div class="articulo" id="art-33-lo-3-1981" tabindex="-1"><h4>Artículo 33 LO 3/1981</h4>
-<p>Uno. El Defensor del Pueblo en su informe anual dará cuenta del número y tipo de quejas presentadas; de aquellas que hubiesen sido rechazadas y sus causas, así como de las que fueron objeto de investigación y el resultado de las mismas, con especificación de las sugerencias o recomendaciones admitidas por las Administraciones Públicas.</p>
-<p>Dos. En el informe no constarán datos personales que permitan la pública identificación de los interesados en el procedimiento investigador, sin perjuicio de lo dispuesto en el artículo veinticuatro punto uno.</p>
-<p>Tres. El informe contendrá igualmente un anexo, cuyo destinatario serán las Cortes Generales, en el que se hará constar la liquidación del presupuesto de la institución en el periodo que corresponda.</p>
-<p>Cuatro. Un resumen del informe será expuesto oralmente por el Defensor del Pueblo ante los Plenos de ambas Cámaras, pudiendo intervenir los grupos parlamentarios a efectos de fijar su postura.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título IV, Capítulo I. Personal (arts. 34 a 36)</h3>
-<div class="articulo" id="art-34-lo-3-1981" tabindex="-1"><h4>Artículo 34 LO 3/1981</h4>
-<p>El Defensor del Pueblo podrá designar libremente los asesores necesarios para el ejercicio de sus funciones, de acuerdo con el Reglamento y dentro de los límites presupuestarios.</p>
-</div><div class="articulo" id="art-35-lo-3-1981" tabindex="-1"><h4>Artículo 35 LO 3/1981</h4>
-<p>Uno. Las personas que se encuentren al servicio del Defensor del Pueblo, y mientras permanezcan en el mismo, se considerarán como persona al servicio de las Cortes.</p>
-<p>Dos. En los casos de funcionarios provenientes de la Administración Pública se les reservará la plaza y destino que ocupasen con anterioridad a su adscripción a la oficina del Defensor del Pueblo, y se les computará, a todos los efectos, el tiempo transcurrido en esta situación.</p>
-</div><div class="articulo" id="art-36-lo-3-1981" tabindex="-1"><h4>Artículo 36 LO 3/1981</h4>
-<p>Los adjuntos y asesores cesarán automáticamente en el momento de la toma de posesión de un nuevo Defensor del Pueblo destinado por las Cortes.</p>
-</div><h3 class="ley-grupo">LO 3/1981, Título IV, Capítulo II. Dotación económica (art. 37)</h3>
-<div class="articulo" id="art-37-lo-3-1981" tabindex="-1"><h4>Artículo 37 LO 3/1981</h4>
-<p>La dotación económica necesaria para el funcionamiento de la institución constituirá una partida dentro de los Presupuestos de las Cortes Generales.</p>
-</div><h3 class="ley-grupo">LO 3/1981, disposiciones</h3>
-<div class="articulo" id="disposicion-transitoria-lo-3-1981" tabindex="-1"><h4>Disposición transitoria LO 3/1981</h4>
-<p>A los cinco años de entrada en vigor de la presente Ley, el Defensor del Pueblo podrá proponer a las Cortes Generales y en informe razonado aquellas modificaciones que entienda que deben realizarse a la misma.</p>
-</div><div class="articulo" id="disposicion-final-unica-lo-3-1981" tabindex="-1"><h4>Disposición final única LO 3/1981</h4>
-<p>Primero. El Defensor del Pueblo ejercerá las funciones del Mecanismo Nacional de Prevención de la Tortura de conformidad con la Constitución, la presente Ley y el Protocolo facultativo de la Convención contra la tortura u otros tratos o penas crueles, inhumanos o degradantes.</p>
-<p>Segundo. Se crea un Consejo Asesor como órgano de cooperación técnica y jurídica en el ejercicio de las funciones propias del Mecanismo Nacional de Prevención, que será presidido por el Adjunto en el que el Defensor del Pueblo delegue las funciones previstas en esta disposición. El Reglamento determinará su estructura, composición y funcionamiento.</p>
-<blockquote>
-<p>Nota del BOE: Se añade por el art. 3 de la Ley Orgánica 1/2009, de 3 de noviembre. Ref. BOE-A-2009-17492.</p>
-</blockquote>
-</div><h3 class="ley-grupo">Ley Orgánica 2/1979, del Tribunal Constitucional (arts. 32 y 46)</h3>
-<div class="articulo" id="art-32-lotc" tabindex="-1"><h4>Artículo 32 LOTC</h4>
-<p>Uno. Están legitimados para el ejercicio del recurso de inconstitucionalidad cuando se trate de Estatutos de Autonomía y demás Leyes del Estado, orgánicas o en cualesquiera de sus formas, y disposiciones normativas y actos del Estado o de las Comunidades Autónomas con fuerza de ley, Tratados Internacionales y Reglamentos de las Cámaras y de las Cortes Generales:</p>
-<p>a) El Presidente del Gobierno.</p>
-<p>b) El Defensor del Pueblo.</p>
-<blockquote>
-<p>Nota del BOE: Véase el artículo 29 de la Ley Orgánica 3/1981, de 6 de abril (Ref. BOE-A-1981-10325), del Defensor del Pueblo.</p>
-</blockquote>
-<p>c) Cincuenta Diputados.</p>
-<p>d) Cincuenta Senadores.</p>
-<p>Dos. Para el ejercicio del recurso de inconstitucionalidad contra las Leyes, disposiciones o actos con fuerza de Ley del Estado que puedan afectar a su propio ámbito de autonomía, están también legitimados los órganos colegiados ejecutivos y las Asambleas de las Comunidades Autónomas, previo acuerdo adoptado al efecto.</p>
-</div><div class="articulo" id="art-46-lotc" tabindex="-1"><h4>Artículo 46 LOTC</h4>
-<p>Uno. Están legitimados para interponer el recurso de amparo constitucional:</p>
-<p>a) En los casos de los artículos cuarenta y dos y cuarenta y cinco, la persona directamente afectada, el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<p>b) En los casos de los artículos cuarenta y tres y cuarenta y cuatro, quienes hayan sido parte en el proceso judicial correspondiente, el Defensor del Pueblo y el Ministerio Fiscal.</p>
-<p>Dos. Si el recurso se promueve por el Defensor del Pueblo o el Ministerio Fiscal, la Sala competente para conocer del amparo constitucional lo comunicara a los posibles agraviados que fueran conocidos y ordenará anunciar la interposición del recurso en el «Boletín Oficial del Estado» a efectos de comparecencia de otros posibles interesados. Dicha publicación tendrá carácter preferente.</p>
-<blockquote>
-<p>Nota del BOE: Véanse los artículos 124.1 y 162.1.b), de la Constitución, 29 de la Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo, y 3 de la Ley 50/1981, de 30 de diciembre, por la que se regula el Estatuto Orgánico del Ministerio Fiscal modificado por Ley 24/2007, de 9 de octubre (Ref. BOE-A-2007-17769).</p>
-</blockquote>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-06/index.html"><small>Tema anterior · 6</small><strong>Tribunal Constitucional</strong></a><a class="siguiente" href="../unidad-08/index.html"><small>Tema siguiente · 8</small><strong>El Gobierno y la Administración (arts. 97–116)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2352,7 +2390,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2371,7 +2410,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2387,11 +2426,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

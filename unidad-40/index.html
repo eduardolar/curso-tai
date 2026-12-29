@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#von-neumann-y-harvard-una-puerta-o-dos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Von Neumann y Harvard: una puerta o dos</span></a></li><li><a href="#dentro-de-la-cpu-unidad-de-control-alu-y-registros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de la CPU: unidad de control, ALU y registros</span></a></li><li><a href="#el-ciclo-de-instrucción-fetch-decode-execute"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El ciclo de instrucción: fetch, decode, execute</span></a></li><li><a href="#pipeline-una-cadena-de-montaje"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Pipeline: una cadena de montaje</span></a></li><li><a href="#la-memoria-una-escalera-y-un-atajo"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La memoria: una escalera y un atajo</span></a></li><li><a href="#tipos-de-memoria-ram-y-rom"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tipos de memoria: RAM y ROM</span></a></li><li><a href="#buses-ancho-de-banda-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Buses, ancho de banda y entrada/salida</span></a></li><li><a href="#risc-y-cisc-y-varios-núcleos-a-la-vez"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">RISC y CISC, y varios núcleos a la vez</span></a></li><li><a href="#la-placa-base-y-el-chipset"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">La placa base y el chipset</span></a></li><li><a href="#firmware-bios-y-uefi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Firmware: BIOS y UEFI</span></a></li><li><a href="#la-fuente-de-alimentación-y-las-interfaces-internas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">La fuente de alimentación y las interfaces internas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Informática básica"><span>Bloque II</span><span>Tema oficial II.1</span><span>Tema 40</span></p>
 <h1>Arquitectura de ordenadores y componentes internos</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#von-neumann-y-harvard-una-puerta-o-dos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Von Neumann y Harvard: una puerta o dos</span></a></li><li><a href="#dentro-de-la-cpu-unidad-de-control-alu-y-registros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de la CPU: unidad de control, ALU y registros</span></a></li><li><a href="#el-ciclo-de-instrucción-fetch-decode-execute"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El ciclo de instrucción: fetch, decode, execute</span></a></li><li><a href="#pipeline-una-cadena-de-montaje"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Pipeline: una cadena de montaje</span></a></li><li><a href="#la-memoria-una-escalera-y-un-atajo"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La memoria: una escalera y un atajo</span></a></li><li><a href="#tipos-de-memoria-ram-y-rom"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tipos de memoria: RAM y ROM</span></a></li><li><a href="#buses-ancho-de-banda-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Buses, ancho de banda y entrada/salida</span></a></li><li><a href="#risc-y-cisc-y-varios-núcleos-a-la-vez"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">RISC y CISC, y varios núcleos a la vez</span></a></li><li><a href="#la-placa-base-y-el-chipset"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">La placa base y el chipset</span></a></li><li><a href="#firmware-bios-y-uefi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Firmware: BIOS y UEFI</span></a></li><li><a href="#la-fuente-de-alimentación-y-las-interfaces-internas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">La fuente de alimentación y las interfaces internas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#von-neumann-y-harvard-una-puerta-o-dos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Von Neumann y Harvard: una puerta o dos</span></a></li><li><a href="#dentro-de-la-cpu-unidad-de-control-alu-y-registros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de la CPU: unidad de control, ALU y registros</span></a></li><li><a href="#el-ciclo-de-instrucción-fetch-decode-execute"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El ciclo de instrucción: fetch, decode, execute</span></a></li><li><a href="#pipeline-una-cadena-de-montaje"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Pipeline: una cadena de montaje</span></a></li><li><a href="#la-memoria-una-escalera-y-un-atajo"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La memoria: una escalera y un atajo</span></a></li><li><a href="#tipos-de-memoria-ram-y-rom"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tipos de memoria: RAM y ROM</span></a></li><li><a href="#buses-ancho-de-banda-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Buses, ancho de banda y entrada/salida</span></a></li><li><a href="#risc-y-cisc-y-varios-núcleos-a-la-vez"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">RISC y CISC, y varios núcleos a la vez</span></a></li><li><a href="#la-placa-base-y-el-chipset"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">La placa base y el chipset</span></a></li><li><a href="#firmware-bios-y-uefi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Firmware: BIOS y UEFI</span></a></li><li><a href="#la-fuente-de-alimentación-y-las-interfaces-internas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">La fuente de alimentación y las interfaces internas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> explicas cómo ejecuta un ordenador un programa (modelo de Von Neumann, CPU y ciclo de instrucción), ordenas las memorias y los buses, distingues RISC de CISC y sabes qué hace cada pieza de la placa base, del chipset, del firmware y de la fuente.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Von Neumann frente a Harvard, y qué hace cada parte de la CPU: unidad de control, ALU y registros (PC, IR…).</li>
 <li>Memorias: jerarquía, caché, SRAM frente a DRAM, y las variantes de ROM (EPROM frente a EEPROM).</li>
 <li>Buses (datos, direcciones, control), RISC frente a CISC, Flynn y las piezas de la placa base.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#von-neumann-y-harvard-una-puerta-o-dos"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Von Neumann y Harvard: una puerta o dos</span></a></li><li><a href="#dentro-de-la-cpu-unidad-de-control-alu-y-registros"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Dentro de la CPU: unidad de control, ALU y registros</span></a></li><li><a href="#el-ciclo-de-instrucción-fetch-decode-execute"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">El ciclo de instrucción: fetch, decode, execute</span></a></li><li><a href="#pipeline-una-cadena-de-montaje"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Pipeline: una cadena de montaje</span></a></li><li><a href="#la-memoria-una-escalera-y-un-atajo"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La memoria: una escalera y un atajo</span></a></li><li><a href="#tipos-de-memoria-ram-y-rom"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Tipos de memoria: RAM y ROM</span></a></li><li><a href="#buses-ancho-de-banda-y-entradasalida"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Buses, ancho de banda y entrada/salida</span></a></li><li><a href="#risc-y-cisc-y-varios-núcleos-a-la-vez"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">RISC y CISC, y varios núcleos a la vez</span></a></li><li><a href="#la-placa-base-y-el-chipset"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">La placa base y el chipset</span></a></li><li><a href="#firmware-bios-y-uefi"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Firmware: BIOS y UEFI</span></a></li><li><a href="#la-fuente-de-alimentación-y-las-interfaces-internas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">La fuente de alimentación y las interfaces internas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="von-neumann-y-harvard-una-puerta-o-dos"><h2 id="von-neumann-y-harvard-una-puerta-o-dos" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Von Neumann y Harvard: una puerta o dos</h2><p>Un ordenador ejecuta un programa que está guardado en memoria. El modelo de Von Neumann (1945) define cuatro unidades que se comunican por un bus: la unidad de control, la ALU, la memoria principal y la entrada/salida (el tema 38 los cuenta como CPU, memoria, entrada/salida y buses: es la misma figura, con la unidad de control y la ALU agrupadas en la CPU y el bus aparte). La pregunta de diseño es cómo se conecta la CPU con esa memoria. Mira las dos soluciones clásicas.</p>
+<section class="seccion apartado" aria-labelledby="von-neumann-y-harvard-una-puerta-o-dos"><h3 id="von-neumann-y-harvard-una-puerta-o-dos" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Von Neumann y Harvard: una puerta o dos</h3><p>Un ordenador ejecuta un programa que está guardado en memoria. El modelo de Von Neumann (1945) define cuatro unidades que se comunican por un bus: la unidad de control, la ALU, la memoria principal y la entrada/salida (el tema 38 los cuenta como CPU, memoria, entrada/salida y buses: es la misma figura, con la unidad de control y la ALU agrupadas en la CPU y el bus aparte). La pregunta de diseño es cómo se conecta la CPU con esa memoria. Mira las dos soluciones clásicas.</p>
 <figure class="figura"><a class="ampliar" href="img/40-von-neumann-harvard.png"><img class="ampliable" width="1500" height="793" src="img/40-von-neumann-harvard.png" alt="Dos esquemas. A la izquierda, Von Neumann: una CPU con unidad de control, ALU y registros unida por un solo bus a una memoria única que guarda instrucciones y datos en el mismo espacio de direcciones. A la derecha, Harvard: la CPU unida por dos buses distintos, uno de instrucciones y otro de datos, a dos memorias separadas. Debajo, un aviso en naranja sobre qué distingue de verdad a las dos arquitecturas"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Con un solo canal, la CPU espera con frecuencia: es el <strong>cuello de botella de Von Neumann</strong>. Se alivia con la <strong>memoria caché</strong>, que acerca a la CPU una copia de lo que va a pedir. Harvard evita la espera, pero es menos flexible: se usa en microcontroladores y en procesadores de señal. Muchos procesadores actuales son <strong>Harvard modificado</strong>: la caché L1 se divide en una parte para instrucciones y otra para datos, y de ahí hacia abajo el espacio es unificado.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿una puerta o dos?
@@ -916,7 +952,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> Von Neumann no significa «un solo bloque físico de memoria», sino que instrucciones y datos comparten el mismo espacio lógico. Un procesador con L1 separada sigue viéndose, desde fuera, como una máquina Von Neumann.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="dentro-de-la-cpu-unidad-de-control-alu-y-registros"><h2 id="dentro-de-la-cpu-unidad-de-control-alu-y-registros" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dentro de la CPU: unidad de control, ALU y registros</h2><p>La CPU tiene tres piezas que cooperan. La <strong>unidad de control (UC)</strong> es el director: lee cada instrucción, la entiende y emite las órdenes. La <strong>ALU</strong> (unidad aritmético-lógica) es el operario: suma, resta, compara y hace operaciones lógicas (AND, OR, NOT), pero solo cuando la UC se lo ordena; además del resultado, deja unos indicadores de estado (flags). Los <strong>registros</strong> son el banco de trabajo, la memoria más rápida que existe.</p>
+<section class="seccion apartado" aria-labelledby="dentro-de-la-cpu-unidad-de-control-alu-y-registros"><h3 id="dentro-de-la-cpu-unidad-de-control-alu-y-registros" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Dentro de la CPU: unidad de control, ALU y registros</h3><p>La CPU tiene tres piezas que cooperan. La <strong>unidad de control (UC)</strong> es el director: lee cada instrucción, la entiende y emite las órdenes. La <strong>ALU</strong> (unidad aritmético-lógica) es el operario: suma, resta, compara y hace operaciones lógicas (AND, OR, NOT), pero solo cuando la UC se lo ordena; además del resultado, deja unos indicadores de estado (flags). Los <strong>registros</strong> son el banco de trabajo, la memoria más rápida que existe.</p>
 <p>Los procesadores actuales añaden unidades especializadas que descargan a la ALU:</p>
 <div class="tabla"><table>
 <thead>
@@ -965,7 +1001,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/40-cpu-por-dentro.png"><img loading="lazy" class="ampliable" width="1500" height="724" src="img/40-cpu-por-dentro.png" alt="Dentro de la CPU: la unidad de control es el director que lee cada instrucción y emite las órdenes, la ALU es el operario que suma, resta, compara y hace operaciones lógicas cuando la UC se lo ordena y deja indicadores de estado, y los registros son el banco de trabajo, la memoria más rápida que existe. Debajo, las unidades especializadas que descargan a la ALU: ALU para aritmética entera y lógica, FPU para coma flotante, SIMD para una instrucción sobre varios datos y NPU para redes neuronales."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-ciclo-de-instrucción-fetch-decode-execute"><h2 id="el-ciclo-de-instrucción-fetch-decode-execute" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El ciclo de instrucción: fetch, decode, execute</h2><p>La CPU repite sin parar tres fases: <strong>captar</strong> (fetch) la instrucción, <strong>decodificarla</strong> y <strong>ejecutarla</strong>. Dos registros mandan: el <strong>PC</strong> (contador de programa) guarda la dirección de la siguiente instrucción, como un dedo que señala por dónde vamos, y el <strong>IR</strong> (registro de instrucción) guarda la que se está procesando. Sigue el ejemplo, con instrucciones inventadas en las direcciones 100 a 103.</p>
+<section class="seccion apartado" aria-labelledby="el-ciclo-de-instrucción-fetch-decode-execute"><h3 id="el-ciclo-de-instrucción-fetch-decode-execute" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>El ciclo de instrucción: fetch, decode, execute</h3><p>La CPU repite sin parar tres fases: <strong>captar</strong> (fetch) la instrucción, <strong>decodificarla</strong> y <strong>ejecutarla</strong>. Dos registros mandan: el <strong>PC</strong> (contador de programa) guarda la dirección de la siguiente instrucción, como un dedo que señala por dónde vamos, y el <strong>IR</strong> (registro de instrucción) guarda la que se está procesando. Sigue el ejemplo, con instrucciones inventadas en las direcciones 100 a 103.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cuatro instrucciones y un salto
 tabla memoria:
 Dirección;Instrucción
@@ -1054,7 +1090,7 @@ marcar: A2:B2
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> no confundas los cuatro registros que se parecen: el PC apunta a la <strong>siguiente</strong> instrucción, el IR guarda la que se <strong>ejecuta</strong>, el MAR guarda una <strong>dirección</strong> y el MDR guarda un <strong>dato</strong>.</p>
 <p>Para no mezclar el ciclo básico con el pipeline de cinco etapas: Fetch, Decode y Execute son el núcleo común. Memory (acceso a memoria) y Write Back (escritura del resultado) aparecen como fases separadas cuando se desglosa la ejecución, como verás ahora.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="pipeline-una-cadena-de-montaje"><h2 id="pipeline-una-cadena-de-montaje" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Pipeline: una cadena de montaje</h2><p>Si cada instrucción esperase a que acabara la anterior, la mayoría de la CPU estaría parada. El <strong>pipeline</strong> (segmentación) divide la ejecución en etapas y trabaja en varias instrucciones a la vez, como una colada que pasa de la lavadora a la secadora mientras entra la siguiente.</p>
+<section class="seccion apartado" aria-labelledby="pipeline-una-cadena-de-montaje"><h3 id="pipeline-una-cadena-de-montaje" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Pipeline: una cadena de montaje</h3><p>Si cada instrucción esperase a que acabara la anterior, la mayoría de la CPU estaría parada. El <strong>pipeline</strong> (segmentación) divide la ejecución en etapas y trabaja en varias instrucciones a la vez, como una colada que pasa de la lavadora a la secadora mientras entra la siguiente.</p>
 <figure class="figura"><a class="ampliar" href="img/40-pipeline.png"><img loading="lazy" class="ampliable" width="1500" height="830" src="img/40-pipeline.png" alt="Cuadrícula con cuatro instrucciones y ocho ciclos de reloj. Cada instrucción pasa por cinco etapas, IF, ID, EX, MEM y WB, y empieza un ciclo después de la anterior, de modo que se solapan. Debajo, dos cajas: sin pipeline son 20 ciclos y con pipeline son 8 ciclos para las mismas cuatro instrucciones, y un aviso en naranja de que es el caso ideal"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las cinco etapas clásicas son <strong>IF</strong> (captar), <strong>ID</strong> (decodificar y leer registros), <strong>EX</strong> (la ALU opera), <strong>MEM</strong> (leer o escribir datos) y <strong>WB</strong> (escribir el resultado en el registro). En el caso ideal, con 5 etapas y <em>n</em> instrucciones, el total es de unos <strong>n + 4</strong> ciclos frente a <strong>5n</strong> sin pipeline. Ojo: el pipeline no acorta lo que tarda una instrucción aislada (sigue pasando por sus cinco etapas), sino que aumenta cuántas se terminan por unidad de tiempo. Y en código real, por los atascos, la ganancia suele quedarse entre 2 y 4 veces, no en casi 5.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: cuántos ciclos
@@ -1138,7 +1174,7 @@ marcar: A2:B2
 </table></div>
 <p>Se mitigan con parches del sistema operativo, microcódigo y compilador, con coste de rendimiento. No son fallos de un programa, sino del diseño del procesador.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-memoria-una-escalera-y-un-atajo"><h2 id="la-memoria-una-escalera-y-un-atajo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La memoria: una escalera y un atajo</h2><p>La memoria ideal sería rápida, grande y barata, pero no existe. Se resuelve apilando niveles, del más rápido y pequeño al más lento y grande.</p>
+<section class="seccion apartado" aria-labelledby="la-memoria-una-escalera-y-un-atajo"><h3 id="la-memoria-una-escalera-y-un-atajo" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La memoria: una escalera y un atajo</h3><p>La memoria ideal sería rápida, grande y barata, pero no existe. Se resuelve apilando niveles, del más rápido y pequeño al más lento y grande.</p>
 <figure class="figura"><a class="ampliar" href="img/40-jerarquia-memoria.png"><img loading="lazy" class="ampliable" width="1500" height="933" src="img/40-jerarquia-memoria.png" alt="Escalera de memoria con siete niveles de arriba abajo: registros, caché L1, L2 y L3 de SRAM, RAM de DRAM tipo DDR, SSD NVMe de Flash NAND y disco duro magnético; cada uno con su capacidad y latencia típicas, desde menos de 1 KB y menos de 1 ns hasta 1 a 20 TB y 5 a 10 ms. Flechas indican que arriba es más rápido y caro por byte, y abajo, más lento y barato. Un aviso en naranja dice que las cifras son órdenes de magnitud"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Funciona gracias al <strong>principio de localidad</strong>: los programas no acceden a la memoria al azar. La <strong>localidad temporal</strong> dice que lo usado hace poco tiende a usarse otra vez pronto (la variable de un bucle). La <strong>localidad espacial</strong> dice que las direcciones vecinas se usan en poco tiempo (recorrer un array). La caché trae de la RAM un <strong>bloque</strong> entero, no un solo byte, y gana por las dos.</p>
 <p>Si la CPU pide un dato y está en la caché, es un <strong>acierto</strong> (hit); si no, un <strong>fallo</strong> (miss) y hay que ir a la RAM, más lenta.</p>
@@ -1243,7 +1279,7 @@ paso: **El problema.** Cualquier bloque con resto 1 al dividir entre 8 (el 1, el
 </table></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> asociatividad no es tamaño. Una caché más asociativa reduce los fallos por conflicto, pero no tiene por qué ser más grande: la capacidad depende del número de líneas y del tamaño del bloque.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="tipos-de-memoria-ram-y-rom"><h2 id="tipos-de-memoria-ram-y-rom" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tipos de memoria: RAM y ROM</h2><p>La <strong>RAM</strong> es la memoria principal de trabajo: rápida, de acceso directo a cualquier dirección y <strong>volátil</strong> (al cortar la corriente, se pierde lo que guardaba). Tiene dos familias:</p>
+<section class="seccion apartado" aria-labelledby="tipos-de-memoria-ram-y-rom"><h3 id="tipos-de-memoria-ram-y-rom" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Tipos de memoria: RAM y ROM</h3><p>La <strong>RAM</strong> es la memoria principal de trabajo: rápida, de acceso directo a cualquier dirección y <strong>volátil</strong> (al cortar la corriente, se pierde lo que guardaba). Tiene dos familias:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1371,7 +1407,7 @@ paso: **El problema.** Cualquier bloque con resto 1 al dividir entre 8 (el 1, el
 <figure class="figura"><a class="ampliar" href="img/40-memorias.png"><img loading="lazy" class="ampliable" width="1500" height="753" src="img/40-memorias.png" alt="Memorias: la RAM es volátil y se divide en SRAM, con biestable, sin refresco, rápida y cara, usada en cachés y registros, y DRAM, con condensador y transistor, con refresco, más barata, usada como memoria principal; la DDR3 trabaja a 1,5 V, la DDR4 a 1,2 V y la DDR5 a 1,1 V. La ROM no es volátil y va de la más rígida a la más regrabable con la regla ROM-P-E-E-F: ROM, PROM, EPROM, EEPROM y Flash. En naranja: la memoria CMOS no es una ROM, es una RAM de muy bajo consumo mantenida por una pila."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la memoria <strong>CMOS</strong> que guarda la configuración básica del equipo y el reloj es una RAM de muy bajo consumo mantenida por una pila de la placa; por eso conserva los datos con el equipo apagado, pero no es una ROM.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="buses-ancho-de-banda-y-entradasalida"><h2 id="buses-ancho-de-banda-y-entradasalida" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Buses, ancho de banda y entrada/salida</h2><p>Un <strong>bus</strong> es un conjunto de líneas compartidas por las que circula la información entre CPU, memoria y dispositivos: la carretera del ordenador. El bus clásico tiene tres grupos de líneas:</p>
+<section class="seccion apartado" aria-labelledby="buses-ancho-de-banda-y-entradasalida"><h3 id="buses-ancho-de-banda-y-entradasalida" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Buses, ancho de banda y entrada/salida</h3><p>Un <strong>bus</strong> es un conjunto de líneas compartidas por las que circula la información entre CPU, memoria y dispositivos: la carretera del ordenador. El bus clásico tiene tres grupos de líneas:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1545,7 +1581,7 @@ paso: **El error típico.** Multiplicar los bits sin dividir entre 8: saldría 8
 ~ La CPU solo configura y recibe un aviso final.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="risc-y-cisc-y-varios-núcleos-a-la-vez"><h2 id="risc-y-cisc-y-varios-núcleos-a-la-vez" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>RISC y CISC, y varios núcleos a la vez</h2><p>Hay dos filosofías de diseño. <strong>CISC</strong> (<em>Complex Instruction Set Computer</em>) ofrece muchas instrucciones potentes, de longitud variable, que hacen mucho en una sola orden: el programa cabe en menos instrucciones, pero el procesador es más difícil de segmentar. <strong>RISC</strong> (<em>Reduced Instruction Set Computer</em>) ofrece pocas instrucciones simples y regulares y traslada la complejidad al compilador. No gana ninguna: es un reparto distinto del mismo esfuerzo.</p>
+<section class="seccion apartado" aria-labelledby="risc-y-cisc-y-varios-núcleos-a-la-vez"><h3 id="risc-y-cisc-y-varios-núcleos-a-la-vez" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>RISC y CISC, y varios núcleos a la vez</h3><p>Hay dos filosofías de diseño. <strong>CISC</strong> (<em>Complex Instruction Set Computer</em>) ofrece muchas instrucciones potentes, de longitud variable, que hacen mucho en una sola orden: el programa cabe en menos instrucciones, pero el procesador es más difícil de segmentar. <strong>RISC</strong> (<em>Reduced Instruction Set Computer</em>) ofrece pocas instrucciones simples y regulares y traslada la complejidad al compilador. No gana ninguna: es un reparto distinto del mismo esfuerzo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1644,7 +1680,7 @@ paso: **El error típico.** Multiplicar los bits sin dividir entre 8: saldría 8
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/40-risc-cisc.png"><img loading="lazy" class="ampliable" width="1500" height="824" src="img/40-risc-cisc.png" alt="RISC frente a CISC: CISC, como x86, tiene muchas instrucciones potentes de longitud variable y control microprogramado; RISC, como ARM y RISC-V, tiene pocas instrucciones simples y regulares, solo load y store acceden a memoria y el control es cableado. Regla: reducido, regular y rápido en pipeline. Debajo, la ley de Amdahl con un 20 por ciento secuencial, techo de 5 y aceleración de 2,5 veces con 4 núcleos, la taxonomía de Flynn con SISD, SIMD, MISD y MIMD, la diferencia entre concurrencia y paralelismo, y SMP, NUMA y núcleos híbridos."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="la-placa-base-y-el-chipset"><h2 id="la-placa-base-y-el-chipset" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>La placa base y el chipset</h2><p>La <strong>placa base</strong> es la gran placa de circuito donde se conecta todo: el <strong>socket</strong> de la CPU, las ranuras de RAM (DIMM), las ranuras PCIe, los conectores M.2 y SATA, el conector de 24 pines de la fuente, el panel trasero de entradas y salidas, la pila de la CMOS y el chip de firmware. Mira dónde va cada una.</p>
+<section class="seccion apartado" aria-labelledby="la-placa-base-y-el-chipset"><h3 id="la-placa-base-y-el-chipset" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>La placa base y el chipset</h3><p>La <strong>placa base</strong> es la gran placa de circuito donde se conecta todo: el <strong>socket</strong> de la CPU, las ranuras de RAM (DIMM), las ranuras PCIe, los conectores M.2 y SATA, el conector de 24 pines de la fuente, el panel trasero de entradas y salidas, la pila de la CMOS y el chip de firmware. Mira dónde va cada una.</p>
 <figure class="figura"><a class="ampliar" href="img/40-placa-base.png"><img loading="lazy" class="ampliable" width="1500" height="965" src="img/40-placa-base.png" alt="Esquema de una placa base vista desde arriba con doce piezas numeradas y una leyenda: panel trasero de entradas y salidas, socket de la CPU, ranuras DIMM de la RAM, alimentación de 4 u 8 pines de la CPU, conector de 24 pines de la fuente, chipset, ranura PCIe x16, ranura PCIe x1, conector M.2, conectores SATA, pila CMOS y chip de firmware UEFI o BIOS. Un aviso en naranja dice que es un dibujo de ejemplo y que cada fabricante coloca las piezas a su manera"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El tamaño de la placa se llama <strong>factor de forma</strong>: <strong>ATX</strong> (305 × 244 mm), <strong>microATX</strong> (hasta 244 × 244 mm, derivada de la ATX) y <strong>mini-ITX</strong> (170 × 170 mm), de las más pequeñas.</p>
 <p>El <strong>chipset</strong> es el conjunto de chips que reparte el tráfico entre la CPU y los demás componentes. Antes se dividía en dos:</p>
@@ -1685,7 +1721,7 @@ paso: **El error típico.** Multiplicar los bits sin dividir entre 8: saldría 8
 ~ Su lado es de unos 17 cm.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="firmware-bios-y-uefi"><h2 id="firmware-bios-y-uefi" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Firmware: BIOS y UEFI</h2><p>El <strong>firmware</strong> es el programa grabado en un chip de la placa (ahora una memoria Flash) que se ejecuta nada más encender. La <strong>BIOS</strong> (<em>Basic Input/Output System</em>) es el firmware clásico; la <strong>UEFI</strong> (<em>Unified Extensible Firmware Interface</em>) es su sucesora y ahora es la habitual.</p>
+<section class="seccion apartado" aria-labelledby="firmware-bios-y-uefi"><h3 id="firmware-bios-y-uefi" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Firmware: BIOS y UEFI</h3><p>El <strong>firmware</strong> es el programa grabado en un chip de la placa (ahora una memoria Flash) que se ejecuta nada más encender. La <strong>BIOS</strong> (<em>Basic Input/Output System</em>) es el firmware clásico; la <strong>UEFI</strong> (<em>Unified Extensible Firmware Interface</em>) es su sucesora y ahora es la habitual.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1744,7 +1780,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 ~ La configuración debe sobrevivir con el equipo desenchufado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="la-fuente-de-alimentación-y-las-interfaces-internas"><h2 id="la-fuente-de-alimentación-y-las-interfaces-internas" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>La fuente de alimentación y las interfaces internas</h2><p>La <strong>fuente de alimentación</strong> convierte la corriente alterna de la red (230 V y 50 Hz en España) en corriente continua de baja tensión: +3,3 V, +5 V y, sobre todo, +12 V, que alimenta CPU y gráfica. Su potencia se mide en vatios: <strong>W = V × A</strong>. Una salida de 12 V que da 25 A aporta 12 × 25 = 300 W.</p>
+<section class="seccion apartado" aria-labelledby="la-fuente-de-alimentación-y-las-interfaces-internas"><h3 id="la-fuente-de-alimentación-y-las-interfaces-internas" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>La fuente de alimentación y las interfaces internas</h3><p>La <strong>fuente de alimentación</strong> convierte la corriente alterna de la red (230 V y 50 Hz en España) en corriente continua de baja tensión: +3,3 V, +5 V y, sobre todo, +12 V, que alimenta CPU y gráfica. Su potencia se mide en vatios: <strong>W = V × A</strong>. Una salida de 12 V que da 25 A aporta 12 × 25 = 300 W.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1844,8 +1880,33 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/40-fuente-interfaces.png"><img loading="lazy" class="ampliable" width="1500" height="830" src="img/40-fuente-interfaces.png" alt="La fuente convierte la corriente alterna de la red, 230 V y 50 Hz, en continua de baja tensión de 3,3, 5 y 12 voltios, con conectores de 24 pines a la placa, de 4 u 8 pines a la CPU, y los de gráfica y discos. W es igual a V por A: 12 V por 25 A son 300 W. Con un rendimiento del 80 por ciento, un equipo que consume 400 W toma 500 W de la red. Interfaces internas: PATA, SATA, PCIe, NVMe y M.2. En naranja: NVMe no es un tipo de memoria, es el protocolo; M.2 es el formato físico."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-arquitectura-cpu-y-ciclo-de-instrucción">1. Arquitectura, CPU y ciclo de instrucción</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Mezclas PC, IR, MAR y MDR</th>
+<td>Repite el ejemplo de las cuatro instrucciones de la Sesión 1 y di en voz alta qué valor tiene cada registro en cada paso</td>
+</tr>
+<tr><th scope="row">Dudas entre Von Neumann y Harvard</th>
+<td>Pregúntate cuántos espacios de memoria ve el programa: uno es Von Neumann, dos es Harvard. Recuerda que la L1 separada de un procesador actual no cambia eso</td>
+</tr>
+<tr><th scope="row">No sabes qué cálculo toca</th>
+<td>Escribe la fórmula: n + 4 para el pipeline, ancho en bytes × frecuencia para un bus, 1 ÷ (secuencial + paralelo ÷ n) para Amdahl y salida ÷ rendimiento para la fuente</td>
+</tr>
+<tr><th scope="row">Confundes M.2, NVMe, SATA y PCIe</th>
+<td>Separa tres cosas: el formato físico (M.2), el camino (SATA o PCIe) y el protocolo (NVMe va sobre PCIe)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-arquitectura-cpu-y-ciclo-de-instrucción">1. Arquitectura, CPU y ciclo de instrucción</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: la CPU
 ? «El PC guarda la instrucción que se está ejecutando.» ¿Qué registro guarda de verdad esa instrucción?
 + El IR
@@ -1903,7 +1964,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 &gt; El pipeline aumenta el rendimiento global: una instrucción aislada sigue pasando por sus cinco etapas. No cambia el reloj ni la caché.
 ~ Una cadena de montaje no acelera un solo coche.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-pipeline-hazards-y-ejecución-especulativa">2. Pipeline, hazards y ejecución especulativa</h3>
+<h4 class="n3" id="2-pipeline-hazards-y-ejecución-especulativa">2. Pipeline, hazards y ejecución especulativa</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: hazards y ataques
 ? Dos instrucciones seguidas escriben en el mismo registro y debe quedar el valor de la segunda. ¿Qué hazard es y cómo se elimina?
 + WAW, con renombrado de registros
@@ -1945,7 +2006,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 &gt; Si la predicción falla, se hace un vaciado (flush) de lo especulado y se reanuda por la rama correcta. El forwarding es para datos y no corrige una apuesta de salto.
 ~ Lo captado por la rama equivocada no vale.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-jerarquía-caché-memoria-virtual-ram-y-rom">3. Jerarquía, caché, memoria virtual, RAM y ROM</h3>
+<h4 class="n3" id="3-jerarquía-caché-memoria-virtual-ram-y-rom">3. Jerarquía, caché, memoria virtual, RAM y ROM</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: memoria
 ? Una caché llena sufre un fallo y expulsa la línea que lleva más tiempo sin usarse. ¿Qué política de reemplazo aplica?
 + LRU
@@ -2003,7 +2064,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 &gt; La RAM es volátil y pierde su contenido sin corriente. ROM, Flash y SSD son no volátiles.
 ~ Se pierde en la memoria de trabajo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-buses-entradasalida-núcleos-y-risc">4. Buses, entrada/salida, núcleos y RISC</h3>
+<h4 class="n3" id="4-buses-entradasalida-núcleos-y-risc">4. Buses, entrada/salida, núcleos y RISC</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: buses y paralelismo
 ? Un bus de datos pasa de 32 a 64 bits. ¿Qué cambia directamente?
 + Cuántos bits se transfieren por ciclo
@@ -2061,7 +2122,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 &gt; El planificador del sistema operativo, a veces ayudado por el hardware, asigna cada hilo según su perfil. Ni la BIOS, ni el DMA, ni el conjunto de instrucciones deciden eso.
 ~ Es una decisión del software que reparte el trabajo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-placa-base-firmware-fuente-e-interfaces-internas">5. Placa base, firmware, fuente e interfaces internas</h3>
+<h4 class="n3" id="5-placa-base-firmware-fuente-e-interfaces-internas">5. Placa base, firmware, fuente e interfaces internas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: placa, firmware y fuente
 ? ¿Qué hace Secure Boot, una función de la UEFI?
 + Arranca solo cargadores firmados digitalmente
@@ -2112,7 +2173,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 ~ No es la memoria: es el camino.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <div class="tabla"><table>
 <thead>
@@ -2185,7 +2246,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 </tbody>
 </table></div>
 </details>
-<h3 id="2-cifras-y-cálculos">2. Cifras y cálculos</h3>
+<h4 class="n3" id="2-cifras-y-cálculos">2. Cifras y cálculos</h4>
 <p>Escribe la cifra, sin unidades. Si es decimal, usa coma.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y cálculos del tema
 ? Un procesador con pipeline de 5 etapas ejecuta 50 instrucciones sin ningún atasco. ¿Cuántos ciclos necesita, aproximadamente (n + 4)?
@@ -2258,7 +2319,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 &gt; 2³² × 512 B = 2⁴¹ B = 2 TiB.
 ~ Cada sector, 512 bytes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con el temario. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? El tipo de datos de entrada de una ALU (Unidad Aritmético Lógica) son: (TAI 2015, libre)
@@ -2422,30 +2483,7 @@ paso: **Cede el control.** Carga el cargador de arranque, que a su vez carga el 
 ~ Mira qué guarda cada registro: PC, IR, MAR y MDR.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Mezclas PC, IR, MAR y MDR</th>
-<td>Repite el ejemplo de las cuatro instrucciones de la Sesión 1 y di en voz alta qué valor tiene cada registro en cada paso</td>
-</tr>
-<tr><th scope="row">Dudas entre Von Neumann y Harvard</th>
-<td>Pregúntate cuántos espacios de memoria ve el programa: uno es Von Neumann, dos es Harvard. Recuerda que la L1 separada de un procesador actual no cambia eso</td>
-</tr>
-<tr><th scope="row">No sabes qué cálculo toca</th>
-<td>Escribe la fórmula: n + 4 para el pipeline, ancho en bytes × frecuencia para un bus, 1 ÷ (secuencial + paralelo ÷ n) para Amdahl y salida ÷ rendimiento para la fuente</td>
-</tr>
-<tr><th scope="row">Confundes M.2, NVMe, SATA y PCIe</th>
-<td>Separa tres cosas: el formato físico (M.2), el camino (SATA o PCIe) y el protocolo (NVMe va sobre PCIe)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 40
 examen: si
@@ -2609,7 +2647,7 @@ examen: si
 &gt; Es la alimentación de 4 u 8 pines de la CPU, que viene de la fuente. Los ventiladores y los USB del frontal tienen sus propias cabeceras, y la RAM se alimenta por su ranura DIMM.
 ~ Piensa en qué componente consume más corriente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2617,7 +2655,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-39/index.html"><small>Tema anterior · 39</small><strong>Representación de la información y álgebra de Boole</strong></a><a class="siguiente" href="../unidad-41/index.html"><small>Tema siguiente · 41</small><strong>Periféricos: conectividad, impresión, almacenamiento, visualización, digitalización y videoconferencia</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2998,7 +3036,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3017,7 +3056,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3033,11 +3072,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

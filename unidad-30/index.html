@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#dónde-se-presenta-un-escrito"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dónde se presenta un escrito</span></a></li><li><a href="#el-asiento-y-el-recibo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El asiento y el recibo</span></a></li><li><a href="#las-oficinas-de-asistencia-en-materia-de-registros-oamr"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las oficinas de asistencia en materia de registros (OAMR)</span></a></li><li><a href="#la-asistencia-y-el-funcionario-habilitado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La asistencia y el funcionario habilitado</span></a></li><li><a href="#copias-auténticas-y-digitalización"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Copias auténticas y digitalización</span></a></li><li><a href="#los-plazos-en-el-registro-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los plazos en el registro electrónico</span></a></li><li><a href="#sir-sicres-y-dir3"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SIR, SICRES y DIR3</span></a></li><li><a href="#del-registro-a-la-notificación-y-al-archivo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Del registro a la notificación y al archivo</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo"><span>Bloque I</span><span>Tema oficial I.8</span><span>Tema 30</span></p>
 <h1>Oficinas de registro y herramientas electrónicas</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#dónde-se-presenta-un-escrito"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dónde se presenta un escrito</span></a></li><li><a href="#el-asiento-y-el-recibo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El asiento y el recibo</span></a></li><li><a href="#las-oficinas-de-asistencia-en-materia-de-registros-oamr"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las oficinas de asistencia en materia de registros (OAMR)</span></a></li><li><a href="#la-asistencia-y-el-funcionario-habilitado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La asistencia y el funcionario habilitado</span></a></li><li><a href="#copias-auténticas-y-digitalización"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Copias auténticas y digitalización</span></a></li><li><a href="#los-plazos-en-el-registro-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los plazos en el registro electrónico</span></a></li><li><a href="#sir-sicres-y-dir3"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SIR, SICRES y DIR3</span></a></li><li><a href="#del-registro-a-la-notificación-y-al-archivo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Del registro a la notificación y al archivo</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#dónde-se-presenta-un-escrito"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dónde se presenta un escrito</span></a></li><li><a href="#el-asiento-y-el-recibo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El asiento y el recibo</span></a></li><li><a href="#las-oficinas-de-asistencia-en-materia-de-registros-oamr"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las oficinas de asistencia en materia de registros (OAMR)</span></a></li><li><a href="#la-asistencia-y-el-funcionario-habilitado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La asistencia y el funcionario habilitado</span></a></li><li><a href="#copias-auténticas-y-digitalización"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Copias auténticas y digitalización</span></a></li><li><a href="#los-plazos-en-el-registro-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los plazos en el registro electrónico</span></a></li><li><a href="#sir-sicres-y-dir3"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SIR, SICRES y DIR3</span></a></li><li><a href="#del-registro-a-la-notificación-y-al-archivo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Del registro a la notificación y al archivo</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sabes dónde se presenta un escrito, qué hace con él una oficina de asistencia en materia de registros, cuándo cuenta como presentado y cómo viaja de un registro a otro.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Los cinco lugares de presentación del art. 16.4 LPAC (R-C-D-A-O) y lo que dejó de valer al desaparecer la Ley 30/1992.</li>
 <li>El funcionario habilitado (art. 12.2 LPAC): a quién asiste, qué requisitos tiene y por qué no es un representante; y las copias auténticas, con sus 15 días.</li>
 <li>El reloj del registro: 24 horas todos los días, la presentación en día inhábil (art. 31.2.b LPAC) frente al vencimiento en día inhábil (art. 30.5 LPAC), y las siglas SIR, SICRES y DIR3.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Hay dos normas con artículos del mismo número: la LPAC (Ley 39/2015) y el RD 203/2021, el reglamento de actuación del sector público por medios electrónicos. Por eso cada cita lleva su sigla: por ejemplo, el art. 31 LPAC trata de los plazos en los registros y el art. 31 RD 203/2021, del Registro de Funcionarios Habilitados.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#dónde-se-presenta-un-escrito"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Dónde se presenta un escrito</span></a></li><li><a href="#el-asiento-y-el-recibo"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El asiento y el recibo</span></a></li><li><a href="#las-oficinas-de-asistencia-en-materia-de-registros-oamr"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las oficinas de asistencia en materia de registros (OAMR)</span></a></li><li><a href="#la-asistencia-y-el-funcionario-habilitado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">La asistencia y el funcionario habilitado</span></a></li><li><a href="#copias-auténticas-y-digitalización"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Copias auténticas y digitalización</span></a></li><li><a href="#los-plazos-en-el-registro-electrónico"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Los plazos en el registro electrónico</span></a></li><li><a href="#sir-sicres-y-dir3"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SIR, SICRES y DIR3</span></a></li><li><a href="#del-registro-a-la-notificación-y-al-archivo"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Del registro a la notificación y al archivo</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="dónde-se-presenta-un-escrito"><h2 id="dónde-se-presenta-un-escrito" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Dónde se presenta un escrito</h2><p>Para pedir algo a la Administración, el escrito tiene que entrar por un registro. El registro deja constancia de qué entró, cuándo y para quién. Mira primero el recorrido completo de un escrito en papel.</p>
+<section class="seccion apartado" aria-labelledby="dónde-se-presenta-un-escrito"><h3 id="dónde-se-presenta-un-escrito" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Dónde se presenta un escrito</h3><p>Para pedir algo a la Administración, el escrito tiene que entrar por un registro. El registro deja constancia de qué entró, cuándo y para quién. Mira primero el recorrido completo de un escrito en papel.</p>
 <figure class="figura"><a class="ampliar" href="img/30-recorrido.png"><img class="ampliable" width="1500" height="769" src="img/30-recorrido.png" alt="Cinco pasos del recorrido de un escrito entregado en papel y dirigido a otra Administración: 1, presentar, la persona entrega su escrito en una oficina de asistencia en materia de registros, art. 16.4 de la LPAC; 2, digitalizar y anotar, el papel se convierte en un documento electrónico y se hace el asiento con su número, fecha y hora, art. 40.3.a del RD 203/2021; 3, dar recibo, la persona se lleva el recibo con la fecha y la hora de presentación, art. 16.3 de la LPAC; 4, enviar, el asiento viaja por el Sistema de Interconexión de Registros, art. 60 del RD 203/2021; 5, tramitar, el órgano competente incorpora el documento a su expediente y resuelve; abajo, en verde, que desde que se anota el escrito cuenta como presentado con su fecha y su hora, y en naranja, que registrar no es resolver ni notificar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Cada Administración tiene un <strong>Registro Electrónico General</strong>, donde se anota todo documento que se presenta o se recibe en cualquiera de sus órganos, organismos y entidades (art. 16.1 LPAC). Un organismo público puede tener su propio registro electrónico, pero plenamente interoperable e interconectado con el general. Por eso el Registro Electrónico General funciona como un portal que da acceso a los registros de cada organismo.</p>
 <p>Estas reglas del registro electrónico no se aplicaron a la vez que el resto de la LPAC: produjeron efectos a partir del 2 de abril de 2021 (disposición final séptima LPAC).</p>
@@ -929,7 +965,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> son cinco lugares, y la letra a) no es solo el registro del destinatario: vale el de cualquier sujeto del art. 2.1 LPAC.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «en los registros de cualquier órgano administrativo» suena a ley, pero es la Ley 30/1992, derogada. Si sale como opción, es falsa.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-asiento-y-el-recibo"><h2 id="el-asiento-y-el-recibo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El asiento y el recibo</h2><p>Cada documento que entra deja una huella en el registro: el <strong>asiento</strong>. Los asientos se anotan por el orden temporal de recepción o salida, con la fecha del día (art. 16.2 LPAC). Concluido el registro, los documentos se cursan sin dilación a sus destinatarios.</p>
+<section class="seccion apartado" aria-labelledby="el-asiento-y-el-recibo"><h3 id="el-asiento-y-el-recibo" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El asiento y el recibo</h3><p>Cada documento que entra deja una huella en el registro: el <strong>asiento</strong>. Los asientos se anotan por el orden temporal de recepción o salida, con la fecha del día (art. 16.2 LPAC). Concluido el registro, los documentos se cursan sin dilación a sus destinatarios.</p>
 <p>Según el art. 16.3 LPAC, el registro garantiza que en cada asiento conste:</p>
 <ul>
 <li>un número;</li>
@@ -976,7 +1012,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el recibo es automático e incluye una copia autenticada del documento, la fecha y hora y el número de entrada (art. 16.3 LPAC).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el registro no solo es de entrada. También se pueden anotar las salidas de documentos oficiales (art. 16.1 LPAC).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="las-oficinas-de-asistencia-en-materia-de-registros-oamr"><h2 id="las-oficinas-de-asistencia-en-materia-de-registros-oamr" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las oficinas de asistencia en materia de registros (OAMR)</h2><p>El papel entra por las OAMR: los documentos en soporte no electrónico se presentan a través de ellas (art. 39.3 RD 203/2021). En la Administración General del Estado, cada OAMR tiene naturaleza de <strong>órgano administrativo</strong> (art. 40.1 RD 203/2021). El Estado lleva un directorio geográfico de sus oficinas, que gestiona el Ministerio de Política Territorial y Función Pública, así lo llama el RD 203/2021 (art. 40.2 RD 203/2021).</p>
+<section class="seccion apartado" aria-labelledby="las-oficinas-de-asistencia-en-materia-de-registros-oamr"><h3 id="las-oficinas-de-asistencia-en-materia-de-registros-oamr" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Las oficinas de asistencia en materia de registros (OAMR)</h3><p>El papel entra por las OAMR: los documentos en soporte no electrónico se presentan a través de ellas (art. 39.3 RD 203/2021). En la Administración General del Estado, cada OAMR tiene naturaleza de <strong>órgano administrativo</strong> (art. 40.1 RD 203/2021). El Estado lleva un directorio geográfico de sus oficinas, que gestiona el Ministerio de Política Territorial y Función Pública, así lo llama el RD 203/2021 (art. 40.2 RD 203/2021).</p>
 <p>Cada Administración hace pública y mantiene al día la relación de sus oficinas de asistencia (art. 16.7 LPAC), y publica los días y el horario en que abren (art. 31.1 LPAC). Esto es lo que hace una OAMR del Estado:</p>
 <figure class="figura"><a class="ampliar" href="img/30-oamr-funciones.png"><img loading="lazy" class="ampliable" width="1500" height="824" src="img/30-oamr-funciones.png" alt="Las diez funciones de una oficina de asistencia en materia de registros según el art. 40.3 del RD 203/2021, en cuatro grupos: registrar, a) digitalizar lo que llega en papel y anotarlo en el registro que toque, b) anotar los asientos de salida, c) dar el recibo con la fecha y la hora de presentación; copiar, d) expedir copias electrónicas auténticas de lo que se presenta para un expediente; asistir, e) informar sobre identificación y firma electrónica, f) identificar o firmar por el interesado en los trámites con habilitación; otras, g) notificar a quien comparece y lo pide en ese momento, h) comunicar el código del órgano de destino, i) iniciar el apoderamiento presencial apud acta, j) las demás que le atribuya una norma; abajo, en verde, que el escrito puede ir dirigido a cualquier órgano de cualquier Administración, y en naranja, que no es una asesoría jurídica ni resuelve"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Lo que se entrega en papel se <strong>digitaliza</strong> en la oficina para incorporarlo al expediente electrónico, y <strong>los originales se devuelven</strong> al interesado (art. 16.5 LPAC), inmediatamente después de digitalizarlos (art. 39.5 RD 203/2021). Hay dos excepciones a la devolución: que una norma obligue a la Administración a custodiar el documento, o que haya que presentar objetos o documentos en un soporte que no se puede digitalizar.</p>
@@ -1022,7 +1058,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> la OAMR digitaliza y devuelve el original en el acto (art. 16.5 LPAC y art. 39.5 RD 203/2021). Solo se queda el documento si una norma exige custodiarlo o si no se puede digitalizar.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la OAMR no tramita ni resuelve el procedimiento ni es una asesoría jurídica: registra, digitaliza, asiste y remite al órgano competente.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-asistencia-y-el-funcionario-habilitado"><h2 id="la-asistencia-y-el-funcionario-habilitado" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>La asistencia y el funcionario habilitado</h2><p>Antes de ver quién puede pedir ayuda, hay que saber quién está obligado a usar los medios electrónicos. Una <strong>persona física</strong> elige si se relaciona con la Administración por medios electrónicos o no, y puede cambiar de medio en cualquier momento, salvo que esté obligada (art. 14.1 LPAC). Están obligados, al menos, estos sujetos (art. 14.2 LPAC):</p>
+<section class="seccion apartado" aria-labelledby="la-asistencia-y-el-funcionario-habilitado"><h3 id="la-asistencia-y-el-funcionario-habilitado" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>La asistencia y el funcionario habilitado</h3><p>Antes de ver quién puede pedir ayuda, hay que saber quién está obligado a usar los medios electrónicos. Una <strong>persona física</strong> elige si se relaciona con la Administración por medios electrónicos o no, y puede cambiar de medio en cualquier momento, salvo que esté obligada (art. 14.1 LPAC). Están obligados, al menos, estos sujetos (art. 14.2 LPAC):</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1123,7 +1159,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el funcionario habilitado exige tres cosas: identificación ante el funcionario, consentimiento expreso y constancia (art. 12.2 LPAC), por escrito (art. 30.1 RD 203/2021).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el funcionario habilitado no es un representante. No necesita poder, no decide y solo sirve para personas no obligadas que no tienen medios.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="copias-auténticas-y-digitalización"><h2 id="copias-auténticas-y-digitalización" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Copias auténticas y digitalización</h2><p>La LPAC ya no habla de «compulsa». Según el temario, si un enunciado dice que alguien «compulsó» una fotocopia, hay que traducirlo al régimen vigente: digitalización de lo que se presenta (art. 16.5 LPAC) o copia auténtica (art. 27 LPAC), según lo que se aportó.</p>
+<section class="seccion apartado" aria-labelledby="copias-auténticas-y-digitalización"><h3 id="copias-auténticas-y-digitalización" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Copias auténticas y digitalización</h3><p>La LPAC ya no habla de «compulsa». Según el temario, si un enunciado dice que alguien «compulsó» una fotocopia, hay que traducirlo al régimen vigente: digitalización de lo que se presenta (art. 16.5 LPAC) o copia auténtica (art. 27 LPAC), según lo que se aportó.</p>
 <p>Una <strong>copia auténtica</strong> es la que hace el órgano competente de una Administración, en cualquier soporte, garantizando la identidad del órgano que la hace y su contenido. Tiene <strong>la misma validez y eficacia que el original</strong> (art. 27.2 LPAC). Más reglas del art. 27 LPAC:</p>
 <ul>
 <li><strong>Quién.</strong> Cada Administración decide qué órganos expiden copias auténticas, y pueden hacerse por funcionario habilitado o por actuación administrativa automatizada (art. 27.1 LPAC).</li>
@@ -1194,7 +1230,7 @@ resaltar: A5:D5
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> las copias auténticas tienen la misma validez y eficacia que los originales (art. 27.2 LPAC) y valen ante cualquier Administración (art. 27.1 LPAC).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> los 15 días del art. 27.4 LPAC son para pedir al órgano emisor copia auténtica de un documento público administrativo. No son el plazo de la digitalización en la OAMR, que se hace en el acto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="los-plazos-en-el-registro-electrónico"><h2 id="los-plazos-en-el-registro-electrónico" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los plazos en el registro electrónico</h2><p>El registro electrónico no cierra. Eso plantea una pregunta: ¿qué pasa con lo que se presenta un domingo? Mira las dos reglas que se mezclan.</p>
+<section class="seccion apartado" aria-labelledby="los-plazos-en-el-registro-electrónico"><h3 id="los-plazos-en-el-registro-electrónico" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Los plazos en el registro electrónico</h3><p>El registro electrónico no cierra. Eso plantea una pregunta: ¿qué pasa con lo que se presenta un domingo? Mira las dos reglas que se mezclan.</p>
 <figure class="figura"><a class="ampliar" href="img/30-reloj-registro.png"><img loading="lazy" class="ampliable" width="1500" height="719" src="img/30-reloj-registro.png" alt="Comparación de dos reglas de tiempo de la LPAC: a la izquierda, art. 31.2.b de la LPAC, presentas en un día inhábil, 1, el recibo guarda la fecha y la hora reales del envío, 2, para cumplir tus plazos en días hábiles cuenta como presentado a primera hora del primer día hábil siguiente; a la derecha, art. 30.5 de la LPAC, el plazo vence en un día inhábil, 1, el último día del plazo se prorroga al primer día hábil siguiente, 2, es una regla del plazo y no del momento del envío; abajo, en verde, que el registro electrónico admite documentos todos los días del año durante las 24 horas, art. 31.2.a de la LPAC, y en naranja, que la regla del día inhábil no alarga el plazo, solo dice a qué momento se imputa lo que se envía"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El registro electrónico se rige por la <strong>fecha y hora oficial de la sede electrónica</strong> de acceso, que debe ser segura y estar a la vista (art. 31.2 LPAC). Sus reglas:</p>
 <ul>
@@ -1262,7 +1298,7 @@ resaltar: A3:D3
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> lo presentado en día inhábil conserva su hora real en el recibo; solo para los plazos del interesado en días hábiles se imputa a primera hora del primer día hábil siguiente (art. 31.2.b LPAC).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> no mezcles los dos artículos. El art. 31.2 LPAC habla del momento del envío; el art. 30.5 LPAC, del último día del plazo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="sir-sicres-y-dir3"><h2 id="sir-sicres-y-dir3" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>SIR, SICRES y DIR3</h2><p>Si el escrito va a otra Administración, el asiento tiene que viajar. Para eso hacen falta tres piezas.</p>
+<section class="seccion apartado" aria-labelledby="sir-sicres-y-dir3"><h3 id="sir-sicres-y-dir3" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>SIR, SICRES y DIR3</h3><p>Si el escrito va a otra Administración, el asiento tiene que viajar. Para eso hacen falta tres piezas.</p>
 <figure class="figura"><a class="ampliar" href="img/30-sir-sicres-dir3.png"><img loading="lazy" class="ampliable" width="1500" height="684" src="img/30-sir-sicres-dir3.png" alt="Tres tarjetas con las siglas de la interconexión de registros: SIR, la red, Sistema de Interconexión de Registros, transporta los asientos entre los registros de las Administraciones, art. 60 del RD 203/2021; SICRES, el formato, la norma técnica que fija qué datos lleva el asiento que viaja y cómo se ordenan, según el temario; DIR3, las direcciones, el directorio común que da un código a cada unidad orgánica y a cada oficina, según el temario; abajo, en verde, que SIR transporta asientos con formato SICRES dirigidos a códigos DIR3, y en naranja, que SIR no crea el asiento ni sus efectos, que los da el registro donde se presentó el escrito"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>La LPAC exige que los registros electrónicos de todas las Administraciones sean plenamente interoperables: compatibilidad informática, interconexión y transmisión telemática de los asientos y de los documentos (art. 16.4 LPAC, último párrafo). El RD 203/2021 concreta cómo:</p>
 <ul>
@@ -1315,7 +1351,7 @@ resaltar: A3:D3
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> SIR transporta, SICRES define el formato y DIR3 identifica. La obligación de usar SIR está en el art. 60.2 RD 203/2021.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> SIR no da efectos al escrito. La fecha y la hora que cuentan para los plazos las fija el asiento del registro donde se presentó (arts. 16 y 31 LPAC), no el momento en que SIR lo entrega.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="del-registro-a-la-notificación-y-al-archivo"><h2 id="del-registro-a-la-notificación-y-al-archivo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Del registro a la notificación y al archivo</h2><p>Registrar acredita que un documento entró o salió. <strong>Notificar</strong> es otra cosa: poner un acto en conocimiento del interesado con garantías, y puede abrir plazos de recurso. Las notificaciones son el tema 31; aquí solo importa dónde se tocan con el registro:</p>
+<section class="seccion apartado" aria-labelledby="del-registro-a-la-notificación-y-al-archivo"><h3 id="del-registro-a-la-notificación-y-al-archivo" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Del registro a la notificación y al archivo</h3><p>Registrar acredita que un documento entró o salió. <strong>Notificar</strong> es otra cosa: poner un acto en conocimiento del interesado con garantías, y puede abrir plazos de recurso. Las notificaciones son el tema 31; aquí solo importa dónde se tocan con el registro:</p>
 <ul>
 <li><strong>La anotación de salida no es la notificación.</strong> Que una resolución salga anotada en el registro no prueba que el interesado la haya recibido.</li>
 <li><strong>Notificar en la oficina.</strong> Las notificaciones se practican preferentemente por medios electrónicos, pero pueden hacerse en papel cuando el interesado o su representante comparecen de forma espontánea en una OAMR y piden en ese momento la comunicación o notificación personal (art. 41.1.a LPAC y art. 40.3.g RD 203/2021).</li>
@@ -1343,8 +1379,495 @@ resaltar: A3:D3
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el registro y la notificación son pasos distintos. El registro acredita la entrada o la salida; la notificación, que el interesado conoce el acto.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «se le envió un aviso al móvil» no significa «se le notificó», y que falte el aviso tampoco anula la notificación (art. 41.6 LPAC).</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-el-registro-y-el-asiento">1. El registro y el asiento</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No recuerdas dónde se puede presentar</th>
+<td>R-C-D-A-O: Registro electrónico de cualquier sujeto del art. 2.1, Correos, consulados, oficinas de Asistencia y Otros (art. 16.4 LPAC)</td>
+</tr>
+<tr><th scope="row">Confundes al funcionario habilitado con el representante</th>
+<td>El habilitado solo identifica o firma, para personas no obligadas sin medios, con consentimiento expreso y constancia. El representante actúa con poder</td>
+</tr>
+<tr><th scope="row">No sabes qué vale una copia digitalizada</th>
+<td>Original o copia auténtica: copia electrónica auténtica. Fotocopia simple: vale lo mismo que la fotocopia</td>
+</tr>
+<tr><th scope="row">Mezclas los dos relojes</th>
+<td>Art. 31.2.b LPAC: el momento del envío en día inhábil. Art. 30.5 LPAC: el último día del plazo que cae en inhábil</td>
+</tr>
+<tr><th scope="row">Te lías con las siglas</th>
+<td>SIR transporta, SICRES define el formato y DIR3 da los códigos</td>
+</tr>
+<tr><th scope="row">Dudas entre dos artículos con el mismo número</th>
+<td>Mira la sigla: LPAC o RD 203/2021</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente de todo lo que cita el tema, copiado del BOE consolidado: de la LPAC (Ley 39/2015), los arts. 2, 12, 13, 14, 16, 17, 27, 28, 30, 31 y 41 y la disposición final séptima; del RD 203/2021, los arts. 30, 31, 37 a 40, 47 a 49 y 60. Bajo los preceptos reformados va la nota del BOE.</p>
+<details class="ley-todo"><summary>Ver los 21 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">LPAC: ámbito, asistencia y relación electrónica (arts. 2, 12, 13 y 14)</h4>
+<div class="articulo" id="art-2-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 2 LPAC</h5>
+<p><em>Ámbito subjetivo de aplicación.</em></p>
+<ol>
+<li>La presente Ley se aplica al sector público, que comprende:</li>
+</ol>
+<p>a) La Administración General del Estado.</p>
+<p>b) Las Administraciones de las Comunidades Autónomas.</p>
+<p>c) Las Entidades que integran la Administración Local.</p>
+<p>d) El sector público institucional.</p>
+<ol start="2">
+<li>El sector público institucional se integra por:</li>
+</ol>
+<p>a) Cualesquiera organismos públicos y entidades de derecho público vinculados o dependientes de las Administraciones Públicas.</p>
+<p>b) Las entidades de derecho privado vinculadas o dependientes de las Administraciones Públicas, que quedarán sujetas a lo dispuesto en las normas de esta Ley que específicamente se refieran a las mismas, y en todo caso, cuando ejerzan potestades administrativas.</p>
+<p>c) Las Universidades públicas, que se regirán por su normativa específica y supletoriamente por las previsiones de esta Ley.</p>
+<ol start="3">
+<li>
+<p>Tienen la consideración de Administraciones Públicas la Administración General del Estado, las Administraciones de las Comunidades Autónomas, las Entidades que integran la Administración Local, así como los organismos públicos y entidades de derecho público previstos en la letra a) del apartado 2 anterior.</p>
+</li>
+<li>
+<p>Las Corporaciones de Derecho Público se regirán por su normativa específica en el ejercicio de las funciones públicas que les hayan sido atribuidas por Ley o delegadas por una Administración Pública, y supletoriamente por la presente Ley.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-12-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 12 LPAC</h5>
+<p><em>Asistencia en el uso de medios electrónicos a los interesados.</em></p>
+<ol>
+<li>
+<p>Las Administraciones Públicas deberán garantizar que los interesados pueden relacionarse con la Administración a través de medios electrónicos, para lo que pondrán a su disposición los canales de acceso que sean necesarios así como los sistemas y aplicaciones que en cada caso se determinen.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas asistirán en el uso de medios electrónicos a los interesados no incluidos en los apartados 2 y 3 del artículo 14 que así lo soliciten, especialmente en lo referente a la identificación y firma electrónica, presentación de solicitudes a través del registro electrónico general y obtención de copias auténticas.</p>
+</li>
+</ol>
+<p>Asimismo, si alguno de estos interesados no dispone de los medios electrónicos necesarios, su identificación o firma electrónica en el procedimiento administrativo podrá ser válidamente realizada por un funcionario público mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado que carezca de los medios electrónicos necesarios se identifique ante el funcionario y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia para los casos de discrepancia o litigio.</p>
+<ol start="3">
+<li>La Administración General del Estado, las Comunidades Autónomas y las Entidades Locales mantendrán actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la identificación o firma regulada en este artículo. Estos registros o sistemas deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de las citadas habilitaciones.</li>
+</ol>
+<p>En este registro o sistema equivalente, al menos, constarán los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
+</div><div class="articulo" id="art-13-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 13 LPAC</h5>
+<p><em>Derechos de las personas en sus relaciones con las Administraciones Públicas.</em></p>
+<p>Quienes de conformidad con el artículo 3, tienen capacidad de obrar ante las Administraciones Públicas, son titulares, en sus relaciones con ellas, de los siguientes derechos:</p>
+<p>a) A comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración.</p>
+<p>b) A ser asistidos en el uso de medios electrónicos en sus relaciones con las Administraciones Públicas.</p>
+<p>c) A utilizar las lenguas oficiales en el territorio de su Comunidad Autónoma, de acuerdo con lo previsto en esta Ley y en el resto del ordenamiento jurídico.</p>
+<p>d) Al acceso a la información pública, archivos y registros, de acuerdo con lo previsto en la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno y el resto del Ordenamiento Jurídico.</p>
+<p>e) A ser tratados con respeto y deferencia por las autoridades y empleados públicos, que habrán de facilitarles el ejercicio de sus derechos y el cumplimiento de sus obligaciones.</p>
+<p>f) A exigir las responsabilidades de las Administraciones Públicas y autoridades, cuando así corresponda legalmente.</p>
+<p>g) A la obtención y utilización de los medios de identificación y firma electrónica contemplados en esta Ley.</p>
+<p>h) A la protección de datos de carácter personal, y en particular a la seguridad y confidencialidad de los datos que figuren en los ficheros, sistemas y aplicaciones de las Administraciones Públicas.</p>
+<p>i) Cualesquiera otros que les reconozcan la Constitución y las leyes.</p>
+<p>Estos derechos se entienden sin perjuicio de los reconocidos en el artículo 53 referidos a los interesados en el procedimiento administrativo.</p>
+</div><div class="articulo" id="art-14-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 14 LPAC</h5>
+<p><em>Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas.</em></p>
+<ol>
+<li>
+<p>Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas. El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento.</p>
+</li>
+<li>
+<p>En todo caso, estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los siguientes sujetos:</p>
+</li>
+</ol>
+<p>a) Las personas jurídicas.</p>
+<p>b) Las entidades sin personalidad jurídica.</p>
+<p>c) Quienes ejerzan una actividad profesional para la que se requiera colegiación obligatoria, para los trámites y actuaciones que realicen con las Administraciones Públicas en ejercicio de dicha actividad profesional. En todo caso, dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.</p>
+<p>d) Quienes representen a un interesado que esté obligado a relacionarse electrónicamente con la Administración.</p>
+<p>e) Los empleados de las Administraciones Públicas para los trámites y actuaciones que realicen con ellas por razón de su condición de empleado público, en la forma en que se determine reglamentariamente por cada Administración.</p>
+<ol start="3">
+<li>Reglamentariamente, las Administraciones podrán establecer la obligación de relacionarse con ellas a través de medios electrónicos para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: registros y archivo (arts. 16 y 17)</h4>
+<div class="articulo" id="art-16-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 16 LPAC</h5>
+<p><em>Registros.</em></p>
+<ol>
+<li>Cada Administración dispondrá de un Registro Electrónico General, en el que se hará el correspondiente asiento de todo documento que sea presentado o que se reciba en cualquier órgano administrativo, Organismo público o Entidad vinculado o dependiente a éstos. También se podrán anotar en el mismo, la salida de los documentos oficiales dirigidos a otros órganos o particulares.</li>
+</ol>
+<p>Los Organismos públicos vinculados o dependientes de cada Administración podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración de la que depende.</p>
+<p>El Registro Electrónico General de cada Administración funcionará como un portal que facilitará el acceso a los registros electrónicos de cada Organismo. Tanto el Registro Electrónico General de cada Administración como los registros electrónicos de cada Organismo cumplirán con las garantías y medidas de seguridad previstas en la legislación en materia de protección de datos de carácter personal.</p>
+<p>Las disposiciones de creación de los registros electrónicos se publicarán en el diario oficial correspondiente y su texto íntegro deberá estar disponible para consulta en la sede electrónica de acceso al registro. En todo caso, las disposiciones de creación de registros electrónicos especificarán el órgano o unidad responsable de su gestión, así como la fecha y hora oficial y los días declarados como inhábiles.</p>
+<p>En la sede electrónica de acceso a cada registro figurará la relación actualizada de trámites que pueden iniciarse en el mismo.</p>
+<ol start="2">
+<li>
+<p>Los asientos se anotarán respetando el orden temporal de recepción o salida de los documentos, e indicarán la fecha del día en que se produzcan. Concluido el trámite de registro, los documentos serán cursados sin dilación a sus destinatarios y a las unidades administrativas correspondientes desde el registro en que hubieran sido recibidas.</p>
+</li>
+<li>
+<p>El registro electrónico de cada Administración u Organismo garantizará la constancia, en cada asiento que se practique, de un número, epígrafe expresivo de su naturaleza, fecha y hora de su presentación, identificación del interesado, órgano administrativo remitente, si procede, y persona u órgano administrativo al que se envía, y, en su caso, referencia al contenido del documento que se registra. Para ello, se emitirá automáticamente un recibo consistente en una copia autenticada del documento de que se trate, incluyendo la fecha y hora de presentación y el número de entrada de registro, así como un recibo acreditativo de otros documentos que, en su caso, lo acompañen, que garantice la integridad y el no repudio de los mismos.</p>
+</li>
+<li>
+<p>Los documentos que los interesados dirijan a los órganos de las Administraciones Públicas podrán presentarse:</p>
+</li>
+</ol>
+<p>a) En el registro electrónico de la Administración u Organismo al que se dirijan, así como en los restantes registros electrónicos de cualquiera de los sujetos a los que se refiere el artículo 2.1.</p>
+<p>b) En las oficinas de Correos, en la forma que reglamentariamente se establezca.</p>
+<p>c) En las representaciones diplomáticas u oficinas consulares de España en el extranjero.</p>
+<p>d) En las oficinas de asistencia en materia de registros.</p>
+<p>e) En cualquier otro que establezcan las disposiciones vigentes.</p>
+<p>Los registros electrónicos de todas y cada una de las Administraciones, deberán ser plenamente interoperables, de modo que se garantice su compatibilidad informática e interconexión, así como la transmisión telemática de los asientos registrales y de los documentos que se presenten en cualquiera de los registros.</p>
+<ol start="5">
+<li>Los documentos presentados de manera presencial ante las Administraciones Públicas, deberán ser digitalizados, de acuerdo con lo previsto en el artículo 27 y demás normativa aplicable, por la oficina de asistencia en materia de registros en la que hayan sido presentados para su incorporación al expediente administrativo electrónico, devolviéndose los originales al interesado, sin perjuicio de aquellos supuestos en que la norma determine la custodia por la Administración de los documentos presentados o resulte obligatoria la presentación de objetos o de documentos en un soporte específico no susceptibles de digitalización.</li>
+</ol>
+<p>Reglamentariamente, las Administraciones podrán establecer la obligación de presentar determinados documentos por medios electrónicos para ciertos procedimientos y colectivos de personas físicas que, por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
+<ol start="6">
+<li>
+<p>Podrán hacerse efectivos mediante transferencia dirigida a la oficina pública correspondiente cualesquiera cantidades que haya que satisfacer en el momento de la presentación de documentos a las Administraciones Públicas, sin perjuicio de la posibilidad de su abono por otros medios.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas deberán hacer pública y mantener actualizada una relación de las oficinas en las que se prestará asistencia para la presentación electrónica de documentos.</p>
+</li>
+<li>
+<p>No se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-17-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 17 LPAC</h5>
+<p><em>Archivo de documentos.</em></p>
+<ol>
+<li>
+<p>Cada Administración deberá mantener un archivo electrónico único de los documentos electrónicos que correspondan a procedimientos finalizados, en los términos establecidos en la normativa reguladora aplicable.</p>
+</li>
+<li>
+<p>Los documentos electrónicos deberán conservarse en un formato que permita garantizar la autenticidad, integridad y conservación del documento, así como su consulta con independencia del tiempo transcurrido desde su emisión. Se asegurará en todo caso la posibilidad de trasladar los datos a otros formatos y soportes que garanticen el acceso desde diferentes aplicaciones. La eliminación de dichos documentos deberá ser autorizada de acuerdo a lo dispuesto en la normativa aplicable.</p>
+</li>
+<li>
+<p>Los medios o soportes en que se almacenen documentos, deberán contar con medidas de seguridad, de acuerdo con lo previsto en el Esquema Nacional de Seguridad, que garanticen la integridad, autenticidad, confidencialidad, calidad, protección y conservación de los documentos almacenados. En particular, asegurarán la identificación de los usuarios y el control de accesos, así como el cumplimiento de las garantías previstas en la legislación de protección de datos.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: copias y documentos aportados (arts. 27 y 28)</h4>
+<div class="articulo" id="art-27-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 27 LPAC</h5>
+<p><em>Validez y eficacia de las copias realizadas por las Administraciones Públicas.</em></p>
+<ol>
+<li>Cada Administración Pública determinará los órganos que tengan atribuidas las competencias de expedición de copias auténticas de los documentos públicos administrativos o privados.</li>
+</ol>
+<p>Las copias auténticas de documentos privados surten únicamente efectos administrativos. Las copias auténticas realizadas por una Administración Pública tendrán validez en las restantes Administraciones.</p>
+<p>A estos efectos, la Administración General del Estado, las Comunidades Autónomas y las Entidades Locales podrán realizar copias auténticas mediante funcionario habilitado o mediante actuación administrativa automatizada.</p>
+<p>Se deberá mantener actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la expedición de copias auténticas que deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de la citada habilitación. En este registro o sistema equivalente constarán, al menos, los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
+<ol start="2">
+<li>Tendrán la consideración de copia auténtica de un documento público administrativo o privado las realizadas, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</li>
+</ol>
+<p>Las copias auténticas tendrán la misma validez y eficacia que los documentos originales.</p>
+<ol start="3">
+<li>Para garantizar la identidad y contenido de las copias electrónicas o en papel, y por tanto su carácter de copias auténticas, las Administraciones Públicas deberán ajustarse a lo previsto en el Esquema Nacional de Interoperabilidad, el Esquema Nacional de Seguridad y sus normas técnicas de desarrollo, así como a las siguientes reglas:</li>
+</ol>
+<p>a) Las copias electrónicas de un documento electrónico original o de una copia electrónica auténtica, con o sin cambio de formato, deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
+<p>b) Las copias electrónicas de documentos en soporte papel o en otro soporte no electrónico susceptible de digitalización, requerirán que el documento haya sido digitalizado y deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
+<p>Se entiende por digitalización, el proceso tecnológico que permite convertir un documento en soporte papel o en otro soporte no electrónico en un fichero electrónico que contiene la imagen codificada, fiel e íntegra del documento.</p>
+<p>c) Las copias en soporte papel de documentos electrónicos requerirán que en las mismas figure la condición de copia y contendrán un código generado electrónicamente u otro sistema de verificación, que permitirá contrastar la autenticidad de la copia mediante el acceso a los archivos electrónicos del órgano u Organismo público emisor.</p>
+<p>d) Las copias en soporte papel de documentos originales emitidos en dicho soporte se proporcionarán mediante una copia auténtica en papel del documento electrónico que se encuentre en poder de la Administración o bien mediante una puesta de manifiesto electrónica conteniendo copia auténtica del documento original.</p>
+<p>A estos efectos, las Administraciones harán públicos, a través de la sede electrónica correspondiente, los códigos seguros de verificación u otro sistema de verificación utilizado.</p>
+<ol start="4">
+<li>Los interesados podrán solicitar, en cualquier momento, la expedición de copias auténticas de los documentos públicos administrativos que hayan sido válidamente emitidos por las Administraciones Públicas. La solicitud se dirigirá al órgano que emitió el documento original, debiendo expedirse, salvo las excepciones derivadas de la aplicación de la Ley 19/2013, de 9 de diciembre, en el plazo de quince días a contar desde la recepción de la solicitud en el registro electrónico de la Administración u Organismo competente.</li>
+</ol>
+<p>Asimismo, las Administraciones Públicas estarán obligadas a expedir copias auténticas electrónicas de cualquier documento en papel que presenten los interesados y que se vaya a incorporar a un expediente administrativo.</p>
+<ol start="5">
+<li>
+<p>Cuando las Administraciones Públicas expidan copias auténticas electrónicas, deberá quedar expresamente así indicado en el documento de la copia.</p>
+</li>
+<li>
+<p>La expedición de copias auténticas de documentos públicos notariales, registrales y judiciales, así como de los diarios oficiales, se regirá por su legislación específica.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-28-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 28 LPAC</h5>
+<p><em>Documentos aportados por los interesados al procedimiento administrativo.</em></p>
+<ol>
+<li>
+<p>Los interesados deberán aportar al procedimiento administrativo los datos y documentos exigidos por las Administraciones Públicas de acuerdo con lo dispuesto en la normativa aplicable. Asimismo, los interesados podrán aportar cualquier otro documento que estimen conveniente.</p>
+</li>
+<li>
+<p>Los interesados tienen derecho a no aportar documentos que ya se encuentren en poder de la Administración actuante o hayan sido elaborados por cualquier otra Administración. La administración actuante podrá consultar o recabar dichos documentos salvo que el interesado se opusiera a ello. No cabrá la oposición cuando la aportación del documento se exigiera en el marco del ejercicio de potestades sancionadoras o de inspección.</p>
+</li>
+</ol>
+<p>Las Administraciones Públicas deberán recabar los documentos electrónicamente a través de sus redes corporativas o mediante consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto.</p>
+<p>Cuando se trate de informes preceptivos ya elaborados por un órgano administrativo distinto al que tramita el procedimiento, estos deberán ser remitidos en el plazo de diez días a contar desde su solicitud. Cumplido este plazo, se informará al interesado de que puede aportar este informe o esperar a su remisión por el órgano competente.</p>
+<ol start="3">
+<li>Las Administraciones no exigirán a los interesados la presentación de documentos originales, salvo que, con carácter excepcional, la normativa reguladora aplicable establezca lo contrario.</li>
+</ol>
+<p>Asimismo, las Administraciones Públicas no requerirán a los interesados datos o documentos no exigidos por la normativa reguladora aplicable o que hayan sido aportados anteriormente por el interesado a cualquier Administración. A estos efectos, el interesado deberá indicar en qué momento y ante qué órgano administrativo presentó los citados documentos, debiendo las Administraciones Públicas recabarlos electrónicamente a través de sus redes corporativas o de una consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto, salvo que conste en el procedimiento la oposición expresa del interesado o la ley especial aplicable requiera su consentimiento expreso. Excepcionalmente, si las Administraciones Públicas no pudieran recabar los citados documentos, podrán solicitar nuevamente al interesado su aportación.</p>
+<ol start="4">
+<li>
+<p>Cuando con carácter excepcional, y de acuerdo con lo previsto en esta Ley, la Administración solicitara al interesado la presentación de un documento original y éste estuviera en formato papel, el interesado deberá obtener una copia auténtica, según los requisitos establecidos en el artículo 27, con carácter previo a su presentación electrónica. La copia electrónica resultante reflejará expresamente esta circunstancia.</p>
+</li>
+<li>
+<p>Excepcionalmente, cuando la relevancia del documento en el procedimiento lo exija o existan dudas derivadas de la calidad de la copia, las Administraciones podrán solicitar de manera motivada el cotejo de las copias aportadas por el interesado, para lo que podrán requerir la exhibición del documento o de la información original.</p>
+</li>
+<li>
+<p>Las copias que aporten los interesados al procedimiento administrativo tendrán eficacia, exclusivamente en el ámbito de la actividad de las Administraciones Públicas.</p>
+</li>
+<li>
+<p>Los interesados se responsabilizarán de la veracidad de los documentos que presenten.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 2 y 3 por la disposición final 12 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-12</p>
+</blockquote>
+</div><h4 class="ley-grupo">LPAC: cómputo de plazos (arts. 30 y 31)</h4>
+<div class="articulo" id="art-30-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 30 LPAC</h5>
+<p><em>Cómputo de plazos.</em></p>
+<ol>
+<li>Salvo que por Ley o en el Derecho de la Unión Europea se disponga otro cómputo, cuando los plazos se señalen por horas, se entiende que éstas son hábiles. Son hábiles todas las horas del día que formen parte de un día hábil.</li>
+</ol>
+<p>Los plazos expresados por horas se contarán de hora en hora y de minuto en minuto desde la hora y minuto en que tenga lugar la notificación o publicación del acto de que se trate y no podrán tener una duración superior a veinticuatro horas, en cuyo caso se expresarán en días.</p>
+<ol start="2">
+<li>Siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.</li>
+</ol>
+<p>Cuando los plazos se hayan señalado por días naturales por declararlo así una ley o por el Derecho de la Unión Europea, se hará constar esta circunstancia en las correspondientes notificaciones.</p>
+<ol start="3">
+<li>
+<p>Los plazos expresados en días se contarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o la desestimación por silencio administrativo.</p>
+</li>
+<li>
+<p>Si el plazo se fija en meses o años, éstos se computarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o desestimación por silencio administrativo.</p>
+</li>
+</ol>
+<p>El plazo concluirá el mismo día en que se produjo la notificación, publicación o silencio administrativo en el mes o el año de vencimiento. Si en el mes de vencimiento no hubiera día equivalente a aquel en que comienza el cómputo, se entenderá que el plazo expira el último día del mes.</p>
+<ol start="5">
+<li>
+<p>Cuando el último día del plazo sea inhábil, se entenderá prorrogado al primer día hábil siguiente.</p>
+</li>
+<li>
+<p>Cuando un día fuese hábil en el municipio o Comunidad Autónoma en que residiese el interesado, e inhábil en la sede del órgano administrativo, o a la inversa, se considerará inhábil en todo caso.</p>
+</li>
+<li>
+<p>La Administración General del Estado y las Administraciones de las Comunidades Autónomas, con sujeción al calendario laboral oficial, fijarán, en su respectivo ámbito, el calendario de días inhábiles a efectos de cómputos de plazos. El calendario aprobado por las Comunidades Autónomas comprenderá los días inhábiles de las Entidades Locales correspondientes a su ámbito territorial, a las que será de aplicación.</p>
+</li>
+</ol>
+<p>Dicho calendario deberá publicarse antes del comienzo de cada año en el diario oficial que corresponda, así como en otros medios de difusión que garanticen su conocimiento generalizado.</p>
+<ol start="8">
+<li>La declaración de un día como hábil o inhábil a efectos de cómputo de plazos no determina por sí sola el funcionamiento de los centros de trabajo de las Administraciones Públicas, la organización del tiempo de trabajo o el régimen de jornada y horarios de las mismas.</li>
+</ol>
+</div><div class="articulo" id="art-31-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 31 LPAC</h5>
+<p><em>Cómputo de plazos en los registros.</em></p>
+<ol>
+<li>
+<p>Cada Administración Pública publicará los días y el horario en el que deban permanecer abiertas las oficinas que prestarán asistencia para la presentación electrónica de documentos, garantizando el derecho de los interesados a ser asistidos en el uso de medios electrónicos.</p>
+</li>
+<li>
+<p>El registro electrónico de cada Administración u Organismo se regirá a efectos de cómputo de los plazos, por la fecha y hora oficial de la sede electrónica de acceso, que deberá contar con las medidas de seguridad necesarias para garantizar su integridad y figurar de modo accesible y visible.</p>
+</li>
+</ol>
+<p>El funcionamiento del registro electrónico se regirá por las siguientes reglas:</p>
+<p>a) Permitirá la presentación de documentos todos los días del año durante las veinticuatro horas.</p>
+<p>b) A los efectos del cómputo de plazo fijado en días hábiles, y en lo que se refiere al cumplimiento de plazos por los interesados, la presentación en un día inhábil se entenderá realizada en la primera hora del primer día hábil siguiente salvo que una norma permita expresamente la recepción en día inhábil.</p>
+<p>Los documentos se considerarán presentados por el orden de hora efectiva en el que lo fueron en el día inhábil. Los documentos presentados en el día inhábil se reputarán anteriores, según el mismo orden, a los que lo fueran el primer día hábil posterior.</p>
+<p>c) El inicio del cómputo de los plazos que hayan de cumplir las Administraciones Públicas vendrá determinado por la fecha y hora de presentación en el registro electrónico de cada Administración u Organismo. En todo caso, la fecha y hora efectiva de inicio del cómputo de plazos deberá ser comunicada a quien presentó el documento.</p>
+<ol start="3">
+<li>La sede electrónica del registro de cada Administración Pública u Organismo, determinará, atendiendo al ámbito territorial en el que ejerce sus competencias el titular de aquélla y al calendario previsto en el artículo 30.7, los días que se considerarán inhábiles a los efectos previstos en este artículo. Este será el único calendario de días inhábiles que se aplicará a efectos del cómputo de plazos en los registros electrónicos, sin que resulte de aplicación a los mismos lo dispuesto en el artículo 30.6.</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: condiciones de las notificaciones (art. 41)</h4>
+<div class="articulo" id="art-41-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 41 LPAC</h5>
+<p><em>Condiciones generales para la práctica de las notificaciones.</em></p>
+<ol>
+<li>Las notificaciones se practicarán preferentemente por medios electrónicos y, en todo caso, cuando el interesado resulte obligado a recibirlas por esta vía.</li>
+</ol>
+<p>No obstante lo anterior, las Administraciones podrán practicar las notificaciones por medios no electrónicos en los siguientes supuestos:</p>
+<p>a) Cuando la notificación se realice con ocasión de la comparecencia espontánea del interesado o su representante en las oficinas de asistencia en materia de registro y solicite la comunicación o notificación personal en ese momento.</p>
+<p>b) Cuando para asegurar la eficacia de la actuación administrativa resulte necesario practicar la notificación por entrega directa de un empleado público de la Administración notificante.</p>
+<p>Con independencia del medio utilizado, las notificaciones serán válidas siempre que permitan tener constancia de su envío o puesta a disposición, de la recepción o acceso por el interesado o su representante, de sus fechas y horas, del contenido íntegro, y de la identidad fidedigna del remitente y destinatario de la misma. La acreditación de la notificación efectuada se incorporará al expediente.</p>
+<p>Los interesados que no estén obligados a recibir notificaciones electrónicas, podrán decidir y comunicar en cualquier momento a la Administración Pública, mediante los modelos normalizados que se establezcan al efecto, que las notificaciones sucesivas se practiquen o dejen de practicarse por medios electrónicos.</p>
+<p>Reglamentariamente, las Administraciones podrán establecer la obligación de practicar electrónicamente las notificaciones para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
+<p>Adicionalmente, el interesado podrá identificar un dispositivo electrónico y/o una dirección de correo electrónico que servirán para el envío de los avisos regulados en este artículo, pero no para la práctica de notificaciones.</p>
+<ol start="2">
+<li>En ningún caso se efectuarán por medios electrónicos las siguientes notificaciones:</li>
+</ol>
+<p>a) Aquellas en las que el acto a notificar vaya acompañado de elementos que no sean susceptibles de conversión en formato electrónico.</p>
+<p>b) Las que contengan medios de pago a favor de los obligados, tales como cheques.</p>
+<ol start="3">
+<li>En los procedimientos iniciados a solicitud del interesado, la notificación se practicará por el medio señalado al efecto por aquel. Esta notificación será electrónica en los casos en los que exista obligación de relacionarse de esta forma con la Administración.</li>
+</ol>
+<p>Cuando no fuera posible realizar la notificación de acuerdo con lo señalado en la solicitud, se practicará en cualquier lugar adecuado a tal fin, y por cualquier medio que permita tener constancia de la recepción por el interesado o su representante, así como de la fecha, la identidad y el contenido del acto notificado.</p>
+<ol start="4">
+<li>
+<p>En los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar, mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal, remitidos por las Entidades Locales en aplicación de lo previsto en la Ley 7/1985, de 2 de abril, reguladora de las Bases del Régimen Local.</p>
+</li>
+<li>
+<p>Cuando el interesado o su representante rechace la notificación de una actuación administrativa, se hará constar en el expediente, especificándose las circunstancias del intento de notificación y el medio, dando por efectuado el trámite y siguiéndose el procedimiento.</p>
+</li>
+<li>
+<p>Con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas enviarán un aviso al dispositivo electrónico y/o a la dirección de correo electrónico del interesado que éste haya comunicado, informándole de la puesta a disposición de una notificación en la sede electrónica de la Administración u Organismo correspondiente o en la dirección electrónica habilitada única. La falta de práctica de este aviso no impedirá que la notificación sea considerada plenamente válida.</p>
+</li>
+<li>
+<p>Cuando el interesado fuera notificado por distintos cauces, se tomará como fecha de notificación la de aquélla que se hubiera producido en primer lugar.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: entrada en vigor (disposición final séptima)</h4>
+<div class="articulo" id="disposicion-final-septima-lpac" tabindex="-1"><h5 class="art-titulo">Disposición final séptima LPAC</h5>
+<p><em>Entrada en vigor.</em></p>
+<p>La presente Ley entrará en vigor al año de su publicación en el “Boletín Oficial del Estado”.</p>
+<p>No obstante, las previsiones relativas al registro electrónico de apoderamientos, registro electrónico, registro de empleados públicos habilitados, punto de acceso general electrónico de la Administración y archivo único electrónico producirán efectos a partir del día 2 de abril de 2021.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 9 de la Ley 10/2021, de 9 de julio. Ref. BOE-A-2021-11472#df-9</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 9 del Real Decreto-ley 28/2020, de 22 de septiembre. Ref. BOE-A-2020-11043#df-9</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se deja sin efecto la modificación por Resolución de 10 de septiembre de 2020, que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 27/2020, de 4 de agosto. Ref. BOE-A-2020-10491</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 6 del Real Decreto-ley 27/2020, de 4 de agosto. Ref. BOE-A-2020-9131#df-6</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 6 del Real Decreto-ley 11/2018, de 31 de agosto. Ref. BOE-A-2018-12131#as-2</p>
+</blockquote>
+</div><h4 class="ley-grupo">RD 203/2021: funcionario habilitado (arts. 30 y 31)</h4>
+<div class="articulo" id="art-30-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 30 RD 203/2021</h5>
+<p><em>Identificación o firma electrónica de las personas interesadas mediante personal funcionario público habilitado.</em></p>
+<ol>
+<li>De acuerdo con lo previsto en el segundo párrafo del artículo 12.2 de la Ley 39/2015 de 1 de octubre, si algún interesado no incluido en los apartados 2 y 3 del artículo 14 de la ley no dispusiera de los medios electrónicos necesarios para su identificación o firma electrónica en el procedimiento administrativo, estas podrán ser válidamente realizadas por personal funcionario público habilitado mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado se identifique ante el funcionario o funcionaria y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia por escrito para los casos de discrepancia o litigio.</li>
+</ol>
+<p>El funcionario habilitado entregará al interesado toda la documentación acreditativa del trámite realizado, así como una copia del documento de consentimiento expreso cumplimentado y firmado, cuyo formulario estará disponible en el Punto de Acceso General Electrónico de la respectiva Administración</p>
+<ol start="2">
+<li>En el ámbito estatal la identificación y firma electrónica del interesado conforme al procedimiento descrito en el apartado anterior se realizará necesariamente por un funcionario público inscrito a tal efecto en el Registro de Funcionarios Habilitados de la Administración General del Estado.</li>
+</ol>
+<p>La identificación o firma electrónica en el procedimiento por personal funcionario público habilitado sólo será válida para los trámites y actuaciones que haya determinado con carácter previo cada ministerio, organismo público o entidad de derecho público vinculado o dependiente y en los términos que se especifiquen mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital. En el PAGe de la Administración General del Estado y en las sedes electrónicas asociadas de cada ministerio o en la sede electrónica o sede asociada del organismo público o entidad de derecho público en su ámbito de competencia, se mantendrá una relación pública, permanentemente actualizada, de dichos trámites y actuaciones.</p>
+</div><div class="articulo" id="art-31-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 31 RD 203/2021</h5>
+<p><em>Registro de Funcionarios Habilitados de la Administración General del Estado.</em></p>
+<ol>
+<li>Se crea el Registro de Funcionarios Habilitados en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes, en el que constarán inscritos:</li>
+</ol>
+<p>a) El personal funcionario habilitado para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen por el ministerio, organismo o entidad competente para su tramitación.</p>
+<p>b) El personal funcionario habilitado para la expedición de copias auténticas. Esta habilitación será conferida por los órganos a los que corresponda la emisión de los documentos originales, su custodia, el archivo de documentos o que en sus normas de competencia así se haya previsto.</p>
+<p>c) El personal funcionario habilitado que presta servicio en las oficinas de asistencia en materia de registros de la Administración General del Estado, que estará habilitados para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen y para la expedición de copias auténticas electrónicas de cualquier documento que estas presenten para que se remita desde la Oficina a la unidad competente para su incorporación a un expediente administrativo.</p>
+<ol start="2">
+<li>
+<p>El Registro de Funcionarios Habilitados será gestionado por la Secretaría de Estado de Política Territorial y Función Pública del Ministerio de Política Territorial y Función Pública, en colaboración con la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital. Este Registro será interoperable con los sistemas equivalentes que ya existan en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes.</p>
+</li>
+<li>
+<p>Este Registro deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las citadas habilitaciones.</p>
+</li>
+<li>
+<p>Mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital se regulará el funcionamiento del Registro de Funcionarios Habilitados</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">RD 203/2021: registro electrónico y oficinas (arts. 37 a 40)</h4>
+<div class="articulo" id="art-37-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 37 RD 203/2021</h5>
+<p><em>Registro electrónico.</em></p>
+<ol>
+<li>
+<p>Las Administraciones Públicas dispondrán de registros electrónicos para la recepción y remisión de solicitudes, escritos y comunicaciones, que deberán ser plenamente interoperables de manera que se garantice su compatibilidad informática e interconexión en los términos previstos en el artículo 16 de la Ley 39/2015, de 1 de octubre y en el artículo 60 de este Reglamento.</p>
+</li>
+<li>
+<p>Cada Administración dispondrá de un Registro Electrónico General en el que hará el asiento de todo documento que sea presentado o que se reciba en cualquier órgano administrativo, organismo público o entidad de derecho público vinculado o dependiente. Los organismos públicos y entidades de derecho público vinculados o dependientes de cada Administración podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración a la que estén vinculados o de la que dependan.</p>
+</li>
+<li>
+<p>Los registros electrónicos admitirán:</p>
+</li>
+</ol>
+<p>a) Documentos electrónicos normalizados correspondientes a los servicios, procedimientos y trámites que se especifiquen conforme a lo dispuesto en la norma de creación del registro, cumplimentados de acuerdo con formatos preestablecidos.</p>
+<p>b) Cualquier solicitud, escrito o comunicación distinta de los mencionados en el párrafo anterior dirigido a cualquier Administración Pública.</p>
+<ol start="4">
+<li>De acuerdo con el artículo 16.8 de la Ley 39/2015, de 1 de octubre, no se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación. En estos supuestos, el órgano administrativo competente para la tramitación del procedimiento comunicará esta circunstancia al interesado e informará de los requisitos exigidos por la legislación específica aplicable</li>
+</ol>
+</div><div class="articulo" id="art-38-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 38 RD 203/2021</h5>
+<p><em>Registro Electrónico General de la Administración General del Estado.</em></p>
+<ol>
+<li>El Registro Electrónico General de la Administración General del Estado será gestionado por el Ministerio de Política Territorial y Función Pública en colaboración con el Ministerio de Asuntos Económicos y Transformación Digital y se configura como el conjunto agregado de:</li>
+</ol>
+<p>a) Los asientos practicados a través de las aplicaciones de que dispongan las unidades que realicen anotaciones en registro.</p>
+<p>b) Las anotaciones que se realicen en cualquier aplicación que proporcione soporte a procedimientos específicos.</p>
+<p>c) Las anotaciones que se practiquen por medio del servicio electrónico para la presentación de solicitudes, escritos y comunicaciones que no dispongan de modelos normalizados de presentación, independientemente de las Administraciones Públicas u organismos públicos o entidades de derecho público vinculados o dependientes a las que vayan dirigidos. Dicho servicio electrónico será accesible desde la sede electrónica del PAGe de la Administración General del Estado.</p>
+<ol start="2">
+<li>Las anotaciones en el Registro General de la Administración General del Estado tendrán plena eficacia y validez para todas las Administraciones Públicas.</li>
+</ol>
+</div><div class="articulo" id="art-39-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 39 RD 203/2021</h5>
+<p><em>Presentación y tratamiento de documentos en registro.</em></p>
+<ol>
+<li>
+<p>Las Administraciones Públicas podrán determinar los formatos y estándares a los que deberán ajustarse los documentos presentados por las personas interesadas en el registro siempre que cumplan con lo previsto en el Esquema Nacional de Interoperabilidad y normativa correspondiente.</p>
+</li>
+<li>
+<p>En el caso de que se detecte código malicioso susceptible de afectar a la integridad o seguridad del sistema en documentos que ya hayan sido registrados, se requerirá su subsanación al interesado que los haya aportado de acuerdo con lo previsto en el artículo 14.3 de este Reglamento.</p>
+</li>
+<li>
+<p>Los documentos en soporte no electrónico se presentarán a través de las oficinas de asistencia en materia de registros. Cuando se presenten documentos originales o copias auténticas en soporte no electrónico, desde el momento en que sean digitalizados conforme a lo dispuesto en las correspondientes normas técnicas de interoperabilidad, tendrán la consideración de copia electrónica auténtica de documento en soporte papel con la misma validez para su tramitación que los documentos aportados en soporte papel, conforme a las previsiones del artículo 27 de la Ley 39/2015, de 1 de octubre.</p>
+</li>
+<li>
+<p>Cuando el tamaño de los documentos registrados exceda la capacidad que se determine para el Sistema de Interconexión de Registros (SIR), su remisión a la Administración y órgano al que van dirigidos podrá sustituirse por la puesta a disposición de los documentos, previamente depositados en un repositorio de intercambio de ficheros.</p>
+</li>
+</ol>
+<p>En ámbito de la Administración General del Estado dicho repositorio de intercambio de ficheros será de titularidad pública y tanto los documentos depositados como los datos que estos contengan no podrán ser utilizados para fines distintos a los previstos en la normativa que regule el procedimiento para el que han sido objeto de registro.</p>
+<ol start="5">
+<li>
+<p>Los documentos presentados en las oficinas de asistencia en materia de registro serán devueltos a las personas interesadas inmediatamente tras su digitalización o, en caso contrario, se les aplicará lo previsto en el artículo 53 de este Reglamento.</p>
+</li>
+<li>
+<p>El archivo de los documentos intercambiados por registro corresponderá al órgano competente para la tramitación del procedimiento, de acuerdo al plazo que determine su normativa.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-40-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 40 RD 203/2021</h5>
+<p><em>Oficinas de asistencia en materia de registros en el ámbito de la Administración General del Estado.</em></p>
+<ol>
+<li>Las Oficinas de asistencia en materia de registros tienen naturaleza de órgano administrativo de acuerdo con lo dispuesto en el artículo 5 de la Ley 40/2015, de 1 de octubre.</li>
+</ol>
+<p>La creación de nuevas Oficinas, así como la modificación o supresión de las existentes se realizará conforme a lo previsto en el artículo 59.2 de la Ley 40/2015, de 1 de octubre.</p>
+<ol start="2">
+<li>
+<p>La Administración General del Estado contará con un directorio geográfico de las Oficinas de asistencia en materia de registros que será gestionado por el Ministerio de Política Territorial y Función Pública. A tal efecto, el órgano del que dependa la correspondiente Oficina de asistencia deberá comunicar de forma inmediata al citado Ministerio la aprobación de la norma por la que se cree, modifique o suprima dicha oficina, de acuerdo con lo establecido en el Esquema Nacional de Interoperabilidad, garantizando su actualización permanente.</p>
+</li>
+<li>
+<p>Las Oficinas de asistencia en materia de registros desarrollarán las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) La digitalización de las solicitudes, escritos y comunicaciones en papel que se presenten o sean recibidos en la Oficina y se dirijan a cualquier órgano, organismo público o entidad de derecho público de cualquier Administración Pública, así como su anotación en el Registro Electrónico General o Registro electrónico de cada organismo o entidad según corresponda.</p>
+<p>b) La anotación, en su caso, de los asientos de salida que se realicen de acuerdo con lo dispuesto en el artículo 16 de la Ley 39/2015, de 1 de octubre.</p>
+<p>c) La emisión del correspondiente recibo que acredite la fecha y hora de presentación de solicitudes, comunicaciones y documentos que presenten las personas interesadas.</p>
+<p>d) La expedición de copias electrónicas auténticas tras la digitalización de cualquier documento original o copia auténtica que presenten las personas interesadas y que se vaya a incorporar a un expediente administrativo a través de dicha oficina en el registro electrónico correspondiente.</p>
+<p>e) La información en materia de identificación y firma electrónica, para la presentación de solicitudes, escritos y comunicaciones a través de medios electrónicos en los trámites y procedimientos para los que se haya conferido habilitación.</p>
+<p>f) La identificación o firma electrónica del interesado, cuando se trate de una persona no obligada a la relación electrónica con la Administración, en los procedimientos administrativos para los que se haya previsto habilitación.</p>
+<p>g) La práctica de notificaciones, en el ámbito de actuación de esa Oficina, cuando el interesado o su representante comparezcan de forma espontánea en la Oficina y solicite la comunicación o notificación personal en ese momento.</p>
+<p>h) La comunicación a las personas interesadas del código de identificación del órgano, organismo público o entidad a la que se dirige la solicitud, escrito o comunicación.</p>
+<p>i) La iniciación de la tramitación del apoderamiento presencial apud acta en los términos previstos en el artículo 6 de la Ley 39/2015, de 1 de octubre.</p>
+<p>j) Cualesquiera otras funciones que se les atribuyan legal o reglamentariamente.</p>
+</div><h4 class="ley-grupo">RD 203/2021: copias auténticas (arts. 47 a 49)</h4>
+<div class="articulo" id="art-47-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 47 RD 203/2021</h5>
+<p><em>Requisitos de validez y eficacia de las copias auténticas de documentos.</em></p>
+<ol>
+<li>
+<p>De acuerdo con lo previsto en el artículo 27.2 de la Ley 39/2015, de 1 de octubre, tendrá la consideración de copia auténtica de un documento público administrativo o privado original o de otra copia auténtica, la realizada, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</p>
+</li>
+<li>
+<p>Las copias auténticas se expedirán siempre a partir de un original o de otra copia auténtica y tendrán la misma validez y eficacia que los documentos originales.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-48-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 48 RD 203/2021</h5>
+<p><em>Órganos competentes para la emisión de copias auténticas de documentos en el ámbito estatal.</em></p>
+<ol>
+<li>En el ámbito estatal, serán competentes para la expedición de copias auténticas de documentos públicos administrativos o documentos privados, que sean documentos originales o copias auténticas de documento original los siguientes órganos:</li>
+</ol>
+<p>a) Los órganos a los que corresponda la emisión de los documentos originales.</p>
+<p>b) Los órganos a los que corresponda la custodia y archivo de documentos.</p>
+<p>c) Los órganos que hayan previsto sus normas de competencia.</p>
+<p>d) Las oficinas de asistencia en materia de registros, respecto de los documentos originales o copias auténticas presentados por las personas interesadas para que se remitan desde la Oficina a la unidad competente para su incorporación a un expediente administrativo.</p>
+<ol start="2">
+<li>
+<p>La expedición de copias auténticas de documentos públicos administrativos o documentos privados, que sean documentos originales o copias auténticas de documento original, podrá llevarse a cabo mediante actuación administrativa automatizada o por personal funcionario habilitado inscrito en el Registro de Funcionarios Habilitados de la Administración General del Estado al que se refiere el artículo 31 de este Reglamento.</p>
+</li>
+<li>
+<p>Los titulares de los órganos que se relacionan en los párrafos a), b) c) y d) del apartado 1 de este artículo designarán a los funcionarios y funcionarias habilitados para la emisión de las copias electrónicas auténticas, que se llevará a cabo mediante el correspondiente proceso de digitalización.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-49-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 49 RD 203/2021</h5>
+<p><em>Emisión de copias de documentos aportados en papel por el interesado.</em></p>
+<p>Cuando el interesado presente en papel una copia de un documento público administrativo o de un documento privado para incorporarlo a un expediente administrativo, el proceso de digitalización por la Administración Pública generará una copia electrónica que tendrá el mismo valor que la copia presentada en papel.</p>
+</div><h4 class="ley-grupo">RD 203/2021: Sistema de Interconexión de Registros (art. 60)</h4>
+<div class="articulo" id="art-60-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 60 RD 203/2021</h5>
+<p><em>Sistema de interconexión de Registros.</em></p>
+<ol>
+<li>
+<p>Las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de cada Administración, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán ser interoperables.</p>
+</li>
+<li>
+<p>Las interconexiones entre Registros de las Administraciones Públicas deberán realizarse a través del Sistema de Interconexión de Registros (SIR) gestionado por el Ministerio de Asuntos Económicos y Transformación Digital en colaboración con el Ministerio de Política Territorial y Función Pública de acuerdo con lo previsto en el Esquema Nacional de Interoperabilidad y en la correspondiente Norma Técnica.</p>
+</li>
+<li>
+<p>En el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de la Administración General del Estado, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán permitir la interoperabilidad con los sistemas de gestión de expedientes de las unidades de tramitación correspondientes.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-el-registro-y-el-asiento">1. El registro y el asiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: el registro y el asiento
 ? Un organismo autónomo tiene su propio registro electrónico. ¿Qué relación guarda con el Registro Electrónico General de su Administración?
 + Debe ser interoperable e interconectado con él
@@ -1386,7 +1909,7 @@ resaltar: A3:D3
 &gt; Art. 16.3 LPAC: el registro emite también un recibo acreditativo de los documentos que acompañen al escrito, «que garantice la integridad y el no repudio de los mismos». La veracidad es responsabilidad de quien los presenta, el recibo no prejuzga la admisión y no los convierte en copias auténticas.
 ~ Art. 16.3 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-oficinas-asistencia-y-funcionario-habilitado">2. Oficinas, asistencia y funcionario habilitado</h3>
+<h4 class="n3" id="2-oficinas-asistencia-y-funcionario-habilitado">2. Oficinas, asistencia y funcionario habilitado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: oficinas, asistencia y funcionario habilitado
 ? En la Administración General del Estado, ¿qué naturaleza tiene una oficina de asistencia en materia de registros?
 + La de órgano administrativo
@@ -1428,7 +1951,7 @@ resaltar: A3:D3
 &gt; Art. 14.1 LPAC: «El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento». No queda atado al procedimiento, no espera a uno nuevo y no necesita autorización.
 ~ Art. 14.1 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-copias-y-documentos-aportados">3. Copias y documentos aportados</h3>
+<h4 class="n3" id="3-copias-y-documentos-aportados">3. Copias y documentos aportados</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: copias y documentos aportados
 ? Frente al documento original, una copia auténtica tiene…
 + la misma validez y eficacia
@@ -1470,7 +1993,7 @@ resaltar: A3:D3
 &gt; Art. 27.1 LPAC: «Las copias auténticas de documentos privados surten únicamente efectos administrativos». No equivalen a una escritura pública ni tienen efectos civiles plenos, y sí valen ante las demás Administraciones.
 ~ Art. 27.1 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-plazos-y-herramientas">4. Plazos y herramientas</h3>
+<h4 class="n3" id="4-plazos-y-herramientas">4. Plazos y herramientas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: plazos y herramientas
 ? Una solicitud entra el lunes a las 12:00 en el registro electrónico del organismo competente para resolver. ¿Desde cuándo cuenta el plazo que tiene la Administración?
 + Desde esa fecha y hora de presentación en su registro
@@ -1513,7 +2036,7 @@ resaltar: A3:D3
 ~ Repasa qué datos tiene cada registro de DIR3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di los cinco lugares de presentación del art. 16.4 LPAC (R-C-D-A-O) y qué fórmula de la Ley 30/1992 ya no vale.</li>
@@ -1538,7 +2061,7 @@ resaltar: A3:D3
 <li>SIR es la red que transporta los asientos entre registros; SICRES, la norma técnica del formato del asiento (vigente, la 4.0); DIR3, el directorio de códigos de unidades y oficinas. Obliga a usar SIR el art. 60.2 RD 203/2021.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra, la fecha o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Durante cuántas horas al día admite documentos el registro electrónico?
@@ -1613,7 +2136,7 @@ resaltar: A3:D3
 &gt; Según el temario, la NTI vigente es SICRES 4.0, aprobada por resolución de 22 de julio de 2021.
 ~ Repasa la versión de SICRES.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Ojo, vigencia:</strong> dos preguntas citan normas superadas. El RD 209/2003 está derogado (ahora rige el art. 31.2.a LPAC) y la versión vigente de SICRES es la 4.0, no la 3.0 de 2016. Las respuestas siguen valiendo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
@@ -1651,36 +2174,7 @@ resaltar: A3:D3
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p><strong>Aviso:</strong> el RD 209/2003 está derogado. En el examen de la convocatoria 2025 (libre, pregunta 20 del modelo A) el INAP preguntó por los días inhábiles de su artículo dieciocho y la plantilla definitiva <strong>anuló</strong> la pregunta; por eso no está aquí. La de promoción interna de arriba sí se mantiene porque su respuesta coincide con la regla vigente del art. 31.2.a LPAC.</p>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No recuerdas dónde se puede presentar</th>
-<td>R-C-D-A-O: Registro electrónico de cualquier sujeto del art. 2.1, Correos, consulados, oficinas de Asistencia y Otros (art. 16.4 LPAC)</td>
-</tr>
-<tr><th scope="row">Confundes al funcionario habilitado con el representante</th>
-<td>El habilitado solo identifica o firma, para personas no obligadas sin medios, con consentimiento expreso y constancia. El representante actúa con poder</td>
-</tr>
-<tr><th scope="row">No sabes qué vale una copia digitalizada</th>
-<td>Original o copia auténtica: copia electrónica auténtica. Fotocopia simple: vale lo mismo que la fotocopia</td>
-</tr>
-<tr><th scope="row">Mezclas los dos relojes</th>
-<td>Art. 31.2.b LPAC: el momento del envío en día inhábil. Art. 30.5 LPAC: el último día del plazo que cae en inhábil</td>
-</tr>
-<tr><th scope="row">Te lías con las siglas</th>
-<td>SIR transporta, SICRES define el formato y DIR3 da los códigos</td>
-</tr>
-<tr><th scope="row">Dudas entre dos artículos con el mismo número</th>
-<td>Mira la sigla: LPAC o RD 203/2021</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 30
 examen: si
@@ -1844,7 +2338,7 @@ examen: si
 &gt; Art. 30.1 RD 203/2021, segundo párrafo: el funcionario habilitado «entregará al interesado toda la documentación acreditativa del trámite realizado, así como una copia del documento de consentimiento expreso cumplimentado y firmado». No basta el recibo, no le da un certificado y no hay poder a favor del funcionario.
 ~ Art. 30.1 RD 203/2021.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1852,463 +2346,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente de todo lo que cita el tema, copiado del BOE consolidado: de la LPAC (Ley 39/2015), los arts. 2, 12, 13, 14, 16, 17, 27, 28, 30, 31 y 41 y la disposición final séptima; del RD 203/2021, los arts. 30, 31, 37 a 40, 47 a 49 y 60. Bajo los preceptos reformados va la nota del BOE.</p>
-<details class="ley-todo"><summary>Ver los 21 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">LPAC: ámbito, asistencia y relación electrónica (arts. 2, 12, 13 y 14)</h3>
-<div class="articulo" id="art-2-lpac" tabindex="-1"><h4>Artículo 2 LPAC</h4>
-<p><em>Ámbito subjetivo de aplicación.</em></p>
-<ol>
-<li>La presente Ley se aplica al sector público, que comprende:</li>
-</ol>
-<p>a) La Administración General del Estado.</p>
-<p>b) Las Administraciones de las Comunidades Autónomas.</p>
-<p>c) Las Entidades que integran la Administración Local.</p>
-<p>d) El sector público institucional.</p>
-<ol start="2">
-<li>El sector público institucional se integra por:</li>
-</ol>
-<p>a) Cualesquiera organismos públicos y entidades de derecho público vinculados o dependientes de las Administraciones Públicas.</p>
-<p>b) Las entidades de derecho privado vinculadas o dependientes de las Administraciones Públicas, que quedarán sujetas a lo dispuesto en las normas de esta Ley que específicamente se refieran a las mismas, y en todo caso, cuando ejerzan potestades administrativas.</p>
-<p>c) Las Universidades públicas, que se regirán por su normativa específica y supletoriamente por las previsiones de esta Ley.</p>
-<ol start="3">
-<li>
-<p>Tienen la consideración de Administraciones Públicas la Administración General del Estado, las Administraciones de las Comunidades Autónomas, las Entidades que integran la Administración Local, así como los organismos públicos y entidades de derecho público previstos en la letra a) del apartado 2 anterior.</p>
-</li>
-<li>
-<p>Las Corporaciones de Derecho Público se regirán por su normativa específica en el ejercicio de las funciones públicas que les hayan sido atribuidas por Ley o delegadas por una Administración Pública, y supletoriamente por la presente Ley.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-12-lpac" tabindex="-1"><h4>Artículo 12 LPAC</h4>
-<p><em>Asistencia en el uso de medios electrónicos a los interesados.</em></p>
-<ol>
-<li>
-<p>Las Administraciones Públicas deberán garantizar que los interesados pueden relacionarse con la Administración a través de medios electrónicos, para lo que pondrán a su disposición los canales de acceso que sean necesarios así como los sistemas y aplicaciones que en cada caso se determinen.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas asistirán en el uso de medios electrónicos a los interesados no incluidos en los apartados 2 y 3 del artículo 14 que así lo soliciten, especialmente en lo referente a la identificación y firma electrónica, presentación de solicitudes a través del registro electrónico general y obtención de copias auténticas.</p>
-</li>
-</ol>
-<p>Asimismo, si alguno de estos interesados no dispone de los medios electrónicos necesarios, su identificación o firma electrónica en el procedimiento administrativo podrá ser válidamente realizada por un funcionario público mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado que carezca de los medios electrónicos necesarios se identifique ante el funcionario y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia para los casos de discrepancia o litigio.</p>
-<ol start="3">
-<li>La Administración General del Estado, las Comunidades Autónomas y las Entidades Locales mantendrán actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la identificación o firma regulada en este artículo. Estos registros o sistemas deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de las citadas habilitaciones.</li>
-</ol>
-<p>En este registro o sistema equivalente, al menos, constarán los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
-</div><div class="articulo" id="art-13-lpac" tabindex="-1"><h4>Artículo 13 LPAC</h4>
-<p><em>Derechos de las personas en sus relaciones con las Administraciones Públicas.</em></p>
-<p>Quienes de conformidad con el artículo 3, tienen capacidad de obrar ante las Administraciones Públicas, son titulares, en sus relaciones con ellas, de los siguientes derechos:</p>
-<p>a) A comunicarse con las Administraciones Públicas a través de un Punto de Acceso General electrónico de la Administración.</p>
-<p>b) A ser asistidos en el uso de medios electrónicos en sus relaciones con las Administraciones Públicas.</p>
-<p>c) A utilizar las lenguas oficiales en el territorio de su Comunidad Autónoma, de acuerdo con lo previsto en esta Ley y en el resto del ordenamiento jurídico.</p>
-<p>d) Al acceso a la información pública, archivos y registros, de acuerdo con lo previsto en la Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno y el resto del Ordenamiento Jurídico.</p>
-<p>e) A ser tratados con respeto y deferencia por las autoridades y empleados públicos, que habrán de facilitarles el ejercicio de sus derechos y el cumplimiento de sus obligaciones.</p>
-<p>f) A exigir las responsabilidades de las Administraciones Públicas y autoridades, cuando así corresponda legalmente.</p>
-<p>g) A la obtención y utilización de los medios de identificación y firma electrónica contemplados en esta Ley.</p>
-<p>h) A la protección de datos de carácter personal, y en particular a la seguridad y confidencialidad de los datos que figuren en los ficheros, sistemas y aplicaciones de las Administraciones Públicas.</p>
-<p>i) Cualesquiera otros que les reconozcan la Constitución y las leyes.</p>
-<p>Estos derechos se entienden sin perjuicio de los reconocidos en el artículo 53 referidos a los interesados en el procedimiento administrativo.</p>
-</div><div class="articulo" id="art-14-lpac" tabindex="-1"><h4>Artículo 14 LPAC</h4>
-<p><em>Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas.</em></p>
-<ol>
-<li>
-<p>Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas. El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento.</p>
-</li>
-<li>
-<p>En todo caso, estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los siguientes sujetos:</p>
-</li>
-</ol>
-<p>a) Las personas jurídicas.</p>
-<p>b) Las entidades sin personalidad jurídica.</p>
-<p>c) Quienes ejerzan una actividad profesional para la que se requiera colegiación obligatoria, para los trámites y actuaciones que realicen con las Administraciones Públicas en ejercicio de dicha actividad profesional. En todo caso, dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.</p>
-<p>d) Quienes representen a un interesado que esté obligado a relacionarse electrónicamente con la Administración.</p>
-<p>e) Los empleados de las Administraciones Públicas para los trámites y actuaciones que realicen con ellas por razón de su condición de empleado público, en la forma en que se determine reglamentariamente por cada Administración.</p>
-<ol start="3">
-<li>Reglamentariamente, las Administraciones podrán establecer la obligación de relacionarse con ellas a través de medios electrónicos para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: registros y archivo (arts. 16 y 17)</h3>
-<div class="articulo" id="art-16-lpac" tabindex="-1"><h4>Artículo 16 LPAC</h4>
-<p><em>Registros.</em></p>
-<ol>
-<li>Cada Administración dispondrá de un Registro Electrónico General, en el que se hará el correspondiente asiento de todo documento que sea presentado o que se reciba en cualquier órgano administrativo, Organismo público o Entidad vinculado o dependiente a éstos. También se podrán anotar en el mismo, la salida de los documentos oficiales dirigidos a otros órganos o particulares.</li>
-</ol>
-<p>Los Organismos públicos vinculados o dependientes de cada Administración podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración de la que depende.</p>
-<p>El Registro Electrónico General de cada Administración funcionará como un portal que facilitará el acceso a los registros electrónicos de cada Organismo. Tanto el Registro Electrónico General de cada Administración como los registros electrónicos de cada Organismo cumplirán con las garantías y medidas de seguridad previstas en la legislación en materia de protección de datos de carácter personal.</p>
-<p>Las disposiciones de creación de los registros electrónicos se publicarán en el diario oficial correspondiente y su texto íntegro deberá estar disponible para consulta en la sede electrónica de acceso al registro. En todo caso, las disposiciones de creación de registros electrónicos especificarán el órgano o unidad responsable de su gestión, así como la fecha y hora oficial y los días declarados como inhábiles.</p>
-<p>En la sede electrónica de acceso a cada registro figurará la relación actualizada de trámites que pueden iniciarse en el mismo.</p>
-<ol start="2">
-<li>
-<p>Los asientos se anotarán respetando el orden temporal de recepción o salida de los documentos, e indicarán la fecha del día en que se produzcan. Concluido el trámite de registro, los documentos serán cursados sin dilación a sus destinatarios y a las unidades administrativas correspondientes desde el registro en que hubieran sido recibidas.</p>
-</li>
-<li>
-<p>El registro electrónico de cada Administración u Organismo garantizará la constancia, en cada asiento que se practique, de un número, epígrafe expresivo de su naturaleza, fecha y hora de su presentación, identificación del interesado, órgano administrativo remitente, si procede, y persona u órgano administrativo al que se envía, y, en su caso, referencia al contenido del documento que se registra. Para ello, se emitirá automáticamente un recibo consistente en una copia autenticada del documento de que se trate, incluyendo la fecha y hora de presentación y el número de entrada de registro, así como un recibo acreditativo de otros documentos que, en su caso, lo acompañen, que garantice la integridad y el no repudio de los mismos.</p>
-</li>
-<li>
-<p>Los documentos que los interesados dirijan a los órganos de las Administraciones Públicas podrán presentarse:</p>
-</li>
-</ol>
-<p>a) En el registro electrónico de la Administración u Organismo al que se dirijan, así como en los restantes registros electrónicos de cualquiera de los sujetos a los que se refiere el artículo 2.1.</p>
-<p>b) En las oficinas de Correos, en la forma que reglamentariamente se establezca.</p>
-<p>c) En las representaciones diplomáticas u oficinas consulares de España en el extranjero.</p>
-<p>d) En las oficinas de asistencia en materia de registros.</p>
-<p>e) En cualquier otro que establezcan las disposiciones vigentes.</p>
-<p>Los registros electrónicos de todas y cada una de las Administraciones, deberán ser plenamente interoperables, de modo que se garantice su compatibilidad informática e interconexión, así como la transmisión telemática de los asientos registrales y de los documentos que se presenten en cualquiera de los registros.</p>
-<ol start="5">
-<li>Los documentos presentados de manera presencial ante las Administraciones Públicas, deberán ser digitalizados, de acuerdo con lo previsto en el artículo 27 y demás normativa aplicable, por la oficina de asistencia en materia de registros en la que hayan sido presentados para su incorporación al expediente administrativo electrónico, devolviéndose los originales al interesado, sin perjuicio de aquellos supuestos en que la norma determine la custodia por la Administración de los documentos presentados o resulte obligatoria la presentación de objetos o de documentos en un soporte específico no susceptibles de digitalización.</li>
-</ol>
-<p>Reglamentariamente, las Administraciones podrán establecer la obligación de presentar determinados documentos por medios electrónicos para ciertos procedimientos y colectivos de personas físicas que, por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
-<ol start="6">
-<li>
-<p>Podrán hacerse efectivos mediante transferencia dirigida a la oficina pública correspondiente cualesquiera cantidades que haya que satisfacer en el momento de la presentación de documentos a las Administraciones Públicas, sin perjuicio de la posibilidad de su abono por otros medios.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas deberán hacer pública y mantener actualizada una relación de las oficinas en las que se prestará asistencia para la presentación electrónica de documentos.</p>
-</li>
-<li>
-<p>No se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-17-lpac" tabindex="-1"><h4>Artículo 17 LPAC</h4>
-<p><em>Archivo de documentos.</em></p>
-<ol>
-<li>
-<p>Cada Administración deberá mantener un archivo electrónico único de los documentos electrónicos que correspondan a procedimientos finalizados, en los términos establecidos en la normativa reguladora aplicable.</p>
-</li>
-<li>
-<p>Los documentos electrónicos deberán conservarse en un formato que permita garantizar la autenticidad, integridad y conservación del documento, así como su consulta con independencia del tiempo transcurrido desde su emisión. Se asegurará en todo caso la posibilidad de trasladar los datos a otros formatos y soportes que garanticen el acceso desde diferentes aplicaciones. La eliminación de dichos documentos deberá ser autorizada de acuerdo a lo dispuesto en la normativa aplicable.</p>
-</li>
-<li>
-<p>Los medios o soportes en que se almacenen documentos, deberán contar con medidas de seguridad, de acuerdo con lo previsto en el Esquema Nacional de Seguridad, que garanticen la integridad, autenticidad, confidencialidad, calidad, protección y conservación de los documentos almacenados. En particular, asegurarán la identificación de los usuarios y el control de accesos, así como el cumplimiento de las garantías previstas en la legislación de protección de datos.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: copias y documentos aportados (arts. 27 y 28)</h3>
-<div class="articulo" id="art-27-lpac" tabindex="-1"><h4>Artículo 27 LPAC</h4>
-<p><em>Validez y eficacia de las copias realizadas por las Administraciones Públicas.</em></p>
-<ol>
-<li>Cada Administración Pública determinará los órganos que tengan atribuidas las competencias de expedición de copias auténticas de los documentos públicos administrativos o privados.</li>
-</ol>
-<p>Las copias auténticas de documentos privados surten únicamente efectos administrativos. Las copias auténticas realizadas por una Administración Pública tendrán validez en las restantes Administraciones.</p>
-<p>A estos efectos, la Administración General del Estado, las Comunidades Autónomas y las Entidades Locales podrán realizar copias auténticas mediante funcionario habilitado o mediante actuación administrativa automatizada.</p>
-<p>Se deberá mantener actualizado un registro, u otro sistema equivalente, donde constarán los funcionarios habilitados para la expedición de copias auténticas que deberán ser plenamente interoperables y estar interconectados con los de las restantes Administraciones Públicas, a los efectos de comprobar la validez de la citada habilitación. En este registro o sistema equivalente constarán, al menos, los funcionarios que presten servicios en las oficinas de asistencia en materia de registros.</p>
-<ol start="2">
-<li>Tendrán la consideración de copia auténtica de un documento público administrativo o privado las realizadas, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</li>
-</ol>
-<p>Las copias auténticas tendrán la misma validez y eficacia que los documentos originales.</p>
-<ol start="3">
-<li>Para garantizar la identidad y contenido de las copias electrónicas o en papel, y por tanto su carácter de copias auténticas, las Administraciones Públicas deberán ajustarse a lo previsto en el Esquema Nacional de Interoperabilidad, el Esquema Nacional de Seguridad y sus normas técnicas de desarrollo, así como a las siguientes reglas:</li>
-</ol>
-<p>a) Las copias electrónicas de un documento electrónico original o de una copia electrónica auténtica, con o sin cambio de formato, deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
-<p>b) Las copias electrónicas de documentos en soporte papel o en otro soporte no electrónico susceptible de digitalización, requerirán que el documento haya sido digitalizado y deberán incluir los metadatos que acrediten su condición de copia y que se visualicen al consultar el documento.</p>
-<p>Se entiende por digitalización, el proceso tecnológico que permite convertir un documento en soporte papel o en otro soporte no electrónico en un fichero electrónico que contiene la imagen codificada, fiel e íntegra del documento.</p>
-<p>c) Las copias en soporte papel de documentos electrónicos requerirán que en las mismas figure la condición de copia y contendrán un código generado electrónicamente u otro sistema de verificación, que permitirá contrastar la autenticidad de la copia mediante el acceso a los archivos electrónicos del órgano u Organismo público emisor.</p>
-<p>d) Las copias en soporte papel de documentos originales emitidos en dicho soporte se proporcionarán mediante una copia auténtica en papel del documento electrónico que se encuentre en poder de la Administración o bien mediante una puesta de manifiesto electrónica conteniendo copia auténtica del documento original.</p>
-<p>A estos efectos, las Administraciones harán públicos, a través de la sede electrónica correspondiente, los códigos seguros de verificación u otro sistema de verificación utilizado.</p>
-<ol start="4">
-<li>Los interesados podrán solicitar, en cualquier momento, la expedición de copias auténticas de los documentos públicos administrativos que hayan sido válidamente emitidos por las Administraciones Públicas. La solicitud se dirigirá al órgano que emitió el documento original, debiendo expedirse, salvo las excepciones derivadas de la aplicación de la Ley 19/2013, de 9 de diciembre, en el plazo de quince días a contar desde la recepción de la solicitud en el registro electrónico de la Administración u Organismo competente.</li>
-</ol>
-<p>Asimismo, las Administraciones Públicas estarán obligadas a expedir copias auténticas electrónicas de cualquier documento en papel que presenten los interesados y que se vaya a incorporar a un expediente administrativo.</p>
-<ol start="5">
-<li>
-<p>Cuando las Administraciones Públicas expidan copias auténticas electrónicas, deberá quedar expresamente así indicado en el documento de la copia.</p>
-</li>
-<li>
-<p>La expedición de copias auténticas de documentos públicos notariales, registrales y judiciales, así como de los diarios oficiales, se regirá por su legislación específica.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-28-lpac" tabindex="-1"><h4>Artículo 28 LPAC</h4>
-<p><em>Documentos aportados por los interesados al procedimiento administrativo.</em></p>
-<ol>
-<li>
-<p>Los interesados deberán aportar al procedimiento administrativo los datos y documentos exigidos por las Administraciones Públicas de acuerdo con lo dispuesto en la normativa aplicable. Asimismo, los interesados podrán aportar cualquier otro documento que estimen conveniente.</p>
-</li>
-<li>
-<p>Los interesados tienen derecho a no aportar documentos que ya se encuentren en poder de la Administración actuante o hayan sido elaborados por cualquier otra Administración. La administración actuante podrá consultar o recabar dichos documentos salvo que el interesado se opusiera a ello. No cabrá la oposición cuando la aportación del documento se exigiera en el marco del ejercicio de potestades sancionadoras o de inspección.</p>
-</li>
-</ol>
-<p>Las Administraciones Públicas deberán recabar los documentos electrónicamente a través de sus redes corporativas o mediante consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto.</p>
-<p>Cuando se trate de informes preceptivos ya elaborados por un órgano administrativo distinto al que tramita el procedimiento, estos deberán ser remitidos en el plazo de diez días a contar desde su solicitud. Cumplido este plazo, se informará al interesado de que puede aportar este informe o esperar a su remisión por el órgano competente.</p>
-<ol start="3">
-<li>Las Administraciones no exigirán a los interesados la presentación de documentos originales, salvo que, con carácter excepcional, la normativa reguladora aplicable establezca lo contrario.</li>
-</ol>
-<p>Asimismo, las Administraciones Públicas no requerirán a los interesados datos o documentos no exigidos por la normativa reguladora aplicable o que hayan sido aportados anteriormente por el interesado a cualquier Administración. A estos efectos, el interesado deberá indicar en qué momento y ante qué órgano administrativo presentó los citados documentos, debiendo las Administraciones Públicas recabarlos electrónicamente a través de sus redes corporativas o de una consulta a las plataformas de intermediación de datos u otros sistemas electrónicos habilitados al efecto, salvo que conste en el procedimiento la oposición expresa del interesado o la ley especial aplicable requiera su consentimiento expreso. Excepcionalmente, si las Administraciones Públicas no pudieran recabar los citados documentos, podrán solicitar nuevamente al interesado su aportación.</p>
-<ol start="4">
-<li>
-<p>Cuando con carácter excepcional, y de acuerdo con lo previsto en esta Ley, la Administración solicitara al interesado la presentación de un documento original y éste estuviera en formato papel, el interesado deberá obtener una copia auténtica, según los requisitos establecidos en el artículo 27, con carácter previo a su presentación electrónica. La copia electrónica resultante reflejará expresamente esta circunstancia.</p>
-</li>
-<li>
-<p>Excepcionalmente, cuando la relevancia del documento en el procedimiento lo exija o existan dudas derivadas de la calidad de la copia, las Administraciones podrán solicitar de manera motivada el cotejo de las copias aportadas por el interesado, para lo que podrán requerir la exhibición del documento o de la información original.</p>
-</li>
-<li>
-<p>Las copias que aporten los interesados al procedimiento administrativo tendrán eficacia, exclusivamente en el ámbito de la actividad de las Administraciones Públicas.</p>
-</li>
-<li>
-<p>Los interesados se responsabilizarán de la veracidad de los documentos que presenten.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 2 y 3 por la disposición final 12 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-12</p>
-</blockquote>
-</div><h3 class="ley-grupo">LPAC: cómputo de plazos (arts. 30 y 31)</h3>
-<div class="articulo" id="art-30-lpac" tabindex="-1"><h4>Artículo 30 LPAC</h4>
-<p><em>Cómputo de plazos.</em></p>
-<ol>
-<li>Salvo que por Ley o en el Derecho de la Unión Europea se disponga otro cómputo, cuando los plazos se señalen por horas, se entiende que éstas son hábiles. Son hábiles todas las horas del día que formen parte de un día hábil.</li>
-</ol>
-<p>Los plazos expresados por horas se contarán de hora en hora y de minuto en minuto desde la hora y minuto en que tenga lugar la notificación o publicación del acto de que se trate y no podrán tener una duración superior a veinticuatro horas, en cuyo caso se expresarán en días.</p>
-<ol start="2">
-<li>Siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.</li>
-</ol>
-<p>Cuando los plazos se hayan señalado por días naturales por declararlo así una ley o por el Derecho de la Unión Europea, se hará constar esta circunstancia en las correspondientes notificaciones.</p>
-<ol start="3">
-<li>
-<p>Los plazos expresados en días se contarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o la desestimación por silencio administrativo.</p>
-</li>
-<li>
-<p>Si el plazo se fija en meses o años, éstos se computarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o desestimación por silencio administrativo.</p>
-</li>
-</ol>
-<p>El plazo concluirá el mismo día en que se produjo la notificación, publicación o silencio administrativo en el mes o el año de vencimiento. Si en el mes de vencimiento no hubiera día equivalente a aquel en que comienza el cómputo, se entenderá que el plazo expira el último día del mes.</p>
-<ol start="5">
-<li>
-<p>Cuando el último día del plazo sea inhábil, se entenderá prorrogado al primer día hábil siguiente.</p>
-</li>
-<li>
-<p>Cuando un día fuese hábil en el municipio o Comunidad Autónoma en que residiese el interesado, e inhábil en la sede del órgano administrativo, o a la inversa, se considerará inhábil en todo caso.</p>
-</li>
-<li>
-<p>La Administración General del Estado y las Administraciones de las Comunidades Autónomas, con sujeción al calendario laboral oficial, fijarán, en su respectivo ámbito, el calendario de días inhábiles a efectos de cómputos de plazos. El calendario aprobado por las Comunidades Autónomas comprenderá los días inhábiles de las Entidades Locales correspondientes a su ámbito territorial, a las que será de aplicación.</p>
-</li>
-</ol>
-<p>Dicho calendario deberá publicarse antes del comienzo de cada año en el diario oficial que corresponda, así como en otros medios de difusión que garanticen su conocimiento generalizado.</p>
-<ol start="8">
-<li>La declaración de un día como hábil o inhábil a efectos de cómputo de plazos no determina por sí sola el funcionamiento de los centros de trabajo de las Administraciones Públicas, la organización del tiempo de trabajo o el régimen de jornada y horarios de las mismas.</li>
-</ol>
-</div><div class="articulo" id="art-31-lpac" tabindex="-1"><h4>Artículo 31 LPAC</h4>
-<p><em>Cómputo de plazos en los registros.</em></p>
-<ol>
-<li>
-<p>Cada Administración Pública publicará los días y el horario en el que deban permanecer abiertas las oficinas que prestarán asistencia para la presentación electrónica de documentos, garantizando el derecho de los interesados a ser asistidos en el uso de medios electrónicos.</p>
-</li>
-<li>
-<p>El registro electrónico de cada Administración u Organismo se regirá a efectos de cómputo de los plazos, por la fecha y hora oficial de la sede electrónica de acceso, que deberá contar con las medidas de seguridad necesarias para garantizar su integridad y figurar de modo accesible y visible.</p>
-</li>
-</ol>
-<p>El funcionamiento del registro electrónico se regirá por las siguientes reglas:</p>
-<p>a) Permitirá la presentación de documentos todos los días del año durante las veinticuatro horas.</p>
-<p>b) A los efectos del cómputo de plazo fijado en días hábiles, y en lo que se refiere al cumplimiento de plazos por los interesados, la presentación en un día inhábil se entenderá realizada en la primera hora del primer día hábil siguiente salvo que una norma permita expresamente la recepción en día inhábil.</p>
-<p>Los documentos se considerarán presentados por el orden de hora efectiva en el que lo fueron en el día inhábil. Los documentos presentados en el día inhábil se reputarán anteriores, según el mismo orden, a los que lo fueran el primer día hábil posterior.</p>
-<p>c) El inicio del cómputo de los plazos que hayan de cumplir las Administraciones Públicas vendrá determinado por la fecha y hora de presentación en el registro electrónico de cada Administración u Organismo. En todo caso, la fecha y hora efectiva de inicio del cómputo de plazos deberá ser comunicada a quien presentó el documento.</p>
-<ol start="3">
-<li>La sede electrónica del registro de cada Administración Pública u Organismo, determinará, atendiendo al ámbito territorial en el que ejerce sus competencias el titular de aquélla y al calendario previsto en el artículo 30.7, los días que se considerarán inhábiles a los efectos previstos en este artículo. Este será el único calendario de días inhábiles que se aplicará a efectos del cómputo de plazos en los registros electrónicos, sin que resulte de aplicación a los mismos lo dispuesto en el artículo 30.6.</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: condiciones de las notificaciones (art. 41)</h3>
-<div class="articulo" id="art-41-lpac" tabindex="-1"><h4>Artículo 41 LPAC</h4>
-<p><em>Condiciones generales para la práctica de las notificaciones.</em></p>
-<ol>
-<li>Las notificaciones se practicarán preferentemente por medios electrónicos y, en todo caso, cuando el interesado resulte obligado a recibirlas por esta vía.</li>
-</ol>
-<p>No obstante lo anterior, las Administraciones podrán practicar las notificaciones por medios no electrónicos en los siguientes supuestos:</p>
-<p>a) Cuando la notificación se realice con ocasión de la comparecencia espontánea del interesado o su representante en las oficinas de asistencia en materia de registro y solicite la comunicación o notificación personal en ese momento.</p>
-<p>b) Cuando para asegurar la eficacia de la actuación administrativa resulte necesario practicar la notificación por entrega directa de un empleado público de la Administración notificante.</p>
-<p>Con independencia del medio utilizado, las notificaciones serán válidas siempre que permitan tener constancia de su envío o puesta a disposición, de la recepción o acceso por el interesado o su representante, de sus fechas y horas, del contenido íntegro, y de la identidad fidedigna del remitente y destinatario de la misma. La acreditación de la notificación efectuada se incorporará al expediente.</p>
-<p>Los interesados que no estén obligados a recibir notificaciones electrónicas, podrán decidir y comunicar en cualquier momento a la Administración Pública, mediante los modelos normalizados que se establezcan al efecto, que las notificaciones sucesivas se practiquen o dejen de practicarse por medios electrónicos.</p>
-<p>Reglamentariamente, las Administraciones podrán establecer la obligación de practicar electrónicamente las notificaciones para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
-<p>Adicionalmente, el interesado podrá identificar un dispositivo electrónico y/o una dirección de correo electrónico que servirán para el envío de los avisos regulados en este artículo, pero no para la práctica de notificaciones.</p>
-<ol start="2">
-<li>En ningún caso se efectuarán por medios electrónicos las siguientes notificaciones:</li>
-</ol>
-<p>a) Aquellas en las que el acto a notificar vaya acompañado de elementos que no sean susceptibles de conversión en formato electrónico.</p>
-<p>b) Las que contengan medios de pago a favor de los obligados, tales como cheques.</p>
-<ol start="3">
-<li>En los procedimientos iniciados a solicitud del interesado, la notificación se practicará por el medio señalado al efecto por aquel. Esta notificación será electrónica en los casos en los que exista obligación de relacionarse de esta forma con la Administración.</li>
-</ol>
-<p>Cuando no fuera posible realizar la notificación de acuerdo con lo señalado en la solicitud, se practicará en cualquier lugar adecuado a tal fin, y por cualquier medio que permita tener constancia de la recepción por el interesado o su representante, así como de la fecha, la identidad y el contenido del acto notificado.</p>
-<ol start="4">
-<li>
-<p>En los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar, mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal, remitidos por las Entidades Locales en aplicación de lo previsto en la Ley 7/1985, de 2 de abril, reguladora de las Bases del Régimen Local.</p>
-</li>
-<li>
-<p>Cuando el interesado o su representante rechace la notificación de una actuación administrativa, se hará constar en el expediente, especificándose las circunstancias del intento de notificación y el medio, dando por efectuado el trámite y siguiéndose el procedimiento.</p>
-</li>
-<li>
-<p>Con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas enviarán un aviso al dispositivo electrónico y/o a la dirección de correo electrónico del interesado que éste haya comunicado, informándole de la puesta a disposición de una notificación en la sede electrónica de la Administración u Organismo correspondiente o en la dirección electrónica habilitada única. La falta de práctica de este aviso no impedirá que la notificación sea considerada plenamente válida.</p>
-</li>
-<li>
-<p>Cuando el interesado fuera notificado por distintos cauces, se tomará como fecha de notificación la de aquélla que se hubiera producido en primer lugar.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: entrada en vigor (disposición final séptima)</h3>
-<div class="articulo" id="disposicion-final-septima-lpac" tabindex="-1"><h4>Disposición final séptima LPAC</h4>
-<p><em>Entrada en vigor.</em></p>
-<p>La presente Ley entrará en vigor al año de su publicación en el “Boletín Oficial del Estado”.</p>
-<p>No obstante, las previsiones relativas al registro electrónico de apoderamientos, registro electrónico, registro de empleados públicos habilitados, punto de acceso general electrónico de la Administración y archivo único electrónico producirán efectos a partir del día 2 de abril de 2021.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 9 de la Ley 10/2021, de 9 de julio. Ref. BOE-A-2021-11472#df-9</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 9 del Real Decreto-ley 28/2020, de 22 de septiembre. Ref. BOE-A-2020-11043#df-9</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se deja sin efecto la modificación por Resolución de 10 de septiembre de 2020, que publica el Acuerdo del Congreso de los Diputados por el que se deroga el Real Decreto-ley 27/2020, de 4 de agosto. Ref. BOE-A-2020-10491</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 6 del Real Decreto-ley 27/2020, de 4 de agosto. Ref. BOE-A-2020-9131#df-6</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 6 del Real Decreto-ley 11/2018, de 31 de agosto. Ref. BOE-A-2018-12131#as-2</p>
-</blockquote>
-</div><h3 class="ley-grupo">RD 203/2021: funcionario habilitado (arts. 30 y 31)</h3>
-<div class="articulo" id="art-30-rd-203-2021" tabindex="-1"><h4>Artículo 30 RD 203/2021</h4>
-<p><em>Identificación o firma electrónica de las personas interesadas mediante personal funcionario público habilitado.</em></p>
-<ol>
-<li>De acuerdo con lo previsto en el segundo párrafo del artículo 12.2 de la Ley 39/2015 de 1 de octubre, si algún interesado no incluido en los apartados 2 y 3 del artículo 14 de la ley no dispusiera de los medios electrónicos necesarios para su identificación o firma electrónica en el procedimiento administrativo, estas podrán ser válidamente realizadas por personal funcionario público habilitado mediante el uso del sistema de firma electrónica del que esté dotado para ello. En este caso, será necesario que el interesado se identifique ante el funcionario o funcionaria y preste su consentimiento expreso para esta actuación, de lo que deberá quedar constancia por escrito para los casos de discrepancia o litigio.</li>
-</ol>
-<p>El funcionario habilitado entregará al interesado toda la documentación acreditativa del trámite realizado, así como una copia del documento de consentimiento expreso cumplimentado y firmado, cuyo formulario estará disponible en el Punto de Acceso General Electrónico de la respectiva Administración</p>
-<ol start="2">
-<li>En el ámbito estatal la identificación y firma electrónica del interesado conforme al procedimiento descrito en el apartado anterior se realizará necesariamente por un funcionario público inscrito a tal efecto en el Registro de Funcionarios Habilitados de la Administración General del Estado.</li>
-</ol>
-<p>La identificación o firma electrónica en el procedimiento por personal funcionario público habilitado sólo será válida para los trámites y actuaciones que haya determinado con carácter previo cada ministerio, organismo público o entidad de derecho público vinculado o dependiente y en los términos que se especifiquen mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital. En el PAGe de la Administración General del Estado y en las sedes electrónicas asociadas de cada ministerio o en la sede electrónica o sede asociada del organismo público o entidad de derecho público en su ámbito de competencia, se mantendrá una relación pública, permanentemente actualizada, de dichos trámites y actuaciones.</p>
-</div><div class="articulo" id="art-31-rd-203-2021" tabindex="-1"><h4>Artículo 31 RD 203/2021</h4>
-<p><em>Registro de Funcionarios Habilitados de la Administración General del Estado.</em></p>
-<ol>
-<li>Se crea el Registro de Funcionarios Habilitados en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes, en el que constarán inscritos:</li>
-</ol>
-<p>a) El personal funcionario habilitado para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen por el ministerio, organismo o entidad competente para su tramitación.</p>
-<p>b) El personal funcionario habilitado para la expedición de copias auténticas. Esta habilitación será conferida por los órganos a los que corresponda la emisión de los documentos originales, su custodia, el archivo de documentos o que en sus normas de competencia así se haya previsto.</p>
-<p>c) El personal funcionario habilitado que presta servicio en las oficinas de asistencia en materia de registros de la Administración General del Estado, que estará habilitados para la identificación y firma electrónica de las personas interesadas en aquellos trámites y procedimientos que se determinen y para la expedición de copias auténticas electrónicas de cualquier documento que estas presenten para que se remita desde la Oficina a la unidad competente para su incorporación a un expediente administrativo.</p>
-<ol start="2">
-<li>
-<p>El Registro de Funcionarios Habilitados será gestionado por la Secretaría de Estado de Política Territorial y Función Pública del Ministerio de Política Territorial y Función Pública, en colaboración con la Secretaría General de Administración Digital del Ministerio de Asuntos Económicos y Transformación Digital. Este Registro será interoperable con los sistemas equivalentes que ya existan en el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes.</p>
-</li>
-<li>
-<p>Este Registro deberá ser plenamente interoperable con los registros u otros sistemas equivalentes que se creen por las comunidades autónomas y las entidades locales a los efectos de comprobar la validez de las citadas habilitaciones.</p>
-</li>
-<li>
-<p>Mediante orden conjunta de la persona titular del Ministerio de Política Territorial y Función Pública y de la persona titular del Ministerio de Asuntos Económicos y Transformación Digital se regulará el funcionamiento del Registro de Funcionarios Habilitados</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">RD 203/2021: registro electrónico y oficinas (arts. 37 a 40)</h3>
-<div class="articulo" id="art-37-rd-203-2021" tabindex="-1"><h4>Artículo 37 RD 203/2021</h4>
-<p><em>Registro electrónico.</em></p>
-<ol>
-<li>
-<p>Las Administraciones Públicas dispondrán de registros electrónicos para la recepción y remisión de solicitudes, escritos y comunicaciones, que deberán ser plenamente interoperables de manera que se garantice su compatibilidad informática e interconexión en los términos previstos en el artículo 16 de la Ley 39/2015, de 1 de octubre y en el artículo 60 de este Reglamento.</p>
-</li>
-<li>
-<p>Cada Administración dispondrá de un Registro Electrónico General en el que hará el asiento de todo documento que sea presentado o que se reciba en cualquier órgano administrativo, organismo público o entidad de derecho público vinculado o dependiente. Los organismos públicos y entidades de derecho público vinculados o dependientes de cada Administración podrán disponer de su propio registro electrónico plenamente interoperable e interconectado con el Registro Electrónico General de la Administración a la que estén vinculados o de la que dependan.</p>
-</li>
-<li>
-<p>Los registros electrónicos admitirán:</p>
-</li>
-</ol>
-<p>a) Documentos electrónicos normalizados correspondientes a los servicios, procedimientos y trámites que se especifiquen conforme a lo dispuesto en la norma de creación del registro, cumplimentados de acuerdo con formatos preestablecidos.</p>
-<p>b) Cualquier solicitud, escrito o comunicación distinta de los mencionados en el párrafo anterior dirigido a cualquier Administración Pública.</p>
-<ol start="4">
-<li>De acuerdo con el artículo 16.8 de la Ley 39/2015, de 1 de octubre, no se tendrán por presentados en el registro aquellos documentos e información cuyo régimen especial establezca otra forma de presentación. En estos supuestos, el órgano administrativo competente para la tramitación del procedimiento comunicará esta circunstancia al interesado e informará de los requisitos exigidos por la legislación específica aplicable</li>
-</ol>
-</div><div class="articulo" id="art-38-rd-203-2021" tabindex="-1"><h4>Artículo 38 RD 203/2021</h4>
-<p><em>Registro Electrónico General de la Administración General del Estado.</em></p>
-<ol>
-<li>El Registro Electrónico General de la Administración General del Estado será gestionado por el Ministerio de Política Territorial y Función Pública en colaboración con el Ministerio de Asuntos Económicos y Transformación Digital y se configura como el conjunto agregado de:</li>
-</ol>
-<p>a) Los asientos practicados a través de las aplicaciones de que dispongan las unidades que realicen anotaciones en registro.</p>
-<p>b) Las anotaciones que se realicen en cualquier aplicación que proporcione soporte a procedimientos específicos.</p>
-<p>c) Las anotaciones que se practiquen por medio del servicio electrónico para la presentación de solicitudes, escritos y comunicaciones que no dispongan de modelos normalizados de presentación, independientemente de las Administraciones Públicas u organismos públicos o entidades de derecho público vinculados o dependientes a las que vayan dirigidos. Dicho servicio electrónico será accesible desde la sede electrónica del PAGe de la Administración General del Estado.</p>
-<ol start="2">
-<li>Las anotaciones en el Registro General de la Administración General del Estado tendrán plena eficacia y validez para todas las Administraciones Públicas.</li>
-</ol>
-</div><div class="articulo" id="art-39-rd-203-2021" tabindex="-1"><h4>Artículo 39 RD 203/2021</h4>
-<p><em>Presentación y tratamiento de documentos en registro.</em></p>
-<ol>
-<li>
-<p>Las Administraciones Públicas podrán determinar los formatos y estándares a los que deberán ajustarse los documentos presentados por las personas interesadas en el registro siempre que cumplan con lo previsto en el Esquema Nacional de Interoperabilidad y normativa correspondiente.</p>
-</li>
-<li>
-<p>En el caso de que se detecte código malicioso susceptible de afectar a la integridad o seguridad del sistema en documentos que ya hayan sido registrados, se requerirá su subsanación al interesado que los haya aportado de acuerdo con lo previsto en el artículo 14.3 de este Reglamento.</p>
-</li>
-<li>
-<p>Los documentos en soporte no electrónico se presentarán a través de las oficinas de asistencia en materia de registros. Cuando se presenten documentos originales o copias auténticas en soporte no electrónico, desde el momento en que sean digitalizados conforme a lo dispuesto en las correspondientes normas técnicas de interoperabilidad, tendrán la consideración de copia electrónica auténtica de documento en soporte papel con la misma validez para su tramitación que los documentos aportados en soporte papel, conforme a las previsiones del artículo 27 de la Ley 39/2015, de 1 de octubre.</p>
-</li>
-<li>
-<p>Cuando el tamaño de los documentos registrados exceda la capacidad que se determine para el Sistema de Interconexión de Registros (SIR), su remisión a la Administración y órgano al que van dirigidos podrá sustituirse por la puesta a disposición de los documentos, previamente depositados en un repositorio de intercambio de ficheros.</p>
-</li>
-</ol>
-<p>En ámbito de la Administración General del Estado dicho repositorio de intercambio de ficheros será de titularidad pública y tanto los documentos depositados como los datos que estos contengan no podrán ser utilizados para fines distintos a los previstos en la normativa que regule el procedimiento para el que han sido objeto de registro.</p>
-<ol start="5">
-<li>
-<p>Los documentos presentados en las oficinas de asistencia en materia de registro serán devueltos a las personas interesadas inmediatamente tras su digitalización o, en caso contrario, se les aplicará lo previsto en el artículo 53 de este Reglamento.</p>
-</li>
-<li>
-<p>El archivo de los documentos intercambiados por registro corresponderá al órgano competente para la tramitación del procedimiento, de acuerdo al plazo que determine su normativa.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-40-rd-203-2021" tabindex="-1"><h4>Artículo 40 RD 203/2021</h4>
-<p><em>Oficinas de asistencia en materia de registros en el ámbito de la Administración General del Estado.</em></p>
-<ol>
-<li>Las Oficinas de asistencia en materia de registros tienen naturaleza de órgano administrativo de acuerdo con lo dispuesto en el artículo 5 de la Ley 40/2015, de 1 de octubre.</li>
-</ol>
-<p>La creación de nuevas Oficinas, así como la modificación o supresión de las existentes se realizará conforme a lo previsto en el artículo 59.2 de la Ley 40/2015, de 1 de octubre.</p>
-<ol start="2">
-<li>
-<p>La Administración General del Estado contará con un directorio geográfico de las Oficinas de asistencia en materia de registros que será gestionado por el Ministerio de Política Territorial y Función Pública. A tal efecto, el órgano del que dependa la correspondiente Oficina de asistencia deberá comunicar de forma inmediata al citado Ministerio la aprobación de la norma por la que se cree, modifique o suprima dicha oficina, de acuerdo con lo establecido en el Esquema Nacional de Interoperabilidad, garantizando su actualización permanente.</p>
-</li>
-<li>
-<p>Las Oficinas de asistencia en materia de registros desarrollarán las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) La digitalización de las solicitudes, escritos y comunicaciones en papel que se presenten o sean recibidos en la Oficina y se dirijan a cualquier órgano, organismo público o entidad de derecho público de cualquier Administración Pública, así como su anotación en el Registro Electrónico General o Registro electrónico de cada organismo o entidad según corresponda.</p>
-<p>b) La anotación, en su caso, de los asientos de salida que se realicen de acuerdo con lo dispuesto en el artículo 16 de la Ley 39/2015, de 1 de octubre.</p>
-<p>c) La emisión del correspondiente recibo que acredite la fecha y hora de presentación de solicitudes, comunicaciones y documentos que presenten las personas interesadas.</p>
-<p>d) La expedición de copias electrónicas auténticas tras la digitalización de cualquier documento original o copia auténtica que presenten las personas interesadas y que se vaya a incorporar a un expediente administrativo a través de dicha oficina en el registro electrónico correspondiente.</p>
-<p>e) La información en materia de identificación y firma electrónica, para la presentación de solicitudes, escritos y comunicaciones a través de medios electrónicos en los trámites y procedimientos para los que se haya conferido habilitación.</p>
-<p>f) La identificación o firma electrónica del interesado, cuando se trate de una persona no obligada a la relación electrónica con la Administración, en los procedimientos administrativos para los que se haya previsto habilitación.</p>
-<p>g) La práctica de notificaciones, en el ámbito de actuación de esa Oficina, cuando el interesado o su representante comparezcan de forma espontánea en la Oficina y solicite la comunicación o notificación personal en ese momento.</p>
-<p>h) La comunicación a las personas interesadas del código de identificación del órgano, organismo público o entidad a la que se dirige la solicitud, escrito o comunicación.</p>
-<p>i) La iniciación de la tramitación del apoderamiento presencial apud acta en los términos previstos en el artículo 6 de la Ley 39/2015, de 1 de octubre.</p>
-<p>j) Cualesquiera otras funciones que se les atribuyan legal o reglamentariamente.</p>
-</div><h3 class="ley-grupo">RD 203/2021: copias auténticas (arts. 47 a 49)</h3>
-<div class="articulo" id="art-47-rd-203-2021" tabindex="-1"><h4>Artículo 47 RD 203/2021</h4>
-<p><em>Requisitos de validez y eficacia de las copias auténticas de documentos.</em></p>
-<ol>
-<li>
-<p>De acuerdo con lo previsto en el artículo 27.2 de la Ley 39/2015, de 1 de octubre, tendrá la consideración de copia auténtica de un documento público administrativo o privado original o de otra copia auténtica, la realizada, cualquiera que sea su soporte, por los órganos competentes de las Administraciones Públicas en las que quede garantizada la identidad del órgano que ha realizado la copia y su contenido.</p>
-</li>
-<li>
-<p>Las copias auténticas se expedirán siempre a partir de un original o de otra copia auténtica y tendrán la misma validez y eficacia que los documentos originales.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-48-rd-203-2021" tabindex="-1"><h4>Artículo 48 RD 203/2021</h4>
-<p><em>Órganos competentes para la emisión de copias auténticas de documentos en el ámbito estatal.</em></p>
-<ol>
-<li>En el ámbito estatal, serán competentes para la expedición de copias auténticas de documentos públicos administrativos o documentos privados, que sean documentos originales o copias auténticas de documento original los siguientes órganos:</li>
-</ol>
-<p>a) Los órganos a los que corresponda la emisión de los documentos originales.</p>
-<p>b) Los órganos a los que corresponda la custodia y archivo de documentos.</p>
-<p>c) Los órganos que hayan previsto sus normas de competencia.</p>
-<p>d) Las oficinas de asistencia en materia de registros, respecto de los documentos originales o copias auténticas presentados por las personas interesadas para que se remitan desde la Oficina a la unidad competente para su incorporación a un expediente administrativo.</p>
-<ol start="2">
-<li>
-<p>La expedición de copias auténticas de documentos públicos administrativos o documentos privados, que sean documentos originales o copias auténticas de documento original, podrá llevarse a cabo mediante actuación administrativa automatizada o por personal funcionario habilitado inscrito en el Registro de Funcionarios Habilitados de la Administración General del Estado al que se refiere el artículo 31 de este Reglamento.</p>
-</li>
-<li>
-<p>Los titulares de los órganos que se relacionan en los párrafos a), b) c) y d) del apartado 1 de este artículo designarán a los funcionarios y funcionarias habilitados para la emisión de las copias electrónicas auténticas, que se llevará a cabo mediante el correspondiente proceso de digitalización.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-49-rd-203-2021" tabindex="-1"><h4>Artículo 49 RD 203/2021</h4>
-<p><em>Emisión de copias de documentos aportados en papel por el interesado.</em></p>
-<p>Cuando el interesado presente en papel una copia de un documento público administrativo o de un documento privado para incorporarlo a un expediente administrativo, el proceso de digitalización por la Administración Pública generará una copia electrónica que tendrá el mismo valor que la copia presentada en papel.</p>
-</div><h3 class="ley-grupo">RD 203/2021: Sistema de Interconexión de Registros (art. 60)</h3>
-<div class="articulo" id="art-60-rd-203-2021" tabindex="-1"><h4>Artículo 60 RD 203/2021</h4>
-<p><em>Sistema de interconexión de Registros.</em></p>
-<ol>
-<li>
-<p>Las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de cada Administración, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán ser interoperables.</p>
-</li>
-<li>
-<p>Las interconexiones entre Registros de las Administraciones Públicas deberán realizarse a través del Sistema de Interconexión de Registros (SIR) gestionado por el Ministerio de Asuntos Económicos y Transformación Digital en colaboración con el Ministerio de Política Territorial y Función Pública de acuerdo con lo previsto en el Esquema Nacional de Interoperabilidad y en la correspondiente Norma Técnica.</p>
-</li>
-<li>
-<p>En el ámbito de la Administración General del Estado y sus organismos públicos y entidades de derecho público vinculados o dependientes las aplicaciones o sistemas de información para el tratamiento del Registro Electrónico General de la Administración General del Estado, así como del registro electrónico de cada organismo público o entidad de derecho público vinculado o dependiente, deberán permitir la interoperabilidad con los sistemas de gestión de expedientes de las unidades de tramitación correspondientes.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-29/index.html"><small>Tema anterior · 29</small><strong>Reglamento europeo de IA y su adaptación en España</strong></a><a class="siguiente" href="../unidad-31/index.html"><small>Tema siguiente · 31</small><strong>La notificación administrativa: requisitos y estructura</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2689,7 +2727,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2708,7 +2747,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2724,11 +2763,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

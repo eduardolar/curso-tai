@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#cuatro-miradas-al-mismo-servicio"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cuatro miradas al mismo servicio</span></a></li><li><a href="#diseño-universal-la-idea-y-los-siete-principios"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Diseño universal: la idea y los siete principios</span></a></li><li><a href="#acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Acceso a productos y servicios TIC: la ley y la norma europea</span></a></li><li><a href="#productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Productos de apoyo, orden de foco y avisos de estado</span></a></li><li><a href="#usabilidad-y-diseño-centrado-en-las-personas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Usabilidad y diseño centrado en las personas</span></a></li><li><a href="#cómo-se-evalúa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo se evalúa</span></a></li><li><a href="#confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Confidencialidad y disponibilidad en el puesto de usuario</span></a></li><li><a href="#copias-de-seguridad-y-continuidad"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Copias de seguridad y continuidad</span></a></li><li><a href="#seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el desarrollo: el ciclo de vida seguro</span></a></li><li><a href="#requisitos-amenazas-y-principios-de-diseño"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Requisitos, amenazas y principios de diseño</span></a></li><li><a href="#owasp-top-10-asvs-y-las-debilidades-más-típicas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OWASP Top 10, ASVS y las debilidades más típicas</span></a></li><li><a href="#validar-la-entrada-inyección-sql-y-xss"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Validar la entrada, inyección SQL y XSS</span></a></li><li><a href="#csrf-sesiones-y-autorización"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">CSRF, sesiones y autorización</span></a></li><li><a href="#pruebas-de-seguridad-y-cadena-de-suministro"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Pruebas de seguridad y cadena de suministro</span></a></li><li><a href="#seguro-y-accesible-por-diseño"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguro y accesible por diseño</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Accesibilidad, diseño universal y usabilidad"><span>Bloque III</span><span>Tema oficial III.8</span><span>Tema 56</span></p>
 <h1>Diseño universal, usabilidad de productos TIC, confidencialidad en el puesto de usuario y seguridad en el desarrollo</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#cuatro-miradas-al-mismo-servicio"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cuatro miradas al mismo servicio</span></a></li><li><a href="#diseño-universal-la-idea-y-los-siete-principios"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Diseño universal: la idea y los siete principios</span></a></li><li><a href="#acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Acceso a productos y servicios TIC: la ley y la norma europea</span></a></li><li><a href="#productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Productos de apoyo, orden de foco y avisos de estado</span></a></li><li><a href="#usabilidad-y-diseño-centrado-en-las-personas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Usabilidad y diseño centrado en las personas</span></a></li><li><a href="#cómo-se-evalúa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo se evalúa</span></a></li><li><a href="#confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Confidencialidad y disponibilidad en el puesto de usuario</span></a></li><li><a href="#copias-de-seguridad-y-continuidad"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Copias de seguridad y continuidad</span></a></li><li><a href="#seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el desarrollo: el ciclo de vida seguro</span></a></li><li><a href="#requisitos-amenazas-y-principios-de-diseño"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Requisitos, amenazas y principios de diseño</span></a></li><li><a href="#owasp-top-10-asvs-y-las-debilidades-más-típicas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OWASP Top 10, ASVS y las debilidades más típicas</span></a></li><li><a href="#validar-la-entrada-inyección-sql-y-xss"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Validar la entrada, inyección SQL y XSS</span></a></li><li><a href="#csrf-sesiones-y-autorización"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">CSRF, sesiones y autorización</span></a></li><li><a href="#pruebas-de-seguridad-y-cadena-de-suministro"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Pruebas de seguridad y cadena de suministro</span></a></li><li><a href="#seguro-y-accesible-por-diseño"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguro y accesible por diseño</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#cuatro-miradas-al-mismo-servicio"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cuatro miradas al mismo servicio</span></a></li><li><a href="#diseño-universal-la-idea-y-los-siete-principios"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Diseño universal: la idea y los siete principios</span></a></li><li><a href="#acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Acceso a productos y servicios TIC: la ley y la norma europea</span></a></li><li><a href="#productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Productos de apoyo, orden de foco y avisos de estado</span></a></li><li><a href="#usabilidad-y-diseño-centrado-en-las-personas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Usabilidad y diseño centrado en las personas</span></a></li><li><a href="#cómo-se-evalúa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo se evalúa</span></a></li><li><a href="#confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Confidencialidad y disponibilidad en el puesto de usuario</span></a></li><li><a href="#copias-de-seguridad-y-continuidad"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Copias de seguridad y continuidad</span></a></li><li><a href="#seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el desarrollo: el ciclo de vida seguro</span></a></li><li><a href="#requisitos-amenazas-y-principios-de-diseño"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Requisitos, amenazas y principios de diseño</span></a></li><li><a href="#owasp-top-10-asvs-y-las-debilidades-más-típicas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OWASP Top 10, ASVS y las debilidades más típicas</span></a></li><li><a href="#validar-la-entrada-inyección-sql-y-xss"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Validar la entrada, inyección SQL y XSS</span></a></li><li><a href="#csrf-sesiones-y-autorización"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">CSRF, sesiones y autorización</span></a></li><li><a href="#pruebas-de-seguridad-y-cadena-de-suministro"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Pruebas de seguridad y cadena de suministro</span></a></li><li><a href="#seguro-y-accesible-por-diseño"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguro y accesible por diseño</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> distingues accesibilidad, diseño universal, usabilidad y seguridad, aplicas los siete principios del diseño universal, proteges un puesto de usuario y reconoces los fallos de desarrollo más típicos (inyección SQL, XSS, CSRF, sesiones) con la prueba que los encuentra.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Los siete principios del diseño universal, qué es accesibilidad y qué es usabilidad (ISO 9241) y qué norma europea cubre los productos TIC.</li>
 <li>Qué protege cada control del puesto de usuario (cifrado, bloqueo, copia, MDM) y cuál es su límite.</li>
 <li>Inyección SQL, XSS, CSRF, OWASP Top 10, validación de entradas, mínimo privilegio y la diferencia entre SAST, DAST y SCA.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#cuatro-miradas-al-mismo-servicio"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cuatro miradas al mismo servicio</span></a></li><li><a href="#diseño-universal-la-idea-y-los-siete-principios"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Diseño universal: la idea y los siete principios</span></a></li><li><a href="#acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Acceso a productos y servicios TIC: la ley y la norma europea</span></a></li><li><a href="#productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Productos de apoyo, orden de foco y avisos de estado</span></a></li><li><a href="#usabilidad-y-diseño-centrado-en-las-personas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Usabilidad y diseño centrado en las personas</span></a></li><li><a href="#cómo-se-evalúa"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Cómo se evalúa</span></a></li><li><a href="#confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Confidencialidad y disponibilidad en el puesto de usuario</span></a></li><li><a href="#copias-de-seguridad-y-continuidad"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Copias de seguridad y continuidad</span></a></li><li><a href="#seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Seguridad en el desarrollo: el ciclo de vida seguro</span></a></li><li><a href="#requisitos-amenazas-y-principios-de-diseño"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Requisitos, amenazas y principios de diseño</span></a></li><li><a href="#owasp-top-10-asvs-y-las-debilidades-más-típicas"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">OWASP Top 10, ASVS y las debilidades más típicas</span></a></li><li><a href="#validar-la-entrada-inyección-sql-y-xss"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Validar la entrada, inyección SQL y XSS</span></a></li><li><a href="#csrf-sesiones-y-autorización"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">CSRF, sesiones y autorización</span></a></li><li><a href="#pruebas-de-seguridad-y-cadena-de-suministro"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Pruebas de seguridad y cadena de suministro</span></a></li><li><a href="#seguro-y-accesible-por-diseño"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Seguro y accesible por diseño</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="cuatro-miradas-al-mismo-servicio"><h2 id="cuatro-miradas-al-mismo-servicio" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Cuatro miradas al mismo servicio</h2><p>Un servicio público tiene que poder usarlo cualquier persona, permitir que se logre lo que se busca sin esfuerzo de más y proteger la información. Cuatro palabras miran ese mismo servicio desde ángulos distintos.</p>
+<section class="seccion apartado" aria-labelledby="cuatro-miradas-al-mismo-servicio"><h3 id="cuatro-miradas-al-mismo-servicio" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Cuatro miradas al mismo servicio</h3><p>Un servicio público tiene que poder usarlo cualquier persona, permitir que se logre lo que se busca sin esfuerzo de más y proteger la información. Cuatro palabras miran ese mismo servicio desde ángulos distintos.</p>
 <figure class="figura"><a class="ampliar" href="img/56-cuatro-miradas.png"><img class="ampliable" width="1500" height="775" src="img/56-cuatro-miradas.png" alt="Cuatro columnas sobre una sede electrónica de inspecciones: accesibilidad, que pregunta si se han quitado las barreras para personas con discapacidad; diseño universal, que pregunta si nació pensado para la mayor diversidad sin adaptarlo después; usabilidad, que pregunta si usuarios concretos logran su objetivo con efectividad, eficiencia y satisfacción; y seguridad, que pregunta si se protegen datos, funciones y continuidad; debajo, una nota: ninguna sustituye a las demás"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿qué mirada es?
 ? Un formulario pide los mismos datos en tres pantallas y muchos usuarios lo abandonan a medias. ¿Qué mirada lo detecta?
@@ -885,7 +921,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> accesible no significa automáticamente usable. Un formulario puede funcionar con lector de pantalla y teclado y seguir siendo larguísimo o confuso.</p>
 <p>Dos ejemplos para recordarlo: un vídeo sin subtítulos excluye a una persona sorda y también falla en una sala ruidosa; un contraste pobre perjudica a quien tiene baja visión y a quien mira el móvil al sol. Pensar para las situaciones difíciles mejora el producto para todos, como una rampa que también sirve a un carrito o a una maleta.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="diseño-universal-la-idea-y-los-siete-principios"><h2 id="diseño-universal-la-idea-y-los-siete-principios" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Diseño universal: la idea y los siete principios</h2><p>El <strong>art. 2.l LGDPD</strong> define el diseño universal o diseño para todas las personas: concebir o proyectar desde el origen, siempre que sea posible, entornos, productos y servicios para que los pueda usar todo el mundo, en la mayor extensión posible, sin adaptación ni diseño especializado. <strong>No excluye los productos de apoyo</strong> de quien los necesita: una interfaz común puede funcionar con un lector de pantalla o con una línea braille.</p>
+<section class="seccion apartado" aria-labelledby="diseño-universal-la-idea-y-los-siete-principios"><h3 id="diseño-universal-la-idea-y-los-siete-principios" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Diseño universal: la idea y los siete principios</h3><p>El <strong>art. 2.l LGDPD</strong> define el diseño universal o diseño para todas las personas: concebir o proyectar desde el origen, siempre que sea posible, entornos, productos y servicios para que los pueda usar todo el mundo, en la mayor extensión posible, sin adaptación ni diseño especializado. <strong>No excluye los productos de apoyo</strong> de quien los necesita: una interfaz común puede funcionar con un lector de pantalla o con una línea braille.</p>
 <p>Se confunde con el <strong>ajuste razonable</strong> (art. 2.m LGDPD): este adapta algo a una persona concreta cuando lo pide y sin carga desproporcionada. Son complementarios: proyectar una entrada sin escalones no impide resolver después una barrera concreta.</p>
 <figure class="figura"><a class="ampliar" href="img/56-siete-principios.png"><img loading="lazy" class="ampliable" width="1500" height="841" src="img/56-siete-principios.png" alt="Siete tarjetas numeradas con los principios del diseño universal en su orden: uso equitativo, flexibilidad de uso, uso simple e intuitivo, información perceptible, tolerancia al error, bajo esfuerzo físico y tamaño y espacio para el acceso y el uso, con una fila de siete letras que forman las siglas UFSITBE"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Los publicó en 1997 (versión 2.0) el Center for Universal Design de la Universidad Estatal de Carolina del Norte. Son una <strong>guía</strong> general, no una certificación técnica ni una lista de todo lo que hace bueno a un diseño: también cuentan el coste, la seguridad o la cultura. Para recordar el orden, usa las siglas <strong>UFSITBE</strong>: Uso equitativo, Flexibilidad, Sencillez, Información perceptible, Tolerancia al error, Bajo esfuerzo y Espacio.</p>
@@ -949,7 +985,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el diseño universal no es «una única solución rígida». Precisamente admite flexibilidad y no elimina los productos de apoyo: la meta es servir a la mayor diversidad desde el origen, no obligar a todos a interactuar igual.</p>
 <p><strong>Cuándo se aplica:</strong> no se deja para una auditoría final. En requisitos se estudia la diversidad de usuarios; en arquitectura se eligen componentes compatibles con productos de apoyo; en prototipos se ofrecen alternativas equivalentes; en pruebas participan personas con capacidades distintas. Descubrir al final que todo depende de arrastrar con precisión sale caro.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><h2 id="acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Acceso a productos y servicios TIC: la ley y la norma europea</h2><p>Las tecnologías de la información y la comunicación (TIC) son los ordenadores, las aplicaciones, los quioscos de autoservicio, los documentos o los servicios de voz y vídeo. Su accesibilidad tiene un marco legal y una norma técnica europea.</p>
+<section class="seccion apartado" aria-labelledby="acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea"><h3 id="acceso-a-productos-y-servicios-tic-la-ley-y-la-norma-europea" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Acceso a productos y servicios TIC: la ley y la norma europea</h3><p>Las tecnologías de la información y la comunicación (TIC) son los ordenadores, las aplicaciones, los quioscos de autoservicio, los documentos o los servicios de voz y vídeo. Su accesibilidad tiene un marco legal y una norma técnica europea.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Del derecho a la norma técnica
 tabla marco:
 Pieza;Qué dice;Dónde
@@ -1038,7 +1074,7 @@ marcar: A2:C2
 ~ Dos versiones de una norma no tienen por qué valer lo mismo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><h2 id="productos-de-apoyo-orden-de-foco-y-avisos-de-estado" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Productos de apoyo, orden de foco y avisos de estado</h2><p>Un <strong>producto de apoyo</strong> mantiene o mejora la autonomía de una persona: lector de pantalla, ampliador, línea braille, reconocimiento de voz, teclado alternativo o pulsador. Para que funcione, la aplicación debe exponer de cada control su <strong>nombre, función, estado y valor</strong> mediante las interfaces de accesibilidad de la plataforma.</p>
+<section class="seccion apartado" aria-labelledby="productos-de-apoyo-orden-de-foco-y-avisos-de-estado"><h3 id="productos-de-apoyo-orden-de-foco-y-avisos-de-estado" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Productos de apoyo, orden de foco y avisos de estado</h3><p>Un <strong>producto de apoyo</strong> mantiene o mejora la autonomía de una persona: lector de pantalla, ampliador, línea braille, reconocimiento de voz, teclado alternativo o pulsador. Para que funcione, la aplicación debe exponer de cada control su <strong>nombre, función, estado y valor</strong> mediante las interfaces de accesibilidad de la plataforma.</p>
 <p>El <strong>orden de foco</strong> es el orden en que se llega a los controles al pulsar Tab (y Mayús + Tab para volver). Debe seguir el sentido de la tarea: si una ficha tiene tres acciones relacionadas, se recorren juntas y en orden. El foco además se distingue de cómo se señala en pantalla: se prueba con el teclado.</p>
 <p>Cuando una aplicación guarda o filtra sin cambiar de pantalla, quien ve el cambio lo lee donde aparece, pero un lector de pantalla puede seguir leyendo el control enfocado y no enterarse. Una <strong>región viva</strong> lo anuncia sin obligar a abandonar el control.</p>
 <figure class="codigo"><figcaption>HTML</figcaption><pre><code class="language-html">&lt;p id=&quot;estado-filtro&quot; aria-live=&quot;polite&quot;&gt;&lt;/p&gt;
@@ -1095,7 +1131,7 @@ marcar: A2:C2
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-apoyo-foco-avisos.png"><img loading="lazy" class="ampliable" width="1500" height="939" src="img/56-apoyo-foco-avisos.png" alt="Cuatro fichas numeradas con lo que cada control debe exponer a los productos de apoyo (nombre, función, estado y valor), dos recuadros sobre orden de foco y región viva, y tres filas que comparan aria-live polite, role status y aria-live assertive."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="usabilidad-y-diseño-centrado-en-las-personas"><h2 id="usabilidad-y-diseño-centrado-en-las-personas" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Usabilidad y diseño centrado en las personas</h2><p>La norma <strong>ISO 9241-11:2018</strong> define la usabilidad como el grado en que <strong>usuarios especificados</strong> alcanzan <strong>objetivos especificados</strong> con <strong>efectividad, eficiencia y satisfacción</strong> en un <strong>contexto de uso especificado</strong>. La palabra «especificados» evita una trampa: la usabilidad no es una cualidad absoluta. Una consola de comandos puede ser eficiente para el personal técnico y casi imposible para un ciudadano ocasional.</p>
+<section class="seccion apartado" aria-labelledby="usabilidad-y-diseño-centrado-en-las-personas"><h3 id="usabilidad-y-diseño-centrado-en-las-personas" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Usabilidad y diseño centrado en las personas</h3><p>La norma <strong>ISO 9241-11:2018</strong> define la usabilidad como el grado en que <strong>usuarios especificados</strong> alcanzan <strong>objetivos especificados</strong> con <strong>efectividad, eficiencia y satisfacción</strong> en un <strong>contexto de uso especificado</strong>. La palabra «especificados» evita una trampa: la usabilidad no es una cualidad absoluta. Una consola de comandos puede ser eficiente para el personal técnico y casi imposible para un ciudadano ocasional.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1175,7 +1211,7 @@ paso: **Cuidado al leerlo.** Las 9 personas que fallaron no entran en esa media:
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p>Las diez heurísticas de Nielsen, como lista de principios de inspección, se estudian en el tema 55.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-evalúa"><h2 id="cómo-se-evalúa" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Cómo se evalúa</h2><p>Evaluar no es preguntar al equipo si el trámite «parece fácil». Se parte de tareas realistas, usuarios representativos, criterios de éxito y contexto. La evaluación <strong>formativa</strong> guía los cambios mientras se diseña; la <strong>sumativa</strong> estima el resultado final o compara versiones.</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-evalúa"><h3 id="cómo-se-evalúa" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Cómo se evalúa</h3><p>Evaluar no es preguntar al equipo si el trámite «parece fácil». Se parte de tareas realistas, usuarios representativos, criterios de éxito y contexto. La evaluación <strong>formativa</strong> guía los cambios mientras se diseña; la <strong>sumativa</strong> estima el resultado final o compara versiones.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1272,7 +1308,7 @@ marcar: C2:C11
 ~ Frecuencia no es lo único.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><h2 id="confidencialidad-y-disponibilidad-en-el-puesto-de-usuario" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Confidencialidad y disponibilidad en el puesto de usuario</h2><p>El <strong>puesto de usuario final</strong> es el ordenador, el móvil, los periféricos, los soportes extraíbles, las aplicaciones, el perfil y los datos locales o sincronizados. Está cerca de la persona, así que se expone a pérdida, robo, miradas ajenas, errores y malware. La <strong>confidencialidad</strong> limita el acceso a las personas autorizadas; la <strong>disponibilidad</strong> permite acceder cuando se necesita.</p>
+<section class="seccion apartado" aria-labelledby="confidencialidad-y-disponibilidad-en-el-puesto-de-usuario"><h3 id="confidencialidad-y-disponibilidad-en-el-puesto-de-usuario" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Confidencialidad y disponibilidad en el puesto de usuario</h3><p>El <strong>puesto de usuario final</strong> es el ordenador, el móvil, los periféricos, los soportes extraíbles, las aplicaciones, el perfil y los datos locales o sincronizados. Está cerca de la persona, así que se expone a pérdida, robo, miradas ajenas, errores y malware. La <strong>confidencialidad</strong> limita el acceso a las personas autorizadas; la <strong>disponibilidad</strong> permite acceder cuando se necesita.</p>
 <figure class="figura"><a class="ampliar" href="img/56-puesto-capas.png"><img loading="lazy" class="ampliable" width="1500" height="823" src="img/56-puesto-capas.png" alt="Cuatro bandas apiladas del puesto de usuario: la persona y la sesión, con permisos, bloqueo, autenticación multifactor y mesa y pantalla limpias; el equipo, con cifrado, configuración base, parcheado y EDR; los datos, con minimización, control de soportes, DLP y copia; y la gestión central MDM o UEM con inventario, certificados y borrado remoto"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: casos del puesto de usuario
 ? Roban un portátil apagado con el disco cifrado por completo. ¿Qué ocurre con los datos?
@@ -1345,7 +1381,7 @@ marcar: C2:C11
 <p>La protección empieza por <strong>clasificar y reducir datos</strong>: menos copias locales, menos exposición. Los permisos se dan por función y con <strong>mínimo privilegio</strong>, las cuentas de administración se separan del uso ordinario, la pantalla se bloquea al ausentarse, y la <strong>mesa limpia</strong> retira expedientes, notas y soportes mientras la <strong>pantalla limpia</strong> evita que vean datos las visitas o una videollamada.</p>
 <p>Sobre el cifrado, el temario cita tres niveles (NIST SP 800-111): de disco completo, de volúmenes o discos virtuales y de archivos o carpetas. En Windows, <strong>BitLocker</strong> admite AES con claves de 128 o 256 bits. El <strong>TPM</strong> puede proteger claves y vincular el desbloqueo al estado del equipo, pero no sustituye a las credenciales ni a la recuperación; las claves de recuperación se custodian aparte y se prueban. La <strong>autenticación multifactor (MFA)</strong> reduce el efecto de un robo de contraseña, y no conviene impedir pegar contraseñas: bloquea a los gestores de contraseñas.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="copias-de-seguridad-y-continuidad"><h2 id="copias-de-seguridad-y-continuidad" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Copias de seguridad y continuidad</h2><p>Una <strong>sincronización</strong> replica cambios; una <strong>copia</strong> permite volver a un estado anterior. Si un ransomware cifra un archivo y la sincronización propaga el cifrado, no hay recuperación salvo que exista historial de versiones o una copia independiente. La <strong>regla 3-2-1</strong> propone tres copias de los datos, en dos tipos de soporte, con una fuera del emplazamiento; el temario la presenta como base, no como garantía automática.</p>
+<section class="seccion apartado" aria-labelledby="copias-de-seguridad-y-continuidad"><h3 id="copias-de-seguridad-y-continuidad" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Copias de seguridad y continuidad</h3><p>Una <strong>sincronización</strong> replica cambios; una <strong>copia</strong> permite volver a un estado anterior. Si un ransomware cifra un archivo y la sincronización propaga el cifrado, no hay recuperación salvo que exista historial de versiones o una copia independiente. La <strong>regla 3-2-1</strong> propone tres copias de los datos, en dos tipos de soporte, con una fuera del emplazamiento; el temario la presenta como base, no como garantía automática.</p>
 <p>Dos objetivos miden cuánto se puede perder y cuánto se puede tardar:</p>
 <div class="tabla"><table>
 <thead>
@@ -1394,7 +1430,7 @@ marcar: C2:C11
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-copias-rpo-rto.png"><img loading="lazy" class="ampliable" width="1500" height="834" src="img/56-copias-rpo-rto.png" alt="Esquema de copias y continuidad: la sincronización replica también los daños y la copia permite volver atrás; la regla 3-2-1 con tres copias, dos soportes y una fuera del emplazamiento; y los objetivos RPO (pérdida tolerable) y RTO (tiempo de recuperación)."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><h2 id="seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Seguridad en el desarrollo: el ciclo de vida seguro</h2><p>La seguridad en el desarrollo busca <strong>evitar que las debilidades nazcan</strong> y detectar pronto las que aparezcan. Un <strong>ciclo de vida de desarrollo de software (SDLC) seguro</strong> integra la seguridad en todas sus fases: planificación, requisitos, diseño, implementación, verificación, despliegue, operación y retirada.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro"><h3 id="seguridad-en-el-desarrollo-el-ciclo-de-vida-seguro" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Seguridad en el desarrollo: el ciclo de vida seguro</h3><p>La seguridad en el desarrollo busca <strong>evitar que las debilidades nazcan</strong> y detectar pronto las que aparezcan. Un <strong>ciclo de vida de desarrollo de software (SDLC) seguro</strong> integra la seguridad en todas sus fases: planificación, requisitos, diseño, implementación, verificación, despliegue, operación y retirada.</p>
 <figure class="figura"><a class="ampliar" href="img/56-sdlc-seguro.png"><img loading="lazy" class="ampliable" width="1500" height="972" src="img/56-sdlc-seguro.png" alt="Siete filas con las fases de un ciclo de vida seguro, cada una con su pregunta de seguridad y su evidencia: requisitos, diseño, construcción, verificación, despliegue, operación y retirada; debajo, un aviso sobre la prueba de penetración al final"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El marco <strong>NIST SP 800-218, SSDF v1.1 (2022)</strong> agrupa prácticas en cuatro grupos: <strong>PO</strong> (preparar la organización), <strong>PS</strong> (proteger el software), <strong>PW</strong> (producir software bien protegido) y <strong>RV</strong> (responder a vulnerabilidades). Según el temario es la edición final; la versión 1.2 seguía como borrador y no la sustituía. El SSDF se integra en el SDLC que ya use la organización.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: SDLC seguro y SSDF
@@ -1423,7 +1459,7 @@ marcar: C2:C11
 ~ Un borrador no sustituye a una edición final.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="requisitos-amenazas-y-principios-de-diseño"><h2 id="requisitos-amenazas-y-principios-de-diseño" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Requisitos, amenazas y principios de diseño</h2><p>Los requisitos funcionales dicen qué hace el sistema; los de <strong>seguridad</strong> dicen qué impide, limita, registra o recupera. «El gestor consulta expedientes de su unidad» exige autenticar, autorizar cada petición y registrar los accesos. Los <strong>casos de abuso</strong> describen cómo quebrar el objetivo y dan criterios comprobables.</p>
+<section class="seccion apartado" aria-labelledby="requisitos-amenazas-y-principios-de-diseño"><h3 id="requisitos-amenazas-y-principios-de-diseño" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Requisitos, amenazas y principios de diseño</h3><p>Los requisitos funcionales dicen qué hace el sistema; los de <strong>seguridad</strong> dicen qué impide, limita, registra o recupera. «El gestor consulta expedientes de su unidad» exige autenticar, autorizar cada petición y registrar los accesos. Los <strong>casos de abuso</strong> describen cómo quebrar el objetivo y dan criterios comprobables.</p>
 <p>El <strong>modelado de amenazas</strong> representa activos, actores, flujos, almacenes y fronteras de confianza. El mnemónico inglés <strong>STRIDE</strong> da seis preguntas:</p>
 <div class="tabla"><table>
 <thead>
@@ -1488,7 +1524,7 @@ marcar: C2:C11
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-stride-principios.png"><img loading="lazy" class="ampliable" width="1500" height="818" src="img/56-stride-principios.png" alt="Seis fichas con las letras de STRIDE (suplantación, manipulación, repudio, divulgación de información, denegación de servicio y elevación de privilegios) con un ejemplo cada una, y cuatro principios de diseño: defensa en profundidad, separación de funciones, mínimo privilegio y fallos seguros."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="owasp-top-10-asvs-y-las-debilidades-más-típicas"><h2 id="owasp-top-10-asvs-y-las-debilidades-más-típicas" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>OWASP Top 10, ASVS y las debilidades más típicas</h2><p>El <strong>OWASP Top 10</strong> es un documento de concienciación sobre los riesgos críticos de aplicaciones web. Su edición 2025 sitúa, según el temario: Broken Access Control en A01, Security Misconfiguration en A02, Software Supply Chain Failures en A03, <strong>Injection en A05</strong> y Mishandling of Exceptional Conditions en A10. Los números cambian entre ediciones. Sirve para sensibilizar, pero no es un catálogo completo de requisitos ni una certificación.</p>
+<section class="seccion apartado" aria-labelledby="owasp-top-10-asvs-y-las-debilidades-más-típicas"><h3 id="owasp-top-10-asvs-y-las-debilidades-más-típicas" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>OWASP Top 10, ASVS y las debilidades más típicas</h3><p>El <strong>OWASP Top 10</strong> es un documento de concienciación sobre los riesgos críticos de aplicaciones web. Su edición 2025 sitúa, según el temario: Broken Access Control en A01, Security Misconfiguration en A02, Software Supply Chain Failures en A03, <strong>Injection en A05</strong> y Mishandling of Exceptional Conditions en A10. Los números cambian entre ediciones. Sirve para sensibilizar, pero no es un catálogo completo de requisitos ni una certificación.</p>
 <p>El <strong>ASVS</strong> (estándar de verificación de seguridad de aplicaciones de OWASP, versión 5.0.0 de 2025) ofrece requisitos verificables, con tres niveles (L1, L2 y L3) de profundidad creciente que la organización elige según el riesgo. Sus identificadores llevan la versión porque cambian entre ediciones.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el Top 10 no es el ASVS. El Top 10 comunica familias de riesgo; el ASVS contiene requisitos de verificación graduados. «No aparece en el Top 10» no prueba que una debilidad sea aceptable.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: OWASP Top 10 y ASVS
@@ -1518,7 +1554,7 @@ marcar: C2:C11
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-top10-asvs.png"><img loading="lazy" class="ampliable" width="1500" height="839" src="img/56-top10-asvs.png" alt="Comparación entre el OWASP Top 10 de 2025, con A01 Broken Access Control, A02 Security Misconfiguration, A03 Software Supply Chain Failures, A05 Injection y A10 Mishandling of Exceptional Conditions, y el ASVS 5.0.0 con sus niveles L1, L2 y L3."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="validar-la-entrada-inyección-sql-y-xss"><h2 id="validar-la-entrada-inyección-sql-y-xss" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Validar la entrada, inyección SQL y XSS</h2><p><strong>Toda entrada externa es no confiable</strong>: formulario, cabecera HTTP, fichero, API o mensaje. La <strong>validación</strong> comprueba tipo, longitud, formato, rango, conjunto permitido y reglas de negocio; se prefieren los valores permitidos (lista blanca) cuando se pueden definir. La comprobación crítica se repite <strong>en el servidor</strong>, porque la del navegador se puede eludir.</p>
+<section class="seccion apartado" aria-labelledby="validar-la-entrada-inyección-sql-y-xss"><h3 id="validar-la-entrada-inyección-sql-y-xss" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Validar la entrada, inyección SQL y XSS</h3><p><strong>Toda entrada externa es no confiable</strong>: formulario, cabecera HTTP, fichero, API o mensaje. La <strong>validación</strong> comprueba tipo, longitud, formato, rango, conjunto permitido y reglas de negocio; se prefieren los valores permitidos (lista blanca) cuando se pueden definir. La comprobación crítica se repite <strong>en el servidor</strong>, porque la del navegador se puede eludir.</p>
 <p>Validar no basta para cualquier destino: cada destino pide su defensa. Un fallo típico es la <strong>inyección SQL</strong>: el programa pega el texto del usuario dentro de una consulta y el atacante escribe SQL. Este ejemplo (con SQLite en Python, ejecutado) lo muestra:</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">def mal(unidad):    # concatena: vulnerable
     sql = &quot;SELECT id, titular FROM expedientes WHERE unidad = '&quot; + unidad + &quot;'&quot;
@@ -1603,7 +1639,7 @@ def bien(unidad):   # consulta parametrizada
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-inyeccion-xss.png"><img loading="lazy" class="ampliable" width="1500" height="626" src="img/56-inyeccion-xss.png" alt="Dos recuadros comparan una consulta SQL que concatena el texto del usuario y devuelve todas las filas con una consulta parametrizada que no devuelve ninguna, y tres fichas con la defensa para cada destino: validar la entrada, consultas parametrizadas y codificación de salida contra XSS."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="csrf-sesiones-y-autorización"><h2 id="csrf-sesiones-y-autorización" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>CSRF, sesiones y autorización</h2><p><strong>CSRF</strong> (Cross-Site Request Forgery, falsificación de petición en sitios cruzados): el atacante consigue que el navegador de una persona autenticada envíe una petición no deseada al servicio, aprovechando que el navegador adjunta la cookie de sesión. Las defensas habituales son un <strong>token anti-CSRF</strong> impredecible por petición, cookies con <strong>SameSite</strong> y comprobar el origen de la petición.</p>
+<section class="seccion apartado" aria-labelledby="csrf-sesiones-y-autorización"><h3 id="csrf-sesiones-y-autorización" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>CSRF, sesiones y autorización</h3><p><strong>CSRF</strong> (Cross-Site Request Forgery, falsificación de petición en sitios cruzados): el atacante consigue que el navegador de una persona autenticada envíe una petición no deseada al servicio, aprovechando que el navegador adjunta la cookie de sesión. Las defensas habituales son un <strong>token anti-CSRF</strong> impredecible por petición, cookies con <strong>SameSite</strong> y comprobar el origen de la petición.</p>
 <p>La <strong>sesión</strong> identifica a quien ya inició sesión. Se protege con un identificador aleatorio y largo; regenerándolo tras iniciar sesión; con caducidad por inactividad; invalidándolo en el servidor al cerrar sesión; y sin ponerlo en la dirección. La cookie lleva marcas: <strong>HttpOnly</strong> (los scripts del cliente no la leen: mitiga el robo con XSS), <strong>Secure</strong> (solo se envía por conexión cifrada) y <strong>SameSite</strong> (limita su envío desde otros sitios).</p>
 <p>La <strong>autorización vive en el servidor</strong>: ocultar un botón solo cambia la interfaz, y un identificador impredecible no sustituye al permiso. Si el expediente 1842 se cambia por 1843 y devuelve datos, la corrección no es usar números más largos: cada petición debe comprobar identidad, permiso y relación con el objeto, probar el acceso permitido y el denegado y registrar el intento sin volcar datos sensibles. Los secretos no se incrustan en el código: salen de un almacén, se rotan y no aparecen en los registros. Un <code>403</code> indica que el servidor entendió la petición pero se niega a atenderla; un <code>500</code> no debe presentarse como éxito ni revelar detalles.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: CSRF y sesiones
@@ -1641,7 +1677,7 @@ def bien(unidad):   # consulta parametrizada
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-csrf-sesiones.png"><img loading="lazy" class="ampliable" width="1500" height="766" src="img/56-csrf-sesiones.png" alt="Flujo de un ataque CSRF (el navegador de una persona autenticada envía una petición no deseada al servicio), las marcas HttpOnly, Secure y SameSite de la cookie de sesión, y dos recuadros sobre buenas prácticas de sesión y autorización en el servidor."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="pruebas-de-seguridad-y-cadena-de-suministro"><h2 id="pruebas-de-seguridad-y-cadena-de-suministro" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Pruebas de seguridad y cadena de suministro</h2><p>Cada técnica de prueba observa algo distinto:</p>
+<section class="seccion apartado" aria-labelledby="pruebas-de-seguridad-y-cadena-de-suministro"><h3 id="pruebas-de-seguridad-y-cadena-de-suministro" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Pruebas de seguridad y cadena de suministro</h3><p>Cada técnica de prueba observa algo distinto:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1723,7 +1759,7 @@ def bien(unidad):   # consulta parametrizada
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-pruebas-seguridad.png"><img loading="lazy" class="ampliable" width="1500" height="1064" src="img/56-pruebas-seguridad.png" alt="Seis filas con las técnicas de prueba SAST, DAST, IAST, SCA, fuzzing y revisión manual, qué mira cada una y su límite, la diferencia entre SCA (analiza componentes) y SBOM (documenta el contenido) y la condición para cerrar un hallazgo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="seguro-y-accesible-por-diseño"><h2 id="seguro-y-accesible-por-diseño" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Seguro y accesible por diseño</h2><p>Accesibilidad y seguridad parecen rivales cuando el control se diseña sin pensar en la persona. Un reto automatizado solo visual impide el acceso a quien no ve; una cuenta atrás corta expulsa a quien necesita más tiempo; un segundo factor basado en un gesto preciso excluye a quien no puede hacerlo. El objetivo de seguridad necesita <strong>medios equivalentes</strong>, avisos, posibilidad de ampliar tiempo y recuperación resistente al fraude.</p>
+<section class="seccion apartado" aria-labelledby="seguro-y-accesible-por-diseño"><h3 id="seguro-y-accesible-por-diseño" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Seguro y accesible por diseño</h3><p>Accesibilidad y seguridad parecen rivales cuando el control se diseña sin pensar en la persona. Un reto automatizado solo visual impide el acceso a quien no ve; una cuenta atrás corta expulsa a quien necesita más tiempo; un segundo factor basado en un gesto preciso excluye a quien no puede hacerlo. El objetivo de seguridad necesita <strong>medios equivalentes</strong>, avisos, posibilidad de ampliar tiempo y recuperación resistente al fraude.</p>
 <p>La tolerancia al error respeta las operaciones sensibles: «Deshacer» sirve en un borrador, pero una presentación registrada exige trazabilidad. Los mensajes de error se asocian al control y no facilitan enumerar cuentas. El cierre por inactividad protege un puesto abandonado, pero debe avisar y dejar prolongar la sesión de forma accesible cuando el riesgo lo permita.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: seguridad y accesibilidad juntas
 ? Un control de acceso solo muestra un reto visual. ¿Cómo se concilian seguridad y accesibilidad?
@@ -1744,8 +1780,122 @@ def bien(unidad):   # consulta parametrizada
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/56-seguro-accesible.png"><img loading="lazy" class="ampliable" width="1500" height="770" src="img/56-seguro-accesible.png" alt="Cuatro filas con flechas: un control de seguridad (reto solo visual, cuenta atrás corta, segundo factor con gesto preciso, cierre por inactividad), a quién deja fuera y cómo se concilia con la accesibilidad; y dos recuadros sobre tolerancia al error y mensajes de error."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-diseño-universal-y-accesibilidad-de-productos-tic">1. Diseño universal y accesibilidad de productos TIC</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes accesibilidad, diseño universal, usabilidad y seguridad</th>
+<td>Pregúntate qué mira cada una: barreras por discapacidad, origen para todos, logro con efectividad, eficiencia y satisfacción, o protección de datos y servicio</td>
+</tr>
+<tr><th scope="row">Mezclas ISO 9241-11 y 9241-210</th>
+<td>La 11 define la usabilidad; la 210 es el proceso de diseño centrado en las personas</td>
+</tr>
+<tr><th scope="row">Dudas entre SAST, DAST y SCA</th>
+<td>SAST mira el código sin ejecutarlo, DAST ataca la aplicación en marcha y SCA analiza las dependencias</td>
+</tr>
+<tr><th scope="row">No sabes qué defensa corresponde a un ataque</th>
+<td>Inyección SQL: consulta parametrizada. XSS: codificar la salida. CSRF: token anti-CSRF</td>
+</tr>
+<tr><th scope="row">Confundes copia y sincronización</th>
+<td>La sincronización iguala ubicaciones, también los borrados; la copia guarda versiones a las que volver</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lgdpd"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de los artículos del Real Decreto Legislativo 1/2013 (LGDPD) que cita el tema, con los cambios de la Ley 6/2022 y de la Ley 4/2026 y las notas del BOE que los explican. La EN 301 549, las normas ISO y NIST y los documentos de OWASP no son leyes: se explican en el propio tema.</p>
+<details class="ley-todo"><summary>Ver los 5 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">RDL 1/2013 (LGDPD): arts. 2, 5, 22, 23 y 24</h4>
+<div class="articulo" id="art-2-lgdpd" tabindex="-1"><h5 class="art-titulo">Artículo 2 LGDPD</h5>
+<p>A efectos de esta ley se entiende por:</p>
+<p>a) Discapacidad: es una situación que resulta de la interacción entre las personas con deficiencias previsiblemente permanentes y cualquier tipo de barreras que limiten o impidan su participación plena y efectiva en la sociedad, en igualdad de condiciones con las demás.</p>
+<p>b) Igualdad de oportunidades: es la ausencia de toda discriminación, directa o indirecta, por motivo de o por razón de discapacidad, incluida cualquier distinción, exclusión o restricción que tenga el propósito o el efecto de obstaculizar o dejar sin efecto el reconocimiento, goce o ejercicio en igualdad de condiciones por las personas con discapacidad, de todos los derechos humanos y libertades fundamentales en los ámbitos político, económico, social, laboral, cultural, civil o de otro tipo. Asimismo, se entiende por igualdad de oportunidades la adopción de medidas de acción positiva.</p>
+<p>c) Discriminación directa: es la situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.</p>
+<p>d) Discriminación indirecta: existe cuando una disposición legal o reglamentaria, una cláusula convencional o contractual, un pacto individual, una decisión unilateral o un criterio o práctica, o bien un entorno, producto o servicio, aparentemente neutros, puedan ocasionar una desventaja particular a una persona respecto de otras por motivo de o por razón de discapacidad, siempre que objetivamente no respondan a una finalidad legítima y que los medios para la consecución de esta finalidad no sean adecuados y necesarios.</p>
+<p>e) Discriminación por asociación: existe cuando una persona o grupo en que se integra es objeto de un trato discriminatorio debido a su relación con otra por motivo o por razón de discapacidad.</p>
+<p>f) Acoso: es toda conducta no deseada relacionada con la discapacidad de una persona, que tenga como objetivo o consecuencia atentar contra su dignidad o crear un entorno intimidatorio, hostil, degradante, humillante u ofensivo.</p>
+<p>g) Medidas de acción positiva: son aquellas de carácter específico consistentes en evitar o compensar las desventajas derivadas de la discapacidad y destinadas a acelerar o lograr la igualdad de hecho de las personas con discapacidad y su participación plena en los ámbitos de la vida política, económica, social, educativa, laboral y cultural, atendiendo a los diferentes tipos y grados de discapacidad.</p>
+<p>h) Vida independiente: derecho fundamentado en la autodeterminación, la igualdad de oportunidades y el control sobre la propia vida, que garantiza a las personas con discapacidad la libertad real de decidir cómo, dónde y con quién vivir, en igualdad de condiciones con las demás personas, contando con los apoyos necesarios, personalizados y flexibles para el ejercicio efectivo de dicha elección y su plena inclusión en la comunidad.</p>
+<p>i) Normalización: es el principio en virtud del cual las personas con discapacidad deben poder llevar una vida en igualdad de condiciones, accediendo a los mismos lugares, ámbitos, bienes y servicios que están a disposición de cualquier otra persona.</p>
+<p>j) Inclusión: proceso o estado irrenunciable que asegura, desde la valoración positiva de la diversidad humana, la presencia, participación y progreso plenos de todas las personas en las diferentes esferas de la vida, y como un presupuesto irrenunciable para hacer efectivos los derechos humanos. La inclusión es incompatible con cualquier forma de segregación, discriminación o exclusión.</p>
+<p>k) Accesibilidad universal: es la condición que deben cumplir los entornos, procesos, bienes, productos y servicios, así como los objetos, instrumentos, herramientas y dispositivos para ser comprensibles, utilizables y practicables por todas las personas en condiciones de seguridad y comodidad y de la forma más autónoma y natural posible. Presupone la estrategia de “diseño universal o diseño para todas las personas” y se entiende sin perjuicio de los ajustes razonables que deban adoptarse. La accesibilidad cognitiva se despliega y hace efectiva a través de la lectura fácil, sistemas alternativos y aumentativos de comunicación, pictogramas y otros medios humanos y tecnológicos disponibles para tal fin. Incluye, también, la accesibilidad auditiva, a la información y la comunicación para las personas sordas, con discapacidad auditiva y sordociegas.</p>
+<p>l) Diseño universal o diseño para todas las personas: es la actividad por la que se conciben o proyectan desde el origen, y siempre que ello sea posible, entornos, procesos, bienes, productos, servicios, objetos, instrumentos, programas, dispositivos o herramientas, de tal forma que puedan ser utilizados por todas las personas, en la mayor extensión posible, sin necesidad de adaptación ni diseño especializado. El «diseño universal o diseño para todas las personas» no excluirá los productos de apoyo para grupos particulares de personas con discapacidad, cuando lo necesiten.</p>
+<p>m) Ajustes razonables: son las modificaciones y adaptaciones necesarias y adecuadas del entorno físico, cognitivo, comunicativo, social y actitudinal a las realidades o situaciones concretas de una persona con discapacidad y que no impongan una carga desproporcionada o indebida para los derechos de las personas, cuando se requieran en un caso particular de manera eficaz y práctica, para facilitar la accesibilidad y la participación, garantizando a las personas con discapacidad el goce o ejercicio, en igualdad de condiciones con las demás, de todos sus derechos. La no realización de un ajuste razonable supone una discriminación por razón de discapacidad y la violación del derecho a la no discriminación. En este sentido, en la denegación de los ajustes entran en juego las disposiciones en materia de no discriminación y, también, las relativas a la protección de los derechos.</p>
+<p>n) Diálogo civil: es el principio en virtud del cual las organizaciones representativas de personas con discapacidad y de sus familias participan, en los términos que establecen las leyes y demás disposiciones normativas, en la elaboración, ejecución, seguimiento y evaluación de las políticas oficiales que se desarrollan en la esfera de las personas con discapacidad, las cuales garantizarán, en todo caso, el derecho de los niños y las niñas con discapacidad a expresar su opinión libremente sobre todas las cuestiones que les afecten y a recibir asistencia apropiada con arreglo a su discapacidad y edad para poder ejercer ese derecho.</p>
+<p>o) Transversalidad de las políticas en materia de discapacidad: es el principio en virtud del cual las actuaciones que desarrollan las Administraciones Públicas no se limitan únicamente a planes, programas y acciones específicos, pensados exclusivamente para estas personas, sino que comprenden las políticas y líneas de acción de carácter general en cualquiera de los ámbitos de actuación pública, en donde se tendrán en cuenta las necesidades y demandas de las personas con discapacidad.</p>
+<p>p) Capacitismo: proceso mental que valora y determina la admisión social de las personas por su capacidad funcional considerando como normalidad humana un determinado estándar de funcionamiento. El capacitismo provoca que las personas que no cumplen el patrón de normalidad sean vistas como personas menos valiosas por la sociedad y genera prejuicios que dan lugar a la discriminación, exclusión y opresión de las personas con discapacidad.</p>
+<p>q) Desinstitucionalización: proceso de cambio social, político y cultural que prevé el tránsito del cuidado en entornos, identificados genéricamente como instituciones hacia modalidades de prestación de apoyo y cuidado de acuerdo con el enfoque de derechos humanos, centradas en la persona, que respeten sus elecciones, voluntad y preferencias y que promuevan la autonomía, la vida independiente, la emancipación, la participación social y la inclusión plena en la comunidad.</p>
+<p>r) Interseccionalidad: es la situación por la cual una misma persona puede sufrir discriminación como consecuencia de múltiples categorías sociales que convergen en ella simultáneamente, como el género, la clase socioeconómica, alguna discapacidad, o su lugar de origen, entre otros factores.</p>
+<p>s) Urgencia vital: situación excepcional, extraordinaria y puntual, que requiere una intervención inmediata, por la existencia de un riesgo inminente para la vida o la integridad de la persona o de terceras personas, cuando no es posible obtener su consentimiento libre e informado por ningún medio o formato adecuado, habiendo resultado totalmente ineficaces los sistemas de apoyo.</p>
+<p>t) Sordoceguera: discapacidad específica derivada de la concurrencia simultánea de una discapacidad visual y una discapacidad auditiva de carácter severo o profundo, que genera necesidades de apoyo extensas y continuadas en la comunicación, la orientación, la movilidad, el acceso a la información y la interacción con el entorno.</p>
+<p>La sordoceguera requiere intervenciones especializadas, apoyos individualizados y, cuando sea necesario, recursos específicos de atención integral que garanticen la accesibilidad comunicativa, sensorial y cognitiva, así como la participación plena en la vida social.</p>
+<blockquote>
+<p>Nota del BOE: Se modifican las letras h), j), k) y m), y se añaden las letras p), q), r), s) y t) por el art. 1.1 de la Ley 4/2026, de 1 de octubre. Ref. BOE-A-2026-20528#ap</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra k) por el art. único.1 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
+</blockquote>
+</div><div class="articulo" id="art-5-lgdpd" tabindex="-1"><h5 class="art-titulo">Artículo 5 LGDPD</h5>
+<p>Las medidas específicas para garantizar la igualdad de oportunidades, la no discriminación y la accesibilidad universal, conforme a lo estipulado en la letra k) del artículo 2, se aplicarán, además de a los derechos regulados en el título I, en los ámbitos siguientes:</p>
+<p>a) Telecomunicaciones y sociedad de la información.</p>
+<p>b) Espacios públicos urbanizados, infraestructuras y edificación.</p>
+<p>c) Transportes.</p>
+<p>d) Bienes y servicios a disposición del público.</p>
+<p>e) Relaciones con las administraciones públicas, incluido el acceso a las prestaciones públicas y a las resoluciones administrativas de aquellas.</p>
+<p>f) Administración de justicia.</p>
+<p>g) Participación en la vida pública y en los procesos electorales.</p>
+<p>h) Patrimonio cultural, de conformidad con lo previsto en la legislación de patrimonio histórico, siempre con el propósito de conciliar los valores de protección patrimonial y de acceso, goce y disfrute por parte de las personas con discapacidad.</p>
+<p>i) Empleo.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. único.2 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
+</blockquote>
+</div><div class="articulo" id="art-22-lgdpd" tabindex="-1"><h5 class="art-titulo">Artículo 22 LGDPD</h5>
+<ol>
+<li>
+<p>Las personas con discapacidad tienen derecho a vivir de forma independiente y a participar plenamente en todos los aspectos de la vida. La accesibilidad universal se erige como un derecho que asegura igualdad, la vida independiente, la inclusión y participación social plenas de todas las personas. Para ello, los poderes públicos adoptarán las medidas pertinentes para asegurar la accesibilidad universal, en igualdad de condiciones con las demás personas, en los entornos, procesos, bienes, productos y servicios, el transporte, la cultura, la información y las comunicaciones, incluidos los sistemas y las tecnologías de la información y las comunicaciones, así como los medios de comunicación social y en otros servicios e instalaciones abiertos al público o de uso público, tanto en zonas urbanas como rurales.</p>
+</li>
+<li>
+<p>En el ámbito del empleo, las condiciones básicas de accesibilidad y no discriminación a las que se refiere este capítulo serán de aplicación con carácter supletorio respecto a lo previsto en la legislación laboral.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica la rúbrica y el apartado 1 por el art. 1.18 de la Ley 4/2026, de 1 de octubre. Ref. BOE-A-2026-20528#ap</p>
+</blockquote>
+</div><div class="articulo" id="art-23-lgdpd" tabindex="-1"><h5 class="art-titulo">Artículo 23 LGDPD</h5>
+<ol>
+<li>El Gobierno, sin perjuicio de las competencias atribuidas a las comunidades autónomas y a las entidades locales, regulará las condiciones básicas de accesibilidad y no discriminación que garanticen los mismos niveles de igualdad de oportunidades a todas las personas con discapacidad.</li>
+</ol>
+<p>Toda referencia a accesibilidad y a accesibilidad universal en esta ley, se entiende que incluye la accesibilidad cognitiva, conforme a lo estipulado en la letra k) del artículo 2.</p>
+<p>Dicha regulación será gradual en el tiempo y en el alcance y contenido de las obligaciones impuestas, y abarcará todos los ámbitos y áreas de las enumeradas en el artículo 5.</p>
+<ol start="2">
+<li>Las condiciones básicas de accesibilidad y no discriminación establecerán, para cada ámbito o área, medidas concretas para prevenir o suprimir discriminaciones, y para compensar desventajas o dificultades. Se incluirán disposiciones sobre, al menos, los siguientes aspectos:</li>
+</ol>
+<p>a) Exigencias de accesibilidad de los edificios y entornos, de los instrumentos, equipos y tecnologías, y de los bienes y productos utilizados en el sector o área. En particular, la supresión de barreras a las instalaciones y la adaptación de equipos e instrumentos, así como la apropiada señalización en los mismos.</p>
+<p>b) Condiciones más favorables en el acceso, participación y utilización de los recursos de cada ámbito o área y condiciones de no discriminación en normas, criterios y prácticas.</p>
+<p>c) Apoyos complementarios, tales como ayudas económicas, productos y tecnologías de apoyo, servicios o tratamientos especializados, otros servicios personales, así como otras formas de apoyo personal o animal. En particular, ayudas y servicios auxiliares para la comunicación, como sistemas aumentativos y alternativos, braille, lectura fácil, pictogramas, dispositivos multimedia de fácil acceso, sistemas de apoyo a la comunicación oral y lengua de signos, sistemas de comunicación táctil y otros dispositivos que permitan la comunicación.</p>
+<p>d) La adopción de normas internas en las empresas o centros que promuevan y estimulen la eliminación de desventajas o situaciones generales de discriminación a las personas con discapacidad, incluidos los ajustes razonables.</p>
+<p>e) Planes y calendario para la implantación de las exigencias de accesibilidad y para el establecimiento de las condiciones más favorables y de no discriminación.</p>
+<p>f) Recursos humanos y materiales para la promoción de la accesibilidad y la no discriminación en el ámbito de que se trate.</p>
+<ol start="3">
+<li>Las condiciones básicas de accesibilidad y no discriminación se establecerán teniendo en cuenta los diferentes tipos y grados de discapacidad que deberán orientar tanto el diseño inicial como los ajustes razonables de los entornos, productos y servicios de cada ámbito de aplicación de la ley.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifican los apartados 1 y 2.c) por el art. único.3 y 4 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
+</blockquote>
+</div><div class="articulo" id="art-24-lgdpd" tabindex="-1"><h5 class="art-titulo">Artículo 24 LGDPD</h5>
+<ol>
+<li>Las condiciones básicas de accesibilidad y no discriminación para el acceso y utilización de las tecnologías, productos y servicios relacionados con la sociedad de la información y de cualquier medio de comunicación social serán exigibles en los plazos y términos establecidos reglamentariamente.</li>
+</ol>
+<p>No obstante, las condiciones previstas en el párrafo anterior serán exigibles para todas estas tecnologías, productos y servicios, de acuerdo con las condiciones y plazos máximos previstos en la disposición adicional tercera.1.</p>
+<ol start="2">
+<li>En el plazo de dos años desde la entrada en vigor de esta ley, el Gobierno deberá realizar los estudios integrales sobre la accesibilidad a dichos bienes o servicios que se consideren más relevantes desde el punto de vista de la no discriminación y accesibilidad universal.</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-diseño-universal-y-accesibilidad-de-productos-tic">1. Diseño universal y accesibilidad de productos TIC</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: diseño universal y accesibilidad
 ? ¿Cuál de estos NO es uno de los siete principios del diseño universal?
 + Robustez
@@ -1795,7 +1945,7 @@ def bien(unidad):   # consulta parametrizada
 &gt; Accesible no significa automáticamente usable: la accesibilidad elimina barreras ligadas a la discapacidad; la usabilidad mide si usuarios concretos logran su objetivo con efectividad, eficiencia y satisfacción.
 ~ Accesible no equivale a usable.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-usabilidad-y-evaluación">2. Usabilidad y evaluación</h3>
+<h4 class="n3" id="2-usabilidad-y-evaluación">2. Usabilidad y evaluación</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: usabilidad y evaluación
 ? ¿Qué norma ISO define la usabilidad como efectividad, eficiencia y satisfacción en un contexto de uso especificado?
 + ISO 9241-11
@@ -1845,7 +1995,7 @@ def bien(unidad):   # consulta parametrizada
 &gt; Ítems impares (respuestas 5, 5, 3, 3 y 4): 4+4+2+2+3 = 15. Ítems pares (respuestas 1, 1, 3, 3 y 2): 5-1, 5-1, 5-3, 5-3 y 5-2, es decir, 4+4+2+2+3 = 15. Total 30 × 2,5 = 75. El 30 es la suma sin multiplicar; el 60 y el 15 salen de multiplicar o sumar solo una mitad.
 ~ Suma de los diez resultados por 2,5.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-puesto-de-usuario-final">3. Puesto de usuario final</h3>
+<h4 class="n3" id="3-puesto-de-usuario-final">3. Puesto de usuario final</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: puesto de usuario
 ? ¿Qué tamaños de clave admite BitLocker con AES, según el temario?
 + 128 o 256 bits
@@ -1895,7 +2045,7 @@ def bien(unidad):   # consulta parametrizada
 &gt; Reglas desproporcionadas inducen atajos. La DLP exige clasificación y reglas proporcionadas.
 ~ Una regla molesta se esquiva.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-seguridad-en-el-desarrollo">4. Seguridad en el desarrollo</h3>
+<h4 class="n3" id="4-seguridad-en-el-desarrollo">4. Seguridad en el desarrollo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: seguridad en el desarrollo
 ? Un auditor cita el ASVS «4.1.3» sin más. ¿Qué falta?
 + La versión del ASVS, porque los identificadores cambian
@@ -1970,7 +2120,7 @@ def bien(unidad):   # consulta parametrizada
 ~ El mismo que se probó.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las cuatro miradas al mismo servicio y qué pregunta hace cada una.</li>
@@ -1995,7 +2145,7 @@ def bien(unidad):   # consulta parametrizada
 <li>SAST, código sin ejecutar; DAST, aplicación desplegada atacada desde fuera; IAST, ejecución instrumentada; SCA, dependencias, versiones y licencias; fuzzing, entradas inesperadas; SBOM, inventario formal de componentes (no es un análisis).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos">2. Cifras y datos</h3>
+<h4 class="n3" id="2-cifras-y-datos">2. Cifras y datos</h4>
 <p>Escribe la cifra o la fecha. Las fechas valen como «2 de enero de 2027» o como «2/1/2027».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y datos del tema
 ? ¿Cuántos principios tiene el diseño universal?
@@ -2113,7 +2263,7 @@ def bien(unidad):   # consulta parametrizada
 &gt; El 2 de enero de 2027.
 ~ Año siguiente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <p><strong>Aviso: pregunta anulada.</strong> En el examen TAI 2023-24, libre, se preguntó cuál era un principio del diseño universal con estas opciones: «Seguridad», «Información operable», «Robustez» y «Alto esfuerzo físico». Se anuló: ninguna opción es un principio. «Operable» y «robusto» son principios de las WCAG, y los del diseño universal son «información perceptible» y «bajo esfuerzo físico». No está como pregunta porque no tiene respuesta válida.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
@@ -2215,33 +2365,7 @@ def bien(unidad):   # consulta parametrizada
 ~ Protege el contenido del disco.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes accesibilidad, diseño universal, usabilidad y seguridad</th>
-<td>Pregúntate qué mira cada una: barreras por discapacidad, origen para todos, logro con efectividad, eficiencia y satisfacción, o protección de datos y servicio</td>
-</tr>
-<tr><th scope="row">Mezclas ISO 9241-11 y 9241-210</th>
-<td>La 11 define la usabilidad; la 210 es el proceso de diseño centrado en las personas</td>
-</tr>
-<tr><th scope="row">Dudas entre SAST, DAST y SCA</th>
-<td>SAST mira el código sin ejecutarlo, DAST ataca la aplicación en marcha y SCA analiza las dependencias</td>
-</tr>
-<tr><th scope="row">No sabes qué defensa corresponde a un ataque</th>
-<td>Inyección SQL: consulta parametrizada. XSS: codificar la salida. CSRF: token anti-CSRF</td>
-</tr>
-<tr><th scope="row">Confundes copia y sincronización</th>
-<td>La sincronización iguala ubicaciones, también los borrados; la copia guarda versiones a las que volver</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 56
 examen: si
@@ -2405,7 +2529,7 @@ examen: si
 &gt; El contexto (perfil, dispositivo, entorno, conectividad, frecuencia de uso) delimita para quién y en qué condiciones valen los resultados.
 ~ Perfil, dispositivo y entorno.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2413,93 +2537,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="lgdpd"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de los artículos del Real Decreto Legislativo 1/2013 (LGDPD) que cita el tema, con los cambios de la Ley 6/2022 y de la Ley 4/2026 y las notas del BOE que los explican. La EN 301 549, las normas ISO y NIST y los documentos de OWASP no son leyes: se explican en el propio tema.</p>
-<details class="ley-todo"><summary>Ver los 5 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">RDL 1/2013 (LGDPD): arts. 2, 5, 22, 23 y 24</h3>
-<div class="articulo" id="art-2-lgdpd" tabindex="-1"><h4>Artículo 2 LGDPD</h4>
-<p>A efectos de esta ley se entiende por:</p>
-<p>a) Discapacidad: es una situación que resulta de la interacción entre las personas con deficiencias previsiblemente permanentes y cualquier tipo de barreras que limiten o impidan su participación plena y efectiva en la sociedad, en igualdad de condiciones con las demás.</p>
-<p>b) Igualdad de oportunidades: es la ausencia de toda discriminación, directa o indirecta, por motivo de o por razón de discapacidad, incluida cualquier distinción, exclusión o restricción que tenga el propósito o el efecto de obstaculizar o dejar sin efecto el reconocimiento, goce o ejercicio en igualdad de condiciones por las personas con discapacidad, de todos los derechos humanos y libertades fundamentales en los ámbitos político, económico, social, laboral, cultural, civil o de otro tipo. Asimismo, se entiende por igualdad de oportunidades la adopción de medidas de acción positiva.</p>
-<p>c) Discriminación directa: es la situación en que se encuentra una persona con discapacidad cuando es tratada de manera menos favorable que otra en situación análoga por motivo de o por razón de su discapacidad.</p>
-<p>d) Discriminación indirecta: existe cuando una disposición legal o reglamentaria, una cláusula convencional o contractual, un pacto individual, una decisión unilateral o un criterio o práctica, o bien un entorno, producto o servicio, aparentemente neutros, puedan ocasionar una desventaja particular a una persona respecto de otras por motivo de o por razón de discapacidad, siempre que objetivamente no respondan a una finalidad legítima y que los medios para la consecución de esta finalidad no sean adecuados y necesarios.</p>
-<p>e) Discriminación por asociación: existe cuando una persona o grupo en que se integra es objeto de un trato discriminatorio debido a su relación con otra por motivo o por razón de discapacidad.</p>
-<p>f) Acoso: es toda conducta no deseada relacionada con la discapacidad de una persona, que tenga como objetivo o consecuencia atentar contra su dignidad o crear un entorno intimidatorio, hostil, degradante, humillante u ofensivo.</p>
-<p>g) Medidas de acción positiva: son aquellas de carácter específico consistentes en evitar o compensar las desventajas derivadas de la discapacidad y destinadas a acelerar o lograr la igualdad de hecho de las personas con discapacidad y su participación plena en los ámbitos de la vida política, económica, social, educativa, laboral y cultural, atendiendo a los diferentes tipos y grados de discapacidad.</p>
-<p>h) Vida independiente: derecho fundamentado en la autodeterminación, la igualdad de oportunidades y el control sobre la propia vida, que garantiza a las personas con discapacidad la libertad real de decidir cómo, dónde y con quién vivir, en igualdad de condiciones con las demás personas, contando con los apoyos necesarios, personalizados y flexibles para el ejercicio efectivo de dicha elección y su plena inclusión en la comunidad.</p>
-<p>i) Normalización: es el principio en virtud del cual las personas con discapacidad deben poder llevar una vida en igualdad de condiciones, accediendo a los mismos lugares, ámbitos, bienes y servicios que están a disposición de cualquier otra persona.</p>
-<p>j) Inclusión: proceso o estado irrenunciable que asegura, desde la valoración positiva de la diversidad humana, la presencia, participación y progreso plenos de todas las personas en las diferentes esferas de la vida, y como un presupuesto irrenunciable para hacer efectivos los derechos humanos. La inclusión es incompatible con cualquier forma de segregación, discriminación o exclusión.</p>
-<p>k) Accesibilidad universal: es la condición que deben cumplir los entornos, procesos, bienes, productos y servicios, así como los objetos, instrumentos, herramientas y dispositivos para ser comprensibles, utilizables y practicables por todas las personas en condiciones de seguridad y comodidad y de la forma más autónoma y natural posible. Presupone la estrategia de “diseño universal o diseño para todas las personas” y se entiende sin perjuicio de los ajustes razonables que deban adoptarse. La accesibilidad cognitiva se despliega y hace efectiva a través de la lectura fácil, sistemas alternativos y aumentativos de comunicación, pictogramas y otros medios humanos y tecnológicos disponibles para tal fin. Incluye, también, la accesibilidad auditiva, a la información y la comunicación para las personas sordas, con discapacidad auditiva y sordociegas.</p>
-<p>l) Diseño universal o diseño para todas las personas: es la actividad por la que se conciben o proyectan desde el origen, y siempre que ello sea posible, entornos, procesos, bienes, productos, servicios, objetos, instrumentos, programas, dispositivos o herramientas, de tal forma que puedan ser utilizados por todas las personas, en la mayor extensión posible, sin necesidad de adaptación ni diseño especializado. El «diseño universal o diseño para todas las personas» no excluirá los productos de apoyo para grupos particulares de personas con discapacidad, cuando lo necesiten.</p>
-<p>m) Ajustes razonables: son las modificaciones y adaptaciones necesarias y adecuadas del entorno físico, cognitivo, comunicativo, social y actitudinal a las realidades o situaciones concretas de una persona con discapacidad y que no impongan una carga desproporcionada o indebida para los derechos de las personas, cuando se requieran en un caso particular de manera eficaz y práctica, para facilitar la accesibilidad y la participación, garantizando a las personas con discapacidad el goce o ejercicio, en igualdad de condiciones con las demás, de todos sus derechos. La no realización de un ajuste razonable supone una discriminación por razón de discapacidad y la violación del derecho a la no discriminación. En este sentido, en la denegación de los ajustes entran en juego las disposiciones en materia de no discriminación y, también, las relativas a la protección de los derechos.</p>
-<p>n) Diálogo civil: es el principio en virtud del cual las organizaciones representativas de personas con discapacidad y de sus familias participan, en los términos que establecen las leyes y demás disposiciones normativas, en la elaboración, ejecución, seguimiento y evaluación de las políticas oficiales que se desarrollan en la esfera de las personas con discapacidad, las cuales garantizarán, en todo caso, el derecho de los niños y las niñas con discapacidad a expresar su opinión libremente sobre todas las cuestiones que les afecten y a recibir asistencia apropiada con arreglo a su discapacidad y edad para poder ejercer ese derecho.</p>
-<p>o) Transversalidad de las políticas en materia de discapacidad: es el principio en virtud del cual las actuaciones que desarrollan las Administraciones Públicas no se limitan únicamente a planes, programas y acciones específicos, pensados exclusivamente para estas personas, sino que comprenden las políticas y líneas de acción de carácter general en cualquiera de los ámbitos de actuación pública, en donde se tendrán en cuenta las necesidades y demandas de las personas con discapacidad.</p>
-<p>p) Capacitismo: proceso mental que valora y determina la admisión social de las personas por su capacidad funcional considerando como normalidad humana un determinado estándar de funcionamiento. El capacitismo provoca que las personas que no cumplen el patrón de normalidad sean vistas como personas menos valiosas por la sociedad y genera prejuicios que dan lugar a la discriminación, exclusión y opresión de las personas con discapacidad.</p>
-<p>q) Desinstitucionalización: proceso de cambio social, político y cultural que prevé el tránsito del cuidado en entornos, identificados genéricamente como instituciones hacia modalidades de prestación de apoyo y cuidado de acuerdo con el enfoque de derechos humanos, centradas en la persona, que respeten sus elecciones, voluntad y preferencias y que promuevan la autonomía, la vida independiente, la emancipación, la participación social y la inclusión plena en la comunidad.</p>
-<p>r) Interseccionalidad: es la situación por la cual una misma persona puede sufrir discriminación como consecuencia de múltiples categorías sociales que convergen en ella simultáneamente, como el género, la clase socioeconómica, alguna discapacidad, o su lugar de origen, entre otros factores.</p>
-<p>s) Urgencia vital: situación excepcional, extraordinaria y puntual, que requiere una intervención inmediata, por la existencia de un riesgo inminente para la vida o la integridad de la persona o de terceras personas, cuando no es posible obtener su consentimiento libre e informado por ningún medio o formato adecuado, habiendo resultado totalmente ineficaces los sistemas de apoyo.</p>
-<p>t) Sordoceguera: discapacidad específica derivada de la concurrencia simultánea de una discapacidad visual y una discapacidad auditiva de carácter severo o profundo, que genera necesidades de apoyo extensas y continuadas en la comunicación, la orientación, la movilidad, el acceso a la información y la interacción con el entorno.</p>
-<p>La sordoceguera requiere intervenciones especializadas, apoyos individualizados y, cuando sea necesario, recursos específicos de atención integral que garanticen la accesibilidad comunicativa, sensorial y cognitiva, así como la participación plena en la vida social.</p>
-<blockquote>
-<p>Nota del BOE: Se modifican las letras h), j), k) y m), y se añaden las letras p), q), r), s) y t) por el art. 1.1 de la Ley 4/2026, de 1 de octubre. Ref. BOE-A-2026-20528#ap</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra k) por el art. único.1 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
-</blockquote>
-</div><div class="articulo" id="art-5-lgdpd" tabindex="-1"><h4>Artículo 5 LGDPD</h4>
-<p>Las medidas específicas para garantizar la igualdad de oportunidades, la no discriminación y la accesibilidad universal, conforme a lo estipulado en la letra k) del artículo 2, se aplicarán, además de a los derechos regulados en el título I, en los ámbitos siguientes:</p>
-<p>a) Telecomunicaciones y sociedad de la información.</p>
-<p>b) Espacios públicos urbanizados, infraestructuras y edificación.</p>
-<p>c) Transportes.</p>
-<p>d) Bienes y servicios a disposición del público.</p>
-<p>e) Relaciones con las administraciones públicas, incluido el acceso a las prestaciones públicas y a las resoluciones administrativas de aquellas.</p>
-<p>f) Administración de justicia.</p>
-<p>g) Participación en la vida pública y en los procesos electorales.</p>
-<p>h) Patrimonio cultural, de conformidad con lo previsto en la legislación de patrimonio histórico, siempre con el propósito de conciliar los valores de protección patrimonial y de acceso, goce y disfrute por parte de las personas con discapacidad.</p>
-<p>i) Empleo.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. único.2 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
-</blockquote>
-</div><div class="articulo" id="art-22-lgdpd" tabindex="-1"><h4>Artículo 22 LGDPD</h4>
-<ol>
-<li>
-<p>Las personas con discapacidad tienen derecho a vivir de forma independiente y a participar plenamente en todos los aspectos de la vida. La accesibilidad universal se erige como un derecho que asegura igualdad, la vida independiente, la inclusión y participación social plenas de todas las personas. Para ello, los poderes públicos adoptarán las medidas pertinentes para asegurar la accesibilidad universal, en igualdad de condiciones con las demás personas, en los entornos, procesos, bienes, productos y servicios, el transporte, la cultura, la información y las comunicaciones, incluidos los sistemas y las tecnologías de la información y las comunicaciones, así como los medios de comunicación social y en otros servicios e instalaciones abiertos al público o de uso público, tanto en zonas urbanas como rurales.</p>
-</li>
-<li>
-<p>En el ámbito del empleo, las condiciones básicas de accesibilidad y no discriminación a las que se refiere este capítulo serán de aplicación con carácter supletorio respecto a lo previsto en la legislación laboral.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica la rúbrica y el apartado 1 por el art. 1.18 de la Ley 4/2026, de 1 de octubre. Ref. BOE-A-2026-20528#ap</p>
-</blockquote>
-</div><div class="articulo" id="art-23-lgdpd" tabindex="-1"><h4>Artículo 23 LGDPD</h4>
-<ol>
-<li>El Gobierno, sin perjuicio de las competencias atribuidas a las comunidades autónomas y a las entidades locales, regulará las condiciones básicas de accesibilidad y no discriminación que garanticen los mismos niveles de igualdad de oportunidades a todas las personas con discapacidad.</li>
-</ol>
-<p>Toda referencia a accesibilidad y a accesibilidad universal en esta ley, se entiende que incluye la accesibilidad cognitiva, conforme a lo estipulado en la letra k) del artículo 2.</p>
-<p>Dicha regulación será gradual en el tiempo y en el alcance y contenido de las obligaciones impuestas, y abarcará todos los ámbitos y áreas de las enumeradas en el artículo 5.</p>
-<ol start="2">
-<li>Las condiciones básicas de accesibilidad y no discriminación establecerán, para cada ámbito o área, medidas concretas para prevenir o suprimir discriminaciones, y para compensar desventajas o dificultades. Se incluirán disposiciones sobre, al menos, los siguientes aspectos:</li>
-</ol>
-<p>a) Exigencias de accesibilidad de los edificios y entornos, de los instrumentos, equipos y tecnologías, y de los bienes y productos utilizados en el sector o área. En particular, la supresión de barreras a las instalaciones y la adaptación de equipos e instrumentos, así como la apropiada señalización en los mismos.</p>
-<p>b) Condiciones más favorables en el acceso, participación y utilización de los recursos de cada ámbito o área y condiciones de no discriminación en normas, criterios y prácticas.</p>
-<p>c) Apoyos complementarios, tales como ayudas económicas, productos y tecnologías de apoyo, servicios o tratamientos especializados, otros servicios personales, así como otras formas de apoyo personal o animal. En particular, ayudas y servicios auxiliares para la comunicación, como sistemas aumentativos y alternativos, braille, lectura fácil, pictogramas, dispositivos multimedia de fácil acceso, sistemas de apoyo a la comunicación oral y lengua de signos, sistemas de comunicación táctil y otros dispositivos que permitan la comunicación.</p>
-<p>d) La adopción de normas internas en las empresas o centros que promuevan y estimulen la eliminación de desventajas o situaciones generales de discriminación a las personas con discapacidad, incluidos los ajustes razonables.</p>
-<p>e) Planes y calendario para la implantación de las exigencias de accesibilidad y para el establecimiento de las condiciones más favorables y de no discriminación.</p>
-<p>f) Recursos humanos y materiales para la promoción de la accesibilidad y la no discriminación en el ámbito de que se trate.</p>
-<ol start="3">
-<li>Las condiciones básicas de accesibilidad y no discriminación se establecerán teniendo en cuenta los diferentes tipos y grados de discapacidad que deberán orientar tanto el diseño inicial como los ajustes razonables de los entornos, productos y servicios de cada ámbito de aplicación de la ley.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifican los apartados 1 y 2.c) por el art. único.3 y 4 de la Ley 6/2022, de 31 de marzo de 2022. Ref. BOE-A-2022-5140#au</p>
-</blockquote>
-</div><div class="articulo" id="art-24-lgdpd" tabindex="-1"><h4>Artículo 24 LGDPD</h4>
-<ol>
-<li>Las condiciones básicas de accesibilidad y no discriminación para el acceso y utilización de las tecnologías, productos y servicios relacionados con la sociedad de la información y de cualquier medio de comunicación social serán exigibles en los plazos y términos establecidos reglamentariamente.</li>
-</ol>
-<p>No obstante, las condiciones previstas en el párrafo anterior serán exigibles para todas estas tecnologías, productos y servicios, de acuerdo con las condiciones y plazos máximos previstos en la disposición adicional tercera.1.</p>
-<ol start="2">
-<li>En el plazo de dos años desde la entrada en vigor de esta ley, el Gobierno deberá realizar los estudios integrales sobre la accesibilidad a dichos bienes o servicios que se consideren más relevantes desde el punto de vista de la no discriminación y accesibilidad universal.</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-55/index.html"><small>Tema anterior · 55</small><strong>Accesibilidad web, usabilidad y datos abiertos</strong></a><a class="siguiente" href="../unidad-57/index.html"><small>Tema siguiente · 57</small><strong>Ingeniería del software: ciclo de vida, metodologías, Git y CI/CD</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2880,7 +2918,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2899,7 +2938,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2915,11 +2954,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

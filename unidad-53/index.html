@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Arquitectura de sistemas cliente/servidor y multicapas: componentes y operación"><span>Bloque III</span><span>Tema oficial III.6</span><span>Tema 53</span></p>
 <h1>Arquitecturas cliente/servidor y multicapa, servicios web y protocolos asociados</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> lees una arquitectura y dices qué hace cada pieza (cliente, capas, niveles, middleware), eliges entre SOA, microservicios, REST, SOAP, gRPC o GraphQL según el caso, y aciertas verbos, códigos y piezas de cada protocolo.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Capa frente a nivel, cliente ligero frente a pesado y qué cambia con cada número de capas.</li>
 <li>REST (estilo, verbos, idempotencia, códigos) frente a SOAP, WSDL y UDDI.</li>
 <li>SOA frente a microservicios, y las consecuencias de la sesión, la caché, la cola y el reintento.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="cliente-y-servidor-dos-papeles"><h2 id="cliente-y-servidor-dos-papeles" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Cliente y servidor: dos papeles</h2><p>Piensa en un restaurante. El comensal pide, el camarero recibe el pedido y la cocina lo prepara. El comensal no sabe cómo funciona la cocina: solo conoce la carta y cómo pedir. En informática, esa carta es el <strong>contrato</strong> o interfaz: qué operaciones hay, qué datos admiten y qué respuestas y errores devuelven.</p>
+<section class="seccion apartado" aria-labelledby="cliente-y-servidor-dos-papeles"><h3 id="cliente-y-servidor-dos-papeles" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Cliente y servidor: dos papeles</h3><p>Piensa en un restaurante. El comensal pide, el camarero recibe el pedido y la cocina lo prepara. El comensal no sabe cómo funciona la cocina: solo conoce la carta y cómo pedir. En informática, esa carta es el <strong>contrato</strong> o interfaz: qué operaciones hay, qué datos admiten y qué respuestas y errores devuelven.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -905,7 +941,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> cliente y servidor son <strong>roles</strong>, no tamaños de máquina. Un servidor no tiene por qué ser un gran equipo y un cliente no es siempre un PC.</p>
 <p>La centralización evita duplicar reglas y facilita administrar datos y seguridad. A cambio, la red añade latencia y fallos parciales: puede perderse una respuesta aunque la operación se haya ejecutado.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="capas-lógicas-y-niveles-físicos"><h2 id="capas-lógicas-y-niveles-físicos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Capas lógicas y niveles físicos</h2><p>Aquí está la distinción que evita casi todas las confusiones. Una <strong>capa</strong> agrupa responsabilidades relacionadas. Un <strong>nivel</strong> es el lugar donde se despliega. Mira el mismo diseño instalado de dos maneras.</p>
+<section class="seccion apartado" aria-labelledby="capas-lógicas-y-niveles-físicos"><h3 id="capas-lógicas-y-niveles-físicos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Capas lógicas y niveles físicos</h3><p>Aquí está la distinción que evita casi todas las confusiones. Una <strong>capa</strong> agrupa responsabilidades relacionadas. Un <strong>nivel</strong> es el lugar donde se despliega. Mira el mismo diseño instalado de dos maneras.</p>
 <figure class="figura"><a class="ampliar" href="img/53-capas-niveles.png"><img loading="lazy" class="ampliable" width="1500" height="948" src="img/53-capas-niveles.png" alt="Las mismas tres capas, presentación, negocio y datos, dibujadas en dos despliegues: arriba, dentro de un solo equipo; abajo, repartidas en tres cajas unidas por flechas de red: el navegador, el servidor de aplicaciones y el servidor de datos"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las capas típicas son cuatro, aunque en aplicaciones sencillas dos de ellas se agrupan:</p>
 <ul>
@@ -971,7 +1007,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Un <strong>cliente pesado</strong> ejecuta mucha lógica y hay que instalarlo y actualizarlo en cada puesto, pero aprovecha el equipo local y puede trabajar sin conexión. El <strong>cliente ligero</strong> solo presenta y delega: el ejemplo típico es el navegador.</p>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> tres capas no garantizan tres máquinas. Separar presentación, negocio y datos mejora el diseño aunque todo corra en un solo equipo; distribuirlas añade llamadas remotas y sus fallos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="piezas-de-una-aplicación-multicapa"><h2 id="piezas-de-una-aplicación-multicapa" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Piezas de una aplicación multicapa</h2><p>Una petición atraviesa varias piezas. Sigue el recorrido de «consultar el expediente 42».</p>
+<section class="seccion apartado" aria-labelledby="piezas-de-una-aplicación-multicapa"><h3 id="piezas-de-una-aplicación-multicapa" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Piezas de una aplicación multicapa</h3><p>Una petición atraviesa varias piezas. Sigue el recorrido de «consultar el expediente 42».</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: El recorrido de una petición
 tabla viaje:
 Paso;Dónde;Qué hace
@@ -1049,7 +1085,7 @@ marcar: B4
 <p>Una transacción local agrupa operaciones de un recurso con propiedades ACID. Coordinar varios recursos con confirmación en dos fases acopla y puede bloquear. El patrón <strong>Saga</strong> confirma pasos locales y, si uno falla, ejecuta compensaciones de negocio, sin aislamiento ACID global.</p>
 <p>El <strong>escalado vertical</strong> da más CPU o memoria a un nodo (simple, pero con techo y sin eliminar el punto único de fallo). El <strong>escalado horizontal</strong> añade instancias y exige balanceo y un estado compartido o repartido. La <strong>caché</strong> mejora la latencia, pero una copia antigua puede responder deprisa y mal: necesita caducidad e invalidación.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="fallos-parciales-y-comunicación-asíncrona"><h2 id="fallos-parciales-y-comunicación-asíncrona" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Fallos parciales y comunicación asíncrona</h2><p>En una llamada remota, algo puede fallar a medias: la operación se ejecuta y la respuesta se pierde. Por eso cada llamada necesita un <strong>tiempo de espera</strong>, y el reintento exige reglas: límite, espera creciente y un poco de azar para que miles de clientes no repitan a la vez.</p>
+<section class="seccion apartado" aria-labelledby="fallos-parciales-y-comunicación-asíncrona"><h3 id="fallos-parciales-y-comunicación-asíncrona" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Fallos parciales y comunicación asíncrona</h3><p>En una llamada remota, algo puede fallar a medias: la operación se ejecuta y la respuesta se pierde. Por eso cada llamada necesita un <strong>tiempo de espera</strong>, y el reintento exige reglas: límite, espera creciente y un poco de azar para que miles de clientes no repitan a la vez.</p>
 <p>Un cálculo de esperas base duplicando cada vez, ejecutado con Python:</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">print(&quot;esperas base:&quot;, [2**n for n in range(5)], &quot;segundos&quot;)
 </code></pre></figure>
@@ -1131,7 +1167,7 @@ marcar: B4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/53-fallos-reintentos-asincrono.png"><img loading="lazy" class="ampliable" width="1500" height="908" src="img/53-fallos-reintentos-asincrono.png" alt="Reintento con reglas y esperas base que se duplican, de 1, 2, 4, 8 y 16 segundos; idempotencia como repetir con el mismo resultado final; tabla de modos síncrono, cola de trabajo, publicación y suscripción y webhook con su coste; entrega como máximo una vez, al menos una vez o exactamente una vez"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="soa-y-microservicios"><h2 id="soa-y-microservicios" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>SOA y microservicios</h2><p>Un <strong>servicio</strong> expone una capacidad bien delimitada mediante una interfaz accesible por red. Tiene un <strong>proveedor</strong> (lo implementa y publica), un <strong>consumidor</strong> (lo invoca) y, cuando existe, un <strong>registro</strong> para descubrirlo. El <strong>contrato</strong> separa el «qué» del «cómo interno».</p>
+<section class="seccion apartado" aria-labelledby="soa-y-microservicios"><h3 id="soa-y-microservicios" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>SOA y microservicios</h3><p>Un <strong>servicio</strong> expone una capacidad bien delimitada mediante una interfaz accesible por red. Tiene un <strong>proveedor</strong> (lo implementa y publica), un <strong>consumidor</strong> (lo invoca) y, cuando existe, un <strong>registro</strong> para descubrirlo. El <strong>contrato</strong> separa el «qué» del «cómo interno».</p>
 <p>La <strong>SOA</strong> (arquitectura orientada a servicios) organiza las capacidades de negocio como servicios reutilizables, interoperables y gobernados, con poco acoplamiento y contratos explícitos. Un <strong>ESB</strong> (bus de servicios) puede aportar enrutado, transformación y seguridad, pero es una forma frecuente de implantarla, no su definición. Si toda regla acaba en el bus, este se vuelve cuello de botella técnico y organizativo.</p>
 <figure class="figura"><a class="ampliar" href="img/53-monolito-soa-micro.png"><img loading="lazy" class="ampliable" width="1500" height="804" src="img/53-monolito-soa-micro.png" alt="Tres columnas: monolito con una sola unidad desplegable y una base de datos común, SOA clásica con servicios unidos por un bus ESB, y microservicios detrás de una puerta de enlace de API, cada uno con su propia base de datos; abajo, un aviso: que haya muchos servicios no hace buena una arquitectura"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Dos formas de combinar servicios en un proceso: en la <strong>orquestación</strong> un coordinador decide la secuencia; en la <strong>coreografía</strong> cada servicio reacciona a eventos. La primera hace visible el flujo pero acopla al coordinador; la segunda descentraliza pero exige buenos contratos y trazas.</p>
@@ -1171,7 +1207,7 @@ marcar: B4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> SOA no equivale a SOAP y el ESB no es obligatorio. No existe un tamaño normativo de microservicio.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="rest-un-estilo-para-servicios-sobre-http"><h2 id="rest-un-estilo-para-servicios-sobre-http" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>REST: un estilo para servicios sobre HTTP</h2><p><strong>REST</strong> es un estilo arquitectónico que describió Roy Fielding en 2000. No es un protocolo ni «JSON sobre HTTP». Combina seis restricciones: cliente/servidor, sin estado, caché, interfaz uniforme, sistema en capas y, opcional, código bajo demanda. Una <strong>URI</strong> identifica el recurso y la <strong>representación</strong> (por ejemplo, un JSON) expresa su estado.</p>
+<section class="seccion apartado" aria-labelledby="rest-un-estilo-para-servicios-sobre-http"><h3 id="rest-un-estilo-para-servicios-sobre-http" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>REST: un estilo para servicios sobre HTTP</h3><p><strong>REST</strong> es un estilo arquitectónico que describió Roy Fielding en 2000. No es un protocolo ni «JSON sobre HTTP». Combina seis restricciones: cliente/servidor, sin estado, caché, interfaz uniforme, sistema en capas y, opcional, código bajo demanda. Una <strong>URI</strong> identifica el recurso y la <strong>representación</strong> (por ejemplo, un JSON) expresa su estado.</p>
 <figure class="figura"><a class="ampliar" href="img/53-rest-anatomia.png"><img loading="lazy" class="ampliable" width="1500" height="735" src="img/53-rest-anatomia.png" alt="Una petición POST a la URI de expedientes con sus cabeceras y cuerpo JSON, y la respuesta con el código 201 Created, la cabecera Location y el cuerpo, con cada parte señalada"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Los <strong>verbos</strong> HTTP dicen qué se quiere hacer. Un método es <strong>seguro</strong> si no debe cambiar el estado, e <strong>idempotente</strong> si repetirlo deja el mismo estado final que hacerlo una vez (RFC 9110).</p>
 <div class="tabla"><table>
@@ -1351,7 +1387,7 @@ expedientes que quedan: [43, 44]
 <p><strong>Seguridad de una API.</strong> TLS protege el canal y suele autenticar al servidor. La autenticación identifica quién es; la autorización decide si puede actuar sobre ese recurso concreto. Una clave de API suele identificar a la aplicación consumidora. Un token de acceso OAuth 2.0 representa una autorización emitida al cliente, con alcance y duración, y no es por sí solo autenticación de usuario. CORS controla la lectura entre orígenes en el navegador, no autentica. Los secretos no viajan en la URI.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> REST no obliga a JSON ni a OpenAPI. Una API puede devolver XML y seguir siendo REST, y puede tener un documento OpenAPI sin ser RESTful.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="soap-wsdl-uddi-y-la-familia-ws-"><h2 id="soap-wsdl-uddi-y-la-familia-ws-" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>SOAP, WSDL, UDDI y la familia WS-*</h2><p><strong>SOAP 1.2</strong> es un marco de mensajería XML del W3C. El mensaje tiene un <strong>Envelope</strong> (obligatorio, es la raíz), un <strong>Header</strong> opcional con extensiones (seguridad, direccionamiento, contexto) y un <strong>Body</strong> obligatorio con los datos para el receptor final. Un <strong>Fault</strong> dentro del Body es el error estructurado. Una cabecera con <code>mustUnderstand</code> obliga al nodo a procesarla o a devolver un Fault. SOAP 1.1 y 1.2 difieren (espacio de nombres, procesamiento, Fault): no se mezclan.</p>
+<section class="seccion apartado" aria-labelledby="soap-wsdl-uddi-y-la-familia-ws-"><h3 id="soap-wsdl-uddi-y-la-familia-ws-" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>SOAP, WSDL, UDDI y la familia WS-*</h3><p><strong>SOAP 1.2</strong> es un marco de mensajería XML del W3C. El mensaje tiene un <strong>Envelope</strong> (obligatorio, es la raíz), un <strong>Header</strong> opcional con extensiones (seguridad, direccionamiento, contexto) y un <strong>Body</strong> obligatorio con los datos para el receptor final. Un <strong>Fault</strong> dentro del Body es el error estructurado. Una cabecera con <code>mustUnderstand</code> obliga al nodo a procesarla o a devolver un Fault. SOAP 1.1 y 1.2 difieren (espacio de nombres, procesamiento, Fault): no se mezclan.</p>
 <p>Este es el esqueleto de un sobre SOAP 1.2 (con un Header que lleva un token y un Body que pide consultar el expediente 42), leído con Python:</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">import xml.etree.ElementTree as ET
 # soap = el texto del sobre anterior, con Envelope, Header y Body
@@ -1392,7 +1428,7 @@ hijos: ['Header', 'Body']
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> WSDL no es SOAP. SOAP define cómo es el mensaje; WSDL describe el servicio. WS-Security no sustituye necesariamente a TLS.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="json-xml-y-otras-interfaces"><h2 id="json-xml-y-otras-interfaces" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>JSON, XML y otras interfaces</h2><p>Los dos formatos de representación más usados llevan el mismo dato de forma distinta. Ejecutado con Python:</p>
+<section class="seccion apartado" aria-labelledby="json-xml-y-otras-interfaces"><h3 id="json-xml-y-otras-interfaces" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>JSON, XML y otras interfaces</h3><p>Los dos formatos de representación más usados llevan el mismo dato de forma distinta. Ejecutado con Python:</p>
 <figure class="codigo"><figcaption>PYTHON</figcaption><pre><code class="language-python">json.loads('{&quot;id&quot;: 42, &quot;estado&quot;: &quot;en tramite&quot;, &quot;interesados&quot;: [&quot;Ana&quot;, &quot;Luis&quot;]}')
 ET.fromstring('&lt;expediente id=&quot;42&quot;&gt;&lt;estado&gt;en tramite&lt;/estado&gt;'
               '&lt;interesado&gt;Ana&lt;/interesado&gt;&lt;interesado&gt;Luis&lt;/interesado&gt;&lt;/expediente&gt;')
@@ -1467,7 +1503,7 @@ bytes JSON: 66 bytes XML: 117
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/53-json-xml-interfaces.png"><img loading="lazy" class="ampliable" width="1500" height="975" src="img/53-json-xml-interfaces.png" alt="El mismo expediente en JSON, 66 bytes, y en XML, 117 bytes; debajo, seis tarjetas de otras interfaces: gRPC, GraphQL, WebSocket, Server-Sent Events, Webhook y AsyncAPI, y una nota sobre OpenAPI"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-elige"><h2 id="cómo-se-elige" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Cómo se elige</h2><p>La arquitectura se elige con requisitos medibles. No hay una tecnología que maximice a la vez simplicidad, rendimiento, independencia y consistencia. El examen suele dar una característica y pedir su consecuencia:</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-elige"><h3 id="cómo-se-elige" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Cómo se elige</h3><p>La arquitectura se elige con requisitos medibles. No hay una tecnología que maximice a la vez simplicidad, rendimiento, independencia y consistencia. El examen suele dar una característica y pedir su consecuencia:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1517,8 +1553,33 @@ bytes JSON: 66 bytes XML: 117
 <figure class="figura"><a class="ampliar" href="img/53-eleccion-arquitectura.png"><img loading="lazy" class="ampliable" width="1500" height="919" src="img/53-eleccion-arquitectura.png" alt="Seis flechas de si hay esto, implica esto: sesión local con afinidad o estado externo, cola con consistencia eventual, caché con invalidación, red con tiempo de espera, reintento con idempotencia y microservicios con observabilidad; tabla de qué encaja según la necesidad: REST, SOAP, gRPC, GraphQL o mensajería con AsyncAPI"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> distribuir mejora algunas dimensiones y empeora otras. Una respuesta madura compara volumen, latencia, disponibilidad, autonomía de equipos, transacciones, interoperabilidad y operación.</p>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-clienteservidor-capas-y-niveles">1. Cliente/servidor, capas y niveles</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes capa y nivel</th>
+<td>Pregunta «¿qué hace?» (capa) o «¿dónde está instalado?» (nivel)</td>
+</tr>
+<tr><th scope="row">No sabes si un verbo se puede reintentar</th>
+<td>Piensa si repetirlo deja el mismo estado final: GET, PUT y DELETE sí; POST y PATCH no</td>
+</tr>
+<tr><th scope="row">Dudas entre dos códigos</th>
+<td>Ve a la tabla de códigos y pregunta: ¿falló el cliente (4xx) o el servidor (5xx)? ¿Hay cuerpo? ¿Se creó algo?</td>
+</tr>
+<tr><th scope="row">Mezclas SOAP, WSDL y UDDI</th>
+<td>SOAP es el mensaje, WSDL el contrato y UDDI el registro</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-clienteservidor-capas-y-niveles">1. Cliente/servidor, capas y niveles</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: cliente/servidor, capas y niveles
 ? ¿Qué despliegue clásico une un cliente pesado con un servidor de base de datos?
 + El de dos niveles
@@ -1552,7 +1613,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; La simplicidad sin red interna es del nivel único, la respuesta directa con despliegue inicial sencillo es de los dos niveles, y el dominio de fallo único es un riesgo del nivel único. El precio de los tres niveles es más componentes que configurar y observar.
 ~ Un servidor intermedio entre el cliente y los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-componentes-estado-y-escalado">2. Componentes, estado y escalado</h3>
+<h4 class="n3" id="2-componentes-estado-y-escalado">2. Componentes, estado y escalado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: componentes, estado y escalado
 ? Un corredor de mensajes que comunica dos aplicaciones de distinta tecnología, ¿qué es?
 + Middleware
@@ -1586,7 +1647,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; La Saga confirma pasos locales y, si uno falla, compensa los anteriores; no garantiza aislamiento ACID global. La confirmación en dos fases es la alternativa que acopla y puede bloquear.
 ~ Deshacer con una operación contraria.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-fallos-parciales-y-mensajería">3. Fallos parciales y mensajería</h3>
+<h4 class="n3" id="3-fallos-parciales-y-mensajería">3. Fallos parciales y mensajería</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: fallos parciales y mensajería
 ? Tras una caída, miles de clientes reintentan a la vez y tumban el servicio al recuperarse. ¿Qué lo evita?
 + Reintentos limitados, con espera creciente y azar
@@ -1620,7 +1681,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; Un evento informa de algo que ya ha ocurrido; un comando pide a un destinatario que haga algo y puede ser rechazado.
 ~ Un tiempo verbal en pasado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-soa-y-microservicios">4. SOA y microservicios</h3>
+<h4 class="n3" id="4-soa-y-microservicios">4. SOA y microservicios</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: SOA y microservicios
 ? Si toda regla de negocio termina concentrada en el ESB, ¿qué riesgo hay?
 + Que el bus sea un cuello de botella técnico y organizativo
@@ -1646,7 +1707,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; El campo forma parte del contrato visible. Cambiarlo puede romper a cualquier consumidor, igual que cambiar una respuesta REST.
 ~ ¿Quién lee ese campo?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-rest-y-códigos-de-estado">5. REST y códigos de estado</h3>
+<h4 class="n3" id="5-rest-y-códigos-de-estado">5. REST y códigos de estado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: REST y códigos de estado
 ? ¿Qué NO es una restricción del estilo REST?
 + Guardar la sesión en la memoria del servidor
@@ -1696,7 +1757,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; Versionar en ruta, cabecera o contenido no evita planificar. Añadir un campo opcional rompe menos que eliminarlo o cambiar su tipo.
 ~ Dos versiones vivas a la vez.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-soap-wsdl-y-uddi">6. SOAP, WSDL y UDDI</h3>
+<h4 class="n3" id="6-soap-wsdl-y-uddi">6. SOAP, WSDL y UDDI</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: SOAP, WSDL y UDDI
 ? Se importa un WSDL con `message`, `portType` y `port`. ¿Qué versión es, probablemente?
 + WSDL 1.1
@@ -1722,7 +1783,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; UDDI normaliza un registro: el proveedor registra y el consumidor busca. WS-Security protege, WS-ReliableMessaging garantiza entrega y AsyncAPI describe APIs de mensajes.
 ~ Es el registro del servicio.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-otras-interfaces">7. Otras interfaces</h3>
+<h4 class="n3" id="7-otras-interfaces">7. Otras interfaces</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: gRPC, GraphQL, WebSocket y eventos
 ? ¿Cómo se establece un canal WebSocket?
 + Tras un handshake HTTP
@@ -1757,7 +1818,7 @@ bytes JSON: 66 bytes XML: 117
 ~ Describir no es garantizar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di la diferencia entre capa y nivel y pon un ejemplo de tres capas en un solo nivel.</li>
@@ -1782,7 +1843,7 @@ bytes JSON: 66 bytes XML: 117
 <li>REST: consulta pública interoperable. SOAP: contrato empresarial con seguridad de mensaje y WS-*. gRPC: llamadas internas tipadas. GraphQL: grafos de datos variables. WebSocket: canal bidireccional en tiempo real. SSE: avisos de servidor a cliente. Webhook: notificar a una URL. AsyncAPI: describir APIs de mensajes.</li>
 </ol>
 </details>
-<h3 id="2-siglas-y-cifras">2. Siglas y cifras</h3>
+<h4 class="n3" id="2-siglas-y-cifras">2. Siglas y cifras</h4>
 <p>Escribe la sigla, la cifra o la palabra. No importan mayúsculas ni tildes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Siglas, versiones y cifras del tema
 ? ¿Qué RFC define la semántica de HTTP (métodos, códigos y cabeceras)? Escribe su número.
@@ -1859,7 +1920,7 @@ bytes JSON: 66 bytes XML: 117
 &gt; 150 − 80 = 70 peticiones por segundo se acumulan en la cola.
 ~ Resta la capacidad de las llegadas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? ¿A cuál de los siguientes elementos de la arquitectura cliente/servidor se le conoce también con el término front-end? (TAI 2016, libre)
@@ -2079,30 +2140,7 @@ bytes JSON: 66 bytes XML: 117
 ~ Un estilo no es un documento.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes capa y nivel</th>
-<td>Pregunta «¿qué hace?» (capa) o «¿dónde está instalado?» (nivel)</td>
-</tr>
-<tr><th scope="row">No sabes si un verbo se puede reintentar</th>
-<td>Piensa si repetirlo deja el mismo estado final: GET, PUT y DELETE sí; POST y PATCH no</td>
-</tr>
-<tr><th scope="row">Dudas entre dos códigos</th>
-<td>Ve a la tabla de códigos y pregunta: ¿falló el cliente (4xx) o el servidor (5xx)? ¿Hay cuerpo? ¿Se creó algo?</td>
-</tr>
-<tr><th scope="row">Mezclas SOAP, WSDL y UDDI</th>
-<td>SOAP es el mensaje, WSDL el contrato y UDDI el registro</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 53
 examen: si
@@ -2266,7 +2304,7 @@ examen: si
 &gt; SOAP ofrece contratos y extensiones estandarizadas (WS-Security, WS-ReliableMessaging). GraphQL, SSE y los webhooks cubren otras necesidades.
 ~ La familia de especificaciones del W3C y OASIS.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2274,7 +2312,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-52/index.html"><small>Tema anterior · 52</small><strong>Arquitectura Java EE / Jakarta EE y plataforma .NET</strong></a><a class="siguiente" href="../unidad-54/index.html"><small>Tema siguiente · 54</small><strong>Aplicaciones web: front-end y servidor, HTML, XML, navegadores y lenguajes de script</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2655,7 +2693,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2674,7 +2713,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2690,11 +2729,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

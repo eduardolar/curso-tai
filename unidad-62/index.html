@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-se-protege-la-tríada-cia-y-el-riesgo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué se protege: la tríada CIA y el riesgo</span></a></li><li><a href="#seguridad-física-seguridad-lógica-y-el-cpd"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Seguridad física, seguridad lógica y el CPD</span></a></li><li><a href="#amenazas-a-las-personas-ingeniería-social-y-malware"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Amenazas a las personas: ingeniería social y malware</span></a></li><li><a href="#ataques-a-la-red"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Ataques a la red</span></a></li><li><a href="#ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</span></a></li><li><a href="#criptografía-simétrica-y-asimétrica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criptografía simétrica y asimétrica</span></a></li><li><a href="#hash-hmac-y-contraseñas-almacenadas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Hash, HMAC y contraseñas almacenadas</span></a></li><li><a href="#pki-certificados-y-firma-digital"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">PKI, certificados y firma digital</span></a></li><li><a href="#autenticación-y-control-de-acceso"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Autenticación y control de acceso</span></a></li><li><a href="#gestión-de-incidencias"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Gestión de incidencias</span></a></li><li><a href="#control-remoto-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Control remoto de puestos de usuario</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Conceptos de seguridad de los sistemas de información"><span>Bloque IV</span><span>Tema oficial IV.5</span><span>Tema 62</span></p>
 <h1>Seguridad de los sistemas de información: amenazas, criptografía, firma digital, CPD e incidencias</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-se-protege-la-tríada-cia-y-el-riesgo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué se protege: la tríada CIA y el riesgo</span></a></li><li><a href="#seguridad-física-seguridad-lógica-y-el-cpd"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Seguridad física, seguridad lógica y el CPD</span></a></li><li><a href="#amenazas-a-las-personas-ingeniería-social-y-malware"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Amenazas a las personas: ingeniería social y malware</span></a></li><li><a href="#ataques-a-la-red"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Ataques a la red</span></a></li><li><a href="#ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</span></a></li><li><a href="#criptografía-simétrica-y-asimétrica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criptografía simétrica y asimétrica</span></a></li><li><a href="#hash-hmac-y-contraseñas-almacenadas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Hash, HMAC y contraseñas almacenadas</span></a></li><li><a href="#pki-certificados-y-firma-digital"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">PKI, certificados y firma digital</span></a></li><li><a href="#autenticación-y-control-de-acceso"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Autenticación y control de acceso</span></a></li><li><a href="#gestión-de-incidencias"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Gestión de incidencias</span></a></li><li><a href="#control-remoto-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Control remoto de puestos de usuario</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-se-protege-la-tríada-cia-y-el-riesgo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué se protege: la tríada CIA y el riesgo</span></a></li><li><a href="#seguridad-física-seguridad-lógica-y-el-cpd"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Seguridad física, seguridad lógica y el CPD</span></a></li><li><a href="#amenazas-a-las-personas-ingeniería-social-y-malware"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Amenazas a las personas: ingeniería social y malware</span></a></li><li><a href="#ataques-a-la-red"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Ataques a la red</span></a></li><li><a href="#ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</span></a></li><li><a href="#criptografía-simétrica-y-asimétrica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criptografía simétrica y asimétrica</span></a></li><li><a href="#hash-hmac-y-contraseñas-almacenadas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Hash, HMAC y contraseñas almacenadas</span></a></li><li><a href="#pki-certificados-y-firma-digital"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">PKI, certificados y firma digital</span></a></li><li><a href="#autenticación-y-control-de-acceso"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Autenticación y control de acceso</span></a></li><li><a href="#gestión-de-incidencias"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Gestión de incidencias</span></a></li><li><a href="#control-remoto-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Control remoto de puestos de usuario</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sitúas cada amenaza en la propiedad de seguridad que rompe (confidencialidad, integridad o disponibilidad), eliges el algoritmo o el mecanismo que la frena, explicas cómo se firma y se verifica un documento, lees el nivel de un CPD y tramitas una incidencia con asistencia remota sin saltarte ningún paso.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Qué es cada malware o ataque (phishing, pharming, ransomware, sniffer, Fraggle, CSRF, inyección) y qué propiedad de la tríada CIA afecta.</li>
 <li>Qué algoritmo es simétrico, asimétrico o hash, qué clave usa cada operación, y cómo se firma y se verifica (certificado X.509, CAdES, XAdES, PAdES).</li>
 <li>Cuántos niveles tiene un CPD (Tier), qué protege un diferencial, qué mide el PUE, y qué se hace con una incidencia (prioridad, escalado, control remoto).</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-se-protege-la-tríada-cia-y-el-riesgo"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué se protege: la tríada CIA y el riesgo</span></a></li><li><a href="#seguridad-física-seguridad-lógica-y-el-cpd"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Seguridad física, seguridad lógica y el CPD</span></a></li><li><a href="#amenazas-a-las-personas-ingeniería-social-y-malware"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Amenazas a las personas: ingeniería social y malware</span></a></li><li><a href="#ataques-a-la-red"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Ataques a la red</span></a></li><li><a href="#ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</span></a></li><li><a href="#criptografía-simétrica-y-asimétrica"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Criptografía simétrica y asimétrica</span></a></li><li><a href="#hash-hmac-y-contraseñas-almacenadas"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Hash, HMAC y contraseñas almacenadas</span></a></li><li><a href="#pki-certificados-y-firma-digital"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">PKI, certificados y firma digital</span></a></li><li><a href="#autenticación-y-control-de-acceso"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Autenticación y control de acceso</span></a></li><li><a href="#gestión-de-incidencias"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Gestión de incidencias</span></a></li><li><a href="#control-remoto-de-puestos-de-usuario"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Control remoto de puestos de usuario</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-se-protege-la-tríada-cia-y-el-riesgo"><h2 id="qué-se-protege-la-tríada-cia-y-el-riesgo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué se protege: la tríada CIA y el riesgo</h2><p>Imagina un expediente electrónico de una sede administrativa. Solo debe verlo quien tiene permiso, nadie debe poder cambiar una cifra sin dejar rastro y debe estar disponible cuando haya que tramitarlo. Esas tres exigencias son la <strong>tríada CIA</strong> (en español, CID):</p>
+<section class="seccion apartado" aria-labelledby="qué-se-protege-la-tríada-cia-y-el-riesgo"><h3 id="qué-se-protege-la-tríada-cia-y-el-riesgo" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué se protege: la tríada CIA y el riesgo</h3><p>Imagina un expediente electrónico de una sede administrativa. Solo debe verlo quien tiene permiso, nadie debe poder cambiar una cifra sin dejar rastro y debe estar disponible cuando haya que tramitarlo. Esas tres exigencias son la <strong>tríada CIA</strong> (en español, CID):</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -941,7 +977,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ El tráfico llega intacto y a tiempo, pero lo ha visto alguien más.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-física-seguridad-lógica-y-el-cpd"><h2 id="seguridad-física-seguridad-lógica-y-el-cpd" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Seguridad física, seguridad lógica y el CPD</h2><p>La <strong>seguridad física</strong> impide que una persona, el fuego, el agua o un apagón alcancen el equipo. La <strong>seguridad lógica</strong> controla identidades, permisos, software y comunicaciones. Se necesitan las dos: cifrar el disco sirve de poco si alguien entra en la sala con el equipo encendido, y una puerta acorazada no frena a una cuenta robada que borra la base de datos desde Internet.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-física-seguridad-lógica-y-el-cpd"><h3 id="seguridad-física-seguridad-lógica-y-el-cpd" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Seguridad física, seguridad lógica y el CPD</h3><p>La <strong>seguridad física</strong> impide que una persona, el fuego, el agua o un apagón alcancen el equipo. La <strong>seguridad lógica</strong> controla identidades, permisos, software y comunicaciones. Se necesitan las dos: cifrar el disco sirve de poco si alguien entra en la sala con el equipo encendido, y una puerta acorazada no frena a una cuenta robada que borra la base de datos desde Internet.</p>
 <p>Un <strong>CPD</strong> (centro de proceso de datos) concentra los servidores. Su disponibilidad se construye eliminando los <strong>puntos únicos de fallo</strong>. La energía llega por una cadena donde cada eslabón compra tiempo al siguiente. El <strong>SAI</strong> (UPS) tiene baterías y cubre los primeros segundos del corte; el <strong>grupo electrógeno</strong> es un generador con motor y combustible que se encarga de los cortes largos, y un conmutador automático le pasa la carga. La redundancia se nombra así: <strong>N</strong> (justo lo necesario), <strong>N+1</strong> (un módulo de más) y <strong>2N</strong> (todo duplicado). La climatización ordena los racks en <strong>pasillos fríos y calientes</strong>: el frente de los equipos mira al pasillo frío y su parte trasera, al caliente, para que el aire no se mezcle.</p>
 <figure class="figura"><a class="ampliar" href="img/62-cpd-energia.png"><img loading="lazy" class="ampliable" width="1500" height="662" src="img/62-cpd-energia.png" alt="Cadena de energía de un CPD: red eléctrica, cuadro con magnetotérmico y diferencial, SAI, grupo electrógeno y racks"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2 (a): energía y entorno
@@ -1048,7 +1084,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Uno mide cuánto se tarda; el otro, cuánto se pierde.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="amenazas-a-las-personas-ingeniería-social-y-malware"><h2 id="amenazas-a-las-personas-ingeniería-social-y-malware" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Amenazas a las personas: ingeniería social y malware</h2><p>La <strong>ingeniería social</strong> no ataca el software, ataca a la persona: usa la confianza, la urgencia, el miedo o la autoridad. Sus nombres dependen del canal y del objetivo:</p>
+<section class="seccion apartado" aria-labelledby="amenazas-a-las-personas-ingeniería-social-y-malware"><h3 id="amenazas-a-las-personas-ingeniería-social-y-malware" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Amenazas a las personas: ingeniería social y malware</h3><p>La <strong>ingeniería social</strong> no ataca el software, ataca a la persona: usa la confianza, la urgencia, el miedo o la autoridad. Sus nombres dependen del canal y del objetivo:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1178,7 +1214,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Una etiqueta dice cómo entra y la otra, qué hace.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ataques-a-la-red"><h2 id="ataques-a-la-red" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Ataques a la red</h2><p>Los ataques contra la <strong>disponibilidad</strong> buscan que un servicio no responda. El <strong>DoS</strong> satura desde un origen y el <strong>DDoS</strong> desde muchos, normalmente una botnet. Pueden ser volumétricos (agotan ancho de banda), de protocolo (<strong>SYN flood</strong>) o de aplicación (<strong>HTTP flood</strong>, Slowloris).</p>
+<section class="seccion apartado" aria-labelledby="ataques-a-la-red"><h3 id="ataques-a-la-red" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Ataques a la red</h3><p>Los ataques contra la <strong>disponibilidad</strong> buscan que un servicio no responda. El <strong>DoS</strong> satura desde un origen y el <strong>DDoS</strong> desde muchos, normalmente una botnet. Pueden ser volumétricos (agotan ancho de banda), de protocolo (<strong>SYN flood</strong>) o de aplicación (<strong>HTTP flood</strong>, Slowloris).</p>
 <p>En los de <strong>amplificación</strong>, el atacante envía pequeñas peticiones con la IP de origen falsificada (la de la víctima) a servicios que responden con mucho más tráfico: DNS, NTP o memcached. <strong>Smurf</strong> envía ICMP echo a una dirección de difusión (broadcast); <strong>Fraggle</strong> hace lo mismo con echo UDP.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4 (a): disponibilidad
 ? Llega una alerta de que muchos equipos de la red responden con tráfico UDP echo a una víctima, a la que el atacante ha puesto como origen de un mensaje enviado a la dirección de difusión. ¿Qué ataque es?
@@ -1217,7 +1253,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ El tráfico sigue llegando entero y a tiempo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><h2 id="ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</h2><p>El <strong>OWASP Top 10</strong> es una lista de concienciación sobre los riesgos más graves en aplicaciones web (no una norma). Se renueva cada pocos años: en la edición de 2025, el control de acceso roto sigue en A01 y la inyección pasa a A05 (en la de 2021 era A03). Si el enunciado da un año, se responde con la numeración de ese año. Los cuatro ataques que más se preguntan:</p>
+<section class="seccion apartado" aria-labelledby="ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software"><h3 id="ataques-a-aplicaciones-y-contraseñas-y-vulnerabilidades-del-software" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Ataques a aplicaciones y contraseñas, y vulnerabilidades del software</h3><p>El <strong>OWASP Top 10</strong> es una lista de concienciación sobre los riesgos más graves en aplicaciones web (no una norma). Se renueva cada pocos años: en la edición de 2025, el control de acceso roto sigue en A01 y la inyección pasa a A05 (en la de 2021 era A03). Si el enunciado da un año, se responde con la numeración de ese año. Los cuatro ataques que más se preguntan:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1305,7 +1341,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ Se trata de ver en qué intervalo de 0 a 10 cae el valor.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="criptografía-simétrica-y-asimétrica"><h2 id="criptografía-simétrica-y-asimétrica" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Criptografía simétrica y asimétrica</h2><p>En la criptografía <strong>simétrica</strong> se usa la <strong>misma clave</strong> para cifrar y descifrar. Es muy rápida y sirve para grandes volúmenes de datos, pero deja un problema: ¿cómo comparten la clave dos partes que nunca se han visto? La <strong>asimétrica</strong> usa un <strong>par de claves</strong> relacionadas: la pública se reparte y la privada no sale de su dueño. Es más lenta, pero resuelve ese problema.</p>
+<section class="seccion apartado" aria-labelledby="criptografía-simétrica-y-asimétrica"><h3 id="criptografía-simétrica-y-asimétrica" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Criptografía simétrica y asimétrica</h3><p>En la criptografía <strong>simétrica</strong> se usa la <strong>misma clave</strong> para cifrar y descifrar. Es muy rápida y sirve para grandes volúmenes de datos, pero deja un problema: ¿cómo comparten la clave dos partes que nunca se han visto? La <strong>asimétrica</strong> usa un <strong>par de claves</strong> relacionadas: la pública se reparte y la privada no sale de su dueño. Es más lenta, pero resuelve ese problema.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1469,7 +1505,7 @@ paso: Descifrar con la privada: 2790^2753 mod 3233 = 65. Se recupera el mensaje.
 ~ La seguridad está en lo que no se publica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="hash-hmac-y-contraseñas-almacenadas"><h2 id="hash-hmac-y-contraseñas-almacenadas" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Hash, HMAC y contraseñas almacenadas</h2><p>Una <strong>función hash</strong> convierte un contenido de cualquier tamaño en un <strong>resumen</strong> de longitud fija. Es <strong>determinista</strong> (mismo dato, mismo hash), <strong>unidireccional</strong> (del hash no se recupera el original), <strong>resistente a colisiones</strong> (es inviable encontrar dos datos con el mismo hash) y tiene <strong>efecto avalancha</strong>. Un hash <strong>no es cifrado</strong>: no se puede deshacer, y sirve para comprobar la <strong>integridad</strong>, no para ocultar.</p>
+<section class="seccion apartado" aria-labelledby="hash-hmac-y-contraseñas-almacenadas"><h3 id="hash-hmac-y-contraseñas-almacenadas" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Hash, HMAC y contraseñas almacenadas</h3><p>Una <strong>función hash</strong> convierte un contenido de cualquier tamaño en un <strong>resumen</strong> de longitud fija. Es <strong>determinista</strong> (mismo dato, mismo hash), <strong>unidireccional</strong> (del hash no se recupera el original), <strong>resistente a colisiones</strong> (es inviable encontrar dos datos con el mismo hash) y tiene <strong>efecto avalancha</strong>. Un hash <strong>no es cifrado</strong>: no se puede deshacer, y sirve para comprobar la <strong>integridad</strong>, no para ocultar.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1607,7 +1643,7 @@ paso: Descifrar con la privada: 2790^2753 mod 3233 = 65. Se recupera el mensaje.
 ~ Un carácter más no suma una unidad al espacio de búsqueda.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="pki-certificados-y-firma-digital"><h2 id="pki-certificados-y-firma-digital" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>PKI, certificados y firma digital</h2><p>Un <strong>certificado digital</strong> (formato <strong>X.509</strong>) es un documento electrónico que vincula una <strong>clave pública</strong> con una identidad (persona, empresa, servidor) y lo firma una <strong>Autoridad de Certificación</strong> (CA). La <strong>PKI</strong> es el conjunto de normas, programas, equipos y personas que crean, reparten y revocan esos certificados.</p>
+<section class="seccion apartado" aria-labelledby="pki-certificados-y-firma-digital"><h3 id="pki-certificados-y-firma-digital" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>PKI, certificados y firma digital</h3><p>Un <strong>certificado digital</strong> (formato <strong>X.509</strong>) es un documento electrónico que vincula una <strong>clave pública</strong> con una identidad (persona, empresa, servidor) y lo firma una <strong>Autoridad de Certificación</strong> (CA). La <strong>PKI</strong> es el conjunto de normas, programas, equipos y personas que crean, reparten y revocan esos certificados.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1736,7 +1772,7 @@ paso: Descifrar con la privada: 2790^2753 mod 3233 = 65. Se recupera el mensaje.
 ~ La información necesaria debe viajar dentro del documento.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="autenticación-y-control-de-acceso"><h2 id="autenticación-y-control-de-acceso" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Autenticación y control de acceso</h2><p>La <strong>autenticación</strong> comprueba quién eres con factores de tres tipos: algo que <strong>sabes</strong> (contraseña, PIN), algo que <strong>tienes</strong> (token, tarjeta, móvil) y algo que <strong>eres</strong> (huella, rostro, iris). Para recordarlo, <strong>SA-TI-E</strong>. Un <strong>MFA</strong> combina factores de <strong>categorías distintas</strong>: dos contraseñas siguen siendo algo que sabes, y huella más iris son dos veces algo que eres.</p>
+<section class="seccion apartado" aria-labelledby="autenticación-y-control-de-acceso"><h3 id="autenticación-y-control-de-acceso" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Autenticación y control de acceso</h3><p>La <strong>autenticación</strong> comprueba quién eres con factores de tres tipos: algo que <strong>sabes</strong> (contraseña, PIN), algo que <strong>tienes</strong> (token, tarjeta, móvil) y algo que <strong>eres</strong> (huella, rostro, iris). Para recordarlo, <strong>SA-TI-E</strong>. Un <strong>MFA</strong> combina factores de <strong>categorías distintas</strong>: dos contraseñas siguen siendo algo que sabes, y huella más iris son dos veces algo que eres.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1847,7 +1883,7 @@ paso: El cliente presenta ese ticket al servidor, que lo descifra con su propia 
 ~ Es una cifra de la política por defecto de Active Directory.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="gestión-de-incidencias"><h2 id="gestión-de-incidencias" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Gestión de incidencias</h2><p>Una <strong>incidencia</strong> es una interrupción o una bajada de calidad de un servicio. Una incidencia de servicio (la impresora no imprime) no es un <strong>incidente de seguridad</strong> (un ransomware), aunque a veces coinciden. El sistema de gestión (<em>ticketing</em>) da un identificador a cada caso y deja constancia de qué se ha dicho, quién lo lleva, qué se ha hecho y qué sigue.</p>
+<section class="seccion apartado" aria-labelledby="gestión-de-incidencias"><h3 id="gestión-de-incidencias" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Gestión de incidencias</h3><p>Una <strong>incidencia</strong> es una interrupción o una bajada de calidad de un servicio. Una incidencia de servicio (la impresora no imprime) no es un <strong>incidente de seguridad</strong> (un ransomware), aunque a veces coinciden. El sistema de gestión (<em>ticketing</em>) da un identificador a cada caso y deja constancia de qué se ha dicho, quién lo lleva, qué se ha hecho y qué sigue.</p>
 <p><strong>ITIL</strong> es una colección de buenas prácticas de gestión de servicios de TI. Distingue cuatro clases de registro:</p>
 <div class="tabla"><table>
 <thead>
@@ -1954,7 +1990,7 @@ paso: El cliente presenta ese ticket al servidor, que lo descifra con su propia 
 ~ Su ámbito es la Administración.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="control-remoto-de-puestos-de-usuario"><h2 id="control-remoto-de-puestos-de-usuario" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Control remoto de puestos de usuario</h2><p>El <strong>control remoto</strong> permite a personal autorizado actuar sobre un puesto desde otro sitio. Antes de elegir herramienta hay que decidir si hace falta solo ver, compartir la sesión con el usuario o administrar el equipo.</p>
+<section class="seccion apartado" aria-labelledby="control-remoto-de-puestos-de-usuario"><h3 id="control-remoto-de-puestos-de-usuario" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Control remoto de puestos de usuario</h3><p>El <strong>control remoto</strong> permite a personal autorizado actuar sobre un puesto desde otro sitio. Antes de elegir herramienta hay que decidir si hace falta solo ver, compartir la sesión con el usuario o administrar el equipo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2005,8 +2041,36 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 ~ Piensa en cómo viaja la conexión, quién entra y qué queda anotado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-cia-y-riesgo">1. CIA y riesgo</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Dudas entre cifrado, hash y firma</th>
+<td>Pregunta si se puede deshacer con una clave (cifrado), si es un resumen sin vuelta atrás (hash) o si prueba quién lo creó (firma con la clave privada)</td>
+</tr>
+<tr><th scope="row">No sabes qué clave se usa</th>
+<td>Cifrar para alguien: su clave pública. Firmar: tu clave privada. Verificar: la pública del firmante</td>
+</tr>
+<tr><th scope="row">Mezclas los ataques</th>
+<td>Pregunta primero qué propiedad rompe (confidencialidad, integridad o disponibilidad) y después quién es engañado: una persona, el DNS, la red o la aplicación</td>
+</tr>
+<tr><th scope="row">No recuerdas un Tier o una cifra del CPD</th>
+<td>Vuelve a la tabla del apartado 2 y recalcula con 8.760 horas al año</td>
+</tr>
+<tr><th scope="row">Dudas entre incidencia, problema y cambio</th>
+<td>Pregunta si algo se ha roto ahora (incidencia), por qué se repite (problema), si es algo previsto (petición) o si se va a modificar un servicio (cambio)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-cia-y-riesgo">1. CIA y riesgo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: tríada y riesgo
 ? Un ataque DDoS deja caída la sede electrónica toda una jornada, sin que se robe ni se cambie un solo dato. ¿Qué propiedad se ha perdido?
 + Disponibilidad
@@ -2040,7 +2104,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; ISO/IEC 27001 fija requisitos de un sistema de gestión de la seguridad de la información (SGSI); el ENS es un marco jurídico español para el sector público, con otro origen y otras exigencias. Se estudia en los temas 32 a 35.
 ~ Una es técnica internacional y la otra, jurídica nacional.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-seguridad-física-y-cpd">2. Seguridad física y CPD</h3>
+<h4 class="n3" id="2-seguridad-física-y-cpd">2. Seguridad física y CPD</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: física, lógica y CPD
 ? Un organismo contrata un CPD de nivel Tier II y exige poder cambiar un SAI sin parar el servicio. ¿Por qué no se lo garantiza ese nivel?
 + Porque exige varios caminos, propio del Tier III
@@ -2074,7 +2138,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; Cifrar el disco pierde valor si alguien manipula la máquina encendida, y una puerta acorazada no frena a una cuenta robada. Ninguna sustituye a la otra ni se limitan a lo que dicen los otros enunciados.
 ~ Una falla donde la otra no llega.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-ingeniería-social-y-malware">3. Ingeniería social y malware</h3>
+<h4 class="n3" id="3-ingeniería-social-y-malware">3. Ingeniería social y malware</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: personas y malware
 ? Alguien llama a un funcionario diciendo ser del soporte técnico y le pide la clave «para arreglar el correo». ¿Qué técnica es?
 + Vishing
@@ -2108,7 +2172,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; Una copia aislada (otro soporte y otra ubicación) y probada permite restaurar. El RAID replica también el cifrado, un antivirus sin actualizar no recupera datos y un certificado no tiene relación con las copias.
 ~ Un RAID protege de fallos de disco, no de borrados ni cifrados.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-ataques-a-la-red">4. Ataques a la red</h3>
+<h4 class="n3" id="4-ataques-a-la-red">4. Ataques a la red</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: red
 ? Un servidor recibe miles de paquetes SYN que nunca completan el saludo de tres pasos y su tabla de conexiones se llena. ¿Qué ataque es?
 + SYN flood
@@ -2142,7 +2206,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; Anunciar prefijos ajenos es BGP hijacking y RPKI valida quién puede anunciar cada prefijo. DNSSEC protege el DNS y el ARP spoofing actúa dentro de una LAN.
 ~ Es un problema de rutas entre operadores.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-web-contraseñas-y-vulnerabilidades">5. Web, contraseñas y vulnerabilidades</h3>
+<h4 class="n3" id="5-web-contraseñas-y-vulnerabilidades">5. Web, contraseñas y vulnerabilidades</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: aplicaciones y software
 ? Un usuario con la sesión abierta en su banco visita otra página que, sin que él lo note, lanza una transferencia usando su cookie. ¿Qué ataque es y qué lo frena?
 + CSRF, frenado con tokens CSRF y cookies SameSite
@@ -2192,7 +2256,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; CVE es el identificador (CVE-AAAA-NNNN) y CVSS la gravedad de 0,0 a 10,0. No hay dos identificadores ni año y parche.
 ~ Uno nombra y el otro puntúa.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-criptografía-simétrica-y-asimétrica">6. Criptografía simétrica y asimétrica</h3>
+<h4 class="n3" id="6-criptografía-simétrica-y-asimétrica">6. Criptografía simétrica y asimétrica</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: cifrado
 ? ¿Qué tamaño de bloque usan AES, DES e IDEA?
 + AES, 128 bits; DES e IDEA, 64 bits
@@ -2234,7 +2298,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; ECC-256 equivale a RSA-3072 con claves más pequeñas, menos cálculo y menos energía. No resiste a Shor y también usa par de claves.
 ~ La ventaja es de tamaño, no de resistencia cuántica.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-hash-hmac-y-contraseñas">7. Hash, HMAC y contraseñas</h3>
+<h4 class="n3" id="7-hash-hmac-y-contraseñas">7. Hash, HMAC y contraseñas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: resúmenes
 ? Dos servidores comparten un secreto y se autentican mensajes con HMAC. ¿Por qué un tercero no puede usar ese HMAC como una firma digital?
 + Porque exige la clave compartida y no prueba la autoría
@@ -2268,7 +2332,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; El salt no es secreto y se almacena junto al hash; el pepper es un secreto del servidor guardado aparte. Ninguno vive en el navegador ni se cifra con la clave del usuario.
 ~ Uno no es secreto y el otro, sí.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-pki-y-firma-digital">8. PKI y firma digital</h3>
+<h4 class="n3" id="8-pki-y-firma-digital">8. PKI y firma digital</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: certificados y formatos
 ? Una web pequeña quiere un certificado gratuito, emitido y renovado de forma automática. ¿Qué opción encaja?
 + Let's Encrypt, con validación de dominio y protocolo ACME
@@ -2318,7 +2382,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; La TSA firma el hash junto con la hora: no necesita ver el documento. No se envía la clave privada ni la raíz.
 ~ Pensando en confidencialidad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-autenticación-y-control-de-acceso">9. Autenticación y control de acceso</h3>
+<h4 class="n3" id="9-autenticación-y-control-de-acceso">9. Autenticación y control de acceso</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: identidad
 ? ¿Por qué FIDO2 / WebAuthn resiste al phishing?
 + El origen del sitio forma parte del cálculo criptográfico
@@ -2352,7 +2416,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; Con la clave de KRBTGT se firman TGT arbitrarios. Una cuenta normal o un servidor concreto solo permiten tickets limitados y la clave pública no es secreta.
 ~ Es la cuenta del propio KDC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="10-gestión-de-incidencias">10. Gestión de incidencias</h3>
+<h4 class="n3" id="10-gestión-de-incidencias">10. Gestión de incidencias</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 10: incidencias
 ? La impresora de registro deja de funcionar. ¿Es un incidente de seguridad?
 + No necesariamente: es una incidencia de servicio
@@ -2402,7 +2466,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; La notificación debe hacerse sin dilación indebida y, de ser posible, antes de 72 horas desde que se conoce. No son 24 horas, ni 30 días, ni a petición.
 ~ La cifra se mide en horas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="11-control-remoto-de-puestos">11. Control remoto de puestos</h3>
+<h4 class="n3" id="11-control-remoto-de-puestos">11. Control remoto de puestos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 11: control remoto
 ? Un usuario trabaja conectado por VPN a la red de la organización. ¿Puede un técnico controlar su equipo solo por eso?
 + No: la VPN solo da conectividad, no control del equipo
@@ -2437,7 +2501,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 ~ Dos de las cuatro opciones no son de línea de comandos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di las tres propiedades de la tríada CIA, qué ataque rompe cada una y cuatro respuestas posibles ante un riesgo.</li>
@@ -2466,7 +2530,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 <li>La primera respuesta, la recuperación y el cierre. Antes se comprueba identidad, incidencia y alcance; durante se usa la herramienta corporativa y lo mínimo; al terminar se cierra la sesión y se deja constancia en el parte.</li>
 </ol>
 </details>
-<h3 id="2-cifras">2. Cifras</h3>
+<h4 class="n3" id="2-cifras">2. Cifras</h4>
 <p>Escribe la cifra o el dato.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras del tema
 ? ¿Cuántos bits tiene la clave de DES?
@@ -2544,7 +2608,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 &gt; Sin dilación indebida y, de ser posible, antes de 72 horas desde que se conoce.
 ~ Se mide en horas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP (1/5): amenazas y ataques
 
@@ -2826,33 +2890,7 @@ paso: Dejar constancia en el parte del horario, del trabajo realizado y del resu
 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Dudas entre cifrado, hash y firma</th>
-<td>Pregunta si se puede deshacer con una clave (cifrado), si es un resumen sin vuelta atrás (hash) o si prueba quién lo creó (firma con la clave privada)</td>
-</tr>
-<tr><th scope="row">No sabes qué clave se usa</th>
-<td>Cifrar para alguien: su clave pública. Firmar: tu clave privada. Verificar: la pública del firmante</td>
-</tr>
-<tr><th scope="row">Mezclas los ataques</th>
-<td>Pregunta primero qué propiedad rompe (confidencialidad, integridad o disponibilidad) y después quién es engañado: una persona, el DNS, la red o la aplicación</td>
-</tr>
-<tr><th scope="row">No recuerdas un Tier o una cifra del CPD</th>
-<td>Vuelve a la tabla del apartado 2 y recalcula con 8.760 horas al año</td>
-</tr>
-<tr><th scope="row">Dudas entre incidencia, problema y cambio</th>
-<td>Pregunta si algo se ha roto ahora (incidencia), por qué se repite (problema), si es algo previsto (petición) o si se va a modificar un servicio (cambio)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 62
 examen: si
@@ -3016,7 +3054,7 @@ examen: si
 &gt; El N1 es la primera línea: registra, clasifica y resuelve lo habitual. Los especialistas son el N2, el fabricante o los expertos son el N3 y decidir recursos es escalado jerárquico.
 ~ Atiende directamente a quien llama.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -3024,7 +3062,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-61/index.html"><small>Tema anterior · 61</small><strong>Administración de LAN: usuarios, dispositivos, monitorización y tráfico</strong></a><a class="siguiente" href="../unidad-63/index.html"><small>Tema siguiente · 63</small><strong>Comunicaciones: medios de transmisión, modos, equipos, redes y móviles</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3405,7 +3443,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3424,7 +3463,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3440,11 +3479,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#internet-es-una-red-de-redes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Internet es una red de redes</span></a></li><li><a href="#de-arpanet-a-la-web-y-quién-manda-en-internet"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">De ARPANET a la Web, y quién manda en Internet</span></a></li><li><a href="#servicios-de-internet-ftp-ssh-y-compañía"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicios de Internet: FTP, SSH y compañía</span></a></li><li><a href="#de-escribir-la-url-a-ver-la-página"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">De escribir la URL a ver la página</span></a></li><li><a href="#http-el-mensaje-y-los-métodos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">HTTP: el mensaje y los métodos</span></a></li><li><a href="#códigos-de-estado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Códigos de estado</span></a></li><li><a href="#cabeceras-cookies-y-caché"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cabeceras, cookies y caché</span></a></li><li><a href="#versiones-de-http-11-2-y-3"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Versiones de HTTP: 1.1, 2 y 3</span></a></li><li><a href="#https-y-tls-qué-garantiza"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">HTTPS y TLS: qué garantiza</span></a></li><li><a href="#el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El handshake de TLS 1.3 y el secreto hacia adelante</span></a></li><li><a href="#el-certificado-y-la-cadena-de-confianza"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">El certificado y la cadena de confianza</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Internet: arquitectura de red"><span>Bloque IV</span><span>Tema oficial IV.8</span><span>Tema 66</span></p>
 <h1>Internet: arquitectura, origen, servicios y protocolos HTTP, HTTPS y SSL/TLS</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#internet-es-una-red-de-redes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Internet es una red de redes</span></a></li><li><a href="#de-arpanet-a-la-web-y-quién-manda-en-internet"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">De ARPANET a la Web, y quién manda en Internet</span></a></li><li><a href="#servicios-de-internet-ftp-ssh-y-compañía"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicios de Internet: FTP, SSH y compañía</span></a></li><li><a href="#de-escribir-la-url-a-ver-la-página"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">De escribir la URL a ver la página</span></a></li><li><a href="#http-el-mensaje-y-los-métodos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">HTTP: el mensaje y los métodos</span></a></li><li><a href="#códigos-de-estado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Códigos de estado</span></a></li><li><a href="#cabeceras-cookies-y-caché"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cabeceras, cookies y caché</span></a></li><li><a href="#versiones-de-http-11-2-y-3"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Versiones de HTTP: 1.1, 2 y 3</span></a></li><li><a href="#https-y-tls-qué-garantiza"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">HTTPS y TLS: qué garantiza</span></a></li><li><a href="#el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El handshake de TLS 1.3 y el secreto hacia adelante</span></a></li><li><a href="#el-certificado-y-la-cadena-de-confianza"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">El certificado y la cadena de confianza</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#internet-es-una-red-de-redes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Internet es una red de redes</span></a></li><li><a href="#de-arpanet-a-la-web-y-quién-manda-en-internet"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">De ARPANET a la Web, y quién manda en Internet</span></a></li><li><a href="#servicios-de-internet-ftp-ssh-y-compañía"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicios de Internet: FTP, SSH y compañía</span></a></li><li><a href="#de-escribir-la-url-a-ver-la-página"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">De escribir la URL a ver la página</span></a></li><li><a href="#http-el-mensaje-y-los-métodos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">HTTP: el mensaje y los métodos</span></a></li><li><a href="#códigos-de-estado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Códigos de estado</span></a></li><li><a href="#cabeceras-cookies-y-caché"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cabeceras, cookies y caché</span></a></li><li><a href="#versiones-de-http-11-2-y-3"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Versiones de HTTP: 1.1, 2 y 3</span></a></li><li><a href="#https-y-tls-qué-garantiza"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">HTTPS y TLS: qué garantiza</span></a></li><li><a href="#el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El handshake de TLS 1.3 y el secreto hacia adelante</span></a></li><li><a href="#el-certificado-y-la-cadena-de-confianza"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">El certificado y la cadena de confianza</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sitúas Internet (redes, organismos y servicios), lees un mensaje HTTP entero, eliges método, código y cabecera, distingues las versiones 1.1, 2 y 3, y explicas qué hace TLS en una conexión HTTPS y qué papel tiene el certificado.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Códigos de estado y métodos HTTP: 401 frente a 403, 301 frente a 308, seguro frente a idempotente.</li>
 <li>TLS: versiones, handshake de 1 RTT, certificado y cadena de confianza.</li>
 <li>Organismos (IETF, W3C, IANA, RIR), FTP frente a SFTP y FTPS, y puertos de cada servicio.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#internet-es-una-red-de-redes"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Internet es una red de redes</span></a></li><li><a href="#de-arpanet-a-la-web-y-quién-manda-en-internet"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">De ARPANET a la Web, y quién manda en Internet</span></a></li><li><a href="#servicios-de-internet-ftp-ssh-y-compañía"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Servicios de Internet: FTP, SSH y compañía</span></a></li><li><a href="#de-escribir-la-url-a-ver-la-página"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">De escribir la URL a ver la página</span></a></li><li><a href="#http-el-mensaje-y-los-métodos"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">HTTP: el mensaje y los métodos</span></a></li><li><a href="#códigos-de-estado"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Códigos de estado</span></a></li><li><a href="#cabeceras-cookies-y-caché"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cabeceras, cookies y caché</span></a></li><li><a href="#versiones-de-http-11-2-y-3"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Versiones de HTTP: 1.1, 2 y 3</span></a></li><li><a href="#https-y-tls-qué-garantiza"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">HTTPS y TLS: qué garantiza</span></a></li><li><a href="#el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">El handshake de TLS 1.3 y el secreto hacia adelante</span></a></li><li><a href="#el-certificado-y-la-cadena-de-confianza"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">El certificado y la cadena de confianza</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="internet-es-una-red-de-redes"><h2 id="internet-es-una-red-de-redes" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Internet es una red de redes</h2><p>Internet no es una red única. Son millones de redes independientes (operadoras, empresas, universidades, proveedores de nube) que se entienden porque todas hablan IP. Es como las carreteras: no hay una sola empresa dueña de todas; hay autopistas, carreteras comarcales y calles de dueños distintos, enlazadas por cruces.</p>
+<section class="seccion apartado" aria-labelledby="internet-es-una-red-de-redes"><h3 id="internet-es-una-red-de-redes" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Internet es una red de redes</h3><p>Internet no es una red única. Son millones de redes independientes (operadoras, empresas, universidades, proveedores de nube) que se entienden porque todas hablan IP. Es como las carreteras: no hay una sola empresa dueña de todas; hay autopistas, carreteras comarcales y calles de dueños distintos, enlazadas por cruces.</p>
 <p>Para hablar de quién conecta con quién se usan niveles de conectividad. Una red <strong>Tier 1</strong> es una operadora global que llega a toda Internet sin comprar tránsito, porque intercambia tráfico gratis con las demás Tier 1 (acuerdos de <em>peering</em>). Una <strong>Tier 2</strong> tiene alcance regional o nacional y combina peering con tránsito comprado. Una <strong>Tier 3</strong> da acceso a hogares, oficinas o sedes.</p>
 <p>Un <strong>IXP</strong> (<em>Internet Exchange Point</em>) es un punto neutro donde varias redes se conectan para pasarse el tráfico directamente, con menos rodeos, menos latencia y menos coste. En España destacan Espanix y CATNIX.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿qué nivel es cada red?
@@ -878,7 +914,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <figure class="figura"><a class="ampliar" href="img/66-red.png"><img class="ampliable" width="1500" height="640" src="img/66-red.png" alt="Internet dibujada como una red de redes: tres niveles de operadoras (Tier 1, Tier 2 y Tier 3), un punto neutro de intercambio (IXP) y las siglas de los organismos que la gobiernan"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> Tier y IXP son una clasificación práctica de la industria, no una taxonomía formal como OSI. Lo que se pregunta es qué hace cada uno, no un número oficial.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="de-arpanet-a-la-web-y-quién-manda-en-internet"><h2 id="de-arpanet-a-la-web-y-quién-manda-en-internet" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>De ARPANET a la Web, y quién manda en Internet</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="de-arpanet-a-la-web-y-quién-manda-en-internet"><h3 id="de-arpanet-a-la-web-y-quién-manda-en-internet" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>De ARPANET a la Web, y quién manda en Internet</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Año</th>
@@ -967,7 +1003,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/66-historia-organismos.png"><img loading="lazy" class="ampliable" width="1500" height="894" src="img/66-historia-organismos.png" alt="Línea de tiempo con cinco hitos, ARPANET en 1969, TCP/IP en 1983, la Web en 1989, el agotamiento de IPv4 en la IANA en 2011 y los RFC 9110 a 9114 en 2022; debajo, cinco tarjetas con las letras I, R, I, W, I para IANA e ICANN, los RIR, IETF, W3C e IEEE, y una nota sobre la ITU"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="servicios-de-internet-ftp-ssh-y-compañía"><h2 id="servicios-de-internet-ftp-ssh-y-compañía" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Servicios de Internet: FTP, SSH y compañía</h2><p>Internet ofrece muchos servicios sobre IP. Cada uno tiene su protocolo y su puerto; los puertos de todos los temas se reúnen en el tema 64.</p>
+<section class="seccion apartado" aria-labelledby="servicios-de-internet-ftp-ssh-y-compañía"><h3 id="servicios-de-internet-ftp-ssh-y-compañía" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Servicios de Internet: FTP, SSH y compañía</h3><p>Internet ofrece muchos servicios sobre IP. Cada uno tiene su protocolo y su puerto; los puertos de todos los temas se reúnen en el tema 64.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1062,7 +1098,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/66-ftp-ssh.png"><img loading="lazy" class="ampliable" width="1500" height="1047" src="img/66-ftp-ssh.png" alt="Esquema de FTP con su conexión de control en el puerto 21 y la de datos, modo activo, en el que el servidor abre la conexión y los cortafuegos del cliente la bloquean, y modo pasivo, en el que el cliente abre la conexión; debajo, FTPS frente a SFTP, que es un subsistema de SSH, y SSH frente a Telnet"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="de-escribir-la-url-a-ver-la-página"><h2 id="de-escribir-la-url-a-ver-la-página" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>De escribir la URL a ver la página</h2><p>Una URL se lee por partes. Ejemplo: <code>https://usuario:clave@www.ejemplo.com:8443/ruta/recurso?param1=valor&amp;param2=x#seccion</code>.</p>
+<section class="seccion apartado" aria-labelledby="de-escribir-la-url-a-ver-la-página"><h3 id="de-escribir-la-url-a-ver-la-página" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>De escribir la URL a ver la página</h3><p>Una URL se lee por partes. Ejemplo: <code>https://usuario:clave@www.ejemplo.com:8443/ruta/recurso?param1=valor&amp;param2=x#seccion</code>.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1138,7 +1174,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 ~ La copia vieja caduca sola o se fuerza a cambiar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="http-el-mensaje-y-los-métodos"><h2 id="http-el-mensaje-y-los-métodos" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>HTTP: el mensaje y los métodos</h2><p><strong>HTTP</strong> es un protocolo de aplicación <strong>sin estado</strong>, basado en petición y respuesta: el cliente pide y el servidor contesta con un código de estado y, a veces, datos. «Sin estado» significa que cada petición se entiende sola, sin recordar las anteriores. Desde 2022 se define en RFC 9110 (semántica común: métodos, códigos y cabeceras), 9111 (caché), 9112 (HTTP/1.1), 9113 (HTTP/2) y 9114 (HTTP/3).</p>
+<section class="seccion apartado" aria-labelledby="http-el-mensaje-y-los-métodos"><h3 id="http-el-mensaje-y-los-métodos" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>HTTP: el mensaje y los métodos</h3><p><strong>HTTP</strong> es un protocolo de aplicación <strong>sin estado</strong>, basado en petición y respuesta: el cliente pide y el servidor contesta con un código de estado y, a veces, datos. «Sin estado» significa que cada petición se entiende sola, sin recordar las anteriores. Desde 2022 se define en RFC 9110 (semántica común: métodos, códigos y cabeceras), 9111 (caché), 9112 (HTTP/1.1), 9113 (HTTP/2) y 9114 (HTTP/3).</p>
 <figure class="figura"><a class="ampliar" href="img/66-http.png"><img loading="lazy" class="ampliable" width="1500" height="741" src="img/66-http.png" alt="Una petición GET y su respuesta 200 en HTTP/1.1, con la línea inicial, las cabeceras, la línea vacía y el cuerpo señalados en colores"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Dos palabras que se confunden con otras: un método es <strong>seguro</strong> si no debe cambiar nada en el servidor, y <strong>idempotente</strong> si repetirlo N veces deja el mismo estado que una sola vez. Seguro no tiene nada que ver con cifrado.</p>
 <div class="tabla"><table>
@@ -1224,7 +1260,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 ~ Se cambia solo una parte.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="códigos-de-estado"><h2 id="códigos-de-estado" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Códigos de estado</h2><p>Un código es un número de tres dígitos. La <strong>primera cifra</strong> dice la clase.</p>
+<section class="seccion apartado" aria-labelledby="códigos-de-estado"><h3 id="códigos-de-estado" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Códigos de estado</h3><p>Un código es un número de tres dígitos. La <strong>primera cifra</strong> dice la clase.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1318,7 +1354,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/66-codigos-estado.png"><img loading="lazy" class="ampliable" width="1500" height="921" src="img/66-codigos-estado.png" alt="Cinco bandas de colores con las clases de códigos de estado HTTP, 1xx informativo, 2xx éxito, 3xx redirección, 4xx error del cliente y 5xx error del servidor, con los códigos de cada clase; debajo, las redirecciones 301, 302, 303, 307 y 308 y los pares 401 y 403 y 502, 503 y 504"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cabeceras-cookies-y-caché"><h2 id="cabeceras-cookies-y-caché" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Cabeceras, cookies y caché</h2><p>Las <strong>cabeceras</strong> son líneas <code>Nombre: valor</code> con metadatos de la petición o de la respuesta.</p>
+<section class="seccion apartado" aria-labelledby="cabeceras-cookies-y-caché"><h3 id="cabeceras-cookies-y-caché" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Cabeceras, cookies y caché</h3><p>Las <strong>cabeceras</strong> son líneas <code>Nombre: valor</code> con metadatos de la petición o de la respuesta.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1395,7 +1431,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/66-cookies-cache.png"><img loading="lazy" class="ampliable" width="1500" height="1107" src="img/66-cookies-cache.png" alt="Dos flujos de tres pasos: la cookie, creada con Set-Cookie, guardada por el navegador y devuelta en cada petición con Cookie; y el ETag, que el navegador comprueba con If-None-Match para recibir un 304 Not Modified sin cuerpo; debajo, seis cabeceras habituales con su función"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="versiones-de-http-11-2-y-3"><h2 id="versiones-de-http-11-2-y-3" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Versiones de HTTP: 1.1, 2 y 3</h2><div class="tabla"><table>
+<section class="seccion apartado" aria-labelledby="versiones-de-http-11-2-y-3"><h3 id="versiones-de-http-11-2-y-3" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Versiones de HTTP: 1.1, 2 y 3</h3><div class="tabla"><table>
 <thead>
 <tr>
 <th scope="col">Versión</th>
@@ -1450,7 +1486,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 ~ Cuenta los viajes antes de multiplicar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="https-y-tls-qué-garantiza"><h2 id="https-y-tls-qué-garantiza" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>HTTPS y TLS: qué garantiza</h2><p><strong>HTTPS</strong> es HTTP transportado sobre <strong>TLS</strong> (<em>Transport Layer Security</em>), normalmente en el puerto 443. TLS da tres garantías: <strong>confidencialidad</strong> (nadie lee los datos), <strong>integridad</strong> (nadie los modifica sin que se note) y <strong>autenticación</strong> (el servidor es quien dice ser, gracias a su certificado). No da <strong>no repudio</strong>: eso lo da la firma digital, que se ve en el tema 62.</p>
+<section class="seccion apartado" aria-labelledby="https-y-tls-qué-garantiza"><h3 id="https-y-tls-qué-garantiza" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>HTTPS y TLS: qué garantiza</h3><p><strong>HTTPS</strong> es HTTP transportado sobre <strong>TLS</strong> (<em>Transport Layer Security</em>), normalmente en el puerto 443. TLS da tres garantías: <strong>confidencialidad</strong> (nadie lee los datos), <strong>integridad</strong> (nadie los modifica sin que se note) y <strong>autenticación</strong> (el servidor es quien dice ser, gracias a su certificado). No da <strong>no repudio</strong>: eso lo da la firma digital, que se ve en el tema 62.</p>
 <p>TLS trabaja en dos capas: el <strong>Record Protocol</strong>, que protege y cifra los datos con claves simétricas, y el <strong>Handshake Protocol</strong>, que negocia parámetros y claves al empezar. TLS es el sucesor de SSL.</p>
 <div class="tabla"><table>
 <thead>
@@ -1503,7 +1539,7 @@ paso: **Recibe la respuesta.** Un `200 OK` con el HTML; el navegador lo lee y pi
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/66-garantias-tls.png"><img loading="lazy" class="ampliable" width="1500" height="965" src="img/66-garantias-tls.png" alt="Tres garantías de TLS, confidencialidad, integridad y autenticación, junto a lo que no da, el no repudio; las dos capas Record y Handshake; el estado de las versiones SSL 2.0 y 3.0, TLS 1.0 y 1.1, TLS 1.2 y TLS 1.3; y un aviso de que el certificado no cifra el tráfico"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><h2 id="el-handshake-de-tls-13-y-el-secreto-hacia-adelante" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>El handshake de TLS 1.3 y el secreto hacia adelante</h2><div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Handshake de TLS 1.3 (1 RTT)
+<section class="seccion apartado" aria-labelledby="el-handshake-de-tls-13-y-el-secreto-hacia-adelante"><h3 id="el-handshake-de-tls-13-y-el-secreto-hacia-adelante" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>El handshake de TLS 1.3 y el secreto hacia adelante</h3><div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Handshake de TLS 1.3 (1 RTT)
 paso: **Cliente → servidor: ClientHello.** Versiones y suites que admite y su clave pública efímera de Diffie-Hellman (ECDHE). Siempre empieza el cliente.
 paso: **Servidor → cliente: ServerHello.** La suite elegida y su propia clave efímera. Con las dos claves, ambos ya pueden calcular la clave de sesión y todo lo que sigue va cifrado.
 paso: **El servidor se identifica.** Envía su certificado, una firma con su clave privada (CertificateVerify) y Finished.
@@ -1566,7 +1602,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 ~ Lo temporal se descarta al acabar cada sesión.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="el-certificado-y-la-cadena-de-confianza"><h2 id="el-certificado-y-la-cadena-de-confianza" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>El certificado y la cadena de confianza</h2><p>Un <strong>certificado X.509</strong> contiene la clave pública del sujeto, el emisor, el periodo de validez (desde y hasta), extensiones y la firma de la CA. <strong>No</strong> contiene la clave privada, que se queda en el servidor.</p>
+<section class="seccion apartado" aria-labelledby="el-certificado-y-la-cadena-de-confianza"><h3 id="el-certificado-y-la-cadena-de-confianza" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>El certificado y la cadena de confianza</h3><p>Un <strong>certificado X.509</strong> contiene la clave pública del sujeto, el emisor, el periodo de validez (desde y hasta), extensiones y la firma de la CA. <strong>No</strong> contiene la clave privada, que se queda en el servidor.</p>
 <figure class="figura"><a class="ampliar" href="img/66-cadena.png"><img loading="lazy" class="ampliable" width="1500" height="766" src="img/66-cadena.png" alt="La cadena de confianza de un certificado: CA raíz preinstalada, CA intermedia y certificado del servidor, con lo que lleva dentro el certificado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>El navegador valida la <strong>cadena</strong>: el certificado del servidor lo firma una CA intermedia y esta, una CA raíz que el sistema o el navegador ya traen instalada. Para comprobar que el nombre es el correcto se mira el campo <code>subjectAltName</code> (un nombre DNS o una IP). Según el RFC 9525, el <em>Common Name</em> ya no se admite para esa comprobación. La revocación de certificados y la PKI completa se ven en el tema 62.</p>
 <p>La cabecera <strong>HSTS</strong> (<code>Strict-Transport-Security</code>) ordena al navegador usar HTTPS en las visitas siguientes, aunque el usuario escriba <code>http://</code>.</p>
@@ -1596,8 +1632,36 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 ~ Mira las fechas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-internet-origen-y-organismos">1. Internet, origen y organismos</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Dudas entre 401 y 403</th>
+<td>401: faltan credenciales válidas. 403: te entiende y se niega</td>
+</tr>
+<tr><th scope="row">Dudas entre 301, 308 y 303</th>
+<td>301 y 308 son permanentes (el 308 conserva el método). El 303 manda a otra URL con GET tras un envío</td>
+</tr>
+<tr><th scope="row">Confundes seguro e idempotente</th>
+<td>Seguro: no cambia nada en el servidor. Idempotente: repetirlo da el mismo estado</td>
+</tr>
+<tr><th scope="row">No recuerdas cuántos viajes cuesta cada TLS</th>
+<td>TLS 1.2: 2 RTT. TLS 1.3: 1 RTT. QUIC lo integra con el transporte</td>
+</tr>
+<tr><th scope="row">Mezclas SFTP y FTPS</th>
+<td>SFTP es de SSH (22). FTPS es FTP con TLS (990 o 21)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-internet-origen-y-organismos">1. Internet, origen y organismos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: Internet, origen y organismos
 ? Un artículo dice que ARPANET (1969) ya era Internet tal como existe ahora. ¿Qué matiz es correcto?
 + Fue un antecedente que probó la conmutación de paquetes y adoptó TCP/IP en 1983
@@ -1623,7 +1687,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; La Tier 1 es troncal global y no compra tránsito. El acceso a hogares es de la Tier 3, comprar tránsito es de las Tier 2 y el alcance nacional corresponde también a la Tier 2.
 ~ Piensa en quién le cobra tránsito.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-servicios-y-ftp">2. Servicios y FTP</h3>
+<h4 class="n3" id="2-servicios-y-ftp">2. Servicios y FTP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: servicios y FTP
 ? En FTP en modo activo, ¿desde qué puerto del servidor se abre la conexión de datos?
 + 20
@@ -1657,7 +1721,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; La de control (puerto 21) lleva los comandos y no se cierra hasta el final; la de datos se abre para cada transferencia. FTP en claro no tiene conexión TLS.
 ~ Una conexión es para órdenes y otra para ficheros.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-url-y-cdn">3. URL y CDN</h3>
+<h4 class="n3" id="3-url-y-cdn">3. URL y CDN</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: URL y CDN
 ? En `https://intranet.ejemplo.es:8443/panel`, ¿qué indica `:8443`?
 + Un puerto explícito distinto del 443 por defecto de HTTPS
@@ -1683,7 +1747,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; Una CDN usa DNS, anycast y mediciones de latencia para dirigir cada petición a un punto con ruta favorable. No instala nada en el cliente ni evita las copias, que son su base.
 ~ La distancia útil es de red.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-métodos-http">4. Métodos HTTP</h3>
+<h4 class="n3" id="4-métodos-http">4. Métodos HTTP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: métodos HTTP
 ? Un cliente repite automáticamente un `POST /pagos` tras un fallo de red, sin saber si el primero llegó. ¿Qué riesgo corre?
 + Cobrar dos veces, porque POST no es idempotente
@@ -1717,7 +1781,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; CONNECT abre un túnel (por ejemplo, para HTTPS a través de un proxy). Devolver la petición es TRACE, listar métodos es OPTIONS y reemplazar es PUT.
 ~ Un túnel, no un recurso.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-códigos-de-estado">5. Códigos de estado</h3>
+<h4 class="n3" id="5-códigos-de-estado">5. Códigos de estado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: códigos de estado
 ? Una API mueve para siempre `POST /v1/altas` a `/v2/altas`, y los clientes deben repetir el POST con sus datos en la nueva ruta. ¿Qué código usa?
 + 308
@@ -1767,7 +1831,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; 101 Switching Protocols. El 100 Continue pide seguir enviando el cuerpo, el 206 devuelve contenido parcial y el 200 es un éxito normal.
 ~ Dentro de los códigos informativos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-cabeceras">6. Cabeceras</h3>
+<h4 class="n3" id="6-cabeceras">6. Cabeceras</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: cabeceras
 ? Una API recibe `Authorization: Bearer eyJhbGciOi…`. ¿Qué hace esa cabecera?
 + Envía credenciales al servidor
@@ -1801,7 +1865,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; El origen es la combinación de esquema, host y puerto, y la ruta no cuenta. `http` cambia el esquema, `:8443` cambia el puerto y `www.ejemplo.es` cambia el host.
 ~ Tres elementos deben coincidir; la ruta no es uno de ellos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-versiones-de-http">7. Versiones de HTTP</h3>
+<h4 class="n3" id="7-versiones-de-http">7. Versiones de HTTP</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: versiones de HTTP
 ? ¿Qué cambió entre HTTP/1.0 y HTTP/1.1 respecto a las conexiones?
 + HTTP/1.1 las mantiene abiertas por defecto, en lugar de abrir una por petición
@@ -1827,7 +1891,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; QUIC va sobre UDP y no todos los cortafuegos lo dejan pasar. HTTP/3 lleva TLS 1.3 integrado y los streams comparten la misma conexión.
 ~ Se trata del protocolo de capa inferior que usa.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-tls-y-su-handshake">8. TLS y su handshake</h3>
+<h4 class="n3" id="8-tls-y-su-handshake">8. TLS y su handshake</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: TLS y su handshake
 ? ¿Qué lleva el ClientHello de TLS 1.3?
 + Versiones y suites que admite el cliente y su clave pública efímera (ECDHE)
@@ -1861,7 +1925,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; AES_128_GCM cifra los datos (y los autentica, por ser AEAD). ECDHE es el intercambio de claves, RSA la autenticación del servidor y SHA256 el resumen.
 ~ Es el bloque que viene tras WITH.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="9-certificados-y-https-en-la-práctica">9. Certificados y HTTPS en la práctica</h3>
+<h4 class="n3" id="9-certificados-y-https-en-la-práctica">9. Certificados y HTTPS en la práctica</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 9: certificados y HTTPS en la práctica
 ? En una cadena habitual, ¿quién firma el certificado final del servidor?
 + Una CA intermedia
@@ -1888,7 +1952,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 ~ Cifrado y confianza son cosas distintas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di en qué se diferencian Internet y la Web, los tres niveles Tier y qué es un IXP.</li>
@@ -1913,7 +1977,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 <li>Confidencialidad, integridad y autenticación. Handshake de 1 RTT: ClientHello con clave ECDHE, ServerHello, certificado y Finished del servidor y Finished del cliente. El certificado lleva clave pública, emisor, validez, nombres y firma, nunca la clave privada. La cadena va de la raíz a la intermedia y de esta al servidor.</li>
 </ol>
 </details>
-<h3 id="2-siglas-y-cifras">2. Siglas y cifras</h3>
+<h4 class="n3" id="2-siglas-y-cifras">2. Siglas y cifras</h4>
 <p>Escribe la sigla, la cifra o la palabra. No importan mayúsculas ni tildes.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Siglas, versiones y cifras del tema
 ? ¿Qué puerto TCP usa HTTPS por defecto?
@@ -1974,7 +2038,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 &gt; TCP (1 RTT) + TLS 1.2 (2 RTT) + petición y respuesta (1 RTT) = 4 RTT = 4 × 60 = 240 ms.
 ~ Suma los viajes antes de multiplicar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: HTTP y puertos web
 ? Según la RFC 2616, cuando una petición HTTP recibe una respuesta &quot;400 Bad Request&quot; significa que: (TAI 2015, promoción interna)
@@ -2219,33 +2283,7 @@ paso: **El cliente verifica y termina.** Comprueba el certificado contra sus CA 
 ~ Solo hay dos tipos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Dudas entre 401 y 403</th>
-<td>401: faltan credenciales válidas. 403: te entiende y se niega</td>
-</tr>
-<tr><th scope="row">Dudas entre 301, 308 y 303</th>
-<td>301 y 308 son permanentes (el 308 conserva el método). El 303 manda a otra URL con GET tras un envío</td>
-</tr>
-<tr><th scope="row">Confundes seguro e idempotente</th>
-<td>Seguro: no cambia nada en el servidor. Idempotente: repetirlo da el mismo estado</td>
-</tr>
-<tr><th scope="row">No recuerdas cuántos viajes cuesta cada TLS</th>
-<td>TLS 1.2: 2 RTT. TLS 1.3: 1 RTT. QUIC lo integra con el transporte</td>
-</tr>
-<tr><th scope="row">Mezclas SFTP y FTPS</th>
-<td>SFTP es de SSH (22). FTPS es FTP con TLS (990 o 21)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 66
 examen: si
@@ -2409,7 +2447,7 @@ examen: si
 &gt; QUIC integra el transporte y TLS 1.3 en 1 RTT y la petición con su respuesta cuesta otro: 2 RTT = 2 × 120 = 240 ms. Los 360 ms serían 3 RTT (TCP más TLS 1.3) y los 480 ms, 4 RTT (TLS 1.2).
 ~ Dos viajes en total.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -2417,7 +2455,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-65/index.html"><small>Tema anterior · 65</small><strong>Direccionamiento IP (IPv4 e IPv6), subredes, NAT, DHCP, DNS y enrutamiento</strong></a><a class="siguiente" href="../unidad-67/index.html"><small>Tema siguiente · 67</small><strong>Seguridad en redes (I): perímetro, cortafuegos, DMZ, proxy, IDS/IPS y SIEM</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2798,7 +2836,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2817,7 +2856,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2833,11 +2872,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

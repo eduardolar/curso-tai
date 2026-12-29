@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#el-correo-como-una-red-postal"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El correo como una red postal</span></a></li><li><a href="#el-dns-decide-a-dónde-va-el-registro-mx"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El DNS decide a dónde va: el registro MX</span></a></li><li><a href="#dominios-destinatarios-y-retransmisión"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dominios, destinatarios y retransmisión</span></a></li><li><a href="#smtp-la-conversación-entre-servidores"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SMTP: la conversación entre servidores</span></a></li><li><a href="#reintentos-rebotes-y-colas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Reintentos, rebotes y colas</span></a></li><li><a href="#mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mensajes y buzones: formato, MIME y cómo se guardan</span></a></li><li><a href="#pop3-e-imap-cómo-se-lee-el-buzón"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">POP3 e IMAP: cómo se lee el buzón</span></a></li><li><a href="#seguridad-del-correo-tls-spf-dkim-y-dmarc"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Seguridad del correo: TLS, SPF, DKIM y DMARC</span></a></li><li><a href="#filtrado-abuso-y-esquema-de-seguridad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Filtrado, abuso y esquema de seguridad</span></a></li><li><a href="#contenedores-imagen-contenedor-registro-y-volumen"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Contenedores: imagen, contenedor, registro y volumen</span></a></li><li><a href="#dockerfile-comandos-de-docker-y-compose"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dockerfile, comandos de Docker y Compose</span></a></li><li><a href="#kubernetes-arquitectura-y-objetos"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Kubernetes: arquitectura y objetos</span></a></li><li><a href="#kubernetes-configuración-recursos-sondas-y-despliegue"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Kubernetes: configuración, recursos, sondas y despliegue</span></a></li><li><a href="#kubernetes-entornos-permisos-y-diagnóstico"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Kubernetes: entornos, permisos y diagnóstico</span></a></li><li><a href="#microservicios-cómo-se-despliegan-y-se-operan"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Microservicios: cómo se despliegan y se operan</span></a></li><li><a href="#cloud-computing-qué-es-y-los-modelos-de-servicio"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Cloud computing: qué es y los modelos de servicio</span></a></li><li><a href="#modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Modelos de despliegue: privada, pública, híbrida y comunitaria</span></a></li><li><a href="#elasticidad-escalado-y-disponibilidad"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Elasticidad, escalado y disponibilidad</span></a></li><li><a href="#costes-riesgos-y-salida"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Costes, riesgos y salida</span></a></li><li><a href="#administración-integrada-diagnosticar-por-capas"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Administración integrada: diagnosticar por capas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Administración de servidores de correo electrónico y sus protocolos"><span>Bloque IV</span><span>Tema oficial IV.3</span><span>Tema 60</span></p>
 <h1>Servidores de correo y sus protocolos, contenedores, microservicios y cloud computing</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#el-correo-como-una-red-postal"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El correo como una red postal</span></a></li><li><a href="#el-dns-decide-a-dónde-va-el-registro-mx"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El DNS decide a dónde va: el registro MX</span></a></li><li><a href="#dominios-destinatarios-y-retransmisión"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dominios, destinatarios y retransmisión</span></a></li><li><a href="#smtp-la-conversación-entre-servidores"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SMTP: la conversación entre servidores</span></a></li><li><a href="#reintentos-rebotes-y-colas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Reintentos, rebotes y colas</span></a></li><li><a href="#mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mensajes y buzones: formato, MIME y cómo se guardan</span></a></li><li><a href="#pop3-e-imap-cómo-se-lee-el-buzón"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">POP3 e IMAP: cómo se lee el buzón</span></a></li><li><a href="#seguridad-del-correo-tls-spf-dkim-y-dmarc"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Seguridad del correo: TLS, SPF, DKIM y DMARC</span></a></li><li><a href="#filtrado-abuso-y-esquema-de-seguridad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Filtrado, abuso y esquema de seguridad</span></a></li><li><a href="#contenedores-imagen-contenedor-registro-y-volumen"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Contenedores: imagen, contenedor, registro y volumen</span></a></li><li><a href="#dockerfile-comandos-de-docker-y-compose"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dockerfile, comandos de Docker y Compose</span></a></li><li><a href="#kubernetes-arquitectura-y-objetos"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Kubernetes: arquitectura y objetos</span></a></li><li><a href="#kubernetes-configuración-recursos-sondas-y-despliegue"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Kubernetes: configuración, recursos, sondas y despliegue</span></a></li><li><a href="#kubernetes-entornos-permisos-y-diagnóstico"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Kubernetes: entornos, permisos y diagnóstico</span></a></li><li><a href="#microservicios-cómo-se-despliegan-y-se-operan"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Microservicios: cómo se despliegan y se operan</span></a></li><li><a href="#cloud-computing-qué-es-y-los-modelos-de-servicio"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Cloud computing: qué es y los modelos de servicio</span></a></li><li><a href="#modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Modelos de despliegue: privada, pública, híbrida y comunitaria</span></a></li><li><a href="#elasticidad-escalado-y-disponibilidad"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Elasticidad, escalado y disponibilidad</span></a></li><li><a href="#costes-riesgos-y-salida"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Costes, riesgos y salida</span></a></li><li><a href="#administración-integrada-diagnosticar-por-capas"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Administración integrada: diagnosticar por capas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#el-correo-como-una-red-postal"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El correo como una red postal</span></a></li><li><a href="#el-dns-decide-a-dónde-va-el-registro-mx"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El DNS decide a dónde va: el registro MX</span></a></li><li><a href="#dominios-destinatarios-y-retransmisión"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dominios, destinatarios y retransmisión</span></a></li><li><a href="#smtp-la-conversación-entre-servidores"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SMTP: la conversación entre servidores</span></a></li><li><a href="#reintentos-rebotes-y-colas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Reintentos, rebotes y colas</span></a></li><li><a href="#mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mensajes y buzones: formato, MIME y cómo se guardan</span></a></li><li><a href="#pop3-e-imap-cómo-se-lee-el-buzón"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">POP3 e IMAP: cómo se lee el buzón</span></a></li><li><a href="#seguridad-del-correo-tls-spf-dkim-y-dmarc"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Seguridad del correo: TLS, SPF, DKIM y DMARC</span></a></li><li><a href="#filtrado-abuso-y-esquema-de-seguridad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Filtrado, abuso y esquema de seguridad</span></a></li><li><a href="#contenedores-imagen-contenedor-registro-y-volumen"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Contenedores: imagen, contenedor, registro y volumen</span></a></li><li><a href="#dockerfile-comandos-de-docker-y-compose"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dockerfile, comandos de Docker y Compose</span></a></li><li><a href="#kubernetes-arquitectura-y-objetos"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Kubernetes: arquitectura y objetos</span></a></li><li><a href="#kubernetes-configuración-recursos-sondas-y-despliegue"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Kubernetes: configuración, recursos, sondas y despliegue</span></a></li><li><a href="#kubernetes-entornos-permisos-y-diagnóstico"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Kubernetes: entornos, permisos y diagnóstico</span></a></li><li><a href="#microservicios-cómo-se-despliegan-y-se-operan"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Microservicios: cómo se despliegan y se operan</span></a></li><li><a href="#cloud-computing-qué-es-y-los-modelos-de-servicio"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Cloud computing: qué es y los modelos de servicio</span></a></li><li><a href="#modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Modelos de despliegue: privada, pública, híbrida y comunitaria</span></a></li><li><a href="#elasticidad-escalado-y-disponibilidad"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Elasticidad, escalado y disponibilidad</span></a></li><li><a href="#costes-riesgos-y-salida"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Costes, riesgos y salida</span></a></li><li><a href="#administración-integrada-diagnosticar-por-capas"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Administración integrada: diagnosticar por capas</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> sigues un correo desde que se envía hasta que se lee y dices por qué falla, administras contenedores y Kubernetes con sus comandos básicos, y distingues qué te toca mantener en IaaS, PaaS y SaaS y en las nubes privada, pública e híbrida.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Puertos y comandos de SMTP, POP3 e IMAP, y qué comprueban SPF, DKIM y DMARC.</li>
 <li>Comandos de Docker y objetos de Kubernetes: qué hace cada uno y con qué se confunde.</li>
 <li>IaaS, PaaS y SaaS, y los modelos de despliegue: quién mantiene cada capa.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#el-correo-como-una-red-postal"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">El correo como una red postal</span></a></li><li><a href="#el-dns-decide-a-dónde-va-el-registro-mx"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">El DNS decide a dónde va: el registro MX</span></a></li><li><a href="#dominios-destinatarios-y-retransmisión"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Dominios, destinatarios y retransmisión</span></a></li><li><a href="#smtp-la-conversación-entre-servidores"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">SMTP: la conversación entre servidores</span></a></li><li><a href="#reintentos-rebotes-y-colas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Reintentos, rebotes y colas</span></a></li><li><a href="#mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Mensajes y buzones: formato, MIME y cómo se guardan</span></a></li><li><a href="#pop3-e-imap-cómo-se-lee-el-buzón"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">POP3 e IMAP: cómo se lee el buzón</span></a></li><li><a href="#seguridad-del-correo-tls-spf-dkim-y-dmarc"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Seguridad del correo: TLS, SPF, DKIM y DMARC</span></a></li><li><a href="#filtrado-abuso-y-esquema-de-seguridad"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Filtrado, abuso y esquema de seguridad</span></a></li><li><a href="#contenedores-imagen-contenedor-registro-y-volumen"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Contenedores: imagen, contenedor, registro y volumen</span></a></li><li><a href="#dockerfile-comandos-de-docker-y-compose"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Dockerfile, comandos de Docker y Compose</span></a></li><li><a href="#kubernetes-arquitectura-y-objetos"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Kubernetes: arquitectura y objetos</span></a></li><li><a href="#kubernetes-configuración-recursos-sondas-y-despliegue"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Kubernetes: configuración, recursos, sondas y despliegue</span></a></li><li><a href="#kubernetes-entornos-permisos-y-diagnóstico"><span class="i-num" aria-hidden="true">14</span><span class="i-texto">Kubernetes: entornos, permisos y diagnóstico</span></a></li><li><a href="#microservicios-cómo-se-despliegan-y-se-operan"><span class="i-num" aria-hidden="true">15</span><span class="i-texto">Microservicios: cómo se despliegan y se operan</span></a></li><li><a href="#cloud-computing-qué-es-y-los-modelos-de-servicio"><span class="i-num" aria-hidden="true">16</span><span class="i-texto">Cloud computing: qué es y los modelos de servicio</span></a></li><li><a href="#modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><span class="i-num" aria-hidden="true">17</span><span class="i-texto">Modelos de despliegue: privada, pública, híbrida y comunitaria</span></a></li><li><a href="#elasticidad-escalado-y-disponibilidad"><span class="i-num" aria-hidden="true">18</span><span class="i-texto">Elasticidad, escalado y disponibilidad</span></a></li><li><a href="#costes-riesgos-y-salida"><span class="i-num" aria-hidden="true">19</span><span class="i-texto">Costes, riesgos y salida</span></a></li><li><a href="#administración-integrada-diagnosticar-por-capas"><span class="i-num" aria-hidden="true">20</span><span class="i-texto">Administración integrada: diagnosticar por capas</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="el-correo-como-una-red-postal"><h2 id="el-correo-como-una-red-postal" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El correo como una red postal</h2><p>Un correo no va «de tu ordenador al de otra persona». Pasa por varias piezas, cada una con un trabajo. Piensa en una oficina de correos: el buzón donde dejas la carta, el mostrador que la admite, los camiones entre ciudades, el cartero que la reparte y el buzón de casa.</p>
+<section class="seccion apartado" aria-labelledby="el-correo-como-una-red-postal"><h3 id="el-correo-como-una-red-postal" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>El correo como una red postal</h3><p>Un correo no va «de tu ordenador al de otra persona». Pasa por varias piezas, cada una con un trabajo. Piensa en una oficina de correos: el buzón donde dejas la carta, el mostrador que la admite, los camiones entre ciudades, el cartero que la reparte y el buzón de casa.</p>
 <figure class="figura"><a class="ampliar" href="img/60-recorrido-correo.png"><img class="ampliable" width="1500" height="597" src="img/60-recorrido-correo.png" alt="Cadena del correo con seis piezas de izquierda a derecha: MUA, MSA con los puertos 587 o 465, MTA con el puerto 25, otro MTA, MDA y el buzón con IMAP o POP3; debajo una línea sobre el DNS entre los dos MTA y dos avisos: cada pieza hace una sola cosa y los productos cambian pero las funciones no"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -909,7 +945,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> Postfix, Exim o Exchange pueden hacer de MTA, de MSA o de ambos; Dovecot o Exchange sirven buzones. Para el examen, piensa en la función (admitir, transferir, entregar, guardar), no en el nombre del producto.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-dns-decide-a-dónde-va-el-registro-mx"><h2 id="el-dns-decide-a-dónde-va-el-registro-mx" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El DNS decide a dónde va: el registro MX</h2><p>Para enviar a <code>ana@organismo.example</code>, el MTA de origen no sabe a qué máquina ir. Pregunta al DNS el <strong>registro MX</strong> del dominio, que dice qué servidores reciben su correo. Un MX lleva un número de <strong>preferencia</strong>: <strong>el menor es el primero que se prueba</strong>.</p>
+<section class="seccion apartado" aria-labelledby="el-dns-decide-a-dónde-va-el-registro-mx"><h3 id="el-dns-decide-a-dónde-va-el-registro-mx" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>El DNS decide a dónde va: el registro MX</h3><p>Para enviar a <code>ana@organismo.example</code>, el MTA de origen no sabe a qué máquina ir. Pregunta al DNS el <strong>registro MX</strong> del dominio, que dice qué servidores reciben su correo. Un MX lleva un número de <strong>preferencia</strong>: <strong>el menor es el primero que se prueba</strong>.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cómo elige el MTA a qué servidor entregar
 tabla mx:
 Dominio;Tipo;Preferencia;Destino
@@ -966,7 +1002,7 @@ marcar: D2:D4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el MX dice quién <strong>recibe</strong> el correo de un dominio. No indica a qué servidor tiene que enviar un usuario su correo saliente, ni contiene una dirección IP.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="dominios-destinatarios-y-retransmisión"><h2 id="dominios-destinatarios-y-retransmisión" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Dominios, destinatarios y retransmisión</h2><p>El administrador decide tres cosas distintas sobre un dominio:</p>
+<section class="seccion apartado" aria-labelledby="dominios-destinatarios-y-retransmisión"><h3 id="dominios-destinatarios-y-retransmisión" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Dominios, destinatarios y retransmisión</h3><p>El administrador decide tres cosas distintas sobre un dominio:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1028,7 +1064,7 @@ marcar: D2:D4
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-dominios-retransmision.png"><img loading="lazy" class="ampliable" width="1500" height="995" src="img/60-dominios-retransmision.png" alt="Tabla con los tres tipos de dominio (local, de retransmisión y remoto ordinario), la regla práctica frente al retransmisor abierto, las dos puertas (25 para recibir de otros servidores, 587 o 465 para el envío de usuarios) y el consejo de rechazar durante SMTP."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="smtp-la-conversación-entre-servidores"><h2 id="smtp-la-conversación-entre-servidores" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>SMTP: la conversación entre servidores</h2><p>SMTP (RFC 5321) es un protocolo de <strong>texto</strong>: un cliente y un servidor se hablan por líneas. Tiene saludo, identificación, una o varias transacciones y cierre. Así se vería el envío de un aviso desde una aplicación interna (las líneas con <code>S:</code> las dice el servidor y las <code>C:</code>, el cliente; es un ejemplo escrito a partir del RFC, no la salida de ningún programa):</p>
+<section class="seccion apartado" aria-labelledby="smtp-la-conversación-entre-servidores"><h3 id="smtp-la-conversación-entre-servidores" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>SMTP: la conversación entre servidores</h3><p>SMTP (RFC 5321) es un protocolo de <strong>texto</strong>: un cliente y un servidor se hablan por líneas. Tiene saludo, identificación, una o varias transacciones y cierre. Así se vería el envío de un aviso desde una aplicación interna (las líneas con <code>S:</code> las dice el servidor y las <code>C:</code>, el cliente; es un ejemplo escrito a partir del RFC, no la salida de ningún programa):</p>
 <figure class="esquema"><figcaption>Esquema</figcaption><pre><code class="language-text">S: 220 correo.organismo.example ESMTP
 C: EHLO app.organismo.example
 S: 250-correo.organismo.example
@@ -1156,7 +1192,7 @@ S: 221 2.0.0 Bye
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> un <code>4yz</code> invita al reintento y un <code>5yz</code> no debe reintentarse mientras no cambie la causa.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> <code>RSET</code> no borra un mensaje que el servidor ya aceptó en su cola; solo cancela la transacción que aún no ha terminado.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="reintentos-rebotes-y-colas"><h2 id="reintentos-rebotes-y-colas" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Reintentos, rebotes y colas</h2><p>Un MTA no entrega al instante: guarda cada mensaje en una <strong>cola</strong> que separa la recepción de la entrega. Cada entrada conserva contenido, sobre, destino, intentos y último diagnóstico. Si el DNS falla, el servidor remoto no contesta o devuelve un 4yz, el mensaje queda <strong>aplazado</strong>.</p>
+<section class="seccion apartado" aria-labelledby="reintentos-rebotes-y-colas"><h3 id="reintentos-rebotes-y-colas" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Reintentos, rebotes y colas</h3><p>Un MTA no entrega al instante: guarda cada mensaje en una <strong>cola</strong> que separa la recepción de la entrega. Cada entrada conserva contenido, sobre, destino, intentos y último diagnóstico. Si el DNS falla, el servidor remoto no contesta o devuelve un 4yz, el mensaje queda <strong>aplazado</strong>.</p>
 <p>La extensión <strong>SIZE</strong> anuncia el tamaño máximo que acepta el servidor; <code>SIZE 0</code> expresa que <strong>no hay máximo fijo</strong> (RFC 1870). El RFC 5321 fija dos mínimos: el intervalo entre reintentos debería ser de <strong>al menos 30 min</strong>, y el tiempo antes de abandonar, de <strong>al menos cuatro o cinco días</strong>.</p>
 <p>Un <strong>DSN</strong> es un informe de estado de entrega (RFC 3464). Va dirigido a un <strong>camino de retorno nulo</strong>, <code>MAIL FROM:&lt;&gt;</code>, para que un rebote nunca genere otro rebote.</p>
 <p>En Postfix, <code>postqueue -p</code> lista la cola y <code>postqueue -f</code> pide vaciarla. Son comandos del producto, no de SMTP. Antes de forzar, se agrupa por dominio y motivo, se mira la edad y se corrige la causa.</p>
@@ -1225,7 +1261,7 @@ S: 221 2.0.0 Bye
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-reintentos-colas.png"><img loading="lazy" class="ampliable" width="1500" height="1190" src="img/60-reintentos-colas.png" alt="Flujo de recepción, cola y entrega, los mínimos de 30 minutos entre reintentos y cuatro o cinco días antes de abandonar, el DSN con camino de retorno nulo, una tabla de diagnóstico cuando la cola crece para un dominio y notas sobre Base64 y Postfix."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><h2 id="mensajes-y-buzones-formato-mime-y-cómo-se-guardan" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Mensajes y buzones: formato, MIME y cómo se guardan</h2><p>El mensaje en sí (RFC 5322) tiene cabeceras, una línea vacía y el cuerpo. <strong>MIME</strong> añade tipos y codificaciones para meter adjuntos: un adjunto es otra parte del mensaje.</p>
+<section class="seccion apartado" aria-labelledby="mensajes-y-buzones-formato-mime-y-cómo-se-guardan"><h3 id="mensajes-y-buzones-formato-mime-y-cómo-se-guardan" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Mensajes y buzones: formato, MIME y cómo se guardan</h3><p>El mensaje en sí (RFC 5322) tiene cabeceras, una línea vacía y el cuerpo. <strong>MIME</strong> añade tipos y codificaciones para meter adjuntos: un adjunto es otra parte del mensaje.</p>
 <ul>
 <li><code>Content-Type</code> dice la naturaleza del contenido (por ejemplo <code>application/pdf</code>).</li>
 <li><code>Content-Transfer-Encoding</code> dice cómo viaja (por ejemplo Base64).</li>
@@ -1298,7 +1334,7 @@ S: 221 2.0.0 Bye
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-mime-buzones.png"><img loading="lazy" class="ampliable" width="1500" height="1035" src="img/60-mime-buzones.png" alt="Estructura de un mensaje (cabeceras, línea vacía y cuerpo), multipart mixed frente a multipart alternative, Base64 que no cifra y una tabla que compara mbox, Maildir y almacén propietario."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="pop3-e-imap-cómo-se-lee-el-buzón"><h2 id="pop3-e-imap-cómo-se-lee-el-buzón" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>POP3 e IMAP: cómo se lee el buzón</h2><p>SMTP <strong>envía</strong>; POP3 e IMAP <strong>acceden</strong> a mensajes ya guardados. Se parecen en el objetivo, pero no en el modelo:</p>
+<section class="seccion apartado" aria-labelledby="pop3-e-imap-cómo-se-lee-el-buzón"><h3 id="pop3-e-imap-cómo-se-lee-el-buzón" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>POP3 e IMAP: cómo se lee el buzón</h3><p>SMTP <strong>envía</strong>; POP3 e IMAP <strong>acceden</strong> a mensajes ya guardados. Se parecen en el objetivo, pero no en el modelo:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1462,7 +1498,7 @@ S: 221 2.0.0 Bye
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-puertos-correo.png"><img loading="lazy" class="ampliable" width="1500" height="966" src="img/60-puertos-correo.png" alt="Tabla de puertos del correo: SMTP 25, Submission 587, Submissions 465, POP3 110, POP3 sobre TLS 995, IMAP 143 e IMAP sobre TLS 993, con su función y cómo se cifra cada uno, y recuadros sobre TLS implícito y STARTTLS."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="seguridad-del-correo-tls-spf-dkim-y-dmarc"><h2 id="seguridad-del-correo-tls-spf-dkim-y-dmarc" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Seguridad del correo: TLS, SPF, DKIM y DMARC</h2><p>La defensa es <strong>por capas</strong> y ninguna sustituye a las demás.</p>
+<section class="seccion apartado" aria-labelledby="seguridad-del-correo-tls-spf-dkim-y-dmarc"><h3 id="seguridad-del-correo-tls-spf-dkim-y-dmarc" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Seguridad del correo: TLS, SPF, DKIM y DMARC</h3><p>La defensa es <strong>por capas</strong> y ninguna sustituye a las demás.</p>
 <ul>
 <li><strong>TLS</strong> cifra <strong>una conexión</strong>, un salto. No protege el mensaje de extremo a extremo: un MTA intermedio lo procesa en claro. Entre servidores de Internet, STARTTLS ha sido <strong>oportunista</strong>: si el otro lado no lo ofrece, se entrega en claro.</li>
 <li><strong>SASL / AUTH</strong> autentica al usuario (<code>AUTH PLAIN</code> no cifra la contraseña: solo se manda dentro de TLS validado). Autenticar identifica; <strong>autorizar</strong> decide si puede retransmitir.</li>
@@ -1551,7 +1587,7 @@ paso: **Arreglo.** Que el proveedor firme con `d=organismo.example` (con una cla
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="filtrado-abuso-y-esquema-de-seguridad"><h2 id="filtrado-abuso-y-esquema-de-seguridad" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Filtrado, abuso y esquema de seguridad</h2><p>Un filtro mezcla reputación, autenticación, cabeceras, contenido, listas, antivirus y comportamiento. <strong>Ninguna señal sola es infalible.</strong> El <strong>greylisting</strong> contesta 4yz esperando el reintento de un servidor legítimo (añade demora). Las <strong>listas DNS de bloqueo</strong> necesitan criterios y reclamación. La cuarentena necesita plazo, acceso restringido y liberación trazable. Los límites de envío por usuario contienen cuentas comprometidas. Se valida cuanto antes y se rechaza en la sesión siempre que se pueda.</p>
+<section class="seccion apartado" aria-labelledby="filtrado-abuso-y-esquema-de-seguridad"><h3 id="filtrado-abuso-y-esquema-de-seguridad" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Filtrado, abuso y esquema de seguridad</h3><p>Un filtro mezcla reputación, autenticación, cabeceras, contenido, listas, antivirus y comportamiento. <strong>Ninguna señal sola es infalible.</strong> El <strong>greylisting</strong> contesta 4yz esperando el reintento de un servidor legítimo (añade demora). Las <strong>listas DNS de bloqueo</strong> necesitan criterios y reclamación. La cuarentena necesita plazo, acceso restringido y liberación trazable. Los límites de envío por usuario contienen cuentas comprometidas. Se valida cuanto antes y se rechaza en la sesión siempre que se pueda.</p>
 <p>Si el correo es de un organismo público, el <strong>Esquema Nacional de Seguridad</strong> pide la medida <strong>mp.s.1, Protección del correo electrónico</strong>, en los tres niveles (básica, media y alta). Abarca cuerpo y anexos, encaminamiento y conexiones, spam, código dañino, normas de uso y concienciación. Instalar un antivirus no agota la medida. El ENS completo lo ves en los temas 32 y 33.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: filtrado y abuso
 ? Un servidor contesta 451 a un remitente que nunca ha visto, esperando que reintente. ¿Qué técnica usa?
@@ -1580,7 +1616,7 @@ paso: **Arreglo.** Que el proveedor firme con `d=organismo.example` (con una cla
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-filtrado-ens.png"><img loading="lazy" class="ampliable" width="1500" height="796" src="img/60-filtrado-ens.png" alt="Las señales que mezcla un filtro, cuatro controles (greylisting, listas DNS de bloqueo, cuarentena y límites de envío por usuario) y la medida mp.s.1 del Esquema Nacional de Seguridad con sus tres niveles y lo que abarca."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="contenedores-imagen-contenedor-registro-y-volumen"><h2 id="contenedores-imagen-contenedor-registro-y-volumen" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Contenedores: imagen, contenedor, registro y volumen</h2><p>Una <strong>máquina virtual</strong> simula un ordenador entero, con su propio sistema operativo. Un <strong>contenedor Linux</strong> convencional es más ligero: aísla procesos con <strong>espacios de nombres</strong> (cada contenedor ve su propia red, procesos y montajes) y <strong>grupos de control o cgroups</strong> (limitan y miden CPU y memoria), pero <strong>comparte el núcleo del anfitrión</strong>. Aislar la red no limita la memoria: son mecanismos distintos. Y como el núcleo es de todos, hay que parchear el nodo.</p>
+<section class="seccion apartado" aria-labelledby="contenedores-imagen-contenedor-registro-y-volumen"><h3 id="contenedores-imagen-contenedor-registro-y-volumen" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Contenedores: imagen, contenedor, registro y volumen</h3><p>Una <strong>máquina virtual</strong> simula un ordenador entero, con su propio sistema operativo. Un <strong>contenedor Linux</strong> convencional es más ligero: aísla procesos con <strong>espacios de nombres</strong> (cada contenedor ve su propia red, procesos y montajes) y <strong>grupos de control o cgroups</strong> (limitan y miden CPU y memoria), pero <strong>comparte el núcleo del anfitrión</strong>. Aislar la red no limita la memoria: son mecanismos distintos. Y como el núcleo es de todos, hay que parchear el nodo.</p>
 <p>La <strong>Open Container Initiative (OCI)</strong> separa tres contratos: la <em>Image Specification</em> (cómo es una imagen), la <em>Runtime Specification</em> (cómo se ejecuta) y la <em>Distribution Specification</em> (cómo habla un registro).</p>
 <p>Piensa en una receta y un plato. La <strong>imagen</strong> es la receta congelada, hecha de capas de solo lectura; el <strong>contenedor</strong> es un plato cocinado con ella, con una capa donde se puede escribir.</p>
 <div class="tabla"><table>
@@ -1659,7 +1695,7 @@ paso: **Arreglo.** Que el proveedor firme con `d=organismo.example` (con una cla
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-contenedores-imagen.png"><img loading="lazy" class="ampliable" width="1500" height="898" src="img/60-contenedores-imagen.png" alt="Máquina virtual frente a contenedor Linux, la imagen como receta de capas de solo lectura y el contenedor como plato con capa escribible, tarjetas sobre registro, repositorio, etiqueta, digest y volumen, y los tres contratos de la OCI."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="dockerfile-comandos-de-docker-y-compose"><h2 id="dockerfile-comandos-de-docker-y-compose" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Dockerfile, comandos de Docker y Compose</h2><p>Una imagen se construye con un <strong>Dockerfile</strong>. Cada instrucción tiene su momento:</p>
+<section class="seccion apartado" aria-labelledby="dockerfile-comandos-de-docker-y-compose"><h3 id="dockerfile-comandos-de-docker-y-compose" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Dockerfile, comandos de Docker y Compose</h3><p>Una imagen se construye con un <strong>Dockerfile</strong>. Cada instrucción tiene su momento:</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1793,7 +1829,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> <code>RUN</code> sucede al construir; <code>ENTRYPOINT</code> y <code>CMD</code>, al arrancar. <code>EXPOSE</code> documenta; <code>-p</code> publica.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> guardar un volumen no sustituye a una copia de seguridad probada; el backup se estudia en el tema 59.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="kubernetes-arquitectura-y-objetos"><h2 id="kubernetes-arquitectura-y-objetos" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Kubernetes: arquitectura y objetos</h2><p>Docker ejecuta contenedores en una máquina. <strong>Kubernetes</strong> (K8s) <strong>orquesta</strong> muchos contenedores en muchas máquinas. Es <strong>declarativo</strong>: tú describes el estado deseado («quiero 3 réplicas») y sus controladores hacen <strong>reconciliación</strong>, igualando el estado real con el deseado. Por eso un Pod de un Deployment reaparece al borrarlo.</p>
+<section class="seccion apartado" aria-labelledby="kubernetes-arquitectura-y-objetos"><h3 id="kubernetes-arquitectura-y-objetos" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Kubernetes: arquitectura y objetos</h3><p>Docker ejecuta contenedores en una máquina. <strong>Kubernetes</strong> (K8s) <strong>orquesta</strong> muchos contenedores en muchas máquinas. Es <strong>declarativo</strong>: tú describes el estado deseado («quiero 3 réplicas») y sus controladores hacen <strong>reconciliación</strong>, igualando el estado real con el deseado. Por eso un Pod de un Deployment reaparece al borrarlo.</p>
 <p>El clúster tiene un <strong>plano de control</strong> y <strong>nodos de trabajo</strong>:</p>
 <div class="tabla"><table>
 <thead>
@@ -1911,7 +1947,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 ~ Falta un objeto que reconcilie.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="kubernetes-configuración-recursos-sondas-y-despliegue"><h2 id="kubernetes-configuración-recursos-sondas-y-despliegue" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Kubernetes: configuración, recursos, sondas y despliegue</h2><p><strong>Configuración.</strong> Un <strong>ConfigMap</strong> guarda configuración no confidencial; un <strong>Secret</strong>, datos sensibles. Por defecto los Secrets se guardan <strong>sin cifrar en etcd</strong> si no se activa el cifrado en reposo, y el Base64 del manifiesto es codificación, no protección. Hacen falta RBAC mínimo, cifrado de etcd y rotación.</p>
+<section class="seccion apartado" aria-labelledby="kubernetes-configuración-recursos-sondas-y-despliegue"><h3 id="kubernetes-configuración-recursos-sondas-y-despliegue" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Kubernetes: configuración, recursos, sondas y despliegue</h3><p><strong>Configuración.</strong> Un <strong>ConfigMap</strong> guarda configuración no confidencial; un <strong>Secret</strong>, datos sensibles. Por defecto los Secrets se guardan <strong>sin cifrar en etcd</strong> si no se activa el cifrado en reposo, y el Base64 del manifiesto es codificación, no protección. Hacen falta RBAC mínimo, cifrado de etcd y rotación.</p>
 <p><strong>Almacenamiento.</strong> Un <strong>PersistentVolume</strong> (PV) es el almacenamiento, un <strong>PersistentVolumeClaim</strong> (PVC) lo solicita y una <strong>StorageClass</strong> permite crearlo bajo demanda. La política de recuperación decide qué pasa al liberar la reclamación: <code>Retain</code> conserva el recurso y <code>Delete</code> borra el volumen. Persistir no es tener copia de seguridad.</p>
 <p><strong>Recursos.</strong> Las <strong>requests</strong> son lo que el planificador <strong>reserva</strong> para decidir dónde poner el Pod; los <strong>limits</strong> acotan el consumo. Superar el límite de CPU provoca estrangulamiento; superar el de memoria puede terminar el proceso por falta de memoria. Una request no es un techo y un limit no es una garantía.</p>
 <ul>
@@ -1988,7 +2024,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-k8s-configuracion-sondas.png"><img loading="lazy" class="ampliable" width="1500" height="1069" src="img/60-k8s-configuracion-sondas.png" alt="ConfigMap y Secret, la cadena PersistentVolume, PersistentVolumeClaim y StorageClass, requests, limits y HPA, las sondas liveness, readiness y startup, maxUnavailable y maxSurge, y la advertencia sobre migraciones de datos."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="kubernetes-entornos-permisos-y-diagnóstico"><h2 id="kubernetes-entornos-permisos-y-diagnóstico" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Kubernetes: entornos, permisos y diagnóstico</h2><p>Un <strong>namespace</strong> separa nombres de muchos objetos (Pods, Services) y permite cuotas: sirve para dividir desarrollo y producción. <strong>No</strong> separa recursos globales (nodos, PersistentVolumes) y <strong>por sí solo no es una barrera de seguridad completa</strong>.</p>
+<section class="seccion apartado" aria-labelledby="kubernetes-entornos-permisos-y-diagnóstico"><h3 id="kubernetes-entornos-permisos-y-diagnóstico" class="seccion-titulo" tabindex="-1"><span class="h-num">14<span class="sr">.</span></span>Kubernetes: entornos, permisos y diagnóstico</h3><p>Un <strong>namespace</strong> separa nombres de muchos objetos (Pods, Services) y permite cuotas: sirve para dividir desarrollo y producción. <strong>No</strong> separa recursos globales (nodos, PersistentVolumes) y <strong>por sí solo no es una barrera de seguridad completa</strong>.</p>
 <p><strong>RBAC</strong> asigna verbos sobre recursos mediante <code>Role</code> o <code>ClusterRole</code> y los une a identidades con <code>RoleBinding</code> o <code>ClusterRoleBinding</code>. Una <strong>cuenta de servicio</strong> identifica procesos del clúster y debe tener solo los permisos que su función necesita.</p>
 <p>Las <strong>NetworkPolicy</strong> limitan el tráfico de entrada y de salida, pero <strong>solo si el complemento de red las implementa</strong>: crear el objeto sin ese soporte no filtra nada. Si ninguna política selecciona un Pod en una dirección, esa dirección <strong>no queda aislada</strong>. Cada control actúa en una capa distinta: RBAC controla la API de Kubernetes; NetworkPolicy, las conexiones; las credenciales de la base, sus operaciones; y los contextos de seguridad, el usuario y las capacidades del contenedor.</p>
 <p><strong>Orden de diagnóstico:</strong> <code>kubectl get</code> (estado) → <code>kubectl describe</code> (condiciones y eventos) → <code>kubectl logs</code> (y <code>--previous</code> para la instancia anterior tras un reinicio) → <code>kubectl exec</code> (comprobación puntual) → después Service, selectores y EndpointSlices, DNS, NetworkPolicy, volúmenes, requests, límites y eventos de asignación.</p>
@@ -2050,7 +2086,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-k8s-permisos-diagnostico.png"><img loading="lazy" class="ampliable" width="1500" height="1092" src="img/60-k8s-permisos-diagnostico.png" alt="Namespace y RBAC, qué capa controla cada mecanismo de seguridad, el orden de diagnóstico get, describe, logs y exec, y una tabla de síntomas (Pending, CrashLoopBackOff y Service sin tráfico) con hipótesis y evidencia decisiva."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="microservicios-cómo-se-despliegan-y-se-operan"><h2 id="microservicios-cómo-se-despliegan-y-se-operan" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Microservicios: cómo se despliegan y se operan</h2><p>El tema 53 explica qué es un microservicio como diseño de software. Aquí interesa su <strong>vida en producción</strong>. Un microservicio es una capacidad de negocio que se <strong>despliega de forma independiente</strong> y que controla su lógica y sus datos; varios contenedores muy acoplados forman un «monolito distribuido». Lo que se gana (evolucionar y escalar por separado) se paga con <strong>llamadas por la red, con latencia y fallo parcial</strong>, y con descubrimiento, observabilidad y consistencia distribuida.</p>
+<section class="seccion apartado" aria-labelledby="microservicios-cómo-se-despliegan-y-se-operan"><h3 id="microservicios-cómo-se-despliegan-y-se-operan" class="seccion-titulo" tabindex="-1"><span class="h-num">15<span class="sr">.</span></span>Microservicios: cómo se despliegan y se operan</h3><p>El tema 53 explica qué es un microservicio como diseño de software. Aquí interesa su <strong>vida en producción</strong>. Un microservicio es una capacidad de negocio que se <strong>despliega de forma independiente</strong> y que controla su lógica y sus datos; varios contenedores muy acoplados forman un «monolito distribuido». Lo que se gana (evolucionar y escalar por separado) se paga con <strong>llamadas por la red, con latencia y fallo parcial</strong>, y con descubrimiento, observabilidad y consistencia distribuida.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2123,7 +2159,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-microservicios-operacion.png"><img loading="lazy" class="ampliable" width="1500" height="1061" src="img/60-microservicios-operacion.png" alt="Tabla que compara monolito modular y microservicios, comunicación síncrona y asíncrona, resiliencia, las estrategias de despliegue azul-verde, canario y progresiva, y la saga para datos entre servicios."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="cloud-computing-qué-es-y-los-modelos-de-servicio"><h2 id="cloud-computing-qué-es-y-los-modelos-de-servicio" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Cloud computing: qué es y los modelos de servicio</h2><p>Según el NIST (SP 800-145), la <strong>computación en la nube</strong> es acceso por red, cómodo y bajo demanda, a un conjunto compartido de recursos configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que se aprovisionan y se liberan rápidamente con un esfuerzo mínimo de gestión. Su clasificación se recuerda como <strong>5-3-4</strong>: cinco características esenciales, tres modelos de servicio y cuatro modelos de despliegue.</p>
+<section class="seccion apartado" aria-labelledby="cloud-computing-qué-es-y-los-modelos-de-servicio"><h3 id="cloud-computing-qué-es-y-los-modelos-de-servicio" class="seccion-titulo" tabindex="-1"><span class="h-num">16<span class="sr">.</span></span>Cloud computing: qué es y los modelos de servicio</h3><p>Según el NIST (SP 800-145), la <strong>computación en la nube</strong> es acceso por red, cómodo y bajo demanda, a un conjunto compartido de recursos configurables (redes, servidores, almacenamiento, aplicaciones y servicios) que se aprovisionan y se liberan rápidamente con un esfuerzo mínimo de gestión. Su clasificación se recuerda como <strong>5-3-4</strong>: cinco características esenciales, tres modelos de servicio y cuatro modelos de despliegue.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2230,7 +2266,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> que un servicio «use contenedores» o «sea serverless» no dice nada sobre IaaS, PaaS o SaaS. Para saber el modelo, pregunta qué capas recibes y cuáles sigues operando.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><h2 id="modelos-de-despliegue-privada-pública-híbrida-y-comunitaria" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Modelos de despliegue: privada, pública, híbrida y comunitaria</h2><p>El modelo de <strong>servicio</strong> dice <strong>qué</strong> consumes. El de <strong>despliegue</strong> dice <strong>para quién</strong> está la infraestructura y cómo se organiza. Son dos ejes distintos: una nube privada puede ofrecer IaaS o PaaS, y un SaaS puede prestarse desde una nube pública.</p>
+<section class="seccion apartado" aria-labelledby="modelos-de-despliegue-privada-pública-híbrida-y-comunitaria"><h3 id="modelos-de-despliegue-privada-pública-híbrida-y-comunitaria" class="seccion-titulo" tabindex="-1"><span class="h-num">17<span class="sr">.</span></span>Modelos de despliegue: privada, pública, híbrida y comunitaria</h3><p>El modelo de <strong>servicio</strong> dice <strong>qué</strong> consumes. El de <strong>despliegue</strong> dice <strong>para quién</strong> está la infraestructura y cómo se organiza. Son dos ejes distintos: una nube privada puede ofrecer IaaS o PaaS, y un SaaS puede prestarse desde una nube pública.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -2306,7 +2342,7 @@ CMD [&quot;--modo&quot;, &quot;normal&quot;]
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-modelos-despliegue.png"><img loading="lazy" class="ampliable" width="1500" height="836" src="img/60-modelos-despliegue.png" alt="Tabla de los cuatro modelos de despliegue (privada, pública, híbrida y comunitaria) con quién la usa, ventaja e inconveniente, y recuadros sobre servicio frente a despliegue y la multinube, que no es un quinto modelo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="elasticidad-escalado-y-disponibilidad"><h2 id="elasticidad-escalado-y-disponibilidad" tabindex="-1"><span class="h-num">18<span class="sr">.</span></span>Elasticidad, escalado y disponibilidad</h2><ul>
+<section class="seccion apartado" aria-labelledby="elasticidad-escalado-y-disponibilidad"><h3 id="elasticidad-escalado-y-disponibilidad" class="seccion-titulo" tabindex="-1"><span class="h-num">18<span class="sr">.</span></span>Elasticidad, escalado y disponibilidad</h3><ul>
 <li><strong>Escalabilidad:</strong> soportar más carga al añadir recursos. <strong>Elasticidad:</strong> ajustar la capacidad a la demanda, <strong>tanto al crecer como al reducirse</strong>. <strong>Autoescalado:</strong> aplicar reglas sobre métricas, colas u horarios dentro de límites.</li>
 <li><strong>Escalado vertical:</strong> más CPU o memoria a una instancia. Es sencillo, pero tiene límite de tamaño, puede requerir reinicio y sigue siendo un <strong>punto único de fallo</strong>.</li>
 <li><strong>Escalado horizontal:</strong> añadir o quitar instancias. Hace falta repartir las peticiones y resolver el estado compartido. Multiplicar réplicas no arregla un cuello de botella en la base de datos.</li>
@@ -2363,7 +2399,7 @@ marcar: C3
 ~ Una contiene a la otra.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="costes-riesgos-y-salida"><h2 id="costes-riesgos-y-salida" tabindex="-1"><span class="h-num">19<span class="sr">.</span></span>Costes, riesgos y salida</h2><ul>
+<section class="seccion apartado" aria-labelledby="costes-riesgos-y-salida"><h3 id="costes-riesgos-y-salida" class="seccion-titulo" tabindex="-1"><span class="h-num">19<span class="sr">.</span></span>Costes, riesgos y salida</h3><ul>
 <li><strong>CAPEX</strong> es inversión en activos (equipos, instalaciones); <strong>OPEX</strong> es gasto operativo (cuotas, consumo). Usar nube suele mover parte de la inversión hacia gasto operativo, pero una nube privada propia puede seguir necesitando CAPEX. «Nube» no garantiza menor coste total.</li>
 <li>El <strong>pago por uso</strong> puede medir cómputo, almacenamiento, operaciones, tráfico o invocaciones. El coste incluye también licencias, soporte, conectividad, personal y migración. Una máquina detenida puede seguir cobrando por <strong>discos, copias y direcciones reservadas</strong>, y la <strong>salida de tráfico</strong> puede tener precio. Se usan presupuestos, etiquetas de imputación, alertas y cuotas. <strong>Una alerta de gasto informa; no detiene el consumo.</strong></li>
 <li><strong>Vendor lock-in</strong> (dependencia del proveedor): crece si usas API, formatos o identidades difíciles de sustituir. Que una imagen de contenedor sea portable no hace portable la base de datos ni los permisos.</li>
@@ -2407,7 +2443,7 @@ marcar: C3
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-costes-riesgos-salida.png"><img loading="lazy" class="ampliable" width="1500" height="828" src="img/60-costes-riesgos-salida.png" alt="CAPEX, OPEX y pago por uso, vendor lock-in, localización y soberanía, la estrategia de salida en cuatro pasos (exportar, documentar, acordar, devolver o eliminar) e infraestructura como código y responsabilidad del sector público."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="administración-integrada-diagnosticar-por-capas"><h2 id="administración-integrada-diagnosticar-por-capas" tabindex="-1"><span class="h-num">20<span class="sr">.</span></span>Administración integrada: diagnosticar por capas</h2><p>El correo, los contenedores, los microservicios y la nube forman <strong>cadenas de dependencias</strong>. Todo puede estar «arrancado» y fallar por un MX, una sonda, un contrato entre servicios o un permiso de la plataforma. Se comprueba el resultado <strong>extremo a extremo</strong> y se localiza el fallo <strong>capa por capa</strong>, probando <strong>una hipótesis cada vez</strong> y guardando código, ID y hora.</p>
+<section class="seccion apartado" aria-labelledby="administración-integrada-diagnosticar-por-capas"><h3 id="administración-integrada-diagnosticar-por-capas" class="seccion-titulo" tabindex="-1"><span class="h-num">20<span class="sr">.</span></span>Administración integrada: diagnosticar por capas</h3><p>El correo, los contenedores, los microservicios y la nube forman <strong>cadenas de dependencias</strong>. Todo puede estar «arrancado» y fallar por un MX, una sonda, un contrato entre servicios o un permiso de la plataforma. Se comprueba el resultado <strong>extremo a extremo</strong> y se localiza el fallo <strong>capa por capa</strong>, probando <strong>una hipótesis cada vez</strong> y guardando código, ID y hora.</p>
 <ul>
 <li><strong>Correo:</strong> MX, TCP, TLS, SMTP, cola, almacén e IMAP.</li>
 <li><strong>Kubernetes:</strong> objeto, eventos, asignación, contenedor, sondas, registros, EndpointSlices, DNS, red y volumen.</li>
@@ -2474,8 +2510,36 @@ marcar: C3
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/60-diagnostico-capas.png"><img loading="lazy" class="ampliable" width="1500" height="1106" src="img/60-diagnostico-capas.png" alt="Las cadenas de comprobación para correo, Kubernetes y nube, y una tabla de síntomas (SMTP 451, SMTP 550, fallo DKIM, creación denegada en la nube y fallo de SaaS) con hipótesis y evidencia decisiva."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por bloque del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-correo-piezas-dns-y-retransmisión">1. Correo: piezas, DNS y retransmisión</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes los puertos de correo</th>
+<td>Aprende la tabla en bloque: 25 entre servidores, 587 y 465 para enviar, 143 y 993 IMAP, 110 y 995 POP3. Los que acaban en 3 o 5 son los de TLS implícito</td>
+</tr>
+<tr><th scope="row">No sabes si DMARC pasa</th>
+<td>Mira el From visible y pregunta si SPF o DKIM, con su dominio, coincide con él: basta con uno</td>
+</tr>
+<tr><th scope="row">Confundes imagen y contenedor</th>
+<td>Receta y plato: la imagen es de solo lectura, el contenedor tiene capa escribible</td>
+</tr>
+<tr><th scope="row">Dudas entre readiness y liveness</th>
+<td>Readiness gobierna el tráfico; liveness, el reinicio; startup protege un arranque lento</td>
+</tr>
+<tr><th scope="row">Mezclas IaaS, PaaS y SaaS</th>
+<td>Pregunta qué capas recibes y cuáles sigues operando. Usuarios, permisos y datos son siempre tuyos</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-correo-piezas-dns-y-retransmisión">1. Correo: piezas, DNS y retransmisión</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: piezas, DNS y retransmisión
 ? Un mensaje ya aceptado pasa por una cuota, un antivirus y una regla Sieve antes de quedar guardado. ¿Qué pieza hace ese trabajo?
 + El MDA
@@ -2525,7 +2589,7 @@ marcar: C3
 &gt; El correo de usuario se entrega al MSA por submission (587 con STARTTLS) o submissions (465 con TLS implícito). El 25 es entre servidores. El 993 y el 110 son de lectura de buzón.
 ~ El usuario no habla con otros servidores: habla con el suyo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-smtp-códigos-y-colas">2. SMTP, códigos y colas</h3>
+<h4 class="n3" id="2-smtp-códigos-y-colas">2. SMTP, códigos y colas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: SMTP, códigos y colas
 ? Un cliente quiere conocer las extensiones que ofrece el servidor (SIZE, STARTTLS, AUTH). ¿Qué comando de saludo usa?
 + `EHLO`
@@ -2583,7 +2647,7 @@ marcar: C3
 &gt; SIZE con 0 expresa que no hay máximo fijo; omitir el número tampoco informa de ese máximo. No significa que rechace todo.
 ~ El cero no es un límite aquí.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-buzones-pop3-imap-y-puertos">3. Buzones, POP3, IMAP y puertos</h3>
+<h4 class="n3" id="3-buzones-pop3-imap-y-puertos">3. Buzones, POP3, IMAP y puertos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: buzones, POP3, IMAP y puertos
 ? En IMAP, un mensaje se marca con `\Deleted`. ¿Cuándo desaparece físicamente?
 + Cuando se ejecuta la expulsión con EXPUNGE
@@ -2641,7 +2705,7 @@ marcar: C3
 &gt; RFC 8997 fija TLS 1.2 como mínimo recomendado. SSL 3.0 y las versiones 1.0 y 1.1 de TLS están desaconsejadas.
 ~ Una versión actual, no las antiguas.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-seguridad-del-correo">4. Seguridad del correo</h3>
+<h4 class="n3" id="4-seguridad-del-correo">4. Seguridad del correo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: TLS, SPF, DKIM y DMARC
 ? Un registro dice `v=spf1 ip4:192.0.2.10 ~all`. Llega un mensaje desde otra IP. ¿Qué resultado da SPF?
 + Softfail
@@ -2699,7 +2763,7 @@ marcar: C3
 &gt; La transición mantiene el selector antiguo publicado mientras puedan llegar mensajes firmados con él. Cambiar la clave bajo el mismo selector rompería esos mensajes.
 ~ Los correos tardan en llegar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-contenedores-y-docker">5. Contenedores y Docker</h3>
+<h4 class="n3" id="5-contenedores-y-docker">5. Contenedores y Docker</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 5: contenedores y Docker
 ? ¿Qué describe la Runtime Specification de OCI?
 + El paquete de ejecución y su ciclo de vida
@@ -2757,7 +2821,7 @@ marcar: C3
 &gt; La forma corta solo espera a que la dependencia se inicie. Para esperar a que esté sana hay que usar la forma larga con `condition: service_healthy`, y ninguna sustituye la tolerancia a fallos de la aplicación.
 ~ Iniciar no es estar sano.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-kubernetes">6. Kubernetes</h3>
+<h4 class="n3" id="6-kubernetes">6. Kubernetes</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 6: Kubernetes
 ? Una base de datos con tres réplicas necesita que cada una conserve su nombre y su almacenamiento tras reiniciarse. ¿Qué objeto eliges?
 + StatefulSet
@@ -2815,7 +2879,7 @@ marcar: C3
 &gt; La startup protege arranques lentos: mientras no tenga éxito, no se ejecutan liveness ni readiness. La readiness decide si recibe tráfico.
 ~ Una sonda que se ocupa solo del comienzo.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="7-microservicios-en-producción">7. Microservicios en producción</h3>
+<h4 class="n3" id="7-microservicios-en-producción">7. Microservicios en producción</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 7: operar microservicios
 ? Un servicio llama a otro que está fallando. Para dejar de llamarlo un tiempo y evitar agravar el fallo, ¿qué patrón usa?
 + Cortacircuitos
@@ -2849,7 +2913,7 @@ marcar: C3
 &gt; Esa garantía debe leerse dentro del ámbito del sistema: no asegura por sí sola que un efecto externo, como mandar un correo, ocurra una sola vez.
 ~ Fuera del sistema no hay garantías.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="8-cloud-computing">8. Cloud computing</h3>
+<h4 class="n3" id="8-cloud-computing">8. Cloud computing</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 8: cloud
 ? ¿Cuál es el resumen 5-3-4 de la clasificación del NIST?
 + 5 características, 3 modelos de servicio y 4 de despliegue
@@ -2916,7 +2980,7 @@ marcar: C3
 ~ Inversión frente a gasto corriente.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Dibuja la cadena del correo con sus cinco piezas y di en qué puerto entra cada salto.</li>
@@ -2941,7 +3005,7 @@ marcar: C3
 <li>Privada, pública, híbrida y comunitaria. Híbrida: dos o más nubes que conservan su identidad pero se integran para permitir portabilidad de datos y aplicaciones.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-comandos">2. Cifras y comandos</h3>
+<h4 class="n3" id="2-cifras-y-comandos">2. Cifras y comandos</h4>
 <p>Escribe la cifra o el comando. En las cifras no hace falta poner la unidad.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y comandos del tema
 ? ¿Qué puerto TCP usa SMTP para transferir correo entre servidores?
@@ -3035,7 +3099,7 @@ marcar: C3
 &gt; docker logs ID muestra la salida del contenedor.
 ~ La salida de un proceso se llama registro.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con lo que dice el temario. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP: correo
 
@@ -3300,33 +3364,7 @@ marcar: C3
 ~ Es el proyecto libre para construir nubes.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes los puertos de correo</th>
-<td>Aprende la tabla en bloque: 25 entre servidores, 587 y 465 para enviar, 143 y 993 IMAP, 110 y 995 POP3. Los que acaban en 3 o 5 son los de TLS implícito</td>
-</tr>
-<tr><th scope="row">No sabes si DMARC pasa</th>
-<td>Mira el From visible y pregunta si SPF o DKIM, con su dominio, coincide con él: basta con uno</td>
-</tr>
-<tr><th scope="row">Confundes imagen y contenedor</th>
-<td>Receta y plato: la imagen es de solo lectura, el contenedor tiene capa escribible</td>
-</tr>
-<tr><th scope="row">Dudas entre readiness y liveness</th>
-<td>Readiness gobierna el tráfico; liveness, el reinicio; startup protege un arranque lento</td>
-</tr>
-<tr><th scope="row">Mezclas IaaS, PaaS y SaaS</th>
-<td>Pregunta qué capas recibes y cuáles sigues operando. Usuarios, permisos y datos son siempre tuyos</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 60
 examen: si
@@ -3490,7 +3528,7 @@ examen: si
 &gt; Kubernetes no conoce la semántica de una cola SMTP: escalar consumidores puede duplicar efectos si el procesamiento admite repeticiones y no es idempotente.
 ~ Más consumidores, más posibilidades de repetir.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -3498,7 +3536,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-59/index.html"><small>Tema anterior · 59</small><strong>Bases de datos, almacenamiento, backup y virtualización</strong></a><a class="siguiente" href="../unidad-61/index.html"><small>Tema siguiente · 61</small><strong>Administración de LAN: usuarios, dispositivos, monitorización y tráfico</strong></a></nav>
 </main>
 <footer class="pie">
@@ -3879,7 +3917,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -3898,7 +3937,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -3914,11 +3953,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

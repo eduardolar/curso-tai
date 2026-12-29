@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#tres-niveles-de-diseño-conceptual-lógico-y-físico"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Tres niveles de diseño: conceptual, lógico y físico</span></a></li><li><a href="#entidades-y-atributos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Entidades y atributos</span></a></li><li><a href="#relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones: grado, tipo de correspondencia y cardinalidad</span></a></li><li><a href="#er-extendido-jerarquías-y-agregación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">E/R extendido: jerarquías y agregación</span></a></li><li><a href="#del-er-a-las-tablas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Del E/R a las tablas</span></a></li><li><a href="#normalización-i-dependencias-y-anomalías"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Normalización (I): dependencias y anomalías</span></a></li><li><a href="#normalización-ii-de-1fn-a-3fn-paso-a-paso"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Normalización (II): de 1FN a 3FN, paso a paso</span></a></li><li><a href="#fnbc-formas-superiores-y-desnormalización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">FNBC, formas superiores y desnormalización</span></a></li><li><a href="#integridad-e-índices"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Integridad e índices</span></a></li><li><a href="#access-objetos-y-archivos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access: objetos y archivos</span></a></li><li><a href="#tipos-de-datos-de-access-i-qué-dato-qué-tipo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tipos de datos de Access (I): qué dato, qué tipo</span></a></li><li><a href="#tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Tipos de datos de Access (II): identificadores, archivos y otros</span></a></li><li><a href="#propiedades-de-campo"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Propiedades de campo</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Modelado de datos, metodologías y reglas"><span>Bloque III</span><span>Tema oficial III.1</span><span>Tema 47</span></p>
 <h1>Modelado y diseño de bases de datos: entidad-relación, modelo lógico relacional, normalización y tipos de datos (Access)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#tres-niveles-de-diseño-conceptual-lógico-y-físico"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Tres niveles de diseño: conceptual, lógico y físico</span></a></li><li><a href="#entidades-y-atributos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Entidades y atributos</span></a></li><li><a href="#relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones: grado, tipo de correspondencia y cardinalidad</span></a></li><li><a href="#er-extendido-jerarquías-y-agregación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">E/R extendido: jerarquías y agregación</span></a></li><li><a href="#del-er-a-las-tablas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Del E/R a las tablas</span></a></li><li><a href="#normalización-i-dependencias-y-anomalías"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Normalización (I): dependencias y anomalías</span></a></li><li><a href="#normalización-ii-de-1fn-a-3fn-paso-a-paso"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Normalización (II): de 1FN a 3FN, paso a paso</span></a></li><li><a href="#fnbc-formas-superiores-y-desnormalización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">FNBC, formas superiores y desnormalización</span></a></li><li><a href="#integridad-e-índices"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Integridad e índices</span></a></li><li><a href="#access-objetos-y-archivos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access: objetos y archivos</span></a></li><li><a href="#tipos-de-datos-de-access-i-qué-dato-qué-tipo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tipos de datos de Access (I): qué dato, qué tipo</span></a></li><li><a href="#tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Tipos de datos de Access (II): identificadores, archivos y otros</span></a></li><li><a href="#propiedades-de-campo"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Propiedades de campo</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#tres-niveles-de-diseño-conceptual-lógico-y-físico"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Tres niveles de diseño: conceptual, lógico y físico</span></a></li><li><a href="#entidades-y-atributos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Entidades y atributos</span></a></li><li><a href="#relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones: grado, tipo de correspondencia y cardinalidad</span></a></li><li><a href="#er-extendido-jerarquías-y-agregación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">E/R extendido: jerarquías y agregación</span></a></li><li><a href="#del-er-a-las-tablas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Del E/R a las tablas</span></a></li><li><a href="#normalización-i-dependencias-y-anomalías"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Normalización (I): dependencias y anomalías</span></a></li><li><a href="#normalización-ii-de-1fn-a-3fn-paso-a-paso"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Normalización (II): de 1FN a 3FN, paso a paso</span></a></li><li><a href="#fnbc-formas-superiores-y-desnormalización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">FNBC, formas superiores y desnormalización</span></a></li><li><a href="#integridad-e-índices"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Integridad e índices</span></a></li><li><a href="#access-objetos-y-archivos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access: objetos y archivos</span></a></li><li><a href="#tipos-de-datos-de-access-i-qué-dato-qué-tipo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tipos de datos de Access (I): qué dato, qué tipo</span></a></li><li><a href="#tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Tipos de datos de Access (II): identificadores, archivos y otros</span></a></li><li><a href="#propiedades-de-campo"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Propiedades de campo</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> dibujas un modelo entidad-relación, lo pasas a tablas, lo normalizas hasta 3FN y FNBC, y eliges el tipo de dato y las propiedades de campo de Access que corresponden a cada dato.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>El vocabulario del modelo E/R de Métrica v3: entidad, atributo, dominio, grado, tipo de correspondencia y cardinalidad.</li>
 <li>Las formas normales (1FN, 2FN, 3FN y FNBC), con sus anomalías y la regla «la clave, toda la clave y nada más que la clave».</li>
 <li>Los tipos de datos de Access y sus trampas: códigos que no son números, importes que no son Doble y propiedades que se confunden entre sí.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#tres-niveles-de-diseño-conceptual-lógico-y-físico"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Tres niveles de diseño: conceptual, lógico y físico</span></a></li><li><a href="#entidades-y-atributos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Entidades y atributos</span></a></li><li><a href="#relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Relaciones: grado, tipo de correspondencia y cardinalidad</span></a></li><li><a href="#er-extendido-jerarquías-y-agregación"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">E/R extendido: jerarquías y agregación</span></a></li><li><a href="#del-er-a-las-tablas"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Del E/R a las tablas</span></a></li><li><a href="#normalización-i-dependencias-y-anomalías"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Normalización (I): dependencias y anomalías</span></a></li><li><a href="#normalización-ii-de-1fn-a-3fn-paso-a-paso"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Normalización (II): de 1FN a 3FN, paso a paso</span></a></li><li><a href="#fnbc-formas-superiores-y-desnormalización"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">FNBC, formas superiores y desnormalización</span></a></li><li><a href="#integridad-e-índices"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Integridad e índices</span></a></li><li><a href="#access-objetos-y-archivos"><span class="i-num" aria-hidden="true">10</span><span class="i-texto">Access: objetos y archivos</span></a></li><li><a href="#tipos-de-datos-de-access-i-qué-dato-qué-tipo"><span class="i-num" aria-hidden="true">11</span><span class="i-texto">Tipos de datos de Access (I): qué dato, qué tipo</span></a></li><li><a href="#tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><span class="i-num" aria-hidden="true">12</span><span class="i-texto">Tipos de datos de Access (II): identificadores, archivos y otros</span></a></li><li><a href="#propiedades-de-campo"><span class="i-num" aria-hidden="true">13</span><span class="i-texto">Propiedades de campo</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="tres-niveles-de-diseño-conceptual-lógico-y-físico"><h2 id="tres-niveles-de-diseño-conceptual-lógico-y-físico" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Tres niveles de diseño: conceptual, lógico y físico</h2><p>Una base de datos no se empieza abriendo Access. Se diseña antes, como el plano de una casa se dibuja antes de poner ladrillos. El diseño pasa por tres niveles, cada uno más cerca del programa que guardará los datos.</p>
+<section class="seccion apartado" aria-labelledby="tres-niveles-de-diseño-conceptual-lógico-y-físico"><h3 id="tres-niveles-de-diseño-conceptual-lógico-y-físico" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Tres niveles de diseño: conceptual, lógico y físico</h3><p>Una base de datos no se empieza abriendo Access. Se diseña antes, como el plano de una casa se dibuja antes de poner ladrillos. El diseño pasa por tres niveles, cada uno más cerca del programa que guardará los datos.</p>
 <figure class="figura"><a class="ampliar" href="img/47-fases.png"><img class="ampliable" width="1500" height="688" src="img/47-fases.png" alt="Tres niveles de diseño con el ejemplo de alumnos y asignaturas: conceptual con un diagrama entidad-relación, lógico con tablas y claves, y físico con tipos de datos de Access"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>Conceptual:</strong> qué información existe y cómo se relaciona, sin pensar en ningún programa. Se dibuja con el modelo entidad-relación (E/R).</li>
@@ -890,7 +926,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ ¿Qué depende del producto y no del negocio?
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="entidades-y-atributos"><h2 id="entidades-y-atributos" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Entidades y atributos</h2><p>Una <strong>entidad</strong> es algo, real o abstracto, de lo que se quiere guardar información: ALUMNO, FACTURA, ASIGNATURA. Hay que distinguir el tipo (ALUMNO) de cada <strong>ocurrencia</strong> (Ana García).</p>
+<section class="seccion apartado" aria-labelledby="entidades-y-atributos"><h3 id="entidades-y-atributos" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Entidades y atributos</h3><p>Una <strong>entidad</strong> es algo, real o abstracto, de lo que se quiere guardar información: ALUMNO, FACTURA, ASIGNATURA. Hay que distinguir el tipo (ALUMNO) de cada <strong>ocurrencia</strong> (Ana García).</p>
 <p>Cada entidad tiene <strong>atributos</strong>: las propiedades que interesan (nombre, DNI, fecha de nacimiento). El conjunto de valores que puede tomar un atributo es su <strong>dominio</strong>. El atributo que identifica sin duda cada ocurrencia es el <strong>identificador</strong>, que en las tablas será la clave primaria.</p>
 <div class="tabla"><table>
 <thead>
@@ -965,7 +1001,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-atributos.png"><img loading="lazy" class="ampliable" width="1500" height="650" src="img/47-atributos.png" alt="Los cinco tipos de atributo con su dibujo en el diagrama E/R (simple, compuesto, multivaluado, derivado e identificador), la diferencia entre tipo y ocurrencia, y la entidad débil dibujada con doble rectángulo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><h2 id="relaciones-grado-tipo-de-correspondencia-y-cardinalidad" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Relaciones: grado, tipo de correspondencia y cardinalidad</h2><p>Una <strong>relación</strong> asocia entidades y se nombra con un verbo: el cliente <em>hace</em> pedidos. El examen mezcla tres rasgos que conviene separar.</p>
+<section class="seccion apartado" aria-labelledby="relaciones-grado-tipo-de-correspondencia-y-cardinalidad"><h3 id="relaciones-grado-tipo-de-correspondencia-y-cardinalidad" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Relaciones: grado, tipo de correspondencia y cardinalidad</h3><p>Una <strong>relación</strong> asocia entidades y se nombra con un verbo: el cliente <em>hace</em> pedidos. El examen mezcla tres rasgos que conviene separar.</p>
 <figure class="figura"><a class="ampliar" href="img/47-er.png"><img loading="lazy" class="ampliable" width="1500" height="762" src="img/47-er.png" alt="Diagrama E/R con cliente, pedido y artículo: rectángulos para entidades, rombos para relaciones, cardinalidades mínimo y máximo en cada extremo y una relación reflexiva de empleado consigo mismo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <ul>
 <li><strong>Grado:</strong> cuántos tipos de entidad participan. Dos es binaria, tres es ternaria. Si una entidad se relaciona consigo misma (EMPLEADO <em>dirige</em> a EMPLEADO) es reflexiva.</li>
@@ -1007,7 +1043,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 ~ El grado se mide a lo ancho.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="er-extendido-jerarquías-y-agregación"><h2 id="er-extendido-jerarquías-y-agregación" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>E/R extendido: jerarquías y agregación</h2><p>El E/R básico se queda corto cuando unas entidades son «una clase de» otras. El <strong>E/R extendido</strong>, el que cita Métrica v3, añade estas piezas:</p>
+<section class="seccion apartado" aria-labelledby="er-extendido-jerarquías-y-agregación"><h3 id="er-extendido-jerarquías-y-agregación" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>E/R extendido: jerarquías y agregación</h3><p>El E/R básico se queda corto cuando unas entidades son «una clase de» otras. El <strong>E/R extendido</strong>, el que cita Métrica v3, añade estas piezas:</p>
 <ul>
 <li><strong>Generalización:</strong> de varios tipos parecidos se saca un supertipo con lo común (COCHE y MOTO dan VEHÍCULO).</li>
 <li><strong>Especialización:</strong> al revés, un tipo se divide en subtipos con atributos propios (PERSONAL en DOCENTE y ADMINISTRATIVO).</li>
@@ -1041,7 +1077,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-er-extendido.png"><img loading="lazy" class="ampliable" width="1500" height="854" src="img/47-er-extendido.png" alt="Piezas del E/R extendido: generalización de coche y moto en vehículo, especialización de personal en docente y administrativo, jerarquía exclusiva o solapada y agregación de una relación como si fuera una entidad."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="del-er-a-las-tablas"><h2 id="del-er-a-las-tablas" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Del E/R a las tablas</h2><p>Pasar del nivel conceptual al lógico sigue unas reglas fijas. Apréndelas como una tabla de traducción.</p>
+<section class="seccion apartado" aria-labelledby="del-er-a-las-tablas"><h3 id="del-er-a-las-tablas" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Del E/R a las tablas</h3><p>Pasar del nivel conceptual al lógico sigue unas reglas fijas. Apréndelas como una tabla de traducción.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1138,7 +1174,7 @@ paso: **Lo derivado no se guarda.** La edad del alumno no genera ningún campo: 
 ~ Un atributo da tabla y otro no da nada.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="normalización-i-dependencias-y-anomalías"><h2 id="normalización-i-dependencias-y-anomalías" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Normalización (I): dependencias y anomalías</h2><p><strong>Normalizar</strong> es repartir los datos en tablas para que cada dato se escriba una sola vez. Así se evita la redundancia y, sobre todo, la <strong>inconsistencia</strong>: que «Recursos Humanos», «RRHH» y «R. Humanos» sean el mismo departamento escrito de tres formas.</p>
+<section class="seccion apartado" aria-labelledby="normalización-i-dependencias-y-anomalías"><h3 id="normalización-i-dependencias-y-anomalías" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Normalización (I): dependencias y anomalías</h3><p><strong>Normalizar</strong> es repartir los datos en tablas para que cada dato se escriba una sola vez. Así se evita la redundancia y, sobre todo, la <strong>inconsistencia</strong>: que «Recursos Humanos», «RRHH» y «R. Humanos» sean el mismo departamento escrito de tres formas.</p>
 <p>La herramienta es la <strong>dependencia funcional</strong>: X → Y significa que a cada valor de X le corresponde un único valor de Y. Por ejemplo, ID_Alumno → Nombre_Alumno. La regla de oro es que cada campo dependa <strong>de la clave, de toda la clave y de nada más que la clave</strong>.</p>
 <p>Esta es una tabla sin normalizar de un centro de formación, con una fila por matrícula y clave (ID_Alumno, ID_Asignatura):</p>
 <div class="tabla"><table>
@@ -1248,7 +1284,7 @@ paso: **Lo derivado no se guarda.** La edad del alumno no genera ningún campo: 
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-normalizacion.png"><img loading="lazy" class="ampliable" width="1500" height="941" src="img/47-normalizacion.png" alt="Tabla sin normalizar de un centro de formación con el nombre de Lucía Gil repetido, las tres anomalías (actualización, borrado e inserción) y las dependencias funcionales que se cumplen entre los campos."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="normalización-ii-de-1fn-a-3fn-paso-a-paso"><h2 id="normalización-ii-de-1fn-a-3fn-paso-a-paso" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Normalización (II): de 1FN a 3FN, paso a paso</h2><p>Cada forma normal se comprueba con una pregunta. Contesta en orden: una tabla en 3FN ya cumple 1FN y 2FN.</p>
+<section class="seccion apartado" aria-labelledby="normalización-ii-de-1fn-a-3fn-paso-a-paso"><h3 id="normalización-ii-de-1fn-a-3fn-paso-a-paso" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Normalización (II): de 1FN a 3FN, paso a paso</h3><p>Cada forma normal se comprueba con una pregunta. Contesta en orden: una tabla en 3FN ya cumple 1FN y 2FN.</p>
 <figure class="figura"><a class="ampliar" href="img/47-normalizacion.png"><img loading="lazy" class="ampliable" width="1500" height="941" src="img/47-normalizacion.png" alt="Escalera de formas normales: 1FN, 2FN, 3FN y FNBC, cada una con su pregunta de diagnóstico y un ejemplo de violación y su arreglo"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Normalizar la tabla del centro de formación hasta 3FN
 tabla plana:
@@ -1304,7 +1340,7 @@ paso: **Comprobación.** Con una consulta que reúna las tablas salen las mismas
 ~ Piensa en la longitud de la clave.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="fnbc-formas-superiores-y-desnormalización"><h2 id="fnbc-formas-superiores-y-desnormalización" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>FNBC, formas superiores y desnormalización</h2><p>La <strong>forma normal de Boyce-Codd (FNBC)</strong> pide que <strong>todo determinante sea clave candidata</strong>. Es más estricta que la 3FN y solo marca diferencia cuando hay claves candidatas que se solapan.</p>
+<section class="seccion apartado" aria-labelledby="fnbc-formas-superiores-y-desnormalización"><h3 id="fnbc-formas-superiores-y-desnormalización" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>FNBC, formas superiores y desnormalización</h3><p>La <strong>forma normal de Boyce-Codd (FNBC)</strong> pide que <strong>todo determinante sea clave candidata</strong>. Es más estricta que la 3FN y solo marca diferencia cuando hay claves candidatas que se solapan.</p>
 <p>Caso: Tutorías(ID_Alumno, ID_Asignatura, ID_Profesor). Cada alumno tiene un solo profesor por asignatura y cada profesor imparte una sola asignatura. Las claves candidatas son (ID_Alumno, ID_Asignatura) y (ID_Alumno, ID_Profesor).</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: De 3FN a FNBC con la tabla de tutorías
 tabla tutorias:
@@ -1349,7 +1385,7 @@ paso: **Se descompone.** ProfesorAsignatura(ID_Profesor, ID_Asignatura) con una 
 ~ Piensa en lo que se gana al leer y en lo que se paga al guardar.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="integridad-e-índices"><h2 id="integridad-e-índices" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Integridad e índices</h2><p>La <strong>integridad</strong> es el conjunto de reglas que mantiene los datos correctos y coherentes. En Access se aplican cuatro, que se vieron en el tema 44 como teoría y aquí se ven en la herramienta.</p>
+<section class="seccion apartado" aria-labelledby="integridad-e-índices"><h3 id="integridad-e-índices" class="seccion-titulo" tabindex="-1"><span class="h-num">9<span class="sr">.</span></span>Integridad e índices</h3><p>La <strong>integridad</strong> es el conjunto de reglas que mantiene los datos correctos y coherentes. En Access se aplican cuatro, que se vieron en el tema 44 como teoría y aquí se ven en la herramienta.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1429,7 +1465,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-integridad.png"><img loading="lazy" class="ampliable" width="1500" height="800" src="img/47-integridad.png" alt="Las cuatro integridades (de entidad, referencial, de dominio y definida por el usuario) y dónde se configuran en Access, el efecto de no usar cascada, actualizar en cascada o eliminar en cascada, y los tres valores de la propiedad Indexado con el coste de los índices."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="access-objetos-y-archivos"><h2 id="access-objetos-y-archivos" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Access: objetos y archivos</h2><p><strong>Access</strong> es un sistema gestor de bases de datos relacionales (SGBDR) de escritorio, de Microsoft. No es una hoja de cálculo: Excel guarda celdas libres, mientras que Access exige tablas con campos de un tipo, claves y relaciones. Que una tabla se vea como una cuadrícula no la convierte en hoja de cálculo.</p>
+<section class="seccion apartado" aria-labelledby="access-objetos-y-archivos"><h3 id="access-objetos-y-archivos" class="seccion-titulo" tabindex="-1"><span class="h-num">10<span class="sr">.</span></span>Access: objetos y archivos</h3><p><strong>Access</strong> es un sistema gestor de bases de datos relacionales (SGBDR) de escritorio, de Microsoft. No es una hoja de cálculo: Excel guarda celdas libres, mientras que Access exige tablas con campos de un tipo, claves y relaciones. Que una tabla se vea como una cuadrícula no la convierte en hoja de cálculo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1494,7 +1530,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-access-objetos.png"><img loading="lazy" class="ampliable" width="1500" height="923" src="img/47-access-objetos.png" alt="Los seis objetos de Access (tabla, consulta, formulario, informe, macro y módulo), los archivos accdb, mdb, laccdb y ldb, y la diferencia entre Access y una hoja de cálculo."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="tipos-de-datos-de-access-i-qué-dato-qué-tipo"><h2 id="tipos-de-datos-de-access-i-qué-dato-qué-tipo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Tipos de datos de Access (I): qué dato, qué tipo</h2><p>El tipo de dato se elige por <strong>lo que significa el dato y por lo que se hará con él</strong>, no por su aspecto. La pregunta no es «¿lleva cifras?», sino «¿qué representa y qué tendrá que hacer Access con él?». Un mal tipo da fallos más tarde: un importe guardado como texto se ordena «100, 20, 3», y un código postal guardado como número pierde el cero inicial.</p>
+<section class="seccion apartado" aria-labelledby="tipos-de-datos-de-access-i-qué-dato-qué-tipo"><h3 id="tipos-de-datos-de-access-i-qué-dato-qué-tipo" class="seccion-titulo" tabindex="-1"><span class="h-num">11<span class="sr">.</span></span>Tipos de datos de Access (I): qué dato, qué tipo</h3><p>El tipo de dato se elige por <strong>lo que significa el dato y por lo que se hará con él</strong>, no por su aspecto. La pregunta no es «¿lleva cifras?», sino «¿qué representa y qué tendrá que hacer Access con él?». Un mal tipo da fallos más tarde: un importe guardado como texto se ordena «100, 20, 3», y un código postal guardado como número pierde el cero inicial.</p>
 <figure class="figura"><a class="ampliar" href="img/47-tipos.png"><img loading="lazy" class="ampliable" width="1500" height="796" src="img/47-tipos.png" alt="Árbol de decisión para elegir el tipo de dato de Access según lo que representa el dato: cantidad, importe, código, momento en el tiempo, dos estados, texto largo, archivo o identificador interno"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="tabla"><table>
 <thead>
@@ -1610,7 +1646,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 ~ El dinero no se aproxima.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><h2 id="tipos-de-datos-de-access-ii-identificadores-archivos-y-otros" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Tipos de datos de Access (II): identificadores, archivos y otros</h2><p><strong>Texto corto frente a Número.</strong> Un DNI, un código postal, un teléfono o un número de expediente son identificadores: pueden tener letras, ceros iniciales o signos y no se suman. Van en Texto corto. Con Número, <code>00025</code> se guardaría como 25. Y «25» puede ser Número (25 unidades), Texto corto (el código 00025) o parte de una fecha, según lo que signifique.</p>
+<section class="seccion apartado" aria-labelledby="tipos-de-datos-de-access-ii-identificadores-archivos-y-otros"><h3 id="tipos-de-datos-de-access-ii-identificadores-archivos-y-otros" class="seccion-titulo" tabindex="-1"><span class="h-num">12<span class="sr">.</span></span>Tipos de datos de Access (II): identificadores, archivos y otros</h3><p><strong>Texto corto frente a Número.</strong> Un DNI, un código postal, un teléfono o un número de expediente son identificadores: pueden tener letras, ceros iniciales o signos y no se suman. Van en Texto corto. Con Número, <code>00025</code> se guardaría como 25. Y «25» puede ser Número (25 unidades), Texto corto (el código 00025) o parte de una fecha, según lo que signifique.</p>
 <p><strong>Autonumérico</strong> genera un identificador único al crear el registro (4 bytes). Garantiza que sea único, no que sea consecutivo: si borras un registro, su número no se reutiliza y quedan huecos. Por eso no sirve para la numeración oficial de facturas. La clave ajena que apunta a un Autonumérico se define como <strong>Número, Entero largo</strong>, no como otro Autonumérico.</p>
 <p><strong>Texto largo</strong> es para contenido narrativo (observaciones, descripciones); <strong>Sí/No</strong> para dos estados excluyentes (pagado, activo). Un estado con tres o más valores necesita otro diseño.</p>
 <div class="tabla"><table>
@@ -1684,7 +1720,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-tipos-access.png"><img loading="lazy" class="ampliable" width="1500" height="996" src="img/47-tipos-access.png" alt="Qué tipo de dato de Access elegir (texto corto, número, autonumérico, texto largo, sí/no y calculado), tabla de datos adjuntos, objeto OLE incrustado, objeto OLE vinculado e hipervínculo con sus límites, y el asistente para búsquedas y el número grande."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion apartado" aria-labelledby="propiedades-de-campo"><h2 id="propiedades-de-campo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Propiedades de campo</h2><p>El <strong>tipo</strong> dice qué clase de valor se guarda; las <strong>propiedades</strong> ajustan cómo se propone, se introduce, se valida, se muestra y se indexa. No hacen todas lo mismo.</p>
+<section class="seccion apartado" aria-labelledby="propiedades-de-campo"><h3 id="propiedades-de-campo" class="seccion-titulo" tabindex="-1"><span class="h-num">13<span class="sr">.</span></span>Propiedades de campo</h3><p>El <strong>tipo</strong> dice qué clase de valor se guarda; las <strong>propiedades</strong> ajustan cómo se propone, se introduce, se valida, se muestra y se indexa. No hacen todas lo mismo.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1777,8 +1813,36 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <figure class="figura"><a class="ampliar" href="img/47-propiedades-campo.png"><img loading="lazy" class="ampliable" width="1500" height="974" src="img/47-propiedades-campo.png" alt="Las nueve propiedades de campo de Access con un ejemplo cada una, los caracteres de la máscara de entrada y la diferencia entre nulo, cero, falso y cadena vacía."><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Aquí no hay texto nuevo: son preguntas por apartados, con casos y trampas. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-modelo-er">1. Modelo E/R</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">Confundes grado, cardinalidad y tipo de correspondencia</th>
+<td>Grado cuenta entidades, tipo de correspondencia mira el máximo (1:1, 1:N, N:M) y cardinalidad la participación (mínimo, máximo). En una tabla, grado son columnas y cardinalidad filas</td>
+</tr>
+<tr><th scope="row">No sabes dónde va la clave ajena</th>
+<td>En 1:N, en el lado N. En N:M, en una tabla intermedia con las dos</td>
+</tr>
+<tr><th scope="row">Dudas de qué forma normal incumple una tabla</th>
+<td>Pregunta en orden: ¿hay listas en una celda?, ¿algo depende de parte de la clave?, ¿algo depende de un campo no clave?, ¿todo determinante es clave candidata?</td>
+</tr>
+<tr><th scope="row">No sabes si un dato es Número o Texto corto</th>
+<td>Pregúntate si se suma o se promedia. Si es un código o un identificador, es Texto corto aunque tenga cifras</td>
+</tr>
+<tr><th scope="row">Mezclas formato, máscara y regla de validación</th>
+<td>Formato: cómo se ve. Máscara: cómo se escribe. Regla de validación: si se acepta. Tipo: qué se guarda</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-modelo-er">1. Modelo E/R</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Entidades, atributos y relaciones
 ? En la entidad ALUMNO, «Bruno Pérez, con DNI 22334455B» es…
 + Una ocurrencia de la entidad
@@ -1820,7 +1884,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; Mínimo 1 (obligatorio) y máximo 1 (un solo cliente). (0,1) permitiría pedidos sin cliente y (1,N) o (0,N) permitirían varios clientes por pedido.
 ~ Obligatorio y único.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-del-er-a-las-tablas">2. Del E/R a las tablas</h3>
+<h4 class="n3" id="2-del-er-a-las-tablas">2. Del E/R a las tablas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Claves y tablas intermedias
 ? Entre PROFESOR y CURSO hay una relación N:M. ¿Por qué no basta con dos tablas relacionadas directamente?
 + Cada lado tendría una lista de claves en un campo
@@ -1854,7 +1918,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; El número de aula se repite entre edificios, así que se necesita el edificio para identificar el aula. Solo uno de los dos campos no distingue, y un Autonumérico sin relación no refleja la dependencia (sería otro diseño, no la traducción estándar).
 ~ Con «aula 2» no basta.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-normalización">3. Normalización</h3>
+<h4 class="n3" id="3-normalización">3. Normalización</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Formas normales
 ? Una tabla Personas tiene los campos Teléfono1, Teléfono2 y Teléfono3. ¿Cuál es la solución habitual?
 + Una tabla Teléfonos con una fila por número
@@ -1896,7 +1960,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; Solo se nota si hay varias claves candidatas que comparten campos. Que la clave sea Autonumérico, haya nulos o muchos campos no cambia el criterio.
 ~ Más de una clave posible.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-integridad-consultas-e-índices">4. Integridad, consultas e índices</h3>
+<h4 class="n3" id="4-integridad-consultas-e-índices">4. Integridad, consultas e índices</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Integridad y consultas
 ? ¿Qué es un registro huérfano?
 + Uno cuya clave ajena apunta a un registro inexistente
@@ -1930,7 +1994,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; Actualizar en cascada propaga el cambio de la clave principal. Eliminar en cascada borra registros, y la integridad sin cascada bloquearía el cambio.
 ~ Se propaga un cambio, no un borrado.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="5-tipos-de-datos">5. Tipos de datos</h3>
+<h4 class="n3" id="5-tipos-de-datos">5. Tipos de datos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Elegir el tipo
 ? El precio de un producto, 12,50 €, que se multiplicará por unidades. ¿Qué tipo?
 + Moneda
@@ -1996,7 +2060,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; El porcentaje es una proporción: Número. El resultado monetario sí es Moneda. Un símbolo de euro en pantalla no decide el tipo.
 ~ Proporción frente a importe.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="6-propiedades-de-campo">6. Propiedades de campo</h3>
+<h4 class="n3" id="6-propiedades-de-campo">6. Propiedades de campo</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cada propiedad en su plano
 ? El campo se llama Fecha_Alta, pero el usuario debe ver «Fecha de alta». ¿Qué propiedad usas?
 + Título
@@ -2031,7 +2095,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 ~ Nulo no es lo mismo que vacío.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>Di los tres niveles de diseño, qué decide cada uno y cuál depende del gestor.</li>
@@ -2056,7 +2120,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 <li>Texto corto cuando es un identificador que no se calcula (DNI, código postal, teléfono), aunque tenga cifras. Moneda cuando es un importe, por su precisión fija; Doble es aproximado.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-datos-de-access">2. Cifras y datos de Access</h3>
+<h4 class="n3" id="2-cifras-y-datos-de-access">2. Cifras y datos de Access</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras de Access
 ? ¿Cuántos caracteres admite como máximo un campo Texto corto?
 = 255
@@ -2113,7 +2177,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 &gt; El formato actual es .accdb; .mdb es el antiguo y .laccdb, el archivo de bloqueo.
 ~ Termina en «db» y empieza por «acc».
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Dentro del modelo entidad relación, el número de tipos de entidad que participan en un tipo de relación se denomina: (TAI 2015, libre)
@@ -2301,33 +2365,7 @@ DELETE FROM Departamentos WHERE ID_Dpto=1;   -- ERROR: FOREIGN KEY constraint fa
 ~ Un bloque que se maneja como una entidad.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">Confundes grado, cardinalidad y tipo de correspondencia</th>
-<td>Grado cuenta entidades, tipo de correspondencia mira el máximo (1:1, 1:N, N:M) y cardinalidad la participación (mínimo, máximo). En una tabla, grado son columnas y cardinalidad filas</td>
-</tr>
-<tr><th scope="row">No sabes dónde va la clave ajena</th>
-<td>En 1:N, en el lado N. En N:M, en una tabla intermedia con las dos</td>
-</tr>
-<tr><th scope="row">Dudas de qué forma normal incumple una tabla</th>
-<td>Pregunta en orden: ¿hay listas en una celda?, ¿algo depende de parte de la clave?, ¿algo depende de un campo no clave?, ¿todo determinante es clave candidata?</td>
-</tr>
-<tr><th scope="row">No sabes si un dato es Número o Texto corto</th>
-<td>Pregúntate si se suma o se promedia. Si es un código o un identificador, es Texto corto aunque tenga cifras</td>
-</tr>
-<tr><th scope="row">Mezclas formato, máscara y regla de validación</th>
-<td>Formato: cómo se ve. Máscara: cómo se escribe. Regla de validación: si se acepta. Tipo: qué se guarda</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada y sin la pista. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen — Tema 47
 examen: si
@@ -2491,11 +2529,11 @@ examen: si
 &gt; La consulta y el formulario presentan o recuperan los datos, pero no corrigen las anomalías de la estructura. El número de campos no cambia nada.
 ~ Una presentación cuidada no cambia cómo están repartidos los datos.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 </section>
-
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-46/index.html"><small>Tema anterior · 46</small><strong>Fundamentos de IA, inteligencia de negocio y cuadros de mando, OLTP y OLAP</strong></a><a class="siguiente" href="../unidad-48/index.html"><small>Tema siguiente · 48</small><strong>Lenguajes de programación y algoritmia</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2876,7 +2914,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2895,7 +2934,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2911,11 +2950,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

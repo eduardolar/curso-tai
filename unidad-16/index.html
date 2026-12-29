@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#la-ley-en-un-mapa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La ley en un mapa</span></a></li><li><a href="#quién-está-obligado-arts-2-a-4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Quién está obligado (arts. 2 a 4)</span></a></li><li><a href="#publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</span></a></li><li><a href="#el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</span></a></li><li><a href="#el-procedimiento-paso-a-paso-arts-17-a-22"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El procedimiento paso a paso (arts. 17 a 22)</span></a></li><li><a href="#reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 16</span></p>
 <h1>Transparencia y acceso a la información pública (Ley 19/2013)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#la-ley-en-un-mapa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La ley en un mapa</span></a></li><li><a href="#quién-está-obligado-arts-2-a-4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Quién está obligado (arts. 2 a 4)</span></a></li><li><a href="#publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</span></a></li><li><a href="#el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</span></a></li><li><a href="#el-procedimiento-paso-a-paso-arts-17-a-22"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El procedimiento paso a paso (arts. 17 a 22)</span></a></li><li><a href="#reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#la-ley-en-un-mapa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La ley en un mapa</span></a></li><li><a href="#quién-está-obligado-arts-2-a-4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Quién está obligado (arts. 2 a 4)</span></a></li><li><a href="#publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</span></a></li><li><a href="#el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</span></a></li><li><a href="#el-procedimiento-paso-a-paso-arts-17-a-22"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El procedimiento paso a paso (arts. 17 a 22)</span></a></li><li><a href="#reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> decides quién tiene que publicar o contestar, qué información se da y con qué límites, y en qué plazos se resuelve y se reclama una solicitud de acceso.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras: 100.000 euros, 40 % y 5.000 euros; 10 y 15 días; 1 mes ampliable por otro; 1 mes para reclamar y 3 para resolver la reclamación.</li>
 <li>Quién publica de oficio, qué tiene que publicar y los tres principios técnicos del Portal de la Transparencia.</li>
 <li>El Consejo de Transparencia y Buen Gobierno: quién forma su Comisión, cómo se nombra al Presidente y qué hace cada uno.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#la-ley-en-un-mapa"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">La ley en un mapa</span></a></li><li><a href="#quién-está-obligado-arts-2-a-4"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Quién está obligado (arts. 2 a 4)</span></a></li><li><a href="#publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</span></a></li><li><a href="#el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</span></a></li><li><a href="#el-procedimiento-paso-a-paso-arts-17-a-22"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El procedimiento paso a paso (arts. 17 a 22)</span></a></li><li><a href="#reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="la-ley-en-un-mapa"><h2 id="la-ley-en-un-mapa" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>La ley en un mapa</h2><p>La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, se publicó en el BOE el 10 de diciembre de 2013. Su objeto tiene tres patas (art. 1): reforzar la transparencia de la actividad pública, garantizar el derecho de acceso a la información y fijar las obligaciones de buen gobierno de los responsables públicos.</p>
+<section class="seccion apartado" aria-labelledby="la-ley-en-un-mapa"><h3 id="la-ley-en-un-mapa" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>La ley en un mapa</h3><p>La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno, se publicó en el BOE el 10 de diciembre de 2013. Su objeto tiene tres patas (art. 1): reforzar la transparencia de la actividad pública, garantizar el derecho de acceso a la información y fijar las obligaciones de buen gobierno de los responsables públicos.</p>
 <p>Dos expresiones que vas a usar en todo el tema:</p>
 <ul>
 <li><strong>Publicidad activa:</strong> la entidad publica la información por su cuenta, sin que nadie se la pida.</li>
@@ -886,7 +922,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Antes de 2013, ese acceso se regulaba de forma más limitada en la Ley 30/1992, ya derogada.</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="quién-está-obligado-arts-2-a-4"><h2 id="quién-está-obligado-arts-2-a-4" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Quién está obligado (arts. 2 a 4)</h2><p>La ley no obliga a todos por igual. Hay quien cumple todo el Título I (publica y contesta solicitudes), quien solo tiene que publicar y quien solo tiene que dar información a su Administración.</p>
+<section class="seccion apartado" aria-labelledby="quién-está-obligado-arts-2-a-4"><h3 id="quién-está-obligado-arts-2-a-4" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Quién está obligado (arts. 2 a 4)</h3><p>La ley no obliga a todos por igual. Hay quien cumple todo el Título I (publica y contesta solicitudes), quien solo tiene que publicar y quien solo tiene que dar información a su Administración.</p>
 <figure class="figura"><a class="ampliar" href="img/16-circulos.png"><img loading="lazy" class="ampliable" width="1500" height="916" src="img/16-circulos.png" alt="Cuatro columnas que van del centro hacia fuera: en el centro, las Administraciones Públicas del artículo 2.1, letras a a d: la Administración General del Estado, las comunidades autónomas, Ceuta y Melilla y las entidades locales, las entidades gestoras, servicios comunes y mutuas de la Seguridad Social, los organismos autónomos, agencias estatales, entidades públicas empresariales y reguladores, y las entidades de Derecho Público vinculadas, como las universidades públicas, que cumplen todo el Título I, publicar y contestar solicitudes; segundo anillo, el resto del artículo 2.1, letras e a i: corporaciones de Derecho Público, Casa del Rey, Cortes, Tribunal Constitucional, CGPJ, Banco de España y otros órganos, sociedades mercantiles con más del 50 por ciento de capital público, fundaciones del sector público y asociaciones de Administraciones, que cumplen todo el Título I, aunque las letras e y f solo en su actividad sujeta a Derecho Administrativo; tercer anillo, el artículo 3: partidos políticos, organizaciones sindicales, organizaciones empresariales y entidades privadas con muchas ayudas públicas, solo con la publicidad activa del capítulo II; fuera de los anillos, el artículo 4: quienes prestan servicios públicos o ejercen potestades administrativas y los adjudicatarios de contratos del sector público, que dan a su Administración, si se lo pide, la información que necesite"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Las entidades privadas entran en el art. 3.b) por el dinero público que reciben en un año. Basta con <strong>una</strong> de estas dos condiciones:</p>
 <ul>
@@ -951,7 +987,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><h2 id="publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</h2><p>Los sujetos del art. 2.1 publican de forma periódica y actualizada lo que importa para controlar su actuación (art. 5). Lo hacen en su sede electrónica o su web, de forma clara, estructurada y entendible, y mejor en formatos reutilizables. Tiene que ser comprensible, gratuito y accesible para las personas con discapacidad.</p>
+<section class="seccion apartado" aria-labelledby="publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11"><h3 id="publicidad-activa-lo-que-se-publica-sin-que-nadie-lo-pida-arts-5-a-11" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Publicidad activa: lo que se publica sin que nadie lo pida (arts. 5 a 11)</h3><p>Los sujetos del art. 2.1 publican de forma periódica y actualizada lo que importa para controlar su actuación (art. 5). Lo hacen en su sede electrónica o su web, de forma clara, estructurada y entendible, y mejor en formatos reutilizables. Tiene que ser comprensible, gratuito y accesible para las personas con discapacidad.</p>
 <figure class="figura"><a class="ampliar" href="img/16-escaparate.png"><img loading="lazy" class="ampliable" width="1500" height="909" src="img/16-escaparate.png" alt="Escaparate de la publicidad activa con cuatro estantes: artículo 6, información institucional, organizativa y de planificación, con las funciones y la normativa, el organigrama actualizado con sus responsables y los planes y programas con objetivos, medios y plazos, estos solo para las Administraciones Públicas; artículo 7, relevancia jurídica, solo para las Administraciones Públicas, con las directrices, instrucciones y circulares que interpretan el Derecho, los anteproyectos de ley y proyectos de reglamento y los documentos sometidos a información pública; artículo 6 bis, el inventario de actividades de tratamiento, que dice para qué usa datos personales la entidad sin publicar los datos; artículo 8, información económica, presupuestaria y estadística, con contratos, convenios, encomiendas y subvenciones, presupuestos y cuentas anuales, retribuciones de altos cargos y compatibilidades, declaraciones de bienes de los representantes locales, estadísticas de calidad e inmuebles, estos solo para las Administraciones Públicas; abajo, en verde, que se publica de forma periódica, actualizada y gratuita en la web o la sede electrónica, y en naranja, que publicar de oficio no quita los límites de los artículos 14 y 15"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: ¿qué estante?
 ? El currículum profesional del nuevo director de una agencia estatal. ¿Qué artículo obliga a publicarlo?
@@ -1049,7 +1085,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la accesibilidad del art. 11 (información estructurada para buscar) no es la accesibilidad para las personas con discapacidad del art. 5.5. Son dos ideas distintas con la misma palabra.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><h2 id="el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</h2><p>Todas las personas tienen derecho a acceder a la información pública (art. 12), y no tienen que explicar para qué la quieren (art. 17.3). Información pública es todo contenido o documento, en cualquier formato, que tiene un sujeto del Título I y que elaboró o recibió en el ejercicio de sus funciones (art. 13).</p>
+<section class="seccion apartado" aria-labelledby="el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18"><h3 id="el-derecho-de-acceso-qué-se-puede-pedir-y-qué-se-puede-negar-arts-12-a-18" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>El derecho de acceso: qué se puede pedir y qué se puede negar (arts. 12 a 18)</h3><p>Todas las personas tienen derecho a acceder a la información pública (art. 12), y no tienen que explicar para qué la quieren (art. 17.3). Información pública es todo contenido o documento, en cualquier formato, que tiene un sujeto del Título I y que elaboró o recibió en el ejercicio de sus funciones (art. 13).</p>
 <p>Antes de entregar nada, la solicitud pasa por tres filtros.</p>
 <figure class="figura"><a class="ampliar" href="img/16-tres-filtros.png"><img loading="lazy" class="ampliable" width="1500" height="980" src="img/16-tres-filtros.png" alt="Tres filtros antes de entregar una información: filtro 1, ¿es información pública?, artículo 13: es un contenido o documento en cualquier formato, la tiene un sujeto del Título I y la elaboró o adquirió en el ejercicio de sus funciones, y si falta algo no entra en la ley; filtro 2, ¿hay causa de inadmisión?, artículo 18: a, en curso de elaboración o de publicación general, b, auxiliar o de apoyo, c, necesita una reelaboración previa, d, se pide a quien no la tiene y no se sabe quién la tiene, e, manifiestamente repetitiva o abusiva, con resolución motivada; filtro 3, ¿perjudica un límite o hay datos personales?, artículos 14 y 15: doce límites aplicados de forma justificada y proporcionada y reglas para los datos personales según su tipo, y si perjudica, denegación motivada; si pasa los filtros, se entrega con acceso total, acceso parcial sin la parte afectada del artículo 16 o acceso disociado sin poder identificar a nadie del artículo 15.4; abajo, en naranja, que inadmitir no es denegar: la inadmisión mira la petición y los límites miran el contenido"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Si se inadmite porque el órgano no tiene la información y no sabe quién la tiene, la resolución indica el órgano que, a su juicio, es competente (art. 18.2).</p>
@@ -1179,7 +1215,7 @@ marcar: A6:C6
 ~ Art. 15.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion apartado" aria-labelledby="el-procedimiento-paso-a-paso-arts-17-a-22"><h2 id="el-procedimiento-paso-a-paso-arts-17-a-22" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El procedimiento paso a paso (arts. 17 a 22)</h2><p>Sigue una solicitud desde que entra hasta que se entrega la información. Fíjate en qué trámites suspenden el plazo.</p>
+<section class="seccion apartado" aria-labelledby="el-procedimiento-paso-a-paso-arts-17-a-22"><h3 id="el-procedimiento-paso-a-paso-arts-17-a-22" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>El procedimiento paso a paso (arts. 17 a 22)</h3><p>Sigue una solicitud desde que entra hasta que se entrega la información. Fíjate en qué trámites suspenden el plazo.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Una solicitud de acceso, de principio a fin
 tabla plazos:
 Fase;Qué pasa;Plazo
@@ -1257,7 +1293,7 @@ marcar: A8:C8
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><h2 id="reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</h2><p>Contra cualquier resolución de acceso, expresa o por silencio, hay dos caminos: ir directamente al contencioso-administrativo (art. 20.5) o, antes, presentar una <strong>reclamación</strong> ante el Consejo de Transparencia y Buen Gobierno (art. 24).</p>
+<section class="seccion apartado" aria-labelledby="reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40"><h3 id="reclamar-y-el-consejo-de-transparencia-y-buen-gobierno-arts-23-24-y-33-a-40" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>Reclamar y el Consejo de Transparencia y Buen Gobierno (arts. 23, 24 y 33 a 40)</h3><p>Contra cualquier resolución de acceso, expresa o por silencio, hay dos caminos: ir directamente al contencioso-administrativo (art. 20.5) o, antes, presentar una <strong>reclamación</strong> ante el Consejo de Transparencia y Buen Gobierno (art. 24).</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: La reclamación ante el Consejo (arts. 23 y 24)
 paso: **Qué es.** Una reclamación **potestativa** y previa al contencioso, que **sustituye** a los recursos administrativos: no hay alzada ni reposición (arts. 23.1 y 24.1). Donde la ley cita la Ley 30/1992, se aplica ahora la Ley 39/2015.
 paso: **Plazo para presentarla: 1 mes**, desde el día siguiente a la notificación o a aquel en que se producen los efectos del silencio (art. 24.2).
@@ -1379,8 +1415,506 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 <p>Según el temario, el Consejo admite las reclamaciones contra el silencio en cualquier momento después de producirse, aunque haya pasado el mes. Es un criterio del Consejo, no lo que dice el art. 24.2: en el examen, el plazo de la ley es 1 mes también para el silencio.</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-la-ley-y-quién-está-obligado">1. La ley y quién está obligado</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes si una entidad está obligada</th>
+<td>Mira los anillos de la Sesión 1: primero el art. 2.1 (todo el Título I), después el art. 3 (solo publicar) y al final el art. 4 (solo informar a su Administración)</td>
+</tr>
+<tr><th scope="row">Sumas los umbrales de las entidades privadas</th>
+<td>Regla 100-40-5: más de 100.000 euros, <strong>o</strong> al menos el 40 % de los ingresos con un mínimo de 5.000 euros. Basta con una</td>
+</tr>
+<tr><th scope="row">Confundes inadmitir y denegar</th>
+<td>La inadmisión (art. 18) mira la petición; los límites (art. 14) y los datos personales (art. 15) miran el contenido</td>
+</tr>
+<tr><th scope="row">Mezclas los plazos</th>
+<td>Solicitante 10 días, terceros 15 días, resolver 1 mes (+1), entregar 10 días, reclamar 1 mes, el Consejo 3 meses. Los dos silencios son negativos</td>
+</tr>
+<tr><th scope="row">No sabes si algo lo hace el Consejo o su Presidente</th>
+<td>El Presidente decide casos y fija criterios (art. 38.2); el Consejo hace el trabajo general (art. 38.1)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ley-19-2013"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: los arts. 1 a 24 y 33 a 40 de la Ley 19/2013 (el Título Preliminar, el Título I entero y el Título III), las disposiciones que se citan y el art. 105 de la Constitución. Es el texto consolidado: bajo los artículos reformados va la nota del BOE que lo explica. Algunos nombres de ministerios y de leyes son los de 2013 y el BOE los mantiene tal cual.</p>
+<details class="ley-todo"><summary>Ver los 34 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Constitución Española (art. 105)</h4>
+<div class="articulo" id="art-105" tabindex="-1"><h5 class="art-titulo">Artículo 105</h5>
+<p>La ley regulará:</p>
+<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
+<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
+<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: objeto y ámbito subjetivo (arts. 1 a 4)</h4>
+<div class="articulo" id="art-1-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 19/2013</h5>
+<p>Esta Ley tiene por objeto ampliar y reforzar la transparencia de la actividad pública, regular y garantizar el derecho de acceso a la información relativa a aquella actividad y establecer las obligaciones de buen gobierno que deben cumplir los responsables públicos así como las consecuencias derivadas de su incumplimiento.</p>
+</div><div class="articulo" id="art-2-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 19/2013</h5>
+<ol>
+<li>Las disposiciones de este título se aplicarán a:</li>
+</ol>
+<p>a) La Administración General del Estado, las Administraciones de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla y las entidades que integran la Administración Local.</p>
+<p>b) Las entidades gestoras y los servicios comunes de la Seguridad Social así como las mutuas de accidentes de trabajo y enfermedades profesionales colaboradoras de la Seguridad Social.</p>
+<p>c) Los organismos autónomos, las Agencias Estatales, las entidades públicas empresariales y las entidades de Derecho Público que, con independencia funcional o con una especial autonomía reconocida por la Ley, tengan atribuidas funciones de regulación o supervisión de carácter externo sobre un determinado sector o actividad.</p>
+<p>d) Las entidades de Derecho Público con personalidad jurídica propia, vinculadas a cualquiera de las Administraciones Públicas o dependientes de ellas, incluidas las Universidades públicas.</p>
+<p>e) Las corporaciones de Derecho Público, en lo relativo a sus actividades sujetas a Derecho Administrativo.</p>
+<p>f) La Casa de su Majestad el Rey, el Congreso de los Diputados, el Senado, el Tribunal Constitucional y el Consejo General del Poder Judicial, así como el Banco de España, el Consejo de Estado, el Defensor del Pueblo, el Tribunal de Cuentas, el Consejo Económico y Social y las instituciones autonómicas análogas, en relación con sus actividades sujetas a Derecho Administrativo.</p>
+<p>g) Las sociedades mercantiles en cuyo capital social la participación, directa o indirecta, de las entidades previstas en este artículo sea superior al 50 por 100.</p>
+<p>h) Las fundaciones del sector público previstas en la legislación en materia de fundaciones.</p>
+<p>i) Las asociaciones constituidas por las Administraciones, organismos y entidades previstos en este artículo. Se incluyen los órganos de cooperación previstos en el artículo 5 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, en la medida en que, por su peculiar naturaleza y por carecer de una estructura administrativa propia, le resulten aplicables las disposiciones de este título. En estos casos, el cumplimiento de las obligaciones derivadas de la presente Ley serán llevadas a cabo por la Administración que ostente la Secretaría del órgano de cooperación.</p>
+<ol start="2">
+<li>A los efectos de lo previsto en este título, se entiende por Administraciones Públicas los organismos y entidades incluidos en las letras a) a d) del apartado anterior.</li>
+</ol>
+</div><div class="articulo" id="art-3-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 3 Ley 19/2013</h5>
+<p>Las disposiciones del capítulo II de este título serán también aplicables a:</p>
+<p>a) Los partidos políticos, organizaciones sindicales y organizaciones empresariales.</p>
+<p>b) Las entidades privadas que perciban durante el período de un año ayudas o subvenciones públicas en una cuantía superior a 100.000 euros o cuando al menos el 40 % del total de sus ingresos anuales tengan carácter de ayuda o subvención pública, siempre que alcancen como mínimo la cantidad de 5.000 euros.</p>
+</div><div class="articulo" id="art-4-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 4 Ley 19/2013</h5>
+<p>Las personas físicas y jurídicas distintas de las referidas en los artículos anteriores que presten servicios públicos o ejerzan potestades administrativas estarán obligadas a suministrar a la Administración, organismo o entidad de las previstas en el artículo 2.1 a la que se encuentren vinculadas, previo requerimiento, toda la información necesaria para el cumplimiento por aquéllos de las obligaciones previstas en este título. Esta obligación se extenderá a los adjudicatarios de contratos del sector público en los términos previstos en el respectivo contrato.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: publicidad activa (arts. 5 a 11)</h4>
+<div class="articulo" id="art-5-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 5 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Los sujetos enumerados en el artículo 2.1 publicarán de forma periódica y actualizada la información cuyo conocimiento sea relevante para garantizar la transparencia de su actividad relacionada con el funcionamiento y control de la actuación pública.</p>
+</li>
+<li>
+<p>Las obligaciones de transparencia contenidas en este capítulo se entienden sin perjuicio de la aplicación de la normativa autonómica correspondiente o de otras disposiciones específicas que prevean un régimen más amplio en materia de publicidad.</p>
+</li>
+<li>
+<p>Serán de aplicación, en su caso, los límites al derecho de acceso a la información pública previstos en el artículo 14 y, especialmente, el derivado de la protección de datos de carácter personal, regulado en el artículo 15. A este respecto, cuando la información contuviera datos especialmente protegidos, la publicidad sólo se llevará a cabo previa disociación de los mismos.</p>
+</li>
+<li>
+<p>La información sujeta a las obligaciones de transparencia será publicada en las correspondientes sedes electrónicas o páginas web y de una manera clara, estructurada y entendible para los interesados y, preferiblemente, en formatos reutilizables. Se establecerán los mecanismos adecuados para facilitar la accesibilidad, la interoperabilidad, la calidad y la reutilización de la información publicada así como su identificación y localización.</p>
+</li>
+</ol>
+<p>Cuando se trate de entidades sin ánimo de lucro que persigan exclusivamente fines de interés social o cultural y cuyo presupuesto sea inferior a 50.000 euros, el cumplimiento de las obligaciones derivadas de esta Ley podrá realizarse utilizando los medios electrónicos puestos a su disposición por la Administración Pública de la que provenga la mayor parte de las ayudas o subvenciones públicas percibidas.</p>
+<ol start="5">
+<li>Toda la información será comprensible, de acceso fácil y gratuito y estará a disposición de las personas con discapacidad en una modalidad suministrada por medios o en formatos adecuados de manera que resulten accesibles y comprensibles, conforme al principio de accesibilidad universal y diseño para todos.</li>
+</ol>
+</div><div class="articulo" id="art-6-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 6 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Los sujetos comprendidos en el ámbito de aplicación de este título publicarán información relativa a las funciones que desarrollan, la normativa que les sea de aplicación así como a su estructura organizativa. A estos efectos, incluirán un organigrama actualizado que identifique a los responsables de los diferentes órganos y su perfil y trayectoria profesional.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas publicarán los planes y programas anuales y plurianuales en los que se fijen objetivos concretos, así como las actividades, medios y tiempo previsto para su consecución. Su grado de cumplimiento y resultados deberán ser objeto de evaluación y publicación periódica junto con los indicadores de medida y valoración, en la forma en que se determine por cada Administración competente.</p>
+</li>
+</ol>
+<p>En el ámbito de la Administración General del Estado corresponde a las inspecciones generales de servicios la evaluación del cumplimiento de estos planes y programas.</p>
+</div><div class="articulo" id="art-6-bis-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 6 bis Ley 19/2013</h5>
+<p>Los sujetos enumerados en el artículo 77.1 de la Ley Orgánica de Protección de Datos Personales y Garantía de los Derechos Digitales, publicarán su inventario de actividades de tratamiento en aplicación del artículo 31 de la citada Ley Orgánica.</p>
+<blockquote>
+<p>Nota del BOE: Se añade por la disposición final 11.1 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-11</p>
+</blockquote>
+</div><div class="articulo" id="art-7-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 7 Ley 19/2013</h5>
+<p>Las Administraciones Públicas, en el ámbito de sus competencias, publicarán:</p>
+<p>a) Las directrices, instrucciones, acuerdos, circulares o respuestas a consultas planteadas por los particulares u otros órganos en la medida en que supongan una interpretación del Derecho o tengan efectos jurídicos.</p>
+<p>b) Los Anteproyectos de Ley y los proyectos de Decretos Legislativos cuya iniciativa les corresponda, cuando se soliciten los dictámenes a los órganos consultivos correspondientes. En el caso en que no sea preceptivo ningún dictamen la publicación se realizará en el momento de su aprobación.</p>
+<p>c) Los proyectos de Reglamentos cuya iniciativa les corresponda. Cuando sea preceptiva la solicitud de dictámenes, la publicación se producirá una vez que estos hayan sido solicitados a los órganos consultivos correspondientes sin que ello suponga, necesariamente, la apertura de un trámite de audiencia pública.</p>
+<p>d) Las memorias e informes que conformen los expedientes de elaboración de los textos normativos, en particular, la memoria del análisis de impacto normativo regulada por el Real Decreto 1083/2009, de 3 de julio.</p>
+<p>e) Los documentos que, conforme a la legislación sectorial vigente, deban ser sometidos a un período de información pública durante su tramitación.</p>
+</div><div class="articulo" id="art-8-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 8 Ley 19/2013</h5>
+<ol>
+<li>Teniendo en cuenta las competencias legislativas de las Comunidades Autónomas, los sujetos incluidos en el ámbito de aplicación de este título deberán hacer pública, como mínimo, la información relativa a los actos de gestión administrativa con repercusión económica o presupuestaria que se indican a continuación:</li>
+</ol>
+<p>a) Todos los contratos, con indicación del objeto, duración, el importe de la licitación y de adjudicación, el procedimiento utilizado para su celebración, los instrumentos a través de los que, en su caso, se ha publicitado, el número de licitadores participantes en el procedimiento y la identidad del adjudicatario, así como las modificaciones del contrato. Igualmente serán objeto de publicación las decisiones de desistimiento y renuncia de los contratos. La publicación de la información relativa a los contratos menores podrá realizarse trimestralmente.</p>
+<p>Asimismo, se publicarán datos estadísticos sobre el porcentaje en volumen presupuestario de contratos adjudicados a través de cada uno de los procedimientos previstos en la legislación de contratos del sector público.</p>
+<p>Además, se publicará información estadística sobre el porcentaje de participación en contratos adjudicados, tanto en relación con su número como en relación con su valor, de la categoría de microempresas, pequeñas y medianas empresas (pymes), entendidas como tal según el anexo I del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014, para cada uno de los procedimientos y tipologías previstas en la legislación de contratos del sector público. La publicación de esta información se realizará semestralmente, a partir de un año de la publicación de la norma.</p>
+<p>b) La relación de los convenios suscritos, con mención de las partes firmantes, su objeto, plazo de duración, modificaciones realizadas, obligados a la realización de las prestaciones y, en su caso, las obligaciones económicas convenidas. Igualmente, se publicarán las encomiendas de gestión que se firmen, con indicación de su objeto, presupuesto, duración, obligaciones económicas y las subcontrataciones que se realicen con mención de los adjudicatarios, procedimiento seguido para la adjudicación e importe de la misma.</p>
+<p>c) Las subvenciones y ayudas públicas concedidas con indicación de su importe, objetivo o finalidad y beneficiarios.</p>
+<p>d) Los presupuestos, con descripción de las principales partidas presupuestarias e información actualizada y comprensible sobre su estado de ejecución y sobre el cumplimiento de los objetivos de estabilidad presupuestaria y sostenibilidad financiera de las Administraciones Públicas.</p>
+<p>e) Las cuentas anuales que deban rendirse y los informes de auditoría de cuentas y de fiscalización por parte de los órganos de control externo que sobre ellos se emitan.</p>
+<p>f) Las retribuciones percibidas anualmente por los altos cargos y máximos responsables de las entidades incluidas en el ámbito de la aplicación de este título. Igualmente, se harán públicas las indemnizaciones percibidas, en su caso, con ocasión del abandono del cargo.</p>
+<p>g) Las resoluciones de autorización o reconocimiento de compatibilidad que afecten a los empleados públicos así como las que autoricen el ejercicio de actividad privada al cese de los altos cargos de la Administración General del Estado o asimilados según la normativa autonómica o local.</p>
+<p>h) Las declaraciones anuales de bienes y actividades de los representantes locales, en los términos previstos en la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local. Cuando el reglamento no fije los términos en que han de hacerse públicas estas declaraciones se aplicará lo dispuesto en la normativa de conflictos de intereses en el ámbito de la Administración General del Estado. En todo caso, se omitirán los datos relativos a la localización concreta de los bienes inmuebles y se garantizará la privacidad y seguridad de sus titulares.</p>
+<p>i) La información estadística necesaria para valorar el grado de cumplimiento y calidad de los servicios públicos que sean de su competencia, en los términos que defina cada administración competente.</p>
+<ol start="2">
+<li>
+<p>Los sujetos mencionados en el artículo 3 deberán publicar la información a la que se refieren las letras a) y b) del apartado primero de este artículo cuando se trate de contratos o convenios celebrados con una Administración Pública. Asimismo, habrán de publicar la información prevista en la letra c) en relación a las subvenciones que reciban cuando el órgano concedente sea una Administración Pública.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas publicarán la relación de los bienes inmuebles que sean de su propiedad o sobre los que ostenten algún derecho real.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1.a) por el art. único de la Ley 14/2022, de 8 de julio. Ref. BOE-A-2022-11392#au</p>
+</blockquote>
+</div><div class="articulo" id="art-9-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 9 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El cumplimiento por la Administración General del Estado de las obligaciones contenidas en este capítulo será objeto de control por parte del Consejo de Transparencia y Buen Gobierno.</p>
+</li>
+<li>
+<p>En ejercicio de la competencia prevista en el apartado anterior, el Consejo de Transparencia y Buen Gobierno, de acuerdo con el procedimiento que se prevea reglamentariamente, podrá dictar resoluciones en las que se establezcan las medidas que sea necesario adoptar para el cese del incumplimiento y el inicio de las actuaciones disciplinarias que procedan.</p>
+</li>
+<li>
+<p>El incumplimiento reiterado de las obligaciones de publicidad activa reguladas en este capítulo tendrá la consideración de infracción grave a los efectos de aplicación a sus responsables del régimen disciplinario previsto en la correspondiente normativa reguladora.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-10-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 10 Ley 19/2013</h5>
+<ol>
+<li>
+<p>La Administración General del Estado desarrollará un Portal de la Transparencia, dependiente del Ministerio de la Presidencia, que facilitará el acceso de los ciudadanos a toda la información a la que se refieren los artículos anteriores relativa a su ámbito de actuación.</p>
+</li>
+<li>
+<p>El Portal de la Transparencia incluirá, en los términos que se establezcan reglamentariamente, la información de la Administración General del Estado, cuyo acceso se solicite con mayor frecuencia.</p>
+</li>
+<li>
+<p>La Administración General del Estado, las Administraciones de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla y las entidades que integran la Administración Local podrán adoptar otras medidas complementarias y de colaboración para el cumplimiento de las obligaciones de transparencia recogidas en este capítulo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-11-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 11 Ley 19/2013</h5>
+<p>El Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente que deberán adecuarse a los siguientes principios:</p>
+<p>a) Accesibilidad: se proporcionará información estructurada sobre los documentos y recursos de información con vistas a facilitar la identificación y búsqueda de la información.</p>
+<p>b) Interoperabilidad: la información publicada será conforme al Esquema Nacional de Interoperabilidad, aprobado por el Real Decreto 4/2010, de 8 enero, así como a las normas técnicas de interoperabilidad.</p>
+<p>c) Reutilización: se fomentará que la información sea publicada en formatos que permita su reutilización, de acuerdo con lo previsto en la Ley 37/2007, de 16 de noviembre, sobre reutilización de la información del sector público y en su normativa de desarrollo.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: derecho de acceso, régimen general (arts. 12 a 16)</h4>
+<div class="articulo" id="art-12-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 12 Ley 19/2013</h5>
+<p>Todas las personas tienen derecho a acceder a la información pública, en los términos previstos en el artículo 105.b) de la Constitución Española, desarrollados por esta Ley.</p>
+<p>Asimismo, y en el ámbito de sus respectivas competencias, será de aplicación la correspondiente normativa autonómica.</p>
+</div><div class="articulo" id="art-13-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 13 Ley 19/2013</h5>
+<p>Se entiende por información pública los contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de alguno de los sujetos incluidos en el ámbito de aplicación de este título y que hayan sido elaborados o adquiridos en el ejercicio de sus funciones.</p>
+</div><div class="articulo" id="art-14-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 14 Ley 19/2013</h5>
+<ol>
+<li>El derecho de acceso podrá ser limitado cuando acceder a la información suponga un perjuicio para:</li>
+</ol>
+<p>a) La seguridad nacional.</p>
+<p>b) La defensa.</p>
+<p>c) Las relaciones exteriores.</p>
+<p>d) La seguridad pública.</p>
+<p>e) La prevención, investigación y sanción de los ilícitos penales, administrativos o disciplinarios.</p>
+<p>f) La igualdad de las partes en los procesos judiciales y la tutela judicial efectiva.</p>
+<p>g) Las funciones administrativas de vigilancia, inspección y control.</p>
+<p>h) Los intereses económicos y comerciales.</p>
+<p>i) La política económica y monetaria.</p>
+<p>j) El secreto profesional y la propiedad intelectual e industrial.</p>
+<p>k) La garantía de la confidencialidad o el secreto requerido en procesos de toma de decisión.</p>
+<p>l) La protección del medio ambiente.</p>
+<ol start="2">
+<li>
+<p>La aplicación de los límites será justificada y proporcionada a su objeto y finalidad de protección y atenderá a las circunstancias del caso concreto, especialmente a la concurrencia de un interés público o privado superior que justifique el acceso.</p>
+</li>
+<li>
+<p>Las resoluciones que de conformidad con lo previsto en la sección 2.ª se dicten en aplicación de este artículo serán objeto de publicidad previa disociación de los datos de carácter personal que contuvieran y sin perjuicio de lo dispuesto en el apartado 3 del artículo 20, una vez hayan sido notificadas a los interesados.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-15-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 15 Ley 19/2013</h5>
+<ol>
+<li>Si la información solicitada contuviera datos personales que revelen la ideología, afiliación sindical, religión o creencias, el acceso únicamente se podrá autorizar en caso de que se contase con el consentimiento expreso y por escrito del afectado, a menos que dicho afectado hubiese hecho manifiestamente públicos los datos con anterioridad a que se solicitase el acceso.</li>
+</ol>
+<p>Si la información incluyese datos personales que hagan referencia al origen racial, a la salud o a la vida sexual, incluyese datos genéticos o biométricos o contuviera datos relativos a la comisión de infracciones penales o administrativas que no conllevasen la amonestación pública al infractor, el acceso solo se podrá autorizar en caso de que se cuente con el consentimiento expreso del afectado o si aquel estuviera amparado por una norma con rango de ley.</p>
+<ol start="2">
+<li>
+<p>Con carácter general, y salvo que en el caso concreto prevalezca la protección de datos personales u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación que lo impida, se concederá el acceso a información que contenga datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano.</p>
+</li>
+<li>
+<p>Cuando la información solicitada no contuviera datos especialmente protegidos, el órgano al que se dirija la solicitud concederá el acceso previa ponderación suficientemente razonada del interés público en la divulgación de la información y los derechos de los afectados cuyos datos aparezcan en la información solicitada, en particular su derecho fundamental a la protección de datos de carácter personal.</p>
+</li>
+</ol>
+<p>Para la realización de la citada ponderación, dicho órgano tomará particularmente en consideración los siguientes criterios:</p>
+<p>a) El menor perjuicio a los afectados derivado del transcurso de los plazos establecidos en el artículo 57 de la Ley 16/1985, de 25 de junio, del Patrimonio Histórico Español.</p>
+<p>b) La justificación por los solicitantes de su petición en el ejercicio de un derecho o el hecho de que tengan la condición de investigadores y motiven el acceso en fines históricos, científicos o estadísticos.</p>
+<p>c) El menor perjuicio de los derechos de los afectados en caso de que los documentos únicamente contuviesen datos de carácter meramente identificativo de aquéllos.</p>
+<p>d) La mayor garantía de los derechos de los afectados en caso de que los datos contenidos en el documento puedan afectar a su intimidad o a su seguridad, o se refieran a menores de edad.</p>
+<ol start="4">
+<li>
+<p>No será aplicable lo establecido en los apartados anteriores si el acceso se efectúa previa disociación de los datos de carácter personal de modo que se impida la identificación de las personas afectadas.</p>
+</li>
+<li>
+<p>La normativa de protección de datos personales será de aplicación al tratamiento posterior de los obtenidos a través del ejercicio del derecho de acceso.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 11.2 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-11</p>
+</blockquote>
+</div><div class="articulo" id="art-16-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 16 Ley 19/2013</h5>
+<p>En los casos en que la aplicación de alguno de los límites previstos en el artículo 14 no afecte a la totalidad de la información, se concederá el acceso parcial previa omisión de la información afectada por el límite salvo que de ello resulte una información distorsionada o que carezca de sentido. En este caso, deberá indicarse al solicitante que parte de la información ha sido omitida.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: ejercicio del derecho de acceso (arts. 17 a 22)</h4>
+<div class="articulo" id="art-17-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 17 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El procedimiento para el ejercicio del derecho de acceso se iniciará con la presentación de la correspondiente solicitud, que deberá dirigirse al titular del órgano administrativo o entidad que posea la información. Cuando se trate de información en posesión de personas físicas o jurídicas que presten servicios públicos o ejerzan potestades administrativas, la solicitud se dirigirá a la Administración, organismo o entidad de las previstas en el artículo 2.1 a las que se encuentren vinculadas.</p>
+</li>
+<li>
+<p>La solicitud podrá presentarse por cualquier medio que permita tener constancia de:</p>
+</li>
+</ol>
+<p>a) La identidad del solicitante.</p>
+<p>b) La información que se solicita.</p>
+<p>c) Una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones.</p>
+<p>d) En su caso, la modalidad que se prefiera para acceder a la información solicitada.</p>
+<ol start="3">
+<li>
+<p>El solicitante no está obligado a motivar su solicitud de acceso a la información. Sin embargo, podrá exponer los motivos por los que solicita la información y que podrán ser tenidos en cuenta cuando se dicte la resolución. No obstante, la ausencia de motivación no será por si sola causa de rechazo de la solicitud.</p>
+</li>
+<li>
+<p>Los solicitantes de información podrán dirigirse a las Administraciones Públicas en cualquiera de las lenguas cooficiales del Estado en el territorio en el que radique la Administración en cuestión.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-18-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 18 Ley 19/2013</h5>
+<ol>
+<li>Se inadmitirán a trámite, mediante resolución motivada, las solicitudes:</li>
+</ol>
+<p>a) Que se refieran a información que esté en curso de elaboración o de publicación general.</p>
+<p>b) Referidas a información que tenga carácter auxiliar o de apoyo como la contenida en notas, borradores, opiniones, resúmenes, comunicaciones e informes internos o entre órganos o entidades administrativas.</p>
+<p>c) Relativas a información para cuya divulgación sea necesaria una acción previa de reelaboración.</p>
+<p>d) Dirigidas a un órgano en cuyo poder no obre la información cuando se desconozca el competente.</p>
+<p>e) Que sean manifiestamente repetitivas o tengan un carácter abusivo no justificado con la finalidad de transparencia de esta Ley.</p>
+<ol start="2">
+<li>En el caso en que se inadmita la solicitud por concurrir la causa prevista en la letra d) del apartado anterior, el órgano que acuerde la inadmisión deberá indicar en la resolución el órgano que, a su juicio, es competente para conocer de la solicitud.</li>
+</ol>
+</div><div class="articulo" id="art-19-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 19 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Si la solicitud se refiere a información que no obre en poder del sujeto al que se dirige, éste la remitirá al competente, si lo conociera, e informará de esta circunstancia al solicitante.</p>
+</li>
+<li>
+<p>Cuando la solicitud no identifique de forma suficiente la información, se pedirá al solicitante que la concrete en un plazo de diez días, con indicación de que, en caso de no hacerlo, se le tendrá por desistido, así como de la suspensión del plazo para dictar resolución.</p>
+</li>
+<li>
+<p>Si la información solicitada pudiera afectar a derechos o intereses de terceros, debidamente identificados, se les concederá un plazo de quince días para que puedan realizar las alegaciones que estimen oportunas. El solicitante deberá ser informado de esta circunstancia, así como de la suspensión del plazo para dictar resolución hasta que se hayan recibido las alegaciones o haya transcurrido el plazo para su presentación.</p>
+</li>
+<li>
+<p>Cuando la información objeto de la solicitud, aun obrando en poder del sujeto al que se dirige, haya sido elaborada o generada en su integridad o parte principal por otro, se le remitirá la solicitud a éste para que decida sobre el acceso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-20-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 20 Ley 19/2013</h5>
+<ol>
+<li>La resolución en la que se conceda o deniegue el acceso deberá notificarse al solicitante y a los terceros afectados que así lo hayan solicitado en el plazo máximo de un mes desde la recepción de la solicitud por el órgano competente para resolver.</li>
+</ol>
+<p>Este plazo podrá ampliarse por otro mes en el caso de que el volumen o la complejidad de la información que se solicita así lo hagan necesario y previa notificación al solicitante.</p>
+<ol start="2">
+<li>
+<p>Serán motivadas las resoluciones que denieguen el acceso, las que concedan el acceso parcial o a través de una modalidad distinta a la solicitada y las que permitan el acceso cuando haya habido oposición de un tercero. En este último supuesto, se indicará expresamente al interesado que el acceso sólo tendrá lugar cuando haya transcurrido el plazo del artículo 22.2.</p>
+</li>
+<li>
+<p>Cuando la mera indicación de la existencia o no de la información supusiera la vulneración de alguno de los límites al acceso se indicará esta circunstancia al desestimarse la solicitud.</p>
+</li>
+<li>
+<p>Transcurrido el plazo máximo para resolver sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada.</p>
+</li>
+<li>
+<p>Las resoluciones dictadas en materia de acceso a la información pública son recurribles directamente ante la Jurisdicción Contencioso-administrativa, sin perjuicio de la posibilidad de interposición de la reclamación potestativa prevista en el artículo 24.</p>
+</li>
+<li>
+<p>El incumplimiento reiterado de la obligación de resolver en plazo tendrá la consideración de infracción grave a los efectos de la aplicación a sus responsables del régimen disciplinario previsto en la correspondiente normativa reguladora.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-21-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 21 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Las Administraciones Públicas incluidas en el ámbito de aplicación de este título establecerán sistemas para integrar la gestión de solicitudes de información de los ciudadanos en el funcionamiento de su organización interna.</p>
+</li>
+<li>
+<p>En el ámbito de la Administración General del Estado, existirán unidades especializadas que tendrán las siguientes funciones:</p>
+</li>
+</ol>
+<p>a) Recabar y difundir la información a la que se refiere el capítulo II del título I de esta Ley.</p>
+<p>b) Recibir y dar tramitación a las solicitudes de acceso a la información.</p>
+<p>c) Realizar los trámites internos necesarios para dar acceso a la información solicitada.</p>
+<p>d) Realizar el seguimiento y control de la correcta tramitación de las solicitudes de acceso a la información.</p>
+<p>e) Llevar un registro de las solicitudes de acceso a la información.</p>
+<p>f) Asegurar la disponibilidad en la respectiva página web o sede electrónica de la información cuyo acceso se solicita con más frecuencia.</p>
+<p>g) Mantener actualizado un mapa de contenidos en el que queden identificados los distintos tipos de información que obre en poder del órgano.</p>
+<p>h) Todas aquellas que sean necesarias para asegurar una correcta aplicación de las disposiciones de esta Ley.</p>
+<ol start="3">
+<li>El resto de las entidades incluidas en el ámbito de aplicación de este título identificarán claramente el órgano competente para conocer de las solicitudes de acceso.</li>
+</ol>
+</div><div class="articulo" id="art-22-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 22 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El acceso a la información se realizará preferentemente por vía electrónica, salvo cuando no sea posible o el solicitante haya señalado expresamente otro medio. Cuando no pueda darse el acceso en el momento de la notificación de la resolución deberá otorgarse, en cualquier caso, en un plazo no superior a diez días.</p>
+</li>
+<li>
+<p>Si ha existido oposición de tercero, el acceso sólo tendrá lugar cuando, habiéndose concedido dicho acceso, haya transcurrido el plazo para interponer recurso contencioso administrativo sin que se haya formalizado o haya sido resuelto confirmando el derecho a recibir la información.</p>
+</li>
+<li>
+<p>Si la información ya ha sido publicada, la resolución podrá limitarse a indicar al solicitante cómo puede acceder a ella.</p>
+</li>
+<li>
+<p>El acceso a la información será gratuito. No obstante, la expedición de copias o la trasposición de la información a un formato diferente al original podrá dar lugar a la exigencia de exacciones en los términos previstos en la Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos, o, en su caso, conforme a la normativa autonómica o local que resulte aplicable.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 19/2013: impugnaciones (arts. 23 y 24)</h4>
+<div class="articulo" id="art-23-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 23 Ley 19/2013</h5>
+<ol>
+<li>
+<p>La reclamación prevista en el artículo siguiente tendrá la consideración de sustitutiva de los recursos administrativos de conformidad con lo dispuesto en el artículo 107.2 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+</li>
+<li>
+<p>No obstante lo dispuesto en el apartado anterior, contra las resoluciones dictadas por los órganos previstos en el artículo 2.1.f) sólo cabrá la interposición de recurso contencioso-administrativo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-24-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 24 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Frente a toda resolución expresa o presunta en materia de acceso podrá interponerse una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.</p>
+</li>
+<li>
+<p>La reclamación se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo.</p>
+</li>
+<li>
+<p>La tramitación de la reclamación se ajustará a lo dispuesto en materia de recursos en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
+</li>
+</ol>
+<p>Cuando la denegación del acceso a la información se fundamente en la protección de derechos o intereses de terceros se otorgará, previamente a la resolución de la reclamación, trámite de audiencia a las personas que pudieran resultar afectadas para que aleguen lo que a su derecho convenga.</p>
+<ol start="4">
+<li>
+<p>El plazo máximo para resolver y notificar la resolución será de tres meses, transcurrido el cual, la reclamación se entenderá desestimada.</p>
+</li>
+<li>
+<p>Las resoluciones del Consejo de Transparencia y Buen Gobierno se publicarán, previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos en que se establezca reglamentariamente, una vez se hayan notificado a los interesados.</p>
+</li>
+</ol>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno comunicará al Defensor del Pueblo las resoluciones que dicte en aplicación de este artículo.</p>
+<ol start="6">
+<li>La competencia para conocer de dichas reclamaciones corresponderá al Consejo de Transparencia y Buen Gobierno, salvo en aquellos supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico, de acuerdo con lo establecido en la disposición adicional cuarta de esta Ley.</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 19/2013: Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h4>
+<div class="articulo" id="art-33-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 33 Ley 19/2013</h5>
+<ol>
+<li>
+<p>Se crea el Consejo de Transparencia y Buen Gobierno como organismo público de los previstos en la disposición adicional décima de la Ley 6/1997, de 14 de abril, de Organización y Funcionamiento de la Administración General del Estado. Estará adscrito al Ministerio de Hacienda y Administraciones Públicas.</p>
+</li>
+<li>
+<p>El Consejo de Transparencia y Buen Gobierno tiene personalidad jurídica propia y plena capacidad de obrar. Actúa con autonomía y plena independencia en el cumplimiento de sus fines.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-34-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 34 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno tiene por finalidad promover la transparencia de la actividad pública, velar por el cumplimiento de las obligaciones de publicidad, salvaguardar el ejercicio de derecho de acceso a la información pública y garantizar la observancia de las disposiciones de buen gobierno.</p>
+</div><div class="articulo" id="art-35-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 35 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno estará compuesto por los siguientes órganos:</p>
+<p>a) La Comisión de Transparencia y Buen Gobierno.</p>
+<p>b) El Presidente del Consejo de Transparencia y Buen Gobierno que lo será también de su Comisión.</p>
+</div><div class="articulo" id="art-36-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 36 Ley 19/2013</h5>
+<ol>
+<li>
+<p>La Comisión de Transparencia y Buen Gobierno ejercerá todas las competencias que le asigna esta Ley, así como aquellas que les sean atribuidas en su normativa de desarrollo.</p>
+</li>
+<li>
+<p>Dicha Comisión estará compuesta por:</p>
+</li>
+</ol>
+<p>a) El Presidente.</p>
+<p>b) Un Diputado.</p>
+<p>c) Un Senador.</p>
+<p>d) Un representante del Tribunal de Cuentas.</p>
+<p>e) Un representante del Defensor del Pueblo.</p>
+<p>f) Un representante de la Agencia Española de Protección de Datos.</p>
+<p>g) Un representante de la Secretaría de Estado de Administraciones Públicas.</p>
+<p>h) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.</p>
+<ol start="3">
+<li>
+<p>La condición de miembro de la Comisión del Consejo de Transparencia y Buen Gobierno no exigirá dedicación exclusiva ni dará derecho a remuneración con excepción de lo previsto en el artículo siguiente.</p>
+</li>
+<li>
+<p>Al menos una vez al año, la Comisión de Transparencia y Buen Gobierno convocará a los representantes de los organismos que, con funciones similares a las desarrolladas por ella, hayan sido creados por las Comunidades Autónomas en ejercicio de sus competencias. A esta reunión podrá ser convocado un representante de la Administración Local propuesto por la Federación Española de Municipios y Provincias.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-37-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 37 Ley 19/2013</h5>
+<ol>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno será nombrado por un período no renovable de cinco años mediante Real Decreto, a propuesta del titular del Ministerio de Hacienda y Administraciones Públicas, entre personas de reconocido prestigio y competencia profesional previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados. El Congreso, a través de la Comisión competente y por acuerdo adoptado por mayoría absoluta, deberá refrendar el nombramiento del candidato propuesto en el plazo de un mes natural desde la recepción de la correspondiente comunicación.</p>
+</li>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno cesará en su cargo por la expiración de su mandato, a petición propia o por separación acordada por el Gobierno, previa instrucción del correspondiente procedimiento por el titular del Ministerio de Hacienda y Administraciones Públicas, por incumplimiento grave de sus obligaciones, incapacidad permanente para el ejercicio de su función, incompatibilidad sobrevenida o condena por delito doloso.</p>
+</li>
+<li>
+<p>El Presidente del Consejo de Transparencia y Buen Gobierno percibirá las retribuciones fijadas de acuerdo con el Real Decreto 451/2012, de 5 de marzo, por el que se regula el régimen retributivo de los máximos responsables y directivos en el sector público empresarial y otras entidades.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-38-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 38 Ley 19/2013</h5>
+<ol>
+<li>Para la consecución de sus objetivos, el Consejo de Transparencia y Buen Gobierno tiene encomendadas las siguientes funciones:</li>
+</ol>
+<p>a) Adoptar recomendaciones para el mejor cumplimiento de las obligaciones contenidas en esta Ley.</p>
+<p>b) Asesorar en materia de transparencia, acceso a la información pública y buen gobierno.</p>
+<p>c) Informar preceptivamente los proyectos normativos de carácter estatal que desarrollen esta Ley o que estén relacionados con su objeto.</p>
+<p>d) Evaluar el grado de aplicación de esta Ley. Para ello, elaborará anualmente una memoria en la que se incluirá información sobre el cumplimiento de las obligaciones previstas y que será presentada ante las Cortes Generales.</p>
+<p>e) Promover la elaboración de borradores de recomendaciones y de directrices y normas de desarrollo de buenas prácticas en materia de transparencia, acceso a la información pública y buen gobierno.</p>
+<p>f) Promover actividades de formación y sensibilización para un mejor conocimiento de las materias reguladas por esta Ley.</p>
+<p>g) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
+<p>h) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
+<ol start="2">
+<li>El Presidente del Consejo de Transparencia y Buen Gobierno ejercerá las siguientes funciones:</li>
+</ol>
+<p>a) Adoptar criterios de interpretación uniforme de las obligaciones contenidas en esta Ley.</p>
+<p>b) Velar por el cumplimiento de las obligaciones de publicidad contenidas en el capítulo II del título I de acuerdo con lo previsto en el artículo 9 de esta Ley.</p>
+<p>c) Conocer de las reclamaciones que se presenten en aplicación del artículo 24 de esta Ley.</p>
+<p>d) Responder las consultas que, con carácter facultativo, le planteen los órganos encargados de tramitar y resolver las solicitudes de acceso a la información.</p>
+<p>e) Instar el inicio del procedimiento sancionador previsto en el título II de esta Ley. El órgano competente deberá motivar, en su caso, su decisión de no incoar el procedimiento.</p>
+<p>f) Aprobar el anteproyecto de presupuesto.</p>
+<p>g) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
+</div><div class="articulo" id="art-39-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 39 Ley 19/2013</h5>
+<ol>
+<li>El Consejo de Transparencia y Buen Gobierno se regirá, además de por lo dispuesto en esta Ley, por:</li>
+</ol>
+<p>a) Las disposiciones de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, que le sean de aplicación. Anualmente elaborará un anteproyecto de presupuesto con la estructura que establezca el Ministerio de Hacienda y Administraciones Públicas para su elevación al Gobierno y su posterior integración en los Presupuestos Generales del Estado.</p>
+<p>b) El Real Decreto Legislativo 3/2011, de 14 de noviembre, por el que se aprueba el Texto Refundido de la Ley de Contratos del Sector Público.</p>
+<p>c) La Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas, y, en lo no previsto en ella, por el Derecho privado en sus adquisiciones patrimoniales.</p>
+<p>d) La Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las demás normas aplicables al personal funcionario de la Administración General del Estado, en materia de medios personales.</p>
+<p>e) La Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y por la normativa que le sea de aplicación, en lo no dispuesto por esta Ley, cuando desarrolle sus funciones públicas.</p>
+<ol start="2">
+<li>
+<p>El Consejo de Ministros aprobará mediante Real Decreto el Estatuto del Consejo de Transparencia y Buen Gobierno, en el que se establecerá su organización, estructura, funcionamiento, así como todos los aspectos que sean necesarios para el cumplimiento de sus funciones.</p>
+</li>
+<li>
+<p>Con carácter general, los puestos de trabajo del Consejo de Transparencia y Buen Gobierno serán desempeñados por funcionarios públicos de acuerdo con lo establecido en la Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las normas de función pública aplicables al personal funcionario de la Administración General del Estado. El personal laboral podrá desempeñar puestos de trabajo que se ajusten a la normativa de función pública de la Administración General del Estado. Asimismo, el personal que pase a prestar servicios en el Consejo de Transparencia y Buen Gobierno mediante los procedimientos de provisión previstos en la Administración General del Estado mantendrá la condición de personal funcionario o laboral, de acuerdo con la legislación aplicable.</p>
+</li>
+<li>
+<p>El Consejo de Transparencia y Buen Gobierno contará para el cumplimiento de sus fines con los siguientes bienes y medios económicos:</p>
+</li>
+</ol>
+<p>a) Las asignaciones que se establezcan anualmente con cargos a los Presupuestos Generales del Estado.</p>
+<p>b) Los bienes y valores que constituyan su patrimonio, así como los productos y rentas del mismo.</p>
+<p>c) Cualesquiera otros que legalmente puedan serle atribuidos.</p>
+</div><div class="articulo" id="art-40-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Artículo 40 Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno elevará anualmente a las Cortes Generales una memoria sobre el desarrollo de sus actividades y sobre el grado de cumplimiento de las disposiciones establecidas en esta Ley. El Presidente del Consejo de Transparencia y Buen Gobierno comparecerá ante la Comisión correspondiente para dar cuenta de tal memoria, así como cuantas veces sea requerido para ello.</p>
+</div><h4 class="ley-grupo">Ley 19/2013: disposiciones citadas</h4>
+<div class="articulo" id="disposicion-adicional-primera-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional primera Ley 19/2013</h5>
+<ol>
+<li>
+<p>La normativa reguladora del correspondiente procedimiento administrativo será la aplicable al acceso por parte de quienes tengan la condición de interesados en un procedimiento administrativo en curso a los documentos que se integren en el mismo.</p>
+</li>
+<li>
+<p>Se regirán por su normativa específica, y por esta Ley con carácter supletorio, aquellas materias que tengan previsto un régimen jurídico específico de acceso a la información.</p>
+</li>
+<li>
+<p>En este sentido, esta Ley será de aplicación, en lo no previsto en sus respectivas normas reguladoras, al acceso a la información ambiental y a la destinada a la reutilización.</p>
+</li>
+</ol>
+</div><div class="articulo" id="disposicion-adicional-tercera-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera Ley 19/2013</h5>
+<p>Para el cumplimiento de las obligaciones previstas en el título I de esta Ley, las corporaciones de Derecho Público podrán celebrar convenios de colaboración con la Administración Pública correspondiente o, en su caso, con el organismo que ejerza la representación en su ámbito concreto de actividad.</p>
+</div><div class="articulo" id="disposicion-adicional-cuarta-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional cuarta Ley 19/2013</h5>
+<ol>
+<li>La resolución de la reclamación prevista en el artículo 24 corresponderá, en los supuestos de resoluciones dictadas por las Administraciones de las Comunidades Autónomas y su sector público, y por las Entidades Locales comprendidas en su ámbito territorial, al órgano independiente que determinen las Comunidades Autónomas.</li>
+</ol>
+<p>No obstante lo dispuesto en el párrafo anterior, contra las resoluciones dictadas por las Asambleas Legislativas y las instituciones análogas al Consejo de Estado, Consejo Económico y Social, Tribunal de Cuentas y Defensor del Pueblo en el caso de esas mismas reclamaciones sólo cabrá la interposición de recurso contencioso-administrativo.</p>
+<ol start="2">
+<li>
+<p>Las Comunidades Autónomas podrán atribuir la competencia para la resolución de la reclamación prevista en el artículo 24 al Consejo de Transparencia y Buen Gobierno. A tal efecto, deberán celebrar el correspondiente convenio con la Administración General del Estado, en el que se estipulen las condiciones en que la Comunidad sufragará los gastos derivados de esta asunción de competencias.</p>
+</li>
+<li>
+<p>Las Ciudades con Estatuto de Autonomía podrán designar sus propios órganos independientes o bien atribuir la competencia al Consejo de Transparencia y Buen Gobierno, celebrando al efecto un Convenio en los términos previstos en el apartado anterior.</p>
+</li>
+</ol>
+</div><div class="articulo" id="disposicion-adicional-quinta-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional quinta Ley 19/2013</h5>
+<p>El Consejo de Transparencia y Buen Gobierno y la Agencia Española de Protección de Datos adoptarán conjuntamente los criterios de aplicación, en su ámbito de actuación, de las reglas contenidas en el artículo 15 de esta Ley, en particular en lo que respecta a la ponderación del interés público en el acceso a la información y la garantía de los derechos de los interesados cuyos datos se contuviesen en la misma, de conformidad con lo dispuesto en esta Ley y en la Ley Orgánica 15/1999, de 13 de diciembre.</p>
+</div><div class="articulo" id="disposicion-adicional-sexta-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional sexta Ley 19/2013</h5>
+<p>La Secretaría General de la Presidencia del Gobierno será el órgano competente para tramitar el procedimiento mediante en el que se solicite el acceso a la información que obre en poder de la Casa de Su Majestad el Rey, así como para conocer de cualquier otra cuestión que pudiera surgir derivada de la aplicación por este órgano de las disposiciones de esta Ley.</p>
+</div><div class="articulo" id="disposicion-adicional-octava-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición adicional octava Ley 19/2013</h5>
+<p>El Congreso de los Diputados, el Senado y las Asambleas Legislativas de las Comunidades Autónomas regularán en sus respectivos reglamentos la aplicación concreta de las disposiciones de esta Ley.</p>
+</div><div class="articulo" id="disposicion-final-novena-ley-19-2013" tabindex="-1"><h5 class="art-titulo">Disposición final novena Ley 19/2013</h5>
+<p>La entrada en vigor de esta ley se producirá de acuerdo con las siguientes reglas:</p>
+<p>– Las disposiciones previstas en el título II entrarán en vigor al día siguiente de su publicación en el «Boletín Oficial del Estado».</p>
+<p>– El título preliminar, el título I y el título III entrarán en vigor al año de su publicación en el «Boletín Oficial del Estado».</p>
+<p>– Los órganos de las Comunidades Autónomas y Entidades Locales dispondrán de un plazo máximo de dos años para adaptarse a las obligaciones contenidas en esta Ley.</p>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-la-ley-y-quién-está-obligado">1. La ley y quién está obligado</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: la ley y su ámbito
 ? El 1 de marzo de 2014, una persona pidió información a un ministerio invocando la Ley 19/2013. ¿Podía hacerlo por esa ley?
 + No: el derecho de acceso empezó el 10-12-2014
@@ -1430,7 +1964,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 &gt; Disposición adicional primera, apartado 1: el acceso de los interesados a los documentos de un procedimiento en curso se rige por la normativa de ese procedimiento. La Ley 19/2013 es para el acceso a la información pública en general.
 ~ Disposición adicional primera.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-publicidad-activa">2. Publicidad activa</h3>
+<h4 class="n3" id="2-publicidad-activa">2. Publicidad activa</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: publicidad activa
 ? Un ayuntamiento adjudica muchos contratos menores. ¿Con qué periodicidad le permite la ley agrupar su publicación?
 + Cada tres meses
@@ -1480,7 +2014,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 &gt; Art. 6.2, segundo párrafo: en la AGE, la evaluación del cumplimiento de los planes y programas corresponde a las inspecciones generales de servicios. El Consejo controla la publicidad activa (art. 9), el Tribunal de Cuentas fiscaliza cuentas y las unidades de información gestionan solicitudes (art. 21).
 ~ Art. 6.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-derecho-de-acceso-y-procedimiento">3. Derecho de acceso y procedimiento</h3>
+<h4 class="n3" id="3-derecho-de-acceso-y-procedimiento">3. Derecho de acceso y procedimiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: derecho de acceso
 ? Una vecina de Bilbao escribe en euskera su solicitud de acceso a la Delegación del Gobierno en el País Vasco. ¿Qué pasa?
 + Es válida: el euskera es cooficial allí
@@ -1530,7 +2064,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 &gt; Art. 22.3: si la información ya está publicada, la resolución puede limitarse a indicar al solicitante cómo acceder a ella. No es causa de inadmisión del art. 18, y siempre hay que contestar.
 ~ Art. 22.3.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-reclamación-y-consejo-de-transparencia">4. Reclamación y Consejo de Transparencia</h3>
+<h4 class="n3" id="4-reclamación-y-consejo-de-transparencia">4. Reclamación y Consejo de Transparencia</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: reclamación y Consejo
 ? Un ministerio deniega el acceso. ¿Cabe recurso de alzada o de reposición?
 + No: la reclamación sustituye a esos recursos
@@ -1581,7 +2115,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 ~ Art. 37.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué cuatro partes tiene la ley y cuándo entró en vigor cada una?</li>
@@ -1606,7 +2140,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 <li>Reclamación potestativa en 1 mes, que sustituye a los recursos administrativos; el Consejo resuelve en 3 meses y, si no, se entiende desestimada. La Comisión: Presidente, un Diputado, un Senador y representantes del Tribunal de Cuentas, el Defensor del Pueblo, la Agencia Española de Protección de Datos, la Secretaría de Estado de Administraciones Públicas y la Autoridad Independiente de Responsabilidad Fiscal. El Presidente: Real Decreto a propuesta del ministro, tras refrendo de la Comisión del Congreso por mayoría absoluta en un mes, para 5 años no renovables.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo. Las fechas valen como «10 de diciembre de 2014» o como «10/12/2014».</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Qué cantidad de ayudas en un año tiene que superar una entidad privada para estar obligada a la publicidad activa, sin mirar el porcentaje?
@@ -1700,7 +2234,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 &gt; Disposición final novena: el Título Preliminar y los Títulos I y III, al año de su publicación en el BOE (10-12-2013).
 ~ Disposición final novena.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? El cumplimiento por la Administración General del Estado de las obligaciones de publicidad activa contenidas en el capítulo II de la Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno, será objeto de control por parte de: (TAI 2018, libre)
@@ -1736,33 +2270,7 @@ paso: **El cese.** Por fin del mandato, a petición propia o por separación que
 ~ Art. 17.2.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes si una entidad está obligada</th>
-<td>Mira los anillos de la Sesión 1: primero el art. 2.1 (todo el Título I), después el art. 3 (solo publicar) y al final el art. 4 (solo informar a su Administración)</td>
-</tr>
-<tr><th scope="row">Sumas los umbrales de las entidades privadas</th>
-<td>Regla 100-40-5: más de 100.000 euros, <strong>o</strong> al menos el 40 % de los ingresos con un mínimo de 5.000 euros. Basta con una</td>
-</tr>
-<tr><th scope="row">Confundes inadmitir y denegar</th>
-<td>La inadmisión (art. 18) mira la petición; los límites (art. 14) y los datos personales (art. 15) miran el contenido</td>
-</tr>
-<tr><th scope="row">Mezclas los plazos</th>
-<td>Solicitante 10 días, terceros 15 días, resolver 1 mes (+1), entregar 10 días, reclamar 1 mes, el Consejo 3 meses. Los dos silencios son negativos</td>
-</tr>
-<tr><th scope="row">No sabes si algo lo hace el Consejo o su Presidente</th>
-<td>El Presidente decide casos y fija criterios (art. 38.2); el Consejo hace el trabajo general (art. 38.1)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 16
 examen: si
@@ -1926,7 +2434,7 @@ examen: si
 &gt; Art. 33: se crea como organismo público, con personalidad jurídica propia y plena capacidad de obrar, y actúa con autonomía y plena independencia. Está adscrito a un ministerio, pero no es una dirección general, ni depende del Congreso ni del Consejo de Estado.
 ~ Art. 33.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1934,477 +2442,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ley-19-2013"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: los arts. 1 a 24 y 33 a 40 de la Ley 19/2013 (el Título Preliminar, el Título I entero y el Título III), las disposiciones que se citan y el art. 105 de la Constitución. Es el texto consolidado: bajo los artículos reformados va la nota del BOE que lo explica. Algunos nombres de ministerios y de leyes son los de 2013 y el BOE los mantiene tal cual.</p>
-<details class="ley-todo"><summary>Ver los 34 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Constitución Española (art. 105)</h3>
-<div class="articulo" id="art-105" tabindex="-1"><h4>Artículo 105</h4>
-<p>La ley regulará:</p>
-<p>a) La audiencia de los ciudadanos, directamente o a través de las organizaciones y asociaciones reconocidas por la ley, en el procedimiento de elaboración de las disposiciones administrativas que les afecten.</p>
-<p>b) El acceso de los ciudadanos a los archivos y registros administrativos, salvo en lo que afecte a la seguridad y defensa del Estado, la averiguación de los delitos y la intimidad de las personas.</p>
-<p>c) El procedimiento a través del cual deben producirse los actos administrativos, garantizando, cuando proceda, la audiencia del interesado.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: objeto y ámbito subjetivo (arts. 1 a 4)</h3>
-<div class="articulo" id="art-1-ley-19-2013" tabindex="-1"><h4>Artículo 1 Ley 19/2013</h4>
-<p>Esta Ley tiene por objeto ampliar y reforzar la transparencia de la actividad pública, regular y garantizar el derecho de acceso a la información relativa a aquella actividad y establecer las obligaciones de buen gobierno que deben cumplir los responsables públicos así como las consecuencias derivadas de su incumplimiento.</p>
-</div><div class="articulo" id="art-2-ley-19-2013" tabindex="-1"><h4>Artículo 2 Ley 19/2013</h4>
-<ol>
-<li>Las disposiciones de este título se aplicarán a:</li>
-</ol>
-<p>a) La Administración General del Estado, las Administraciones de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla y las entidades que integran la Administración Local.</p>
-<p>b) Las entidades gestoras y los servicios comunes de la Seguridad Social así como las mutuas de accidentes de trabajo y enfermedades profesionales colaboradoras de la Seguridad Social.</p>
-<p>c) Los organismos autónomos, las Agencias Estatales, las entidades públicas empresariales y las entidades de Derecho Público que, con independencia funcional o con una especial autonomía reconocida por la Ley, tengan atribuidas funciones de regulación o supervisión de carácter externo sobre un determinado sector o actividad.</p>
-<p>d) Las entidades de Derecho Público con personalidad jurídica propia, vinculadas a cualquiera de las Administraciones Públicas o dependientes de ellas, incluidas las Universidades públicas.</p>
-<p>e) Las corporaciones de Derecho Público, en lo relativo a sus actividades sujetas a Derecho Administrativo.</p>
-<p>f) La Casa de su Majestad el Rey, el Congreso de los Diputados, el Senado, el Tribunal Constitucional y el Consejo General del Poder Judicial, así como el Banco de España, el Consejo de Estado, el Defensor del Pueblo, el Tribunal de Cuentas, el Consejo Económico y Social y las instituciones autonómicas análogas, en relación con sus actividades sujetas a Derecho Administrativo.</p>
-<p>g) Las sociedades mercantiles en cuyo capital social la participación, directa o indirecta, de las entidades previstas en este artículo sea superior al 50 por 100.</p>
-<p>h) Las fundaciones del sector público previstas en la legislación en materia de fundaciones.</p>
-<p>i) Las asociaciones constituidas por las Administraciones, organismos y entidades previstos en este artículo. Se incluyen los órganos de cooperación previstos en el artículo 5 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, en la medida en que, por su peculiar naturaleza y por carecer de una estructura administrativa propia, le resulten aplicables las disposiciones de este título. En estos casos, el cumplimiento de las obligaciones derivadas de la presente Ley serán llevadas a cabo por la Administración que ostente la Secretaría del órgano de cooperación.</p>
-<ol start="2">
-<li>A los efectos de lo previsto en este título, se entiende por Administraciones Públicas los organismos y entidades incluidos en las letras a) a d) del apartado anterior.</li>
-</ol>
-</div><div class="articulo" id="art-3-ley-19-2013" tabindex="-1"><h4>Artículo 3 Ley 19/2013</h4>
-<p>Las disposiciones del capítulo II de este título serán también aplicables a:</p>
-<p>a) Los partidos políticos, organizaciones sindicales y organizaciones empresariales.</p>
-<p>b) Las entidades privadas que perciban durante el período de un año ayudas o subvenciones públicas en una cuantía superior a 100.000 euros o cuando al menos el 40 % del total de sus ingresos anuales tengan carácter de ayuda o subvención pública, siempre que alcancen como mínimo la cantidad de 5.000 euros.</p>
-</div><div class="articulo" id="art-4-ley-19-2013" tabindex="-1"><h4>Artículo 4 Ley 19/2013</h4>
-<p>Las personas físicas y jurídicas distintas de las referidas en los artículos anteriores que presten servicios públicos o ejerzan potestades administrativas estarán obligadas a suministrar a la Administración, organismo o entidad de las previstas en el artículo 2.1 a la que se encuentren vinculadas, previo requerimiento, toda la información necesaria para el cumplimiento por aquéllos de las obligaciones previstas en este título. Esta obligación se extenderá a los adjudicatarios de contratos del sector público en los términos previstos en el respectivo contrato.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: publicidad activa (arts. 5 a 11)</h3>
-<div class="articulo" id="art-5-ley-19-2013" tabindex="-1"><h4>Artículo 5 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Los sujetos enumerados en el artículo 2.1 publicarán de forma periódica y actualizada la información cuyo conocimiento sea relevante para garantizar la transparencia de su actividad relacionada con el funcionamiento y control de la actuación pública.</p>
-</li>
-<li>
-<p>Las obligaciones de transparencia contenidas en este capítulo se entienden sin perjuicio de la aplicación de la normativa autonómica correspondiente o de otras disposiciones específicas que prevean un régimen más amplio en materia de publicidad.</p>
-</li>
-<li>
-<p>Serán de aplicación, en su caso, los límites al derecho de acceso a la información pública previstos en el artículo 14 y, especialmente, el derivado de la protección de datos de carácter personal, regulado en el artículo 15. A este respecto, cuando la información contuviera datos especialmente protegidos, la publicidad sólo se llevará a cabo previa disociación de los mismos.</p>
-</li>
-<li>
-<p>La información sujeta a las obligaciones de transparencia será publicada en las correspondientes sedes electrónicas o páginas web y de una manera clara, estructurada y entendible para los interesados y, preferiblemente, en formatos reutilizables. Se establecerán los mecanismos adecuados para facilitar la accesibilidad, la interoperabilidad, la calidad y la reutilización de la información publicada así como su identificación y localización.</p>
-</li>
-</ol>
-<p>Cuando se trate de entidades sin ánimo de lucro que persigan exclusivamente fines de interés social o cultural y cuyo presupuesto sea inferior a 50.000 euros, el cumplimiento de las obligaciones derivadas de esta Ley podrá realizarse utilizando los medios electrónicos puestos a su disposición por la Administración Pública de la que provenga la mayor parte de las ayudas o subvenciones públicas percibidas.</p>
-<ol start="5">
-<li>Toda la información será comprensible, de acceso fácil y gratuito y estará a disposición de las personas con discapacidad en una modalidad suministrada por medios o en formatos adecuados de manera que resulten accesibles y comprensibles, conforme al principio de accesibilidad universal y diseño para todos.</li>
-</ol>
-</div><div class="articulo" id="art-6-ley-19-2013" tabindex="-1"><h4>Artículo 6 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Los sujetos comprendidos en el ámbito de aplicación de este título publicarán información relativa a las funciones que desarrollan, la normativa que les sea de aplicación así como a su estructura organizativa. A estos efectos, incluirán un organigrama actualizado que identifique a los responsables de los diferentes órganos y su perfil y trayectoria profesional.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas publicarán los planes y programas anuales y plurianuales en los que se fijen objetivos concretos, así como las actividades, medios y tiempo previsto para su consecución. Su grado de cumplimiento y resultados deberán ser objeto de evaluación y publicación periódica junto con los indicadores de medida y valoración, en la forma en que se determine por cada Administración competente.</p>
-</li>
-</ol>
-<p>En el ámbito de la Administración General del Estado corresponde a las inspecciones generales de servicios la evaluación del cumplimiento de estos planes y programas.</p>
-</div><div class="articulo" id="art-6-bis-ley-19-2013" tabindex="-1"><h4>Artículo 6 bis Ley 19/2013</h4>
-<p>Los sujetos enumerados en el artículo 77.1 de la Ley Orgánica de Protección de Datos Personales y Garantía de los Derechos Digitales, publicarán su inventario de actividades de tratamiento en aplicación del artículo 31 de la citada Ley Orgánica.</p>
-<blockquote>
-<p>Nota del BOE: Se añade por la disposición final 11.1 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-11</p>
-</blockquote>
-</div><div class="articulo" id="art-7-ley-19-2013" tabindex="-1"><h4>Artículo 7 Ley 19/2013</h4>
-<p>Las Administraciones Públicas, en el ámbito de sus competencias, publicarán:</p>
-<p>a) Las directrices, instrucciones, acuerdos, circulares o respuestas a consultas planteadas por los particulares u otros órganos en la medida en que supongan una interpretación del Derecho o tengan efectos jurídicos.</p>
-<p>b) Los Anteproyectos de Ley y los proyectos de Decretos Legislativos cuya iniciativa les corresponda, cuando se soliciten los dictámenes a los órganos consultivos correspondientes. En el caso en que no sea preceptivo ningún dictamen la publicación se realizará en el momento de su aprobación.</p>
-<p>c) Los proyectos de Reglamentos cuya iniciativa les corresponda. Cuando sea preceptiva la solicitud de dictámenes, la publicación se producirá una vez que estos hayan sido solicitados a los órganos consultivos correspondientes sin que ello suponga, necesariamente, la apertura de un trámite de audiencia pública.</p>
-<p>d) Las memorias e informes que conformen los expedientes de elaboración de los textos normativos, en particular, la memoria del análisis de impacto normativo regulada por el Real Decreto 1083/2009, de 3 de julio.</p>
-<p>e) Los documentos que, conforme a la legislación sectorial vigente, deban ser sometidos a un período de información pública durante su tramitación.</p>
-</div><div class="articulo" id="art-8-ley-19-2013" tabindex="-1"><h4>Artículo 8 Ley 19/2013</h4>
-<ol>
-<li>Teniendo en cuenta las competencias legislativas de las Comunidades Autónomas, los sujetos incluidos en el ámbito de aplicación de este título deberán hacer pública, como mínimo, la información relativa a los actos de gestión administrativa con repercusión económica o presupuestaria que se indican a continuación:</li>
-</ol>
-<p>a) Todos los contratos, con indicación del objeto, duración, el importe de la licitación y de adjudicación, el procedimiento utilizado para su celebración, los instrumentos a través de los que, en su caso, se ha publicitado, el número de licitadores participantes en el procedimiento y la identidad del adjudicatario, así como las modificaciones del contrato. Igualmente serán objeto de publicación las decisiones de desistimiento y renuncia de los contratos. La publicación de la información relativa a los contratos menores podrá realizarse trimestralmente.</p>
-<p>Asimismo, se publicarán datos estadísticos sobre el porcentaje en volumen presupuestario de contratos adjudicados a través de cada uno de los procedimientos previstos en la legislación de contratos del sector público.</p>
-<p>Además, se publicará información estadística sobre el porcentaje de participación en contratos adjudicados, tanto en relación con su número como en relación con su valor, de la categoría de microempresas, pequeñas y medianas empresas (pymes), entendidas como tal según el anexo I del Reglamento (UE) n.º 651/2014 de la Comisión, de 17 de junio de 2014, para cada uno de los procedimientos y tipologías previstas en la legislación de contratos del sector público. La publicación de esta información se realizará semestralmente, a partir de un año de la publicación de la norma.</p>
-<p>b) La relación de los convenios suscritos, con mención de las partes firmantes, su objeto, plazo de duración, modificaciones realizadas, obligados a la realización de las prestaciones y, en su caso, las obligaciones económicas convenidas. Igualmente, se publicarán las encomiendas de gestión que se firmen, con indicación de su objeto, presupuesto, duración, obligaciones económicas y las subcontrataciones que se realicen con mención de los adjudicatarios, procedimiento seguido para la adjudicación e importe de la misma.</p>
-<p>c) Las subvenciones y ayudas públicas concedidas con indicación de su importe, objetivo o finalidad y beneficiarios.</p>
-<p>d) Los presupuestos, con descripción de las principales partidas presupuestarias e información actualizada y comprensible sobre su estado de ejecución y sobre el cumplimiento de los objetivos de estabilidad presupuestaria y sostenibilidad financiera de las Administraciones Públicas.</p>
-<p>e) Las cuentas anuales que deban rendirse y los informes de auditoría de cuentas y de fiscalización por parte de los órganos de control externo que sobre ellos se emitan.</p>
-<p>f) Las retribuciones percibidas anualmente por los altos cargos y máximos responsables de las entidades incluidas en el ámbito de la aplicación de este título. Igualmente, se harán públicas las indemnizaciones percibidas, en su caso, con ocasión del abandono del cargo.</p>
-<p>g) Las resoluciones de autorización o reconocimiento de compatibilidad que afecten a los empleados públicos así como las que autoricen el ejercicio de actividad privada al cese de los altos cargos de la Administración General del Estado o asimilados según la normativa autonómica o local.</p>
-<p>h) Las declaraciones anuales de bienes y actividades de los representantes locales, en los términos previstos en la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local. Cuando el reglamento no fije los términos en que han de hacerse públicas estas declaraciones se aplicará lo dispuesto en la normativa de conflictos de intereses en el ámbito de la Administración General del Estado. En todo caso, se omitirán los datos relativos a la localización concreta de los bienes inmuebles y se garantizará la privacidad y seguridad de sus titulares.</p>
-<p>i) La información estadística necesaria para valorar el grado de cumplimiento y calidad de los servicios públicos que sean de su competencia, en los términos que defina cada administración competente.</p>
-<ol start="2">
-<li>
-<p>Los sujetos mencionados en el artículo 3 deberán publicar la información a la que se refieren las letras a) y b) del apartado primero de este artículo cuando se trate de contratos o convenios celebrados con una Administración Pública. Asimismo, habrán de publicar la información prevista en la letra c) en relación a las subvenciones que reciban cuando el órgano concedente sea una Administración Pública.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas publicarán la relación de los bienes inmuebles que sean de su propiedad o sobre los que ostenten algún derecho real.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1.a) por el art. único de la Ley 14/2022, de 8 de julio. Ref. BOE-A-2022-11392#au</p>
-</blockquote>
-</div><div class="articulo" id="art-9-ley-19-2013" tabindex="-1"><h4>Artículo 9 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El cumplimiento por la Administración General del Estado de las obligaciones contenidas en este capítulo será objeto de control por parte del Consejo de Transparencia y Buen Gobierno.</p>
-</li>
-<li>
-<p>En ejercicio de la competencia prevista en el apartado anterior, el Consejo de Transparencia y Buen Gobierno, de acuerdo con el procedimiento que se prevea reglamentariamente, podrá dictar resoluciones en las que se establezcan las medidas que sea necesario adoptar para el cese del incumplimiento y el inicio de las actuaciones disciplinarias que procedan.</p>
-</li>
-<li>
-<p>El incumplimiento reiterado de las obligaciones de publicidad activa reguladas en este capítulo tendrá la consideración de infracción grave a los efectos de aplicación a sus responsables del régimen disciplinario previsto en la correspondiente normativa reguladora.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-10-ley-19-2013" tabindex="-1"><h4>Artículo 10 Ley 19/2013</h4>
-<ol>
-<li>
-<p>La Administración General del Estado desarrollará un Portal de la Transparencia, dependiente del Ministerio de la Presidencia, que facilitará el acceso de los ciudadanos a toda la información a la que se refieren los artículos anteriores relativa a su ámbito de actuación.</p>
-</li>
-<li>
-<p>El Portal de la Transparencia incluirá, en los términos que se establezcan reglamentariamente, la información de la Administración General del Estado, cuyo acceso se solicite con mayor frecuencia.</p>
-</li>
-<li>
-<p>La Administración General del Estado, las Administraciones de las Comunidades Autónomas y de las Ciudades de Ceuta y Melilla y las entidades que integran la Administración Local podrán adoptar otras medidas complementarias y de colaboración para el cumplimiento de las obligaciones de transparencia recogidas en este capítulo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-11-ley-19-2013" tabindex="-1"><h4>Artículo 11 Ley 19/2013</h4>
-<p>El Portal de la Transparencia contendrá información publicada de acuerdo con las prescripciones técnicas que se establezcan reglamentariamente que deberán adecuarse a los siguientes principios:</p>
-<p>a) Accesibilidad: se proporcionará información estructurada sobre los documentos y recursos de información con vistas a facilitar la identificación y búsqueda de la información.</p>
-<p>b) Interoperabilidad: la información publicada será conforme al Esquema Nacional de Interoperabilidad, aprobado por el Real Decreto 4/2010, de 8 enero, así como a las normas técnicas de interoperabilidad.</p>
-<p>c) Reutilización: se fomentará que la información sea publicada en formatos que permita su reutilización, de acuerdo con lo previsto en la Ley 37/2007, de 16 de noviembre, sobre reutilización de la información del sector público y en su normativa de desarrollo.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: derecho de acceso, régimen general (arts. 12 a 16)</h3>
-<div class="articulo" id="art-12-ley-19-2013" tabindex="-1"><h4>Artículo 12 Ley 19/2013</h4>
-<p>Todas las personas tienen derecho a acceder a la información pública, en los términos previstos en el artículo 105.b) de la Constitución Española, desarrollados por esta Ley.</p>
-<p>Asimismo, y en el ámbito de sus respectivas competencias, será de aplicación la correspondiente normativa autonómica.</p>
-</div><div class="articulo" id="art-13-ley-19-2013" tabindex="-1"><h4>Artículo 13 Ley 19/2013</h4>
-<p>Se entiende por información pública los contenidos o documentos, cualquiera que sea su formato o soporte, que obren en poder de alguno de los sujetos incluidos en el ámbito de aplicación de este título y que hayan sido elaborados o adquiridos en el ejercicio de sus funciones.</p>
-</div><div class="articulo" id="art-14-ley-19-2013" tabindex="-1"><h4>Artículo 14 Ley 19/2013</h4>
-<ol>
-<li>El derecho de acceso podrá ser limitado cuando acceder a la información suponga un perjuicio para:</li>
-</ol>
-<p>a) La seguridad nacional.</p>
-<p>b) La defensa.</p>
-<p>c) Las relaciones exteriores.</p>
-<p>d) La seguridad pública.</p>
-<p>e) La prevención, investigación y sanción de los ilícitos penales, administrativos o disciplinarios.</p>
-<p>f) La igualdad de las partes en los procesos judiciales y la tutela judicial efectiva.</p>
-<p>g) Las funciones administrativas de vigilancia, inspección y control.</p>
-<p>h) Los intereses económicos y comerciales.</p>
-<p>i) La política económica y monetaria.</p>
-<p>j) El secreto profesional y la propiedad intelectual e industrial.</p>
-<p>k) La garantía de la confidencialidad o el secreto requerido en procesos de toma de decisión.</p>
-<p>l) La protección del medio ambiente.</p>
-<ol start="2">
-<li>
-<p>La aplicación de los límites será justificada y proporcionada a su objeto y finalidad de protección y atenderá a las circunstancias del caso concreto, especialmente a la concurrencia de un interés público o privado superior que justifique el acceso.</p>
-</li>
-<li>
-<p>Las resoluciones que de conformidad con lo previsto en la sección 2.ª se dicten en aplicación de este artículo serán objeto de publicidad previa disociación de los datos de carácter personal que contuvieran y sin perjuicio de lo dispuesto en el apartado 3 del artículo 20, una vez hayan sido notificadas a los interesados.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-15-ley-19-2013" tabindex="-1"><h4>Artículo 15 Ley 19/2013</h4>
-<ol>
-<li>Si la información solicitada contuviera datos personales que revelen la ideología, afiliación sindical, religión o creencias, el acceso únicamente se podrá autorizar en caso de que se contase con el consentimiento expreso y por escrito del afectado, a menos que dicho afectado hubiese hecho manifiestamente públicos los datos con anterioridad a que se solicitase el acceso.</li>
-</ol>
-<p>Si la información incluyese datos personales que hagan referencia al origen racial, a la salud o a la vida sexual, incluyese datos genéticos o biométricos o contuviera datos relativos a la comisión de infracciones penales o administrativas que no conllevasen la amonestación pública al infractor, el acceso solo se podrá autorizar en caso de que se cuente con el consentimiento expreso del afectado o si aquel estuviera amparado por una norma con rango de ley.</p>
-<ol start="2">
-<li>
-<p>Con carácter general, y salvo que en el caso concreto prevalezca la protección de datos personales u otros derechos constitucionalmente protegidos sobre el interés público en la divulgación que lo impida, se concederá el acceso a información que contenga datos meramente identificativos relacionados con la organización, funcionamiento o actividad pública del órgano.</p>
-</li>
-<li>
-<p>Cuando la información solicitada no contuviera datos especialmente protegidos, el órgano al que se dirija la solicitud concederá el acceso previa ponderación suficientemente razonada del interés público en la divulgación de la información y los derechos de los afectados cuyos datos aparezcan en la información solicitada, en particular su derecho fundamental a la protección de datos de carácter personal.</p>
-</li>
-</ol>
-<p>Para la realización de la citada ponderación, dicho órgano tomará particularmente en consideración los siguientes criterios:</p>
-<p>a) El menor perjuicio a los afectados derivado del transcurso de los plazos establecidos en el artículo 57 de la Ley 16/1985, de 25 de junio, del Patrimonio Histórico Español.</p>
-<p>b) La justificación por los solicitantes de su petición en el ejercicio de un derecho o el hecho de que tengan la condición de investigadores y motiven el acceso en fines históricos, científicos o estadísticos.</p>
-<p>c) El menor perjuicio de los derechos de los afectados en caso de que los documentos únicamente contuviesen datos de carácter meramente identificativo de aquéllos.</p>
-<p>d) La mayor garantía de los derechos de los afectados en caso de que los datos contenidos en el documento puedan afectar a su intimidad o a su seguridad, o se refieran a menores de edad.</p>
-<ol start="4">
-<li>
-<p>No será aplicable lo establecido en los apartados anteriores si el acceso se efectúa previa disociación de los datos de carácter personal de modo que se impida la identificación de las personas afectadas.</p>
-</li>
-<li>
-<p>La normativa de protección de datos personales será de aplicación al tratamiento posterior de los obtenidos a través del ejercicio del derecho de acceso.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 11.2 de la Ley Orgánica 3/2018, de 5 de diciembre. Ref. BOE-A-2018-16673#df-11</p>
-</blockquote>
-</div><div class="articulo" id="art-16-ley-19-2013" tabindex="-1"><h4>Artículo 16 Ley 19/2013</h4>
-<p>En los casos en que la aplicación de alguno de los límites previstos en el artículo 14 no afecte a la totalidad de la información, se concederá el acceso parcial previa omisión de la información afectada por el límite salvo que de ello resulte una información distorsionada o que carezca de sentido. En este caso, deberá indicarse al solicitante que parte de la información ha sido omitida.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: ejercicio del derecho de acceso (arts. 17 a 22)</h3>
-<div class="articulo" id="art-17-ley-19-2013" tabindex="-1"><h4>Artículo 17 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El procedimiento para el ejercicio del derecho de acceso se iniciará con la presentación de la correspondiente solicitud, que deberá dirigirse al titular del órgano administrativo o entidad que posea la información. Cuando se trate de información en posesión de personas físicas o jurídicas que presten servicios públicos o ejerzan potestades administrativas, la solicitud se dirigirá a la Administración, organismo o entidad de las previstas en el artículo 2.1 a las que se encuentren vinculadas.</p>
-</li>
-<li>
-<p>La solicitud podrá presentarse por cualquier medio que permita tener constancia de:</p>
-</li>
-</ol>
-<p>a) La identidad del solicitante.</p>
-<p>b) La información que se solicita.</p>
-<p>c) Una dirección de contacto, preferentemente electrónica, a efectos de comunicaciones.</p>
-<p>d) En su caso, la modalidad que se prefiera para acceder a la información solicitada.</p>
-<ol start="3">
-<li>
-<p>El solicitante no está obligado a motivar su solicitud de acceso a la información. Sin embargo, podrá exponer los motivos por los que solicita la información y que podrán ser tenidos en cuenta cuando se dicte la resolución. No obstante, la ausencia de motivación no será por si sola causa de rechazo de la solicitud.</p>
-</li>
-<li>
-<p>Los solicitantes de información podrán dirigirse a las Administraciones Públicas en cualquiera de las lenguas cooficiales del Estado en el territorio en el que radique la Administración en cuestión.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-18-ley-19-2013" tabindex="-1"><h4>Artículo 18 Ley 19/2013</h4>
-<ol>
-<li>Se inadmitirán a trámite, mediante resolución motivada, las solicitudes:</li>
-</ol>
-<p>a) Que se refieran a información que esté en curso de elaboración o de publicación general.</p>
-<p>b) Referidas a información que tenga carácter auxiliar o de apoyo como la contenida en notas, borradores, opiniones, resúmenes, comunicaciones e informes internos o entre órganos o entidades administrativas.</p>
-<p>c) Relativas a información para cuya divulgación sea necesaria una acción previa de reelaboración.</p>
-<p>d) Dirigidas a un órgano en cuyo poder no obre la información cuando se desconozca el competente.</p>
-<p>e) Que sean manifiestamente repetitivas o tengan un carácter abusivo no justificado con la finalidad de transparencia de esta Ley.</p>
-<ol start="2">
-<li>En el caso en que se inadmita la solicitud por concurrir la causa prevista en la letra d) del apartado anterior, el órgano que acuerde la inadmisión deberá indicar en la resolución el órgano que, a su juicio, es competente para conocer de la solicitud.</li>
-</ol>
-</div><div class="articulo" id="art-19-ley-19-2013" tabindex="-1"><h4>Artículo 19 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Si la solicitud se refiere a información que no obre en poder del sujeto al que se dirige, éste la remitirá al competente, si lo conociera, e informará de esta circunstancia al solicitante.</p>
-</li>
-<li>
-<p>Cuando la solicitud no identifique de forma suficiente la información, se pedirá al solicitante que la concrete en un plazo de diez días, con indicación de que, en caso de no hacerlo, se le tendrá por desistido, así como de la suspensión del plazo para dictar resolución.</p>
-</li>
-<li>
-<p>Si la información solicitada pudiera afectar a derechos o intereses de terceros, debidamente identificados, se les concederá un plazo de quince días para que puedan realizar las alegaciones que estimen oportunas. El solicitante deberá ser informado de esta circunstancia, así como de la suspensión del plazo para dictar resolución hasta que se hayan recibido las alegaciones o haya transcurrido el plazo para su presentación.</p>
-</li>
-<li>
-<p>Cuando la información objeto de la solicitud, aun obrando en poder del sujeto al que se dirige, haya sido elaborada o generada en su integridad o parte principal por otro, se le remitirá la solicitud a éste para que decida sobre el acceso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-20-ley-19-2013" tabindex="-1"><h4>Artículo 20 Ley 19/2013</h4>
-<ol>
-<li>La resolución en la que se conceda o deniegue el acceso deberá notificarse al solicitante y a los terceros afectados que así lo hayan solicitado en el plazo máximo de un mes desde la recepción de la solicitud por el órgano competente para resolver.</li>
-</ol>
-<p>Este plazo podrá ampliarse por otro mes en el caso de que el volumen o la complejidad de la información que se solicita así lo hagan necesario y previa notificación al solicitante.</p>
-<ol start="2">
-<li>
-<p>Serán motivadas las resoluciones que denieguen el acceso, las que concedan el acceso parcial o a través de una modalidad distinta a la solicitada y las que permitan el acceso cuando haya habido oposición de un tercero. En este último supuesto, se indicará expresamente al interesado que el acceso sólo tendrá lugar cuando haya transcurrido el plazo del artículo 22.2.</p>
-</li>
-<li>
-<p>Cuando la mera indicación de la existencia o no de la información supusiera la vulneración de alguno de los límites al acceso se indicará esta circunstancia al desestimarse la solicitud.</p>
-</li>
-<li>
-<p>Transcurrido el plazo máximo para resolver sin que se haya dictado y notificado resolución expresa se entenderá que la solicitud ha sido desestimada.</p>
-</li>
-<li>
-<p>Las resoluciones dictadas en materia de acceso a la información pública son recurribles directamente ante la Jurisdicción Contencioso-administrativa, sin perjuicio de la posibilidad de interposición de la reclamación potestativa prevista en el artículo 24.</p>
-</li>
-<li>
-<p>El incumplimiento reiterado de la obligación de resolver en plazo tendrá la consideración de infracción grave a los efectos de la aplicación a sus responsables del régimen disciplinario previsto en la correspondiente normativa reguladora.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-21-ley-19-2013" tabindex="-1"><h4>Artículo 21 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Las Administraciones Públicas incluidas en el ámbito de aplicación de este título establecerán sistemas para integrar la gestión de solicitudes de información de los ciudadanos en el funcionamiento de su organización interna.</p>
-</li>
-<li>
-<p>En el ámbito de la Administración General del Estado, existirán unidades especializadas que tendrán las siguientes funciones:</p>
-</li>
-</ol>
-<p>a) Recabar y difundir la información a la que se refiere el capítulo II del título I de esta Ley.</p>
-<p>b) Recibir y dar tramitación a las solicitudes de acceso a la información.</p>
-<p>c) Realizar los trámites internos necesarios para dar acceso a la información solicitada.</p>
-<p>d) Realizar el seguimiento y control de la correcta tramitación de las solicitudes de acceso a la información.</p>
-<p>e) Llevar un registro de las solicitudes de acceso a la información.</p>
-<p>f) Asegurar la disponibilidad en la respectiva página web o sede electrónica de la información cuyo acceso se solicita con más frecuencia.</p>
-<p>g) Mantener actualizado un mapa de contenidos en el que queden identificados los distintos tipos de información que obre en poder del órgano.</p>
-<p>h) Todas aquellas que sean necesarias para asegurar una correcta aplicación de las disposiciones de esta Ley.</p>
-<ol start="3">
-<li>El resto de las entidades incluidas en el ámbito de aplicación de este título identificarán claramente el órgano competente para conocer de las solicitudes de acceso.</li>
-</ol>
-</div><div class="articulo" id="art-22-ley-19-2013" tabindex="-1"><h4>Artículo 22 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El acceso a la información se realizará preferentemente por vía electrónica, salvo cuando no sea posible o el solicitante haya señalado expresamente otro medio. Cuando no pueda darse el acceso en el momento de la notificación de la resolución deberá otorgarse, en cualquier caso, en un plazo no superior a diez días.</p>
-</li>
-<li>
-<p>Si ha existido oposición de tercero, el acceso sólo tendrá lugar cuando, habiéndose concedido dicho acceso, haya transcurrido el plazo para interponer recurso contencioso administrativo sin que se haya formalizado o haya sido resuelto confirmando el derecho a recibir la información.</p>
-</li>
-<li>
-<p>Si la información ya ha sido publicada, la resolución podrá limitarse a indicar al solicitante cómo puede acceder a ella.</p>
-</li>
-<li>
-<p>El acceso a la información será gratuito. No obstante, la expedición de copias o la trasposición de la información a un formato diferente al original podrá dar lugar a la exigencia de exacciones en los términos previstos en la Ley 8/1989, de 13 de abril, de Tasas y Precios Públicos, o, en su caso, conforme a la normativa autonómica o local que resulte aplicable.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 19/2013: impugnaciones (arts. 23 y 24)</h3>
-<div class="articulo" id="art-23-ley-19-2013" tabindex="-1"><h4>Artículo 23 Ley 19/2013</h4>
-<ol>
-<li>
-<p>La reclamación prevista en el artículo siguiente tendrá la consideración de sustitutiva de los recursos administrativos de conformidad con lo dispuesto en el artículo 107.2 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
-</li>
-<li>
-<p>No obstante lo dispuesto en el apartado anterior, contra las resoluciones dictadas por los órganos previstos en el artículo 2.1.f) sólo cabrá la interposición de recurso contencioso-administrativo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-24-ley-19-2013" tabindex="-1"><h4>Artículo 24 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Frente a toda resolución expresa o presunta en materia de acceso podrá interponerse una reclamación ante el Consejo de Transparencia y Buen Gobierno, con carácter potestativo y previo a su impugnación en vía contencioso-administrativa.</p>
-</li>
-<li>
-<p>La reclamación se interpondrá en el plazo de un mes a contar desde el día siguiente al de la notificación del acto impugnado o desde el día siguiente a aquel en que se produzcan los efectos del silencio administrativo.</p>
-</li>
-<li>
-<p>La tramitación de la reclamación se ajustará a lo dispuesto en materia de recursos en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común.</p>
-</li>
-</ol>
-<p>Cuando la denegación del acceso a la información se fundamente en la protección de derechos o intereses de terceros se otorgará, previamente a la resolución de la reclamación, trámite de audiencia a las personas que pudieran resultar afectadas para que aleguen lo que a su derecho convenga.</p>
-<ol start="4">
-<li>
-<p>El plazo máximo para resolver y notificar la resolución será de tres meses, transcurrido el cual, la reclamación se entenderá desestimada.</p>
-</li>
-<li>
-<p>Las resoluciones del Consejo de Transparencia y Buen Gobierno se publicarán, previa disociación de los datos de carácter personal que contuvieran, por medios electrónicos y en los términos en que se establezca reglamentariamente, una vez se hayan notificado a los interesados.</p>
-</li>
-</ol>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno comunicará al Defensor del Pueblo las resoluciones que dicte en aplicación de este artículo.</p>
-<ol start="6">
-<li>La competencia para conocer de dichas reclamaciones corresponderá al Consejo de Transparencia y Buen Gobierno, salvo en aquellos supuestos en que las Comunidades Autónomas atribuyan dicha competencia a un órgano específico, de acuerdo con lo establecido en la disposición adicional cuarta de esta Ley.</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 19/2013: Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</h3>
-<div class="articulo" id="art-33-ley-19-2013" tabindex="-1"><h4>Artículo 33 Ley 19/2013</h4>
-<ol>
-<li>
-<p>Se crea el Consejo de Transparencia y Buen Gobierno como organismo público de los previstos en la disposición adicional décima de la Ley 6/1997, de 14 de abril, de Organización y Funcionamiento de la Administración General del Estado. Estará adscrito al Ministerio de Hacienda y Administraciones Públicas.</p>
-</li>
-<li>
-<p>El Consejo de Transparencia y Buen Gobierno tiene personalidad jurídica propia y plena capacidad de obrar. Actúa con autonomía y plena independencia en el cumplimiento de sus fines.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-34-ley-19-2013" tabindex="-1"><h4>Artículo 34 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno tiene por finalidad promover la transparencia de la actividad pública, velar por el cumplimiento de las obligaciones de publicidad, salvaguardar el ejercicio de derecho de acceso a la información pública y garantizar la observancia de las disposiciones de buen gobierno.</p>
-</div><div class="articulo" id="art-35-ley-19-2013" tabindex="-1"><h4>Artículo 35 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno estará compuesto por los siguientes órganos:</p>
-<p>a) La Comisión de Transparencia y Buen Gobierno.</p>
-<p>b) El Presidente del Consejo de Transparencia y Buen Gobierno que lo será también de su Comisión.</p>
-</div><div class="articulo" id="art-36-ley-19-2013" tabindex="-1"><h4>Artículo 36 Ley 19/2013</h4>
-<ol>
-<li>
-<p>La Comisión de Transparencia y Buen Gobierno ejercerá todas las competencias que le asigna esta Ley, así como aquellas que les sean atribuidas en su normativa de desarrollo.</p>
-</li>
-<li>
-<p>Dicha Comisión estará compuesta por:</p>
-</li>
-</ol>
-<p>a) El Presidente.</p>
-<p>b) Un Diputado.</p>
-<p>c) Un Senador.</p>
-<p>d) Un representante del Tribunal de Cuentas.</p>
-<p>e) Un representante del Defensor del Pueblo.</p>
-<p>f) Un representante de la Agencia Española de Protección de Datos.</p>
-<p>g) Un representante de la Secretaría de Estado de Administraciones Públicas.</p>
-<p>h) Un representante de la Autoridad Independiente de Responsabilidad Fiscal.</p>
-<ol start="3">
-<li>
-<p>La condición de miembro de la Comisión del Consejo de Transparencia y Buen Gobierno no exigirá dedicación exclusiva ni dará derecho a remuneración con excepción de lo previsto en el artículo siguiente.</p>
-</li>
-<li>
-<p>Al menos una vez al año, la Comisión de Transparencia y Buen Gobierno convocará a los representantes de los organismos que, con funciones similares a las desarrolladas por ella, hayan sido creados por las Comunidades Autónomas en ejercicio de sus competencias. A esta reunión podrá ser convocado un representante de la Administración Local propuesto por la Federación Española de Municipios y Provincias.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-37-ley-19-2013" tabindex="-1"><h4>Artículo 37 Ley 19/2013</h4>
-<ol>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno será nombrado por un período no renovable de cinco años mediante Real Decreto, a propuesta del titular del Ministerio de Hacienda y Administraciones Públicas, entre personas de reconocido prestigio y competencia profesional previa comparecencia de la persona propuesta para el cargo ante la Comisión correspondiente del Congreso de los Diputados. El Congreso, a través de la Comisión competente y por acuerdo adoptado por mayoría absoluta, deberá refrendar el nombramiento del candidato propuesto en el plazo de un mes natural desde la recepción de la correspondiente comunicación.</p>
-</li>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno cesará en su cargo por la expiración de su mandato, a petición propia o por separación acordada por el Gobierno, previa instrucción del correspondiente procedimiento por el titular del Ministerio de Hacienda y Administraciones Públicas, por incumplimiento grave de sus obligaciones, incapacidad permanente para el ejercicio de su función, incompatibilidad sobrevenida o condena por delito doloso.</p>
-</li>
-<li>
-<p>El Presidente del Consejo de Transparencia y Buen Gobierno percibirá las retribuciones fijadas de acuerdo con el Real Decreto 451/2012, de 5 de marzo, por el que se regula el régimen retributivo de los máximos responsables y directivos en el sector público empresarial y otras entidades.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-38-ley-19-2013" tabindex="-1"><h4>Artículo 38 Ley 19/2013</h4>
-<ol>
-<li>Para la consecución de sus objetivos, el Consejo de Transparencia y Buen Gobierno tiene encomendadas las siguientes funciones:</li>
-</ol>
-<p>a) Adoptar recomendaciones para el mejor cumplimiento de las obligaciones contenidas en esta Ley.</p>
-<p>b) Asesorar en materia de transparencia, acceso a la información pública y buen gobierno.</p>
-<p>c) Informar preceptivamente los proyectos normativos de carácter estatal que desarrollen esta Ley o que estén relacionados con su objeto.</p>
-<p>d) Evaluar el grado de aplicación de esta Ley. Para ello, elaborará anualmente una memoria en la que se incluirá información sobre el cumplimiento de las obligaciones previstas y que será presentada ante las Cortes Generales.</p>
-<p>e) Promover la elaboración de borradores de recomendaciones y de directrices y normas de desarrollo de buenas prácticas en materia de transparencia, acceso a la información pública y buen gobierno.</p>
-<p>f) Promover actividades de formación y sensibilización para un mejor conocimiento de las materias reguladas por esta Ley.</p>
-<p>g) Colaborar, en las materias que le son propias, con órganos de naturaleza análoga.</p>
-<p>h) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
-<ol start="2">
-<li>El Presidente del Consejo de Transparencia y Buen Gobierno ejercerá las siguientes funciones:</li>
-</ol>
-<p>a) Adoptar criterios de interpretación uniforme de las obligaciones contenidas en esta Ley.</p>
-<p>b) Velar por el cumplimiento de las obligaciones de publicidad contenidas en el capítulo II del título I de acuerdo con lo previsto en el artículo 9 de esta Ley.</p>
-<p>c) Conocer de las reclamaciones que se presenten en aplicación del artículo 24 de esta Ley.</p>
-<p>d) Responder las consultas que, con carácter facultativo, le planteen los órganos encargados de tramitar y resolver las solicitudes de acceso a la información.</p>
-<p>e) Instar el inicio del procedimiento sancionador previsto en el título II de esta Ley. El órgano competente deberá motivar, en su caso, su decisión de no incoar el procedimiento.</p>
-<p>f) Aprobar el anteproyecto de presupuesto.</p>
-<p>g) Aquellas otras que le sean atribuidas por norma de rango legal o reglamentario.</p>
-</div><div class="articulo" id="art-39-ley-19-2013" tabindex="-1"><h4>Artículo 39 Ley 19/2013</h4>
-<ol>
-<li>El Consejo de Transparencia y Buen Gobierno se regirá, además de por lo dispuesto en esta Ley, por:</li>
-</ol>
-<p>a) Las disposiciones de la Ley 47/2003, de 26 de noviembre, General Presupuestaria, que le sean de aplicación. Anualmente elaborará un anteproyecto de presupuesto con la estructura que establezca el Ministerio de Hacienda y Administraciones Públicas para su elevación al Gobierno y su posterior integración en los Presupuestos Generales del Estado.</p>
-<p>b) El Real Decreto Legislativo 3/2011, de 14 de noviembre, por el que se aprueba el Texto Refundido de la Ley de Contratos del Sector Público.</p>
-<p>c) La Ley 33/2003, de 3 de noviembre, del Patrimonio de las Administraciones Públicas, y, en lo no previsto en ella, por el Derecho privado en sus adquisiciones patrimoniales.</p>
-<p>d) La Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las demás normas aplicables al personal funcionario de la Administración General del Estado, en materia de medios personales.</p>
-<p>e) La Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común, y por la normativa que le sea de aplicación, en lo no dispuesto por esta Ley, cuando desarrolle sus funciones públicas.</p>
-<ol start="2">
-<li>
-<p>El Consejo de Ministros aprobará mediante Real Decreto el Estatuto del Consejo de Transparencia y Buen Gobierno, en el que se establecerá su organización, estructura, funcionamiento, así como todos los aspectos que sean necesarios para el cumplimiento de sus funciones.</p>
-</li>
-<li>
-<p>Con carácter general, los puestos de trabajo del Consejo de Transparencia y Buen Gobierno serán desempeñados por funcionarios públicos de acuerdo con lo establecido en la Ley 7/2007, de 12 de abril, del Estatuto Básico del Empleado Público, y las normas de función pública aplicables al personal funcionario de la Administración General del Estado. El personal laboral podrá desempeñar puestos de trabajo que se ajusten a la normativa de función pública de la Administración General del Estado. Asimismo, el personal que pase a prestar servicios en el Consejo de Transparencia y Buen Gobierno mediante los procedimientos de provisión previstos en la Administración General del Estado mantendrá la condición de personal funcionario o laboral, de acuerdo con la legislación aplicable.</p>
-</li>
-<li>
-<p>El Consejo de Transparencia y Buen Gobierno contará para el cumplimiento de sus fines con los siguientes bienes y medios económicos:</p>
-</li>
-</ol>
-<p>a) Las asignaciones que se establezcan anualmente con cargos a los Presupuestos Generales del Estado.</p>
-<p>b) Los bienes y valores que constituyan su patrimonio, así como los productos y rentas del mismo.</p>
-<p>c) Cualesquiera otros que legalmente puedan serle atribuidos.</p>
-</div><div class="articulo" id="art-40-ley-19-2013" tabindex="-1"><h4>Artículo 40 Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno elevará anualmente a las Cortes Generales una memoria sobre el desarrollo de sus actividades y sobre el grado de cumplimiento de las disposiciones establecidas en esta Ley. El Presidente del Consejo de Transparencia y Buen Gobierno comparecerá ante la Comisión correspondiente para dar cuenta de tal memoria, así como cuantas veces sea requerido para ello.</p>
-</div><h3 class="ley-grupo">Ley 19/2013: disposiciones citadas</h3>
-<div class="articulo" id="disposicion-adicional-primera-ley-19-2013" tabindex="-1"><h4>Disposición adicional primera Ley 19/2013</h4>
-<ol>
-<li>
-<p>La normativa reguladora del correspondiente procedimiento administrativo será la aplicable al acceso por parte de quienes tengan la condición de interesados en un procedimiento administrativo en curso a los documentos que se integren en el mismo.</p>
-</li>
-<li>
-<p>Se regirán por su normativa específica, y por esta Ley con carácter supletorio, aquellas materias que tengan previsto un régimen jurídico específico de acceso a la información.</p>
-</li>
-<li>
-<p>En este sentido, esta Ley será de aplicación, en lo no previsto en sus respectivas normas reguladoras, al acceso a la información ambiental y a la destinada a la reutilización.</p>
-</li>
-</ol>
-</div><div class="articulo" id="disposicion-adicional-tercera-ley-19-2013" tabindex="-1"><h4>Disposición adicional tercera Ley 19/2013</h4>
-<p>Para el cumplimiento de las obligaciones previstas en el título I de esta Ley, las corporaciones de Derecho Público podrán celebrar convenios de colaboración con la Administración Pública correspondiente o, en su caso, con el organismo que ejerza la representación en su ámbito concreto de actividad.</p>
-</div><div class="articulo" id="disposicion-adicional-cuarta-ley-19-2013" tabindex="-1"><h4>Disposición adicional cuarta Ley 19/2013</h4>
-<ol>
-<li>La resolución de la reclamación prevista en el artículo 24 corresponderá, en los supuestos de resoluciones dictadas por las Administraciones de las Comunidades Autónomas y su sector público, y por las Entidades Locales comprendidas en su ámbito territorial, al órgano independiente que determinen las Comunidades Autónomas.</li>
-</ol>
-<p>No obstante lo dispuesto en el párrafo anterior, contra las resoluciones dictadas por las Asambleas Legislativas y las instituciones análogas al Consejo de Estado, Consejo Económico y Social, Tribunal de Cuentas y Defensor del Pueblo en el caso de esas mismas reclamaciones sólo cabrá la interposición de recurso contencioso-administrativo.</p>
-<ol start="2">
-<li>
-<p>Las Comunidades Autónomas podrán atribuir la competencia para la resolución de la reclamación prevista en el artículo 24 al Consejo de Transparencia y Buen Gobierno. A tal efecto, deberán celebrar el correspondiente convenio con la Administración General del Estado, en el que se estipulen las condiciones en que la Comunidad sufragará los gastos derivados de esta asunción de competencias.</p>
-</li>
-<li>
-<p>Las Ciudades con Estatuto de Autonomía podrán designar sus propios órganos independientes o bien atribuir la competencia al Consejo de Transparencia y Buen Gobierno, celebrando al efecto un Convenio en los términos previstos en el apartado anterior.</p>
-</li>
-</ol>
-</div><div class="articulo" id="disposicion-adicional-quinta-ley-19-2013" tabindex="-1"><h4>Disposición adicional quinta Ley 19/2013</h4>
-<p>El Consejo de Transparencia y Buen Gobierno y la Agencia Española de Protección de Datos adoptarán conjuntamente los criterios de aplicación, en su ámbito de actuación, de las reglas contenidas en el artículo 15 de esta Ley, en particular en lo que respecta a la ponderación del interés público en el acceso a la información y la garantía de los derechos de los interesados cuyos datos se contuviesen en la misma, de conformidad con lo dispuesto en esta Ley y en la Ley Orgánica 15/1999, de 13 de diciembre.</p>
-</div><div class="articulo" id="disposicion-adicional-sexta-ley-19-2013" tabindex="-1"><h4>Disposición adicional sexta Ley 19/2013</h4>
-<p>La Secretaría General de la Presidencia del Gobierno será el órgano competente para tramitar el procedimiento mediante en el que se solicite el acceso a la información que obre en poder de la Casa de Su Majestad el Rey, así como para conocer de cualquier otra cuestión que pudiera surgir derivada de la aplicación por este órgano de las disposiciones de esta Ley.</p>
-</div><div class="articulo" id="disposicion-adicional-octava-ley-19-2013" tabindex="-1"><h4>Disposición adicional octava Ley 19/2013</h4>
-<p>El Congreso de los Diputados, el Senado y las Asambleas Legislativas de las Comunidades Autónomas regularán en sus respectivos reglamentos la aplicación concreta de las disposiciones de esta Ley.</p>
-</div><div class="articulo" id="disposicion-final-novena-ley-19-2013" tabindex="-1"><h4>Disposición final novena Ley 19/2013</h4>
-<p>La entrada en vigor de esta ley se producirá de acuerdo con las siguientes reglas:</p>
-<p>– Las disposiciones previstas en el título II entrarán en vigor al día siguiente de su publicación en el «Boletín Oficial del Estado».</p>
-<p>– El título preliminar, el título I y el título III entrarán en vigor al año de su publicación en el «Boletín Oficial del Estado».</p>
-<p>– Los órganos de las Comunidades Autónomas y Entidades Locales dispondrán de un plazo máximo de dos años para adaptarse a las obligaciones contenidas en esta Ley.</p>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-15/index.html"><small>Tema anterior · 15</small><strong>Régimen disciplinario (arts. 93–98 TREBEP)</strong></a><a class="siguiente" href="../unidad-17/index.html"><small>Tema siguiente · 17</small><strong>Buen gobierno y gobierno abierto</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2785,7 +2823,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2804,7 +2843,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2820,11 +2859,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

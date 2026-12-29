@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#qué-es-notificar-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es notificar y para qué sirve</span></a></li><li><a href="#qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</span></a></li><li><a href="#cómo-se-cuentan-los-plazos-art-30-lpac"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo se cuentan los plazos (art. 30 LPAC)</span></a></li><li><a href="#por-qué-medio-se-notifica-arts-14-y-41-lpac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Por qué medio se notifica (arts. 14 y 41 LPAC)</span></a></li><li><a href="#la-notificación-en-papel-art-42-lpac"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La notificación en papel (art. 42 LPAC)</span></a></li><li><a href="#la-notificación-electrónica-art-43-lpac-y-rd-2032021"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La notificación electrónica (art. 43 LPAC y RD 203/2021)</span></a></li><li><a href="#cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</span></a></li><li><a href="#el-documento-y-el-pie-de-recurso"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El documento y el pie de recurso</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,21 +868,25 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo"><span>Bloque I</span><span>Tema oficial I.8</span><span>Tema 31</span></p>
 <h1>La notificación administrativa: requisitos y estructura</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#qué-es-notificar-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es notificar y para qué sirve</span></a></li><li><a href="#qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</span></a></li><li><a href="#cómo-se-cuentan-los-plazos-art-30-lpac"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo se cuentan los plazos (art. 30 LPAC)</span></a></li><li><a href="#por-qué-medio-se-notifica-arts-14-y-41-lpac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Por qué medio se notifica (arts. 14 y 41 LPAC)</span></a></li><li><a href="#la-notificación-en-papel-art-42-lpac"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La notificación en papel (art. 42 LPAC)</span></a></li><li><a href="#la-notificación-electrónica-art-43-lpac-y-rd-2032021"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La notificación electrónica (art. 43 LPAC y RD 203/2021)</span></a></li><li><a href="#cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</span></a></li><li><a href="#el-documento-y-el-pie-de-recurso"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El documento y el pie de recurso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#qué-es-notificar-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es notificar y para qué sirve</span></a></li><li><a href="#qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</span></a></li><li><a href="#cómo-se-cuentan-los-plazos-art-30-lpac"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo se cuentan los plazos (art. 30 LPAC)</span></a></li><li><a href="#por-qué-medio-se-notifica-arts-14-y-41-lpac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Por qué medio se notifica (arts. 14 y 41 LPAC)</span></a></li><li><a href="#la-notificación-en-papel-art-42-lpac"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La notificación en papel (art. 42 LPAC)</span></a></li><li><a href="#la-notificación-electrónica-art-43-lpac-y-rd-2032021"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La notificación electrónica (art. 43 LPAC y RD 203/2021)</span></a></li><li><a href="#cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</span></a></li><li><a href="#el-documento-y-el-pie-de-recurso"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El documento y el pie de recurso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> compruebas si una notificación está completa, eliges el medio correcto (papel, electrónico, anuncio o publicación), sabes desde cuándo produce efectos y redactas el pie de recurso que le corresponde.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras: 10 días para cursarla, mayor de 14 años, segundo intento en 3 días con la frontera de las 15:00 y 3 horas de margen, y 10 días naturales para el rechazo electrónico.</li>
 <li>El contenido del art. 40.2 LPAC y qué pasa cuando falta algo (art. 40.3 y 40.4 LPAC).</li>
 <li>Cuándo va el anuncio en el BOE (art. 44 LPAC), cuándo la publicación sustituye a la notificación (art. 45 LPAC) y qué recurso, ante quién y en qué plazo se escribe en el pie.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Tres siglas: <strong>LPAC</strong> es la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas; <strong>RD 203/2021</strong> es el Reglamento de actuación y funcionamiento del sector público por medios electrónicos; y <strong>LJCA</strong> es la Ley 29/1998, reguladora de la Jurisdicción Contencioso-administrativa.</li>
 </ol>
 </div>
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-notificar-y-para-qué-sirve"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es notificar y para qué sirve</span></a></li><li><a href="#qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</span></a></li><li><a href="#cómo-se-cuentan-los-plazos-art-30-lpac"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Cómo se cuentan los plazos (art. 30 LPAC)</span></a></li><li><a href="#por-qué-medio-se-notifica-arts-14-y-41-lpac"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Por qué medio se notifica (arts. 14 y 41 LPAC)</span></a></li><li><a href="#la-notificación-en-papel-art-42-lpac"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">La notificación en papel (art. 42 LPAC)</span></a></li><li><a href="#la-notificación-electrónica-art-43-lpac-y-rd-2032021"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">La notificación electrónica (art. 43 LPAC y RD 203/2021)</span></a></li><li><a href="#cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</span></a></li><li><a href="#el-documento-y-el-pie-de-recurso"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">El documento y el pie de recurso</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="qué-es-notificar-y-para-qué-sirve"><h2 id="qué-es-notificar-y-para-qué-sirve" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es notificar y para qué sirve</h2><p>Una resolución puede estar firmada y ser correcta, y aun así el interesado no saber nada de ella. La <strong>notificación</strong> es la comunicación formal, con constancia, que pone el acto en conocimiento de los interesados. No crea la decisión: la comunica y abre la puerta a cumplirla o a recurrirla.</p>
+<section class="seccion apartado" aria-labelledby="qué-es-notificar-y-para-qué-sirve"><h3 id="qué-es-notificar-y-para-qué-sirve" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es notificar y para qué sirve</h3><p>Una resolución puede estar firmada y ser correcta, y aun así el interesado no saber nada de ella. La <strong>notificación</strong> es la comunicación formal, con constancia, que pone el acto en conocimiento de los interesados. No crea la decisión: la comunica y abre la puerta a cumplirla o a recurrirla.</p>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -908,7 +944,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el acto, el oficio y la notificación son tres cosas distintas. El acto contiene la decisión, el oficio es el papel o el documento que la lleva, y la notificación es la comunicación con garantías.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> un fallo al notificar no invalida el acto. Lo que queda en el aire es su eficacia frente al interesado y el inicio de los plazos para recurrir.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><h2 id="qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</h2><p>Toda notificación tiene que contener (art. 40.2 LPAC):</p>
+<section class="seccion apartado" aria-labelledby="qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac"><h3 id="qué-tiene-que-llevar-una-notificación-art-402-a-405-lpac" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Qué tiene que llevar una notificación (art. 40.2 a 40.5 LPAC)</h3><p>Toda notificación tiene que contener (art. 40.2 LPAC):</p>
 <ul>
 <li>el <strong>texto íntegro</strong> de la resolución, no un resumen;</li>
 <li>si <strong>pone fin o no a la vía administrativa</strong>;</li>
@@ -976,7 +1012,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> son acumulativos. Una notificación sin la indicación de si pone fin a la vía administrativa está incompleta aunque traiga el recurso correcto.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> no mezcles los dos supuestos del art. 40 LPAC. El 40.3 decide cuándo produce efectos una notificación incompleta frente al interesado; el 40.4 solo sirve para saber si la Administración cumplió su plazo máximo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cómo-se-cuentan-los-plazos-art-30-lpac"><h2 id="cómo-se-cuentan-los-plazos-art-30-lpac" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Cómo se cuentan los plazos (art. 30 LPAC)</h2><p>Notificar bien sirve, sobre todo, para que empiecen a correr los plazos. Estas son las reglas de cómputo:</p>
+<section class="seccion apartado" aria-labelledby="cómo-se-cuentan-los-plazos-art-30-lpac"><h3 id="cómo-se-cuentan-los-plazos-art-30-lpac" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Cómo se cuentan los plazos (art. 30 LPAC)</h3><p>Notificar bien sirve, sobre todo, para que empiecen a correr los plazos. Estas son las reglas de cómputo:</p>
 <ul>
 <li><strong>Días:</strong> si una ley o el Derecho de la Unión Europea no dicen otra cosa, son <strong>hábiles</strong>; no cuentan los sábados, los domingos ni los festivos (art. 30.2 LPAC). Cuando una ley fija días <strong>naturales</strong>, la notificación tiene que decirlo (art. 30.2 LPAC, segundo párrafo).</li>
 <li><strong>Inicio:</strong> los plazos en días se cuentan desde el <strong>día siguiente</strong> a la notificación o publicación (art. 30.3 LPAC).</li>
@@ -1031,7 +1067,7 @@ marcar: D4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> en los plazos en días el primer día es el siguiente a la notificación; en los plazos en meses, el último día lleva el mismo número que el día de la notificación.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «10 días» a secas son hábiles. Solo son naturales cuando la ley lo dice, como en el rechazo de la notificación electrónica (art. 43.2 LPAC).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="por-qué-medio-se-notifica-arts-14-y-41-lpac"><h2 id="por-qué-medio-se-notifica-arts-14-y-41-lpac" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Por qué medio se notifica (arts. 14 y 41 LPAC)</h2><p>La regla general: las notificaciones se practican <strong>preferentemente por medios electrónicos</strong> y, en todo caso, por ese medio cuando el interesado está obligado a recibirlas así (art. 41.1 LPAC).</p>
+<section class="seccion apartado" aria-labelledby="por-qué-medio-se-notifica-arts-14-y-41-lpac"><h3 id="por-qué-medio-se-notifica-arts-14-y-41-lpac" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Por qué medio se notifica (arts. 14 y 41 LPAC)</h3><p>La regla general: las notificaciones se practican <strong>preferentemente por medios electrónicos</strong> y, en todo caso, por ese medio cuando el interesado está obligado a recibirlas así (art. 41.1 LPAC).</p>
 <figure class="figura"><a class="ampliar" href="img/31-medio.png"><img loading="lazy" class="ampliable" width="1500" height="909" src="img/31-medio.png" alt="Guía para elegir el medio de una notificación: arriba, la regla del art. 41.1 LPAC, preferentemente por medios electrónicos; a la izquierda, con el título electrónica obligatoria salvo las excepciones, los obligados a relacionarse por medios electrónicos del art. 14.2 LPAC, personas jurídicas, entidades sin personalidad jurídica, profesionales con colegiación obligatoria en esa actividad, incluidos notarios y registradores, representantes de un obligado y empleados públicos en los trámites de su condición; en el centro, las personas físicas no obligadas, que eligen el medio y pueden cambiarlo; a la derecha, los dos casos en que cabe el papel aunque la vía preferente sea la electrónica, art. 41.1 LPAC, letras a y b, y los dos en que nunca se notifica por medios electrónicos, art. 41.2 LPAC, elementos que no se pueden pasar a formato electrónico y medios de pago como cheques; abajo, en verde, que cualquier medio vale si deja constancia del envío, la recepción, las fechas y horas, el contenido y la identidad, y en naranja, que el correo electrónico o el móvil del interesado sirven para los avisos, no para notificar"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Lo que dice la imagen, con sus artículos:</p>
 <ul>
@@ -1101,7 +1137,7 @@ marcar: D4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el art. 41.1 LPAC dice «preferentemente» por medios electrónicos, no «exclusivamente». Una persona física no obligada puede elegir el papel.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> el móvil o el correo comunicados son solo para avisar; la notificación se practica en la sede o en la DEHú.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-notificación-en-papel-art-42-lpac"><h2 id="la-notificación-en-papel-art-42-lpac" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La notificación en papel (art. 42 LPAC)</h2><p>Toda notificación que se hace en papel se pone también a disposición del interesado en la sede electrónica, para que pueda verla si quiere (art. 42.1 LPAC). Si accede a ella allí, se le ofrece que las siguientes se hagan por medios electrónicos (art. 42.3 LPAC).</p>
+<section class="seccion apartado" aria-labelledby="la-notificación-en-papel-art-42-lpac"><h3 id="la-notificación-en-papel-art-42-lpac" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>La notificación en papel (art. 42 LPAC)</h3><p>Toda notificación que se hace en papel se pone también a disposición del interesado en la sede electrónica, para que pueda verla si quiere (art. 42.1 LPAC). Si accede a ella allí, se le ofrece que las siguientes se hagan por medios electrónicos (art. 42.3 LPAC).</p>
 <p>En el domicilio, el art. 42.2 LPAC fija estas reglas:</p>
 <ul>
 <li>Si el interesado no está, puede hacerse cargo de la notificación <strong>cualquier persona mayor de catorce años</strong> que esté en el domicilio y haga constar su identidad.</li>
@@ -1147,7 +1183,7 @@ marcar: D4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> el segundo intento se hace «por una sola vez». No existe un tercero.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> las quince horas son la frontera entre franjas, y las tres horas son el margen mínimo entre los dos intentos. Son dos condiciones distintas y se cumplen las dos.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="la-notificación-electrónica-art-43-lpac-y-rd-2032021"><h2 id="la-notificación-electrónica-art-43-lpac-y-rd-2032021" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La notificación electrónica (art. 43 LPAC y RD 203/2021)</h2><p>Las notificaciones electrónicas se practican por <strong>comparecencia en la sede electrónica</strong> del órgano, a través de la <strong>dirección electrónica habilitada única (DEHú)</strong> o por los dos sistemas, según disponga cada Administración u organismo (art. 43.1 LPAC). <strong>Comparecer</strong> es que el interesado o su representante, debidamente identificado, accede al contenido de la notificación (art. 43.1 LPAC).</p>
+<section class="seccion apartado" aria-labelledby="la-notificación-electrónica-art-43-lpac-y-rd-2032021"><h3 id="la-notificación-electrónica-art-43-lpac-y-rd-2032021" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>La notificación electrónica (art. 43 LPAC y RD 203/2021)</h3><p>Las notificaciones electrónicas se practican por <strong>comparecencia en la sede electrónica</strong> del órgano, a través de la <strong>dirección electrónica habilitada única (DEHú)</strong> o por los dos sistemas, según disponga cada Administración u organismo (art. 43.1 LPAC). <strong>Comparecer</strong> es que el interesado o su representante, debidamente identificado, accede al contenido de la notificación (art. 43.1 LPAC).</p>
 <p>La DEHú es el sistema de información para la notificación electrónica, y está alojada en la sede electrónica del Punto de Acceso General electrónico (PAGe) de la Administración General del Estado (art. 44.1 y 44.2 RD 203/2021). Lo demás de la DEHú se estudia en el tema 37.</p>
 <p>Las reglas, una a una:</p>
 <ul>
@@ -1268,7 +1304,7 @@ marcar: D4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> en la vía electrónica hay dos fechas distintas. La puesta a disposición le sirve a la Administración para cumplir el plazo máximo (art. 43.3 LPAC); el acceso o el rechazo es lo que abre los plazos del interesado (art. 43.2 LPAC).</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> «diez días» hay dos veces en el tema. Los del art. 40.2 LPAC son hábiles, cuentan desde que se dicta el acto y son para cursar la notificación; los del art. 43.2 LPAC son naturales, cuentan desde la puesta a disposición y llevan al rechazo.</p>
 </section>
-<section class="seccion apartado" aria-labelledby="cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><h2 id="cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</h2><p><strong>El anuncio en el BOE (art. 44 LPAC)</strong> se usa en tres supuestos <strong>alternativos</strong>: cuando los interesados son <strong>desconocidos</strong>, cuando se <strong>ignora el lugar</strong> de la notificación o cuando, <strong>intentada, no se pudo practicar</strong>. Solo el tercero exige intentos previos.</p>
+<section class="seccion apartado" aria-labelledby="cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac"><h3 id="cuando-no-se-puede-notificar-anuncio-publicación-e-indicación-somera-arts-44-a-46-lpac" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Cuando no se puede notificar: anuncio, publicación e indicación somera (arts. 44 a 46 LPAC)</h3><p><strong>El anuncio en el BOE (art. 44 LPAC)</strong> se usa en tres supuestos <strong>alternativos</strong>: cuando los interesados son <strong>desconocidos</strong>, cuando se <strong>ignora el lugar</strong> de la notificación o cuando, <strong>intentada, no se pudo practicar</strong>. Solo el tercero exige intentos previos.</p>
 <ul>
 <li>La notificación se hace por anuncio en el <strong>BOE</strong>, siempre.</li>
 <li><strong>Antes, y de forma facultativa</strong>, se puede publicar un anuncio en el boletín oficial de la comunidad autónoma o de la provincia, en el tablón de edictos del ayuntamiento del último domicilio del interesado o en el consulado o sección consular de la embajada.</li>
@@ -1318,7 +1354,7 @@ marcar: D4
 <p class="aviso aviso-objetivo"><span class="aviso-etiqueta" aria-hidden="true">Examen</span><strong>Dato de examen:</strong> no confundas el art. 44 LPAC con el 45. El anuncio del 44 es para cuando no se puede notificar a un interesado concreto; la publicación del 45 es la forma normal de comunicar ciertos actos, como los de una oposición.</p>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> un examen de oposición no se notifica a cada aspirante por correo: la publicación en el medio de la convocatoria tiene los efectos de la notificación (art. 45.1.b LPAC).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="el-documento-y-el-pie-de-recurso"><h2 id="el-documento-y-el-pie-de-recurso" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El documento y el pie de recurso</h2><p>Cuando la notificación se hace con un oficio, el documento tiene siete partes, según el temario:</p>
+<section class="seccion apartado" aria-labelledby="el-documento-y-el-pie-de-recurso"><h3 id="el-documento-y-el-pie-de-recurso" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>El documento y el pie de recurso</h3><p>Cuando la notificación se hace con un oficio, el documento tiene siete partes, según el temario:</p>
 <figure class="figura"><a class="ampliar" href="img/31-oficio.png"><img loading="lazy" class="ampliable" width="1500" height="881" src="img/31-oficio.png" alt="Esqueleto de un oficio de notificación en siete partes: 1, encabezamiento, con el órgano emisor, la unidad, el número de expediente y el registro de salida; 2, destinatario, con nombre y apellidos o razón social, NIF y domicilio o canal, o el representante si lo hay; 3, identificación del documento, con expediente, fecha, número de salida y un asunto breve; 4, cuerpo, con la referencia al procedimiento, la fórmula de notificación, por ejemplo por la presente le notifico, la identificación de la resolución por fecha, órgano y objeto, y el texto íntegro transcrito o en anexo inseparable; 5, pie de recurso, con fin o no de la vía, recurso, órgano y plazo, y la cláusula de otros recursos; 6, pie del documento, con lugar, fecha, firma y, en documentos electrónicos, código seguro de verificación; 7, destinatario abreviado tras la firma, que es opcional; abajo, en verde, que el asunto identifica pero no sustituye al texto íntegro, y en naranja, que el pie tiene que corresponder al acto notificado"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <p>Para redactar el <strong>pie de recurso</strong>, lo primero es saber si el acto <strong>pone fin a la vía administrativa</strong> (art. 114 LPAC):</p>
 <ul>
@@ -1399,8 +1435,475 @@ marcar: D4
 </ul>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-contenido-eficacia-y-plazos">1. Contenido, eficacia y plazos</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes si la notificación está completa</th>
+<td>Repasa QUÉ-FIN-RE-ÓR-PLA del art. 40.2 LPAC: texto íntegro, fin de vía, recursos, órgano y plazo, más la cláusula de cierre</td>
+</tr>
+<tr><th scope="row">Mezclas los dos «diez días»</th>
+<td>Los del art. 40.2 LPAC son hábiles y para cursarla; los del art. 43.2 LPAC son naturales y llevan al rechazo electrónico</td>
+</tr>
+<tr><th scope="row">Dudas con el segundo intento en papel</th>
+<td>Regla 14-3-3 del art. 42.2 LPAC: mayor de 14 años, 3 días siguientes, la otra franja respecto de las quince horas y 3 horas de margen</td>
+</tr>
+<tr><th scope="row">No sabes si va anuncio o publicación</th>
+<td>Anuncio en el BOE (art. 44 LPAC) si no se puede notificar a un interesado concreto; publicación (art. 45 LPAC) si son muchos e indeterminados o es una oposición</td>
+</tr>
+<tr><th scope="row">Te equivocas de recurso en el pie</th>
+<td>Primero, si pone fin a la vía (art. 114 LPAC). No: alzada en un mes. Sí: reposición en un mes o contencioso en dos meses</td>
+</tr>
+<tr><th scope="row">Un plazo en meses no te cuadra</th>
+<td>Mismo número de día en el mes de vencimiento, último día del mes si no existe, y siguiente hábil si cae en inhábil (art. 30.4 y 30.5 LPAC)</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes el texto vigente, copiado del BOE consolidado, de todo lo que cita el tema: de la LPAC (Ley 39/2015), los arts. 5, 14, 30, 39 a 46, 112, 114 y 121 a 125; del RD 203/2021, los arts. 41 a 45; y de la LJCA (Ley 29/1998), el art. 46.</p>
+<details class="ley-todo"><summary>Ver los 24 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">LPAC: representación y relación electrónica (arts. 5 y 14)</h4>
+<div class="articulo" id="art-5-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 5 LPAC</h5>
+<p><em>Representación.</em></p>
+<ol>
+<li>
+<p>Los interesados con capacidad de obrar podrán actuar por medio de representante, entendiéndose con éste las actuaciones administrativas, salvo manifestación expresa en contra del interesado.</p>
+</li>
+<li>
+<p>Las personas físicas con capacidad de obrar y las personas jurídicas, siempre que ello esté previsto en sus Estatutos, podrán actuar en representación de otras ante las Administraciones Públicas.</p>
+</li>
+<li>
+<p>Para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos en nombre de otra persona, deberá acreditarse la representación. Para los actos y gestiones de mero trámite se presumirá aquella representación.</p>
+</li>
+<li>
+<p>La representación podrá acreditarse mediante cualquier medio válido en Derecho que deje constancia fidedigna de su existencia.</p>
+</li>
+</ol>
+<p>A estos efectos, se entenderá acreditada la representación realizada mediante apoderamiento apud acta efectuado por comparecencia personal o comparecencia electrónica en la correspondiente sede electrónica, o a través de la acreditación de su inscripción en el registro electrónico de apoderamientos de la Administración Pública competente.</p>
+<ol start="5">
+<li>
+<p>El órgano competente para la tramitación del procedimiento deberá incorporar al expediente administrativo acreditación de la condición de representante y de los poderes que tiene reconocidos en dicho momento. El documento electrónico que acredite el resultado de la consulta al registro electrónico de apoderamientos correspondiente tendrá la condición de acreditación a estos efectos.</p>
+</li>
+<li>
+<p>La falta o insuficiente acreditación de la representación no impedirá que se tenga por realizado el acto de que se trate, siempre que se aporte aquélla o se subsane el defecto dentro del plazo de diez días que deberá conceder al efecto el órgano administrativo, o de un plazo superior cuando las circunstancias del caso así lo requieran.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas podrán habilitar con carácter general o específico a personas físicas o jurídicas autorizadas para la realización de determinadas transacciones electrónicas en representación de los interesados. Dicha habilitación deberá especificar las condiciones y obligaciones a las que se comprometen los que así adquieran la condición de representantes, y determinará la presunción de validez de la representación salvo que la normativa de aplicación prevea otra cosa. Las Administraciones Públicas podrán requerir, en cualquier momento, la acreditación de dicha representación. No obstante, siempre podrá comparecer el interesado por sí mismo en el procedimiento.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-14-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 14 LPAC</h5>
+<p><em>Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas.</em></p>
+<ol>
+<li>
+<p>Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas. El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento.</p>
+</li>
+<li>
+<p>En todo caso, estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los siguientes sujetos:</p>
+</li>
+</ol>
+<p>a) Las personas jurídicas.</p>
+<p>b) Las entidades sin personalidad jurídica.</p>
+<p>c) Quienes ejerzan una actividad profesional para la que se requiera colegiación obligatoria, para los trámites y actuaciones que realicen con las Administraciones Públicas en ejercicio de dicha actividad profesional. En todo caso, dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.</p>
+<p>d) Quienes representen a un interesado que esté obligado a relacionarse electrónicamente con la Administración.</p>
+<p>e) Los empleados de las Administraciones Públicas para los trámites y actuaciones que realicen con ellas por razón de su condición de empleado público, en la forma en que se determine reglamentariamente por cada Administración.</p>
+<ol start="3">
+<li>Reglamentariamente, las Administraciones podrán establecer la obligación de relacionarse con ellas a través de medios electrónicos para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: cómputo de plazos (art. 30)</h4>
+<div class="articulo" id="art-30-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 30 LPAC</h5>
+<p><em>Cómputo de plazos.</em></p>
+<ol>
+<li>Salvo que por Ley o en el Derecho de la Unión Europea se disponga otro cómputo, cuando los plazos se señalen por horas, se entiende que éstas son hábiles. Son hábiles todas las horas del día que formen parte de un día hábil.</li>
+</ol>
+<p>Los plazos expresados por horas se contarán de hora en hora y de minuto en minuto desde la hora y minuto en que tenga lugar la notificación o publicación del acto de que se trate y no podrán tener una duración superior a veinticuatro horas, en cuyo caso se expresarán en días.</p>
+<ol start="2">
+<li>Siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.</li>
+</ol>
+<p>Cuando los plazos se hayan señalado por días naturales por declararlo así una ley o por el Derecho de la Unión Europea, se hará constar esta circunstancia en las correspondientes notificaciones.</p>
+<ol start="3">
+<li>
+<p>Los plazos expresados en días se contarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o la desestimación por silencio administrativo.</p>
+</li>
+<li>
+<p>Si el plazo se fija en meses o años, éstos se computarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o desestimación por silencio administrativo.</p>
+</li>
+</ol>
+<p>El plazo concluirá el mismo día en que se produjo la notificación, publicación o silencio administrativo en el mes o el año de vencimiento. Si en el mes de vencimiento no hubiera día equivalente a aquel en que comienza el cómputo, se entenderá que el plazo expira el último día del mes.</p>
+<ol start="5">
+<li>
+<p>Cuando el último día del plazo sea inhábil, se entenderá prorrogado al primer día hábil siguiente.</p>
+</li>
+<li>
+<p>Cuando un día fuese hábil en el municipio o Comunidad Autónoma en que residiese el interesado, e inhábil en la sede del órgano administrativo, o a la inversa, se considerará inhábil en todo caso.</p>
+</li>
+<li>
+<p>La Administración General del Estado y las Administraciones de las Comunidades Autónomas, con sujeción al calendario laboral oficial, fijarán, en su respectivo ámbito, el calendario de días inhábiles a efectos de cómputos de plazos. El calendario aprobado por las Comunidades Autónomas comprenderá los días inhábiles de las Entidades Locales correspondientes a su ámbito territorial, a las que será de aplicación.</p>
+</li>
+</ol>
+<p>Dicho calendario deberá publicarse antes del comienzo de cada año en el diario oficial que corresponda, así como en otros medios de difusión que garanticen su conocimiento generalizado.</p>
+<ol start="8">
+<li>La declaración de un día como hábil o inhábil a efectos de cómputo de plazos no determina por sí sola el funcionamiento de los centros de trabajo de las Administraciones Públicas, la organización del tiempo de trabajo o el régimen de jornada y horarios de las mismas.</li>
+</ol>
+</div><h4 class="ley-grupo">LPAC: eficacia y notificación de los actos (arts. 39 a 46)</h4>
+<div class="articulo" id="art-39-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 39 LPAC</h5>
+<p><em>Efectos.</em></p>
+<ol>
+<li>
+<p>Los actos de las Administraciones Públicas sujetos al Derecho Administrativo se presumirán válidos y producirán efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa.</p>
+</li>
+<li>
+<p>La eficacia quedará demorada cuando así lo exija el contenido del acto o esté supeditada a su notificación, publicación o aprobación superior.</p>
+</li>
+<li>
+<p>Excepcionalmente, podrá otorgarse eficacia retroactiva a los actos cuando se dicten en sustitución de actos anulados, así como cuando produzcan efectos favorables al interesado, siempre que los supuestos de hecho necesarios existieran ya en la fecha a que se retrotraiga la eficacia del acto y ésta no lesione derechos o intereses legítimos de otras personas.</p>
+</li>
+<li>
+<p>Las normas y actos dictados por los órganos de las Administraciones Públicas en el ejercicio de su propia competencia deberán ser observadas por el resto de los órganos administrativos, aunque no dependan jerárquicamente entre sí o pertenezcan a otra Administración.</p>
+</li>
+<li>
+<p>Cuando una Administración Pública tenga que dictar, en el ámbito de sus competencias, un acto que necesariamente tenga por base otro dictado por una Administración Pública distinta y aquélla entienda que es ilegal, podrá requerir a ésta previamente para que anule o revise el acto de acuerdo con lo dispuesto en el artículo 44 de la Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso- Administrativa, y, de rechazar el requerimiento, podrá interponer recurso contencioso-administrativo. En estos casos, quedará suspendido el procedimiento para dictar resolución.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-40-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 40 LPAC</h5>
+<p><em>Notificación.</em></p>
+<ol>
+<li>
+<p>El órgano que dicte las resoluciones y actos administrativos los notificará a los interesados cuyos derechos e intereses sean afectados por aquéllos, en los términos previstos en los artículos siguientes.</p>
+</li>
+<li>
+<p>Toda notificación deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado, y deberá contener el texto íntegro de la resolución, con indicación de si pone fin o no a la vía administrativa, la expresión de los recursos que procedan, en su caso, en vía administrativa y judicial, el órgano ante el que hubieran de presentarse y el plazo para interponerlos, sin perjuicio de que los interesados puedan ejercitar, en su caso, cualquier otro que estimen procedente.</p>
+</li>
+<li>
+<p>Las notificaciones que, conteniendo el texto íntegro del acto, omitiesen alguno de los demás requisitos previstos en el apartado anterior, surtirán efecto a partir de la fecha en que el interesado realice actuaciones que supongan el conocimiento del contenido y alcance de la resolución o acto objeto de la notificación, o interponga cualquier recurso que proceda.</p>
+</li>
+<li>
+<p>Sin perjuicio de lo establecido en el apartado anterior, y a los solos efectos de entender cumplida la obligación de notificar dentro del plazo máximo de duración de los procedimientos, será suficiente la notificación que contenga, cuando menos, el texto íntegro de la resolución, así como el intento de notificación debidamente acreditado.</p>
+</li>
+<li>
+<p>Las Administraciones Públicas podrán adoptar las medidas que consideren necesarias para la protección de los datos personales que consten en las resoluciones y actos administrativos, cuando éstos tengan por destinatarios a más de un interesado.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-41-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 41 LPAC</h5>
+<p><em>Condiciones generales para la práctica de las notificaciones.</em></p>
+<ol>
+<li>Las notificaciones se practicarán preferentemente por medios electrónicos y, en todo caso, cuando el interesado resulte obligado a recibirlas por esta vía.</li>
+</ol>
+<p>No obstante lo anterior, las Administraciones podrán practicar las notificaciones por medios no electrónicos en los siguientes supuestos:</p>
+<p>a) Cuando la notificación se realice con ocasión de la comparecencia espontánea del interesado o su representante en las oficinas de asistencia en materia de registro y solicite la comunicación o notificación personal en ese momento.</p>
+<p>b) Cuando para asegurar la eficacia de la actuación administrativa resulte necesario practicar la notificación por entrega directa de un empleado público de la Administración notificante.</p>
+<p>Con independencia del medio utilizado, las notificaciones serán válidas siempre que permitan tener constancia de su envío o puesta a disposición, de la recepción o acceso por el interesado o su representante, de sus fechas y horas, del contenido íntegro, y de la identidad fidedigna del remitente y destinatario de la misma. La acreditación de la notificación efectuada se incorporará al expediente.</p>
+<p>Los interesados que no estén obligados a recibir notificaciones electrónicas, podrán decidir y comunicar en cualquier momento a la Administración Pública, mediante los modelos normalizados que se establezcan al efecto, que las notificaciones sucesivas se practiquen o dejen de practicarse por medios electrónicos.</p>
+<p>Reglamentariamente, las Administraciones podrán establecer la obligación de practicar electrónicamente las notificaciones para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
+<p>Adicionalmente, el interesado podrá identificar un dispositivo electrónico y/o una dirección de correo electrónico que servirán para el envío de los avisos regulados en este artículo, pero no para la práctica de notificaciones.</p>
+<ol start="2">
+<li>En ningún caso se efectuarán por medios electrónicos las siguientes notificaciones:</li>
+</ol>
+<p>a) Aquellas en las que el acto a notificar vaya acompañado de elementos que no sean susceptibles de conversión en formato electrónico.</p>
+<p>b) Las que contengan medios de pago a favor de los obligados, tales como cheques.</p>
+<ol start="3">
+<li>En los procedimientos iniciados a solicitud del interesado, la notificación se practicará por el medio señalado al efecto por aquel. Esta notificación será electrónica en los casos en los que exista obligación de relacionarse de esta forma con la Administración.</li>
+</ol>
+<p>Cuando no fuera posible realizar la notificación de acuerdo con lo señalado en la solicitud, se practicará en cualquier lugar adecuado a tal fin, y por cualquier medio que permita tener constancia de la recepción por el interesado o su representante, así como de la fecha, la identidad y el contenido del acto notificado.</p>
+<ol start="4">
+<li>
+<p>En los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar, mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal, remitidos por las Entidades Locales en aplicación de lo previsto en la Ley 7/1985, de 2 de abril, reguladora de las Bases del Régimen Local.</p>
+</li>
+<li>
+<p>Cuando el interesado o su representante rechace la notificación de una actuación administrativa, se hará constar en el expediente, especificándose las circunstancias del intento de notificación y el medio, dando por efectuado el trámite y siguiéndose el procedimiento.</p>
+</li>
+<li>
+<p>Con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas enviarán un aviso al dispositivo electrónico y/o a la dirección de correo electrónico del interesado que éste haya comunicado, informándole de la puesta a disposición de una notificación en la sede electrónica de la Administración u Organismo correspondiente o en la dirección electrónica habilitada única. La falta de práctica de este aviso no impedirá que la notificación sea considerada plenamente válida.</p>
+</li>
+<li>
+<p>Cuando el interesado fuera notificado por distintos cauces, se tomará como fecha de notificación la de aquélla que se hubiera producido en primer lugar.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-42-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 42 LPAC</h5>
+<p><em>Práctica de las notificaciones en papel.</em></p>
+<ol>
+<li>
+<p>Todas las notificaciones que se practiquen en papel deberán ser puestas a disposición del interesado en la sede electrónica de la Administración u Organismo actuante para que pueda acceder al contenido de las mismas de forma voluntaria.</p>
+</li>
+<li>
+<p>Cuando la notificación se practique en el domicilio del interesado, de no hallarse presente éste en el momento de entregarse la notificación, podrá hacerse cargo de la misma cualquier persona mayor de catorce años que se encuentre en el domicilio y haga constar su identidad. Si nadie se hiciera cargo de la notificación, se hará constar esta circunstancia en el expediente, junto con el día y la hora en que se intentó la notificación, intento que se repetirá por una sola vez y en una hora distinta dentro de los tres días siguientes. En caso de que el primer intento de notificación se haya realizado antes de las quince horas, el segundo intento deberá realizarse después de las quince horas y viceversa, dejando en todo caso al menos un margen de diferencia de tres horas entre ambos intentos de notificación. Si el segundo intento también resultara infructuoso, se procederá en la forma prevista en el artículo 44.</p>
+</li>
+<li>
+<p>Cuando el interesado accediera al contenido de la notificación en sede electrónica, se le ofrecerá la posibilidad de que el resto de notificaciones se puedan realizar a través de medios electrónicos.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-43-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 43 LPAC</h5>
+<p><em>Práctica de las notificaciones a través de medios electrónicos.</em></p>
+<ol>
+<li>Las notificaciones por medios electrónicos se practicarán mediante comparecencia en la sede electrónica de la Administración u Organismo actuante, a través de la dirección electrónica habilitada única o mediante ambos sistemas, según disponga cada Administración u Organismo.</li>
+</ol>
+<p>A los efectos previstos en este artículo, se entiende por comparecencia en la sede electrónica, el acceso por el interesado o su representante debidamente identificado al contenido de la notificación.</p>
+<ol start="2">
+<li>Las notificaciones por medios electrónicos se entenderán practicadas en el momento en que se produzca el acceso a su contenido.</li>
+</ol>
+<p>Cuando la notificación por medios electrónicos sea de carácter obligatorio, o haya sido expresamente elegida por el interesado, se entenderá rechazada cuando hayan transcurrido diez días naturales desde la puesta a disposición de la notificación sin que se acceda a su contenido.</p>
+<ol start="3">
+<li>
+<p>Se entenderá cumplida la obligación a la que se refiere el artículo 40.4 con la puesta a disposición de la notificación en la sede electrónica de la Administración u Organismo actuante o en la dirección electrónica habilitada única.</p>
+</li>
+<li>
+<p>Los interesados podrán acceder a las notificaciones desde el Punto de Acceso General electrónico de la Administración, que funcionará como un portal de acceso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-44-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 44 LPAC</h5>
+<p><em>Notificación infructuosa.</em></p>
+<p>Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el «Boletín Oficial del Estado».</p>
+<p>Asimismo, previamente y con carácter facultativo, las Administraciones podrán publicar un anuncio en el boletín oficial de la Comunidad Autónoma o de la Provincia, en el tablón de edictos del Ayuntamiento del último domicilio del interesado o del Consulado o Sección Consular de la Embajada correspondiente.</p>
+<p>Las Administraciones Públicas podrán establecer otras formas de notificación complementarias a través de los restantes medios de difusión, que no excluirán la obligación de publicar el correspondiente anuncio en el «Boletín Oficial del Estado».</p>
+</div><div class="articulo" id="art-45-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 45 LPAC</h5>
+<p><em>Publicación.</em></p>
+<ol>
+<li>Los actos administrativos serán objeto de publicación cuando así lo establezcan las normas reguladoras de cada procedimiento o cuando lo aconsejen razones de interés público apreciadas por el órgano competente.</li>
+</ol>
+<p>En todo caso, los actos administrativos serán objeto de publicación, surtiendo ésta los efectos de la notificación, en los siguientes casos:</p>
+<p>a) Cuando el acto tenga por destinatario a una pluralidad indeterminada de personas o cuando la Administración estime que la notificación efectuada a un solo interesado es insuficiente para garantizar la notificación a todos, siendo, en este último caso, adicional a la individualmente realizada.</p>
+<p>b) Cuando se trate de actos integrantes de un procedimiento selectivo o de concurrencia competitiva de cualquier tipo. En este caso, la convocatoria del procedimiento deberá indicar el medio donde se efectuarán las sucesivas publicaciones, careciendo de validez las que se lleven a cabo en lugares distintos.</p>
+<ol start="2">
+<li>La publicación de un acto deberá contener los mismos elementos que el artículo 40.2 exige respecto de las notificaciones. Será también aplicable a la publicación lo establecido en el apartado 3 del mismo artículo.</li>
+</ol>
+<p>En los supuestos de publicaciones de actos que contengan elementos comunes, podrán publicarse de forma conjunta los aspectos coincidentes, especificándose solamente los aspectos individuales de cada acto.</p>
+<ol start="3">
+<li>
+<p>La publicación de los actos se realizará en el diario oficial que corresponda, según cual sea la Administración de la que proceda el acto a notificar.</p>
+</li>
+<li>
+<p>Sin perjuicio de lo dispuesto en el artículo 44, la publicación de actos y comunicaciones que, por disposición legal o reglamentaria deba practicarse en tablón de anuncios o edictos, se entenderá cumplida por su publicación en el Diario oficial correspondiente.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-46-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 46 LPAC</h5>
+<p><em>Indicación de notificaciones y publicaciones.</em></p>
+<p>Si el órgano competente apreciase que la notificación por medio de anuncios o la publicación de un acto lesiona derechos o intereses legítimos, se limitará a publicar en el Diario oficial que corresponda una somera indicación del contenido del acto y del lugar donde los interesados podrán comparecer, en el plazo que se establezca, para conocimiento del contenido íntegro del mencionado acto y constancia de tal conocimiento.</p>
+<p>Adicionalmente y de manera facultativa, las Administraciones podrán establecer otras formas de notificación complementarias a través de los restantes medios de difusión que no excluirán la obligación de publicar en el correspondiente Diario oficial.</p>
+</div><h4 class="ley-grupo">LPAC: recursos administrativos (arts. 112, 114 y 121 a 125)</h4>
+<div class="articulo" id="art-112-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 112 LPAC</h5>
+<p><em>Objeto y clases.</em></p>
+<ol>
+<li>Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.</li>
+</ol>
+<p>La oposición a los restantes actos de trámite podrá alegarse por los interesados para su consideración en la resolución que ponga fin al procedimiento.</p>
+<ol start="2">
+<li>Las leyes podrán sustituir el recurso de alzada, en supuestos o ámbitos sectoriales determinados, y cuando la especificidad de la materia así lo justifique, por otros procedimientos de impugnación, reclamación, conciliación, mediación y arbitraje, ante órganos colegiados o Comisiones específicas no sometidas a instrucciones jerárquicas, con respeto a los principios, garantías y plazos que la presente Ley reconoce a las personas y a los interesados en todo procedimiento administrativo.</li>
+</ol>
+<p>En las mismas condiciones, el recurso de reposición podrá ser sustituido por los procedimientos a que se refiere el párrafo anterior, respetando su carácter potestativo para el interesado.</p>
+<p>La aplicación de estos procedimientos en el ámbito de la Administración Local no podrá suponer el desconocimiento de las facultades resolutorias reconocidas a los órganos representativos electos establecidos por la Ley.</p>
+<ol start="3">
+<li>Contra las disposiciones administrativas de carácter general no cabrá recurso en vía administrativa.</li>
+</ol>
+<p>Los recursos contra un acto administrativo que se funden únicamente en la nulidad de alguna disposición administrativa de carácter general podrán interponerse directamente ante el órgano que dictó dicha disposición.</p>
+<ol start="4">
+<li>Las reclamaciones económico-administrativas se ajustarán a los procedimientos establecidos por su legislación específica.</li>
+</ol>
+</div><div class="articulo" id="art-114-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 114 LPAC</h5>
+<p><em>Fin de la vía administrativa.</em></p>
+<ol>
+<li>Ponen fin a la vía administrativa:</li>
+</ol>
+<p>a) Las resoluciones de los recursos de alzada.</p>
+<p>b) Las resoluciones de los procedimientos a que se refiere el artículo 112.2.</p>
+<p>c) Las resoluciones de los órganos administrativos que carezcan de superior jerárquico, salvo que una Ley establezca lo contrario.</p>
+<p>d) Los acuerdos, pactos, convenios o contratos que tengan la consideración de finalizadores del procedimiento.</p>
+<p>e) La resolución administrativa de los procedimientos de responsabilidad patrimonial, cualquiera que fuese el tipo de relación, pública o privada, de que derive.</p>
+<p>f) La resolución de los procedimientos complementarios en materia sancionadora a los que se refiere el artículo 90.4.</p>
+<p>g) Las demás resoluciones de órganos administrativos cuando una disposición legal o reglamentaria así lo establezca.</p>
+<ol start="2">
+<li>Además de lo previsto en el apartado anterior, en el ámbito estatal ponen fin a la vía administrativa los actos y resoluciones siguientes:</li>
+</ol>
+<p>a) Los actos administrativos de los miembros y órganos del Gobierno.</p>
+<p>b) Los emanados de los Ministros y los Secretarios de Estado en el ejercicio de las competencias que tienen atribuidas los órganos de los que son titulares.</p>
+<p>c) Los emanados de los órganos directivos con nivel de Director general o superior, en relación con las competencias que tengan atribuidas en materia de personal.</p>
+<p>d) En los Organismos públicos y entidades de derecho público vinculados o dependientes de la Administración General del Estado, los emanados de los máximos órganos de dirección unipersonales o colegiados, de acuerdo con lo que establezcan sus estatutos, salvo que por ley se establezca otra cosa.</p>
+</div><div class="articulo" id="art-121-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 121 LPAC</h5>
+<p><em>Objeto.</em></p>
+<ol>
+<li>
+<p>Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó. A estos efectos, los Tribunales y órganos de selección del personal al servicio de las Administraciones Públicas y cualesquiera otros que, en el seno de éstas, actúen con autonomía funcional, se considerarán dependientes del órgano al que estén adscritos o, en su defecto, del que haya nombrado al presidente de los mismos.</p>
+</li>
+<li>
+<p>El recurso podrá interponerse ante el órgano que dictó el acto que se impugna o ante el competente para resolverlo.</p>
+</li>
+</ol>
+<p>Si el recurso se hubiera interpuesto ante el órgano que dictó el acto impugnado, éste deberá remitirlo al competente en el plazo de diez días, con su informe y con una copia completa y ordenada del expediente.</p>
+<p>El titular del órgano que dictó el acto recurrido será responsable directo del cumplimiento de lo previsto en el párrafo anterior.</p>
+</div><div class="articulo" id="art-122-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 122 LPAC</h5>
+<p><em>Plazos.</em></p>
+<ol>
+<li>El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.</li>
+</ol>
+<p>Si el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.</p>
+<ol start="2">
+<li>
+<p>El plazo máximo para dictar y notificar la resolución será de tres meses. Transcurrido este plazo sin que recaiga resolución, se podrá entender desestimado el recurso, salvo en el supuesto previsto en el artículo 24.1, tercer párrafo.</p>
+</li>
+<li>
+<p>Contra la resolución de un recurso de alzada no cabrá ningún otro recurso administrativo, salvo el recurso extraordinario de revisión, en los casos establecidos en el artículo 125.1.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-123-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 123 LPAC</h5>
+<p><em>Objeto y naturaleza.</em></p>
+<ol>
+<li>
+<p>Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.</p>
+</li>
+<li>
+<p>No se podrá interponer recurso contencioso-administrativo hasta que sea resuelto expresamente o se haya producido la desestimación presunta del recurso de reposición interpuesto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-124-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 124 LPAC</h5>
+<p><em>Plazos.</em></p>
+<ol>
+<li>El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Transcurrido dicho plazo, únicamente podrá interponerse recurso contencioso-administrativo, sin perjuicio, en su caso, de la procedencia del recurso extraordinario de revisión.</li>
+</ol>
+<p>Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzca el acto presunto.</p>
+<ol start="2">
+<li>
+<p>El plazo máximo para dictar y notificar la resolución del recurso será de un mes.</p>
+</li>
+<li>
+<p>Contra la resolución de un recurso de reposición no podrá interponerse de nuevo dicho recurso.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-125-lpac" tabindex="-1"><h5 class="art-titulo">Artículo 125 LPAC</h5>
+<p><em>Objeto y plazos.</em></p>
+<ol>
+<li>Contra los actos firmes en vía administrativa podrá interponerse el recurso extraordinario de revisión ante el órgano administrativo que los dictó, que también será el competente para su resolución, cuando concurra alguna de las circunstancias siguientes:</li>
+</ol>
+<p>a) Que al dictarlos se hubiera incurrido en error de hecho, que resulte de los propios documentos incorporados al expediente.</p>
+<p>b) Que aparezcan documentos de valor esencial para la resolución del asunto que, aunque sean posteriores, evidencien el error de la resolución recurrida.</p>
+<p>c) Que en la resolución hayan influido esencialmente documentos o testimonios declarados falsos por sentencia judicial firme, anterior o posterior a aquella resolución.</p>
+<p>d) Que la resolución se hubiese dictado como consecuencia de prevaricación, cohecho, violencia, maquinación fraudulenta u otra conducta punible y se haya declarado así en virtud de sentencia judicial firme.</p>
+<ol start="2">
+<li>
+<p>El recurso extraordinario de revisión se interpondrá, cuando se trate de la causa a) del apartado anterior, dentro del plazo de cuatro años siguientes a la fecha de la notificación de la resolución impugnada. En los demás casos, el plazo será de tres meses a contar desde el conocimiento de los documentos o desde que la sentencia judicial quedó firme.</p>
+</li>
+<li>
+<p>Lo establecido en el presente artículo no perjudica el derecho de los interesados a formular la solicitud y la instancia a que se refieren los artículos 106 y 109.2 de la presente Ley ni su derecho a que las mismas se sustancien y resuelvan.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">RD 203/2021: comunicaciones y notificaciones electrónicas (arts. 41 a 45)</h4>
+<div class="articulo" id="art-41-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 41 RD 203/2021</h5>
+<p><em>Comunicaciones administrativas a las personas interesadas por medios electrónicos.</em></p>
+<p>Cuando de acuerdo con lo previsto en el artículo 14 de la Ley 39/2015, de 1 de octubre, la relación de las personas interesadas con las Administraciones Públicas deba realizarse por medios electrónicos, serán objeto de comunicación al interesado por medios electrónicos, al menos:</p>
+<p>a) La fecha y, en su caso, hora efectiva de inicio del cómputo de plazos que haya de cumplir la Administración tras la presentación del documento o documentos en el registro electrónico, de acuerdo con lo previsto en el artículo 31.2.c) de la Ley 39/2015, de 1 de octubre.</p>
+<p>b) La fecha en que la solicitud ha sido recibida en el órgano competente, el plazo máximo para resolver el procedimiento y para la práctica de la notificación de los actos que le pongan término, así como de los efectos del silencio administrativo, de acuerdo con lo previsto en el artículo 21.4 de la Ley 39/2015, de 1 de octubre.</p>
+<p>c) La solicitud de pronunciamiento previo y preceptivo a un órgano de la Unión Europea y la notificación del pronunciamiento de ese órgano de la Unión Europea a la Administración instructora de acuerdo con lo previsto en el artículo 22.1.b) de la Ley 39/2015, de 1 de octubre.</p>
+<p>d) La existencia, desde que se tenga constancia de la misma, de un procedimiento no finalizado en el ámbito de la Unión Europea que condicione directamente el contenido de la resolución, así como la finalización de dicho procedimiento de acuerdo con lo previsto en el artículo 22.1.c) de la Ley 39/2015, de 1 de octubre.</p>
+<p>e) La solicitud de un informe preceptivo a un órgano de la misma o distinta Administración y la recepción, en su caso, de dicho informe, de acuerdo con lo previsto en el artículo 22.1.d) de la Ley 39/2015, de 1 de octubre.</p>
+<p>f) La solicitud de previo pronunciamiento de un órgano jurisdiccional, cuando este sea indispensable para la resolución del procedimiento, así como el contenido del pronunciamiento cuando la Administración actuante tenga la constancia del mismo de acuerdo con lo previsto en el artículo 22.1.g) de la Ley 39/2015, de 1 de octubre.</p>
+<p>g) La realización del requerimiento de anulación o revisión de actos entre administraciones previsto en el artículo 22.2.a) de la Ley 39/2015, de 1 de octubre, así como su cumplimiento o, en su caso, la resolución del correspondiente recurso contencioso-administrativo.</p>
+</div><div class="articulo" id="art-42-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 42 RD 203/2021</h5>
+<p><em>Práctica de las notificaciones a través de medios electrónicos.</em></p>
+<ol>
+<li>De acuerdo con lo previsto en el artículo 43.1 de la Ley 39/2015, de 1 de octubre, las notificaciones por medios electrónicos se practicarán mediante comparecencia en la sede electrónica o sede electrónica asociada de la Administración, organismo público o entidad de derecho público vinculado o dependiente actuante, a través de la Dirección Electrónica Habilitada única o mediante ambos sistemas, según disponga cada Administración, organismo público o entidad de derecho público vinculado o dependiente, debiendo quedar constancia de la fecha y hora del acceso al contenido de la misma, o del rechazo de la notificación.</li>
+</ol>
+<p>En caso de que la Administración, organismo o entidad actuante lleve a cabo la puesta a disposición de las notificaciones por ambos sistemas, para el cómputo de plazos y el resto de efectos jurídicos se tomará la fecha y hora de acceso al contenido o el rechazo de la notificación por el interesado o su representante en el sistema en el que haya ocurrido en primer lugar. A tal efecto se habrá de disponer de los medios electrónicos necesarios para sincronizar de forma automatizada en uno y otro sistema la información sobre el estado de la notificación con objeto de garantizar la eficacia y seguridad jurídica en la tramitación del procedimiento.</p>
+<ol start="2">
+<li>
+<p>Con independencia de que un interesado no esté obligado a relacionarse electrónicamente con las Administraciones Públicas o de que no haya comunicado que se le practiquen notificaciones por medios electrónicos, su comparecencia voluntaria o la de su representante en la sede electrónica o sede asociada de una Administración, organismo público o entidad de derecho público vinculado o dependiente o a través de la Dirección Electrónica Habilitada única, y el posterior acceso al contenido de la notificación o el rechazo expreso de esta tendrá plenos efectos jurídicos.</p>
+</li>
+<li>
+<p>La notificación por comparecencia en la sede electrónica o sede electrónica asociada y a través de la Dirección Electrónica Habilitada única conlleva la puesta a disposición del interesado de un acuse de recibo que permita justificar bien el acceso al contenido de la notificación, bien el rechazo del interesado a recibirla.</p>
+</li>
+</ol>
+<p>El acuse contendrá, como mínimo, la identificación del acto notificado y la persona destinataria, la fecha y hora en la que se produjo la puesta a disposición y la fecha y hora del acceso a su contenido o del rechazo.</p>
+<ol start="4">
+<li>En los supuestos de sucesión de personas físicas o jurídicas, inter vivos o mortis causa, la persona o entidad que sucede al interesado comunicará la sucesión al órgano competente de la tramitación del procedimiento de cuya existencia tenga conocimiento. Dicha comunicación deberá efectuarse tras la efectividad de la sucesión o desde la inscripción de la defunción en el Registro Civil, en el caso de fallecimiento de persona física.</li>
+</ol>
+<p>El órgano responsable de la tramitación procederá, en su caso, en procedimientos no finalizados, a autorizar a la persona o entidad sucesora el acceso a las notificaciones electrónicas ya practicadas desde la fecha del hecho causante de la sucesión y a practicar a dicha persona o entidad sucesora las notificaciones electrónicas que se produzcan en lo sucesivo. En el caso en el que la persona física sucesora no estuviera obligada a relacionarse electrónicamente con la Administración y no opte por este cauce de relación, las notificaciones que se produzcan en lo sucesivo deberán practicarse en papel, sin perjuicio de la garantía de acceso al expediente completo.</p>
+<p>La persona o entidad que suceda al interesado en un procedimiento del que conozca su existencia debe comunicar, conforme a lo expuesto en los párrafos anteriores, la sucesión a la Administración Pública a la que corresponda la tramitación de aquel, en el plazo de 15 días hábiles, desde el día siguiente al de la efectividad de la sucesión o desde la inscripción de la defunción en el Registro Civil, en el caso de fallecimiento de persona física. Si la persona o entidad sucesora efectúa la comunicación después de dicho plazo, los defectos en la práctica de notificaciones que se deriven de este incumplimiento, que hubieran acaecido con anterioridad a dicha comunicación, le serán imputables al interesado; dándose por cumplida por la Administración, a todos los efectos, la obligación de puesta a disposición de la notificación electrónica en la sede electrónica o sede electrónica asociada, a través de la Dirección Electrónica Habilitada única o ambas, según proceda, a la persona jurídica o persona física cuya sucesión el interesado no ha hecho valer.</p>
+<ol start="5">
+<li>Toda notificación cuyo emisor pertenezca al ámbito estatal a que se refiere el artículo 1.2 de este Reglamento se pondrá a disposición del interesado a través de la Dirección Electrónica Habilitada única, incluyendo el supuesto previsto en el artículo 42.1 de la Ley 39/2015, de 1 de octubre. Asimismo, los emisores de ámbito estatal podrán notificar en su sede electrónica o sede electrónica asociada de forma complementaria a la puesta a disposición en la Dirección Electrónica Habilitada única.</li>
+</ol>
+</div><div class="articulo" id="art-43-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 43 RD 203/2021</h5>
+<p><em>Aviso de puesta a disposición de la notificación.</em></p>
+<ol>
+<li>De acuerdo con lo previsto en el artículo 41.6 de la Ley 39/2015, de 1 de octubre, con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas, organismos públicos o entidades de derecho público vinculados o dependientes enviarán al interesado o, en su caso, a su representante, aviso informándole de la puesta a disposición de la notificación bien en la Dirección Electrónica Habilitada única, bien en la sede electrónica o sede electrónica asociada de la Administración, u Organismo o Entidad o, en su caso, en ambas.</li>
+</ol>
+<p>La falta de práctica de este aviso, de carácter meramente informativo, no impedirá que la notificación sea considerada plenamente válida.</p>
+<p>El aviso se remitirá al dispositivo electrónico o la dirección de correo electrónico que el interesado haya comunicado voluntariamente al efecto, o a ambos, de acuerdo con lo previsto en el artículo 41.1 de la Ley 39/2015, de 1 de octubre.</p>
+<p>El interesado se hace responsable, por la comunicación a la Administración, organismo público o entidad de derecho público vinculado o dependiente, de que dispone de acceso al dispositivo o dirección de correo electrónico designados. En caso de que dejen de estar operativos o pierda la posibilidad de acceso, el interesado está obligado a comunicar a la Administración que no se realice el aviso en tales medios. El incumplimiento de esta obligación por parte del interesado no conllevará responsabilidad alguna para la Administración por los avisos efectuados a dichos medios no operativos.</p>
+<p>El aviso regulado en este apartado sólo se practicará en caso de que el interesado o su representante hayan comunicado a la Administración un dispositivo electrónico o dirección de correo electrónico al efecto.</p>
+<ol start="2">
+<li>
+<p>Cuando el interesado sea un sujeto obligado a relacionarse por medios electrónicos y la Administración emisora de la notificación no disponga de datos de contacto electrónicos para practicar el aviso de su puesta a disposición, en los procedimientos iniciados de oficio la primera notificación que efectúe la Administración, organismo o entidad se realizará en papel en la forma determinada por el artículo 42.2 de la Ley 39/2015, de 1 de octubre, advirtiendo al interesado en esa primera notificación que las sucesivas se practicarán en forma electrónica por comparecencia en la sede electrónica o sede electrónica asociada que corresponda o, en su caso, a través de la Dirección Electrónica Habilitada única según haya dispuesto para sus notificaciones la Administración, organismo o entidad respectivo, y dándole a conocer que, de acuerdo con lo previsto en el artículo 41.1 de la Ley 39/2015, de 1 de octubre, puede identificar un dispositivo electrónico, una dirección de correo electrónico o ambos para el aviso de la puesta a disposición de las notificaciones electrónicas posteriores.</p>
+</li>
+<li>
+<p>Las Administraciones podrán crear bases de datos de contacto electrónico para la práctica de los avisos de puesta a disposición de notificaciones en su respectivo ámbito.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-44-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 44 RD 203/2021</h5>
+<p><em>Notificación a través de la Dirección Electrónica Habilitada única.</em></p>
+<ol>
+<li>
+<p>La Dirección Electrónica Habilitada única es el sistema de información para la notificación electrónica cuya gestión corresponde al Ministerio de Asuntos Económicos y Transformación Digital en colaboración con el Ministerio de Política Territorial y Función Pública.</p>
+</li>
+<li>
+<p>De acuerdo con lo previsto en el artículo 7.4, la Dirección Electrónica Habilitada única se aloja en la sede electrónica del PAGe de la Administración General del Estado.</p>
+</li>
+<li>
+<p>La adhesión a la Dirección Electrónica Habilitada única se realizará en los términos previstos en el artículo 65.</p>
+</li>
+</ol>
+<p>Todas las Administraciones Públicas y sus organismos públicos y entidades de derecho público vinculados o dependientes colaborarán para establecer sistemas interoperables que permitan que las personas físicas y jurídicas puedan acceder a todas sus notificaciones a través de la Dirección Electrónica Habilitada única, tal como establece el artículo 43 de la Ley 39/2015, de 1 de octubre.</p>
+<p>Esta previsión será aplicable con independencia de cuál sea la Administración que practica la notificación y si las notificaciones se han practicado en papel o por medios electrónicos.</p>
+<ol start="4">
+<li>
+<p>Cuando una incidencia técnica imposibilite el funcionamiento ordinario de la Dirección Electrónica Habilitada única, una vez comunicada dicha incidencia a los órganos, organismos o entidades emisores que la utilicen como medio de notificación, estos podrán determinar una ampliación del plazo no vencido para comparecer y acceder a las notificaciones emitidas. En caso de que también pongan a disposición las notificaciones en su sede electrónica o sede electrónica asociada, deberán publicar también en esta tanto la incidencia técnica acontecida en la Dirección Electrónica Habilitada única como la ampliación concreta, en su caso, del plazo no vencido.</p>
+</li>
+<li>
+<p>Con carácter previo al acceso al contenido de la notificación puesta a disposición del interesado en la Dirección Electrónica Habilitada única, este será informado de que de acuerdo con lo previsto en los artículos 41 y 43 de la Ley 39/2015, de 1 de octubre, dicho acceso al contenido, el rechazo expreso de la notificación o bien la presunción de rechazo por haber transcurrido el plazo de diez días naturales desde la puesta a disposición de la notificación sin acceder al contenido de la misma, dará por efectuado el trámite de notificación y se continuará el procedimiento.</p>
+</li>
+<li>
+<p>Para dar por efectuado el trámite de notificación a efectos jurídicos, en la Dirección Electrónica Habilitada única deberá quedar constancia, con indicación de fecha y hora, del momento del acceso al contenido de la notificación, del rechazo expreso de la misma o del vencimiento del plazo previsto en el artículo 43.2 de la Ley 39/2015, de 1 de octubre.</p>
+</li>
+</ol>
+<p>El estado del trámite de notificación en la Dirección Electrónica Habilitada única se sincronizará automáticamente con la sede electrónica o sede electrónica asociada en la que, en su caso, la notificación también se hubiera puesto a disposición del interesado.</p>
+</div><div class="articulo" id="art-45-rd-203-2021" tabindex="-1"><h5 class="art-titulo">Artículo 45 RD 203/2021</h5>
+<p><em>Notificación electrónica en sede electrónica o sede electrónica asociada.</em></p>
+<ol>
+<li>
+<p>Con carácter previo al acceso al contenido de la notificación puesta a disposición del interesado en la sede electrónica o sede electrónica asociada del emisor de la misma, este será informado de que de acuerdo con lo previsto en los artículos 41 y 43 de la Ley 39/2015, de 1 de octubre, la comparecencia y acceso al contenido, el rechazo expreso de la notificación o bien la presunción de rechazo por haber transcurrido el plazo de diez días naturales desde la puesta a disposición de la notificación sin acceder al contenido de la misma dará por efectuado el trámite de notificación y se continuará el procedimiento.</p>
+</li>
+<li>
+<p>Para dar por efectuado el trámite de notificación a efectos jurídicos, en la sede electrónica o sede electrónica asociada deberá quedar constancia, con indicación de fecha y hora, del momento del acceso al contenido de la notificación, del rechazo expreso de la misma o del vencimiento del plazo previsto en el artículo 43.2 de la Ley 39/2015, de 1 de octubre.</p>
+</li>
+</ol>
+<p>El estado del trámite de notificación en la sede electrónica o sede electrónica asociada se sincronizará automáticamente con la Dirección Electrónica Habilitada única si la notificación también se hubiera puesto a disposición del interesado en aquella.</p>
+<ol start="3">
+<li>De conformidad con el artículo 43.3 de la Ley 39/2015, de 1 de octubre, se entenderá cumplida la obligación de notificar en plazo por parte de la Administración, a que se refiere el artículo 40.4 de dicha ley, con la puesta a disposición de la notificación en la sede o en la dirección electrónica habilitada única.</li>
+</ol>
+</div><h4 class="ley-grupo">LJCA: plazo del recurso contencioso-administrativo (art. 46)</h4>
+<div class="articulo" id="art-46-ljca" tabindex="-1"><h5 class="art-titulo">Artículo 46 LJCA</h5>
+<ol>
+<li>
+<p>El plazo para interponer el recurso contencioso-administrativo será de dos meses contados desde el día siguiente al de la publicación de la disposición impugnada o al de la notificación o publicación del acto que ponga fin a la vía administrativa, si fuera expreso. Si no lo fuera, el plazo será de seis meses y se contará, para el solicitante y otros posibles interesados, a partir del día siguiente a aquél en que, de acuerdo con su normativa específica, se produzca el acto presunto.</p>
+</li>
+<li>
+<p>En los supuestos previstos en el artículo 29, los dos meses se contarán a partir del día siguiente al vencimiento de los plazos señalados en dicho artículo.</p>
+</li>
+<li>
+<p>Si el recurso contencioso-administrativo se dirigiera contra una actuación en vía de hecho, el plazo para interponer el recurso será de diez días a contar desde el día siguiente a la terminación del plazo establecido en el artículo 30. Si no hubiere requerimiento, el plazo será de veinte días desde el día en que se inició la actuación administrativa en vía de hecho.</p>
+</li>
+<li>
+<p>El plazo para interponer el recurso contencioso-administrativo se contará desde el día siguiente a aquel en que se notifique la resolución expresa del recurso potestativo de reposición o en que éste deba entenderse presuntamente desestimado.</p>
+</li>
+<li>
+<p>El plazo para interponer recurso de lesividad será de dos meses a contar desde el día siguiente a la fecha de la declaración de lesividad.</p>
+</li>
+<li>
+<p>En los litigios entre Administraciones, el plazo para interponer recurso contencioso-administrativo será de dos meses, salvo que por Ley se establezca otra cosa. Cuando hubiera precedido el requerimiento regulado en los tres primeros apartados del artículo 44, el plazo se contará desde el día siguiente a aquel en que se reciba la comunicación del acuerdo expreso o se entienda presuntamente rechazado.</p>
+</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-contenido-eficacia-y-plazos">1. Contenido, eficacia y plazos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: contenido, eficacia y plazos
 ? Una resolución se dicta el día 2 y la notificación sale de la unidad el día 12, dentro del plazo, pero el interesado la recibe el día 20. ¿Ha cumplido la Administración el art. 40.2 LPAC?
 + Sí: el plazo es para cursarla, no para que llegue
@@ -1442,7 +1945,7 @@ marcar: D4
 &gt; Art. 30.3 LPAC: los plazos en días se cuentan «a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto». No cuenta el propio día de la notificación ni la fecha del acto.
 ~ Art. 30.3 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-el-medio-y-la-notificación-en-papel">2. El medio y la notificación en papel</h3>
+<h4 class="n3" id="2-el-medio-y-la-notificación-en-papel">2. El medio y la notificación en papel</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: el medio y la notificación en papel
 ? Una vecina que eligió la vía electrónica pasa por la oficina de asistencia en materia de registros y pide que le notifiquen allí, en papel, una resolución pendiente. ¿Se puede?
 + Sí, si pide la notificación personal en ese momento
@@ -1484,7 +1987,7 @@ marcar: D4
 &gt; Art. 42.2 LPAC: puede hacerse cargo «cualquier persona mayor de catorce años que se encuentre en el domicilio y haga constar su identidad». Las dos condiciones son necesarias, y ser familiar no suple la edad. Si nadie mayor de catorce años la recoge, se anota el intento y se repite.
 ~ Art. 42.2 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-la-notificación-electrónica">3. La notificación electrónica</h3>
+<h4 class="n3" id="3-la-notificación-electrónica">3. La notificación electrónica</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: la notificación electrónica
 ? El plazo máximo de un procedimiento vence el día 20. El 19, la Administración pone la notificación en la DEHú, y la empresa accede el 25. ¿Notificó la Administración en plazo?
 + Sí: basta la puesta a disposición
@@ -1526,7 +2029,7 @@ marcar: D4
 &gt; Art. 44.5 RD 203/2021 (y art. 45.1 RD 203/2021 para la sede): se le informa de que el acceso al contenido, el rechazo expreso o la presunción de rechazo por haber pasado diez días naturales sin acceder dará por efectuado el trámite y se continuará el procedimiento. No hay multa y los días son naturales, no hábiles.
 ~ Art. 44.5 RD 203/2021.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-anuncio-publicación-y-pie-de-recurso">4. Anuncio, publicación y pie de recurso</h3>
+<h4 class="n3" id="4-anuncio-publicación-y-pie-de-recurso">4. Anuncio, publicación y pie de recurso</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: anuncio, publicación y pie de recurso
 ? Una Administración aprueba un acto dirigido a todos los usuarios, presentes y futuros, de un servicio público (una pluralidad indeterminada de personas). ¿Cómo se comunica?
 + Por publicación, con efectos de notificación
@@ -1569,7 +2072,7 @@ marcar: D4
 ~ Art. 124.2 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué diferencia hay entre validez y eficacia de un acto, y qué tiene que ver la notificación?</li>
@@ -1594,7 +2097,7 @@ marcar: D4
 <li>No pone fin: alzada ante el superior jerárquico, un mes (arts. 121 y 122 LPAC). Pone fin: reposición potestativa ante el mismo órgano en un mes (arts. 123 y 124 LPAC) o contencioso en dos meses (art. 46.1 LJCA). Contra la resolución de una alzada, contencioso.</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿En cuántos días, como máximo, desde que se dicta el acto hay que cursar la notificación?
@@ -1669,7 +2172,7 @@ marcar: D4
 &gt; Art. 41.2.b LPAC: las que contengan medios de pago a favor de los obligados, tales como cheques.
 ~ Art. 41.2 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Estas preguntas son las que puso el INAP en los exámenes TAI sobre este tema, con la respuesta de la plantilla definitiva y comprobadas con la ley vigente. Entre paréntesis tienes de qué examen sale cada una.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Conforme al artículo 30 de la Ley 39/2015, de Procedimiento Administrativo Común de las Administraciones Públicas, el cómputo de plazos señalados en días, siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, se entienden como: (TAI 2019, libre)
@@ -1689,36 +2192,7 @@ marcar: D4
 ~ Repasa los arts. 40.2, 41.1, 42.2 y 44 LPAC.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes si la notificación está completa</th>
-<td>Repasa QUÉ-FIN-RE-ÓR-PLA del art. 40.2 LPAC: texto íntegro, fin de vía, recursos, órgano y plazo, más la cláusula de cierre</td>
-</tr>
-<tr><th scope="row">Mezclas los dos «diez días»</th>
-<td>Los del art. 40.2 LPAC son hábiles y para cursarla; los del art. 43.2 LPAC son naturales y llevan al rechazo electrónico</td>
-</tr>
-<tr><th scope="row">Dudas con el segundo intento en papel</th>
-<td>Regla 14-3-3 del art. 42.2 LPAC: mayor de 14 años, 3 días siguientes, la otra franja respecto de las quince horas y 3 horas de margen</td>
-</tr>
-<tr><th scope="row">No sabes si va anuncio o publicación</th>
-<td>Anuncio en el BOE (art. 44 LPAC) si no se puede notificar a un interesado concreto; publicación (art. 45 LPAC) si son muchos e indeterminados o es una oposición</td>
-</tr>
-<tr><th scope="row">Te equivocas de recurso en el pie</th>
-<td>Primero, si pone fin a la vía (art. 114 LPAC). No: alzada en un mes. Sí: reposición en un mes o contencioso en dos meses</td>
-</tr>
-<tr><th scope="row">Un plazo en meses no te cuadra</th>
-<td>Mismo número de día en el mes de vencimiento, último día del mes si no existe, y siguiente hábil si cae en inhábil (art. 30.4 y 30.5 LPAC)</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 31
 examen: si
@@ -1882,7 +2356,7 @@ examen: si
 &gt; Art. 43.1 RD 203/2021: el interesado se hace responsable de tener acceso al dispositivo o al correo que comunicó y, si dejan de funcionar, está obligado a decir que no se le avise ahí; si no lo hace, eso «no conllevará responsabilidad alguna para la Administración». No hay que repetir avisos en papel, las notificaciones siguen siendo válidas y el plazo no se suspende.
 ~ Art. 43.1 RD 203/2021.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1890,443 +2364,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal=""><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes el texto vigente, copiado del BOE consolidado, de todo lo que cita el tema: de la LPAC (Ley 39/2015), los arts. 5, 14, 30, 39 a 46, 112, 114 y 121 a 125; del RD 203/2021, los arts. 41 a 45; y de la LJCA (Ley 29/1998), el art. 46.</p>
-<details class="ley-todo"><summary>Ver los 24 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">LPAC: representación y relación electrónica (arts. 5 y 14)</h3>
-<div class="articulo" id="art-5-lpac" tabindex="-1"><h4>Artículo 5 LPAC</h4>
-<p><em>Representación.</em></p>
-<ol>
-<li>
-<p>Los interesados con capacidad de obrar podrán actuar por medio de representante, entendiéndose con éste las actuaciones administrativas, salvo manifestación expresa en contra del interesado.</p>
-</li>
-<li>
-<p>Las personas físicas con capacidad de obrar y las personas jurídicas, siempre que ello esté previsto en sus Estatutos, podrán actuar en representación de otras ante las Administraciones Públicas.</p>
-</li>
-<li>
-<p>Para formular solicitudes, presentar declaraciones responsables o comunicaciones, interponer recursos, desistir de acciones y renunciar a derechos en nombre de otra persona, deberá acreditarse la representación. Para los actos y gestiones de mero trámite se presumirá aquella representación.</p>
-</li>
-<li>
-<p>La representación podrá acreditarse mediante cualquier medio válido en Derecho que deje constancia fidedigna de su existencia.</p>
-</li>
-</ol>
-<p>A estos efectos, se entenderá acreditada la representación realizada mediante apoderamiento apud acta efectuado por comparecencia personal o comparecencia electrónica en la correspondiente sede electrónica, o a través de la acreditación de su inscripción en el registro electrónico de apoderamientos de la Administración Pública competente.</p>
-<ol start="5">
-<li>
-<p>El órgano competente para la tramitación del procedimiento deberá incorporar al expediente administrativo acreditación de la condición de representante y de los poderes que tiene reconocidos en dicho momento. El documento electrónico que acredite el resultado de la consulta al registro electrónico de apoderamientos correspondiente tendrá la condición de acreditación a estos efectos.</p>
-</li>
-<li>
-<p>La falta o insuficiente acreditación de la representación no impedirá que se tenga por realizado el acto de que se trate, siempre que se aporte aquélla o se subsane el defecto dentro del plazo de diez días que deberá conceder al efecto el órgano administrativo, o de un plazo superior cuando las circunstancias del caso así lo requieran.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas podrán habilitar con carácter general o específico a personas físicas o jurídicas autorizadas para la realización de determinadas transacciones electrónicas en representación de los interesados. Dicha habilitación deberá especificar las condiciones y obligaciones a las que se comprometen los que así adquieran la condición de representantes, y determinará la presunción de validez de la representación salvo que la normativa de aplicación prevea otra cosa. Las Administraciones Públicas podrán requerir, en cualquier momento, la acreditación de dicha representación. No obstante, siempre podrá comparecer el interesado por sí mismo en el procedimiento.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-14-lpac" tabindex="-1"><h4>Artículo 14 LPAC</h4>
-<p><em>Derecho y obligación de relacionarse electrónicamente con las Administraciones Públicas.</em></p>
-<ol>
-<li>
-<p>Las personas físicas podrán elegir en todo momento si se comunican con las Administraciones Públicas para el ejercicio de sus derechos y obligaciones a través de medios electrónicos o no, salvo que estén obligadas a relacionarse a través de medios electrónicos con las Administraciones Públicas. El medio elegido por la persona para comunicarse con las Administraciones Públicas podrá ser modificado por aquella en cualquier momento.</p>
-</li>
-<li>
-<p>En todo caso, estarán obligados a relacionarse a través de medios electrónicos con las Administraciones Públicas para la realización de cualquier trámite de un procedimiento administrativo, al menos, los siguientes sujetos:</p>
-</li>
-</ol>
-<p>a) Las personas jurídicas.</p>
-<p>b) Las entidades sin personalidad jurídica.</p>
-<p>c) Quienes ejerzan una actividad profesional para la que se requiera colegiación obligatoria, para los trámites y actuaciones que realicen con las Administraciones Públicas en ejercicio de dicha actividad profesional. En todo caso, dentro de este colectivo se entenderán incluidos los notarios y registradores de la propiedad y mercantiles.</p>
-<p>d) Quienes representen a un interesado que esté obligado a relacionarse electrónicamente con la Administración.</p>
-<p>e) Los empleados de las Administraciones Públicas para los trámites y actuaciones que realicen con ellas por razón de su condición de empleado público, en la forma en que se determine reglamentariamente por cada Administración.</p>
-<ol start="3">
-<li>Reglamentariamente, las Administraciones podrán establecer la obligación de relacionarse con ellas a través de medios electrónicos para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: cómputo de plazos (art. 30)</h3>
-<div class="articulo" id="art-30-lpac" tabindex="-1"><h4>Artículo 30 LPAC</h4>
-<p><em>Cómputo de plazos.</em></p>
-<ol>
-<li>Salvo que por Ley o en el Derecho de la Unión Europea se disponga otro cómputo, cuando los plazos se señalen por horas, se entiende que éstas son hábiles. Son hábiles todas las horas del día que formen parte de un día hábil.</li>
-</ol>
-<p>Los plazos expresados por horas se contarán de hora en hora y de minuto en minuto desde la hora y minuto en que tenga lugar la notificación o publicación del acto de que se trate y no podrán tener una duración superior a veinticuatro horas, en cuyo caso se expresarán en días.</p>
-<ol start="2">
-<li>Siempre que por Ley o en el Derecho de la Unión Europea no se exprese otro cómputo, cuando los plazos se señalen por días, se entiende que éstos son hábiles, excluyéndose del cómputo los sábados, los domingos y los declarados festivos.</li>
-</ol>
-<p>Cuando los plazos se hayan señalado por días naturales por declararlo así una ley o por el Derecho de la Unión Europea, se hará constar esta circunstancia en las correspondientes notificaciones.</p>
-<ol start="3">
-<li>
-<p>Los plazos expresados en días se contarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o la desestimación por silencio administrativo.</p>
-</li>
-<li>
-<p>Si el plazo se fija en meses o años, éstos se computarán a partir del día siguiente a aquel en que tenga lugar la notificación o publicación del acto de que se trate, o desde el siguiente a aquel en que se produzca la estimación o desestimación por silencio administrativo.</p>
-</li>
-</ol>
-<p>El plazo concluirá el mismo día en que se produjo la notificación, publicación o silencio administrativo en el mes o el año de vencimiento. Si en el mes de vencimiento no hubiera día equivalente a aquel en que comienza el cómputo, se entenderá que el plazo expira el último día del mes.</p>
-<ol start="5">
-<li>
-<p>Cuando el último día del plazo sea inhábil, se entenderá prorrogado al primer día hábil siguiente.</p>
-</li>
-<li>
-<p>Cuando un día fuese hábil en el municipio o Comunidad Autónoma en que residiese el interesado, e inhábil en la sede del órgano administrativo, o a la inversa, se considerará inhábil en todo caso.</p>
-</li>
-<li>
-<p>La Administración General del Estado y las Administraciones de las Comunidades Autónomas, con sujeción al calendario laboral oficial, fijarán, en su respectivo ámbito, el calendario de días inhábiles a efectos de cómputos de plazos. El calendario aprobado por las Comunidades Autónomas comprenderá los días inhábiles de las Entidades Locales correspondientes a su ámbito territorial, a las que será de aplicación.</p>
-</li>
-</ol>
-<p>Dicho calendario deberá publicarse antes del comienzo de cada año en el diario oficial que corresponda, así como en otros medios de difusión que garanticen su conocimiento generalizado.</p>
-<ol start="8">
-<li>La declaración de un día como hábil o inhábil a efectos de cómputo de plazos no determina por sí sola el funcionamiento de los centros de trabajo de las Administraciones Públicas, la organización del tiempo de trabajo o el régimen de jornada y horarios de las mismas.</li>
-</ol>
-</div><h3 class="ley-grupo">LPAC: eficacia y notificación de los actos (arts. 39 a 46)</h3>
-<div class="articulo" id="art-39-lpac" tabindex="-1"><h4>Artículo 39 LPAC</h4>
-<p><em>Efectos.</em></p>
-<ol>
-<li>
-<p>Los actos de las Administraciones Públicas sujetos al Derecho Administrativo se presumirán válidos y producirán efectos desde la fecha en que se dicten, salvo que en ellos se disponga otra cosa.</p>
-</li>
-<li>
-<p>La eficacia quedará demorada cuando así lo exija el contenido del acto o esté supeditada a su notificación, publicación o aprobación superior.</p>
-</li>
-<li>
-<p>Excepcionalmente, podrá otorgarse eficacia retroactiva a los actos cuando se dicten en sustitución de actos anulados, así como cuando produzcan efectos favorables al interesado, siempre que los supuestos de hecho necesarios existieran ya en la fecha a que se retrotraiga la eficacia del acto y ésta no lesione derechos o intereses legítimos de otras personas.</p>
-</li>
-<li>
-<p>Las normas y actos dictados por los órganos de las Administraciones Públicas en el ejercicio de su propia competencia deberán ser observadas por el resto de los órganos administrativos, aunque no dependan jerárquicamente entre sí o pertenezcan a otra Administración.</p>
-</li>
-<li>
-<p>Cuando una Administración Pública tenga que dictar, en el ámbito de sus competencias, un acto que necesariamente tenga por base otro dictado por una Administración Pública distinta y aquélla entienda que es ilegal, podrá requerir a ésta previamente para que anule o revise el acto de acuerdo con lo dispuesto en el artículo 44 de la Ley 29/1998, de 13 de julio, reguladora de la Jurisdicción Contencioso- Administrativa, y, de rechazar el requerimiento, podrá interponer recurso contencioso-administrativo. En estos casos, quedará suspendido el procedimiento para dictar resolución.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-40-lpac" tabindex="-1"><h4>Artículo 40 LPAC</h4>
-<p><em>Notificación.</em></p>
-<ol>
-<li>
-<p>El órgano que dicte las resoluciones y actos administrativos los notificará a los interesados cuyos derechos e intereses sean afectados por aquéllos, en los términos previstos en los artículos siguientes.</p>
-</li>
-<li>
-<p>Toda notificación deberá ser cursada dentro del plazo de diez días a partir de la fecha en que el acto haya sido dictado, y deberá contener el texto íntegro de la resolución, con indicación de si pone fin o no a la vía administrativa, la expresión de los recursos que procedan, en su caso, en vía administrativa y judicial, el órgano ante el que hubieran de presentarse y el plazo para interponerlos, sin perjuicio de que los interesados puedan ejercitar, en su caso, cualquier otro que estimen procedente.</p>
-</li>
-<li>
-<p>Las notificaciones que, conteniendo el texto íntegro del acto, omitiesen alguno de los demás requisitos previstos en el apartado anterior, surtirán efecto a partir de la fecha en que el interesado realice actuaciones que supongan el conocimiento del contenido y alcance de la resolución o acto objeto de la notificación, o interponga cualquier recurso que proceda.</p>
-</li>
-<li>
-<p>Sin perjuicio de lo establecido en el apartado anterior, y a los solos efectos de entender cumplida la obligación de notificar dentro del plazo máximo de duración de los procedimientos, será suficiente la notificación que contenga, cuando menos, el texto íntegro de la resolución, así como el intento de notificación debidamente acreditado.</p>
-</li>
-<li>
-<p>Las Administraciones Públicas podrán adoptar las medidas que consideren necesarias para la protección de los datos personales que consten en las resoluciones y actos administrativos, cuando éstos tengan por destinatarios a más de un interesado.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-41-lpac" tabindex="-1"><h4>Artículo 41 LPAC</h4>
-<p><em>Condiciones generales para la práctica de las notificaciones.</em></p>
-<ol>
-<li>Las notificaciones se practicarán preferentemente por medios electrónicos y, en todo caso, cuando el interesado resulte obligado a recibirlas por esta vía.</li>
-</ol>
-<p>No obstante lo anterior, las Administraciones podrán practicar las notificaciones por medios no electrónicos en los siguientes supuestos:</p>
-<p>a) Cuando la notificación se realice con ocasión de la comparecencia espontánea del interesado o su representante en las oficinas de asistencia en materia de registro y solicite la comunicación o notificación personal en ese momento.</p>
-<p>b) Cuando para asegurar la eficacia de la actuación administrativa resulte necesario practicar la notificación por entrega directa de un empleado público de la Administración notificante.</p>
-<p>Con independencia del medio utilizado, las notificaciones serán válidas siempre que permitan tener constancia de su envío o puesta a disposición, de la recepción o acceso por el interesado o su representante, de sus fechas y horas, del contenido íntegro, y de la identidad fidedigna del remitente y destinatario de la misma. La acreditación de la notificación efectuada se incorporará al expediente.</p>
-<p>Los interesados que no estén obligados a recibir notificaciones electrónicas, podrán decidir y comunicar en cualquier momento a la Administración Pública, mediante los modelos normalizados que se establezcan al efecto, que las notificaciones sucesivas se practiquen o dejen de practicarse por medios electrónicos.</p>
-<p>Reglamentariamente, las Administraciones podrán establecer la obligación de practicar electrónicamente las notificaciones para determinados procedimientos y para ciertos colectivos de personas físicas que por razón de su capacidad económica, técnica, dedicación profesional u otros motivos quede acreditado que tienen acceso y disponibilidad de los medios electrónicos necesarios.</p>
-<p>Adicionalmente, el interesado podrá identificar un dispositivo electrónico y/o una dirección de correo electrónico que servirán para el envío de los avisos regulados en este artículo, pero no para la práctica de notificaciones.</p>
-<ol start="2">
-<li>En ningún caso se efectuarán por medios electrónicos las siguientes notificaciones:</li>
-</ol>
-<p>a) Aquellas en las que el acto a notificar vaya acompañado de elementos que no sean susceptibles de conversión en formato electrónico.</p>
-<p>b) Las que contengan medios de pago a favor de los obligados, tales como cheques.</p>
-<ol start="3">
-<li>En los procedimientos iniciados a solicitud del interesado, la notificación se practicará por el medio señalado al efecto por aquel. Esta notificación será electrónica en los casos en los que exista obligación de relacionarse de esta forma con la Administración.</li>
-</ol>
-<p>Cuando no fuera posible realizar la notificación de acuerdo con lo señalado en la solicitud, se practicará en cualquier lugar adecuado a tal fin, y por cualquier medio que permita tener constancia de la recepción por el interesado o su representante, así como de la fecha, la identidad y el contenido del acto notificado.</p>
-<ol start="4">
-<li>
-<p>En los procedimientos iniciados de oficio, a los solos efectos de su iniciación, las Administraciones Públicas podrán recabar, mediante consulta a las bases de datos del Instituto Nacional de Estadística, los datos sobre el domicilio del interesado recogidos en el Padrón Municipal, remitidos por las Entidades Locales en aplicación de lo previsto en la Ley 7/1985, de 2 de abril, reguladora de las Bases del Régimen Local.</p>
-</li>
-<li>
-<p>Cuando el interesado o su representante rechace la notificación de una actuación administrativa, se hará constar en el expediente, especificándose las circunstancias del intento de notificación y el medio, dando por efectuado el trámite y siguiéndose el procedimiento.</p>
-</li>
-<li>
-<p>Con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas enviarán un aviso al dispositivo electrónico y/o a la dirección de correo electrónico del interesado que éste haya comunicado, informándole de la puesta a disposición de una notificación en la sede electrónica de la Administración u Organismo correspondiente o en la dirección electrónica habilitada única. La falta de práctica de este aviso no impedirá que la notificación sea considerada plenamente válida.</p>
-</li>
-<li>
-<p>Cuando el interesado fuera notificado por distintos cauces, se tomará como fecha de notificación la de aquélla que se hubiera producido en primer lugar.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-42-lpac" tabindex="-1"><h4>Artículo 42 LPAC</h4>
-<p><em>Práctica de las notificaciones en papel.</em></p>
-<ol>
-<li>
-<p>Todas las notificaciones que se practiquen en papel deberán ser puestas a disposición del interesado en la sede electrónica de la Administración u Organismo actuante para que pueda acceder al contenido de las mismas de forma voluntaria.</p>
-</li>
-<li>
-<p>Cuando la notificación se practique en el domicilio del interesado, de no hallarse presente éste en el momento de entregarse la notificación, podrá hacerse cargo de la misma cualquier persona mayor de catorce años que se encuentre en el domicilio y haga constar su identidad. Si nadie se hiciera cargo de la notificación, se hará constar esta circunstancia en el expediente, junto con el día y la hora en que se intentó la notificación, intento que se repetirá por una sola vez y en una hora distinta dentro de los tres días siguientes. En caso de que el primer intento de notificación se haya realizado antes de las quince horas, el segundo intento deberá realizarse después de las quince horas y viceversa, dejando en todo caso al menos un margen de diferencia de tres horas entre ambos intentos de notificación. Si el segundo intento también resultara infructuoso, se procederá en la forma prevista en el artículo 44.</p>
-</li>
-<li>
-<p>Cuando el interesado accediera al contenido de la notificación en sede electrónica, se le ofrecerá la posibilidad de que el resto de notificaciones se puedan realizar a través de medios electrónicos.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-43-lpac" tabindex="-1"><h4>Artículo 43 LPAC</h4>
-<p><em>Práctica de las notificaciones a través de medios electrónicos.</em></p>
-<ol>
-<li>Las notificaciones por medios electrónicos se practicarán mediante comparecencia en la sede electrónica de la Administración u Organismo actuante, a través de la dirección electrónica habilitada única o mediante ambos sistemas, según disponga cada Administración u Organismo.</li>
-</ol>
-<p>A los efectos previstos en este artículo, se entiende por comparecencia en la sede electrónica, el acceso por el interesado o su representante debidamente identificado al contenido de la notificación.</p>
-<ol start="2">
-<li>Las notificaciones por medios electrónicos se entenderán practicadas en el momento en que se produzca el acceso a su contenido.</li>
-</ol>
-<p>Cuando la notificación por medios electrónicos sea de carácter obligatorio, o haya sido expresamente elegida por el interesado, se entenderá rechazada cuando hayan transcurrido diez días naturales desde la puesta a disposición de la notificación sin que se acceda a su contenido.</p>
-<ol start="3">
-<li>
-<p>Se entenderá cumplida la obligación a la que se refiere el artículo 40.4 con la puesta a disposición de la notificación en la sede electrónica de la Administración u Organismo actuante o en la dirección electrónica habilitada única.</p>
-</li>
-<li>
-<p>Los interesados podrán acceder a las notificaciones desde el Punto de Acceso General electrónico de la Administración, que funcionará como un portal de acceso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-44-lpac" tabindex="-1"><h4>Artículo 44 LPAC</h4>
-<p><em>Notificación infructuosa.</em></p>
-<p>Cuando los interesados en un procedimiento sean desconocidos, se ignore el lugar de la notificación o bien, intentada ésta, no se hubiese podido practicar, la notificación se hará por medio de un anuncio publicado en el «Boletín Oficial del Estado».</p>
-<p>Asimismo, previamente y con carácter facultativo, las Administraciones podrán publicar un anuncio en el boletín oficial de la Comunidad Autónoma o de la Provincia, en el tablón de edictos del Ayuntamiento del último domicilio del interesado o del Consulado o Sección Consular de la Embajada correspondiente.</p>
-<p>Las Administraciones Públicas podrán establecer otras formas de notificación complementarias a través de los restantes medios de difusión, que no excluirán la obligación de publicar el correspondiente anuncio en el «Boletín Oficial del Estado».</p>
-</div><div class="articulo" id="art-45-lpac" tabindex="-1"><h4>Artículo 45 LPAC</h4>
-<p><em>Publicación.</em></p>
-<ol>
-<li>Los actos administrativos serán objeto de publicación cuando así lo establezcan las normas reguladoras de cada procedimiento o cuando lo aconsejen razones de interés público apreciadas por el órgano competente.</li>
-</ol>
-<p>En todo caso, los actos administrativos serán objeto de publicación, surtiendo ésta los efectos de la notificación, en los siguientes casos:</p>
-<p>a) Cuando el acto tenga por destinatario a una pluralidad indeterminada de personas o cuando la Administración estime que la notificación efectuada a un solo interesado es insuficiente para garantizar la notificación a todos, siendo, en este último caso, adicional a la individualmente realizada.</p>
-<p>b) Cuando se trate de actos integrantes de un procedimiento selectivo o de concurrencia competitiva de cualquier tipo. En este caso, la convocatoria del procedimiento deberá indicar el medio donde se efectuarán las sucesivas publicaciones, careciendo de validez las que se lleven a cabo en lugares distintos.</p>
-<ol start="2">
-<li>La publicación de un acto deberá contener los mismos elementos que el artículo 40.2 exige respecto de las notificaciones. Será también aplicable a la publicación lo establecido en el apartado 3 del mismo artículo.</li>
-</ol>
-<p>En los supuestos de publicaciones de actos que contengan elementos comunes, podrán publicarse de forma conjunta los aspectos coincidentes, especificándose solamente los aspectos individuales de cada acto.</p>
-<ol start="3">
-<li>
-<p>La publicación de los actos se realizará en el diario oficial que corresponda, según cual sea la Administración de la que proceda el acto a notificar.</p>
-</li>
-<li>
-<p>Sin perjuicio de lo dispuesto en el artículo 44, la publicación de actos y comunicaciones que, por disposición legal o reglamentaria deba practicarse en tablón de anuncios o edictos, se entenderá cumplida por su publicación en el Diario oficial correspondiente.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-46-lpac" tabindex="-1"><h4>Artículo 46 LPAC</h4>
-<p><em>Indicación de notificaciones y publicaciones.</em></p>
-<p>Si el órgano competente apreciase que la notificación por medio de anuncios o la publicación de un acto lesiona derechos o intereses legítimos, se limitará a publicar en el Diario oficial que corresponda una somera indicación del contenido del acto y del lugar donde los interesados podrán comparecer, en el plazo que se establezca, para conocimiento del contenido íntegro del mencionado acto y constancia de tal conocimiento.</p>
-<p>Adicionalmente y de manera facultativa, las Administraciones podrán establecer otras formas de notificación complementarias a través de los restantes medios de difusión que no excluirán la obligación de publicar en el correspondiente Diario oficial.</p>
-</div><h3 class="ley-grupo">LPAC: recursos administrativos (arts. 112, 114 y 121 a 125)</h3>
-<div class="articulo" id="art-112-lpac" tabindex="-1"><h4>Artículo 112 LPAC</h4>
-<p><em>Objeto y clases.</em></p>
-<ol>
-<li>Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.</li>
-</ol>
-<p>La oposición a los restantes actos de trámite podrá alegarse por los interesados para su consideración en la resolución que ponga fin al procedimiento.</p>
-<ol start="2">
-<li>Las leyes podrán sustituir el recurso de alzada, en supuestos o ámbitos sectoriales determinados, y cuando la especificidad de la materia así lo justifique, por otros procedimientos de impugnación, reclamación, conciliación, mediación y arbitraje, ante órganos colegiados o Comisiones específicas no sometidas a instrucciones jerárquicas, con respeto a los principios, garantías y plazos que la presente Ley reconoce a las personas y a los interesados en todo procedimiento administrativo.</li>
-</ol>
-<p>En las mismas condiciones, el recurso de reposición podrá ser sustituido por los procedimientos a que se refiere el párrafo anterior, respetando su carácter potestativo para el interesado.</p>
-<p>La aplicación de estos procedimientos en el ámbito de la Administración Local no podrá suponer el desconocimiento de las facultades resolutorias reconocidas a los órganos representativos electos establecidos por la Ley.</p>
-<ol start="3">
-<li>Contra las disposiciones administrativas de carácter general no cabrá recurso en vía administrativa.</li>
-</ol>
-<p>Los recursos contra un acto administrativo que se funden únicamente en la nulidad de alguna disposición administrativa de carácter general podrán interponerse directamente ante el órgano que dictó dicha disposición.</p>
-<ol start="4">
-<li>Las reclamaciones económico-administrativas se ajustarán a los procedimientos establecidos por su legislación específica.</li>
-</ol>
-</div><div class="articulo" id="art-114-lpac" tabindex="-1"><h4>Artículo 114 LPAC</h4>
-<p><em>Fin de la vía administrativa.</em></p>
-<ol>
-<li>Ponen fin a la vía administrativa:</li>
-</ol>
-<p>a) Las resoluciones de los recursos de alzada.</p>
-<p>b) Las resoluciones de los procedimientos a que se refiere el artículo 112.2.</p>
-<p>c) Las resoluciones de los órganos administrativos que carezcan de superior jerárquico, salvo que una Ley establezca lo contrario.</p>
-<p>d) Los acuerdos, pactos, convenios o contratos que tengan la consideración de finalizadores del procedimiento.</p>
-<p>e) La resolución administrativa de los procedimientos de responsabilidad patrimonial, cualquiera que fuese el tipo de relación, pública o privada, de que derive.</p>
-<p>f) La resolución de los procedimientos complementarios en materia sancionadora a los que se refiere el artículo 90.4.</p>
-<p>g) Las demás resoluciones de órganos administrativos cuando una disposición legal o reglamentaria así lo establezca.</p>
-<ol start="2">
-<li>Además de lo previsto en el apartado anterior, en el ámbito estatal ponen fin a la vía administrativa los actos y resoluciones siguientes:</li>
-</ol>
-<p>a) Los actos administrativos de los miembros y órganos del Gobierno.</p>
-<p>b) Los emanados de los Ministros y los Secretarios de Estado en el ejercicio de las competencias que tienen atribuidas los órganos de los que son titulares.</p>
-<p>c) Los emanados de los órganos directivos con nivel de Director general o superior, en relación con las competencias que tengan atribuidas en materia de personal.</p>
-<p>d) En los Organismos públicos y entidades de derecho público vinculados o dependientes de la Administración General del Estado, los emanados de los máximos órganos de dirección unipersonales o colegiados, de acuerdo con lo que establezcan sus estatutos, salvo que por ley se establezca otra cosa.</p>
-</div><div class="articulo" id="art-121-lpac" tabindex="-1"><h4>Artículo 121 LPAC</h4>
-<p><em>Objeto.</em></p>
-<ol>
-<li>
-<p>Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó. A estos efectos, los Tribunales y órganos de selección del personal al servicio de las Administraciones Públicas y cualesquiera otros que, en el seno de éstas, actúen con autonomía funcional, se considerarán dependientes del órgano al que estén adscritos o, en su defecto, del que haya nombrado al presidente de los mismos.</p>
-</li>
-<li>
-<p>El recurso podrá interponerse ante el órgano que dictó el acto que se impugna o ante el competente para resolverlo.</p>
-</li>
-</ol>
-<p>Si el recurso se hubiera interpuesto ante el órgano que dictó el acto impugnado, éste deberá remitirlo al competente en el plazo de diez días, con su informe y con una copia completa y ordenada del expediente.</p>
-<p>El titular del órgano que dictó el acto recurrido será responsable directo del cumplimiento de lo previsto en el párrafo anterior.</p>
-</div><div class="articulo" id="art-122-lpac" tabindex="-1"><h4>Artículo 122 LPAC</h4>
-<p><em>Plazos.</em></p>
-<ol>
-<li>El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.</li>
-</ol>
-<p>Si el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.</p>
-<ol start="2">
-<li>
-<p>El plazo máximo para dictar y notificar la resolución será de tres meses. Transcurrido este plazo sin que recaiga resolución, se podrá entender desestimado el recurso, salvo en el supuesto previsto en el artículo 24.1, tercer párrafo.</p>
-</li>
-<li>
-<p>Contra la resolución de un recurso de alzada no cabrá ningún otro recurso administrativo, salvo el recurso extraordinario de revisión, en los casos establecidos en el artículo 125.1.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-123-lpac" tabindex="-1"><h4>Artículo 123 LPAC</h4>
-<p><em>Objeto y naturaleza.</em></p>
-<ol>
-<li>
-<p>Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.</p>
-</li>
-<li>
-<p>No se podrá interponer recurso contencioso-administrativo hasta que sea resuelto expresamente o se haya producido la desestimación presunta del recurso de reposición interpuesto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-124-lpac" tabindex="-1"><h4>Artículo 124 LPAC</h4>
-<p><em>Plazos.</em></p>
-<ol>
-<li>El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Transcurrido dicho plazo, únicamente podrá interponerse recurso contencioso-administrativo, sin perjuicio, en su caso, de la procedencia del recurso extraordinario de revisión.</li>
-</ol>
-<p>Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzca el acto presunto.</p>
-<ol start="2">
-<li>
-<p>El plazo máximo para dictar y notificar la resolución del recurso será de un mes.</p>
-</li>
-<li>
-<p>Contra la resolución de un recurso de reposición no podrá interponerse de nuevo dicho recurso.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-125-lpac" tabindex="-1"><h4>Artículo 125 LPAC</h4>
-<p><em>Objeto y plazos.</em></p>
-<ol>
-<li>Contra los actos firmes en vía administrativa podrá interponerse el recurso extraordinario de revisión ante el órgano administrativo que los dictó, que también será el competente para su resolución, cuando concurra alguna de las circunstancias siguientes:</li>
-</ol>
-<p>a) Que al dictarlos se hubiera incurrido en error de hecho, que resulte de los propios documentos incorporados al expediente.</p>
-<p>b) Que aparezcan documentos de valor esencial para la resolución del asunto que, aunque sean posteriores, evidencien el error de la resolución recurrida.</p>
-<p>c) Que en la resolución hayan influido esencialmente documentos o testimonios declarados falsos por sentencia judicial firme, anterior o posterior a aquella resolución.</p>
-<p>d) Que la resolución se hubiese dictado como consecuencia de prevaricación, cohecho, violencia, maquinación fraudulenta u otra conducta punible y se haya declarado así en virtud de sentencia judicial firme.</p>
-<ol start="2">
-<li>
-<p>El recurso extraordinario de revisión se interpondrá, cuando se trate de la causa a) del apartado anterior, dentro del plazo de cuatro años siguientes a la fecha de la notificación de la resolución impugnada. En los demás casos, el plazo será de tres meses a contar desde el conocimiento de los documentos o desde que la sentencia judicial quedó firme.</p>
-</li>
-<li>
-<p>Lo establecido en el presente artículo no perjudica el derecho de los interesados a formular la solicitud y la instancia a que se refieren los artículos 106 y 109.2 de la presente Ley ni su derecho a que las mismas se sustancien y resuelvan.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">RD 203/2021: comunicaciones y notificaciones electrónicas (arts. 41 a 45)</h3>
-<div class="articulo" id="art-41-rd-203-2021" tabindex="-1"><h4>Artículo 41 RD 203/2021</h4>
-<p><em>Comunicaciones administrativas a las personas interesadas por medios electrónicos.</em></p>
-<p>Cuando de acuerdo con lo previsto en el artículo 14 de la Ley 39/2015, de 1 de octubre, la relación de las personas interesadas con las Administraciones Públicas deba realizarse por medios electrónicos, serán objeto de comunicación al interesado por medios electrónicos, al menos:</p>
-<p>a) La fecha y, en su caso, hora efectiva de inicio del cómputo de plazos que haya de cumplir la Administración tras la presentación del documento o documentos en el registro electrónico, de acuerdo con lo previsto en el artículo 31.2.c) de la Ley 39/2015, de 1 de octubre.</p>
-<p>b) La fecha en que la solicitud ha sido recibida en el órgano competente, el plazo máximo para resolver el procedimiento y para la práctica de la notificación de los actos que le pongan término, así como de los efectos del silencio administrativo, de acuerdo con lo previsto en el artículo 21.4 de la Ley 39/2015, de 1 de octubre.</p>
-<p>c) La solicitud de pronunciamiento previo y preceptivo a un órgano de la Unión Europea y la notificación del pronunciamiento de ese órgano de la Unión Europea a la Administración instructora de acuerdo con lo previsto en el artículo 22.1.b) de la Ley 39/2015, de 1 de octubre.</p>
-<p>d) La existencia, desde que se tenga constancia de la misma, de un procedimiento no finalizado en el ámbito de la Unión Europea que condicione directamente el contenido de la resolución, así como la finalización de dicho procedimiento de acuerdo con lo previsto en el artículo 22.1.c) de la Ley 39/2015, de 1 de octubre.</p>
-<p>e) La solicitud de un informe preceptivo a un órgano de la misma o distinta Administración y la recepción, en su caso, de dicho informe, de acuerdo con lo previsto en el artículo 22.1.d) de la Ley 39/2015, de 1 de octubre.</p>
-<p>f) La solicitud de previo pronunciamiento de un órgano jurisdiccional, cuando este sea indispensable para la resolución del procedimiento, así como el contenido del pronunciamiento cuando la Administración actuante tenga la constancia del mismo de acuerdo con lo previsto en el artículo 22.1.g) de la Ley 39/2015, de 1 de octubre.</p>
-<p>g) La realización del requerimiento de anulación o revisión de actos entre administraciones previsto en el artículo 22.2.a) de la Ley 39/2015, de 1 de octubre, así como su cumplimiento o, en su caso, la resolución del correspondiente recurso contencioso-administrativo.</p>
-</div><div class="articulo" id="art-42-rd-203-2021" tabindex="-1"><h4>Artículo 42 RD 203/2021</h4>
-<p><em>Práctica de las notificaciones a través de medios electrónicos.</em></p>
-<ol>
-<li>De acuerdo con lo previsto en el artículo 43.1 de la Ley 39/2015, de 1 de octubre, las notificaciones por medios electrónicos se practicarán mediante comparecencia en la sede electrónica o sede electrónica asociada de la Administración, organismo público o entidad de derecho público vinculado o dependiente actuante, a través de la Dirección Electrónica Habilitada única o mediante ambos sistemas, según disponga cada Administración, organismo público o entidad de derecho público vinculado o dependiente, debiendo quedar constancia de la fecha y hora del acceso al contenido de la misma, o del rechazo de la notificación.</li>
-</ol>
-<p>En caso de que la Administración, organismo o entidad actuante lleve a cabo la puesta a disposición de las notificaciones por ambos sistemas, para el cómputo de plazos y el resto de efectos jurídicos se tomará la fecha y hora de acceso al contenido o el rechazo de la notificación por el interesado o su representante en el sistema en el que haya ocurrido en primer lugar. A tal efecto se habrá de disponer de los medios electrónicos necesarios para sincronizar de forma automatizada en uno y otro sistema la información sobre el estado de la notificación con objeto de garantizar la eficacia y seguridad jurídica en la tramitación del procedimiento.</p>
-<ol start="2">
-<li>
-<p>Con independencia de que un interesado no esté obligado a relacionarse electrónicamente con las Administraciones Públicas o de que no haya comunicado que se le practiquen notificaciones por medios electrónicos, su comparecencia voluntaria o la de su representante en la sede electrónica o sede asociada de una Administración, organismo público o entidad de derecho público vinculado o dependiente o a través de la Dirección Electrónica Habilitada única, y el posterior acceso al contenido de la notificación o el rechazo expreso de esta tendrá plenos efectos jurídicos.</p>
-</li>
-<li>
-<p>La notificación por comparecencia en la sede electrónica o sede electrónica asociada y a través de la Dirección Electrónica Habilitada única conlleva la puesta a disposición del interesado de un acuse de recibo que permita justificar bien el acceso al contenido de la notificación, bien el rechazo del interesado a recibirla.</p>
-</li>
-</ol>
-<p>El acuse contendrá, como mínimo, la identificación del acto notificado y la persona destinataria, la fecha y hora en la que se produjo la puesta a disposición y la fecha y hora del acceso a su contenido o del rechazo.</p>
-<ol start="4">
-<li>En los supuestos de sucesión de personas físicas o jurídicas, inter vivos o mortis causa, la persona o entidad que sucede al interesado comunicará la sucesión al órgano competente de la tramitación del procedimiento de cuya existencia tenga conocimiento. Dicha comunicación deberá efectuarse tras la efectividad de la sucesión o desde la inscripción de la defunción en el Registro Civil, en el caso de fallecimiento de persona física.</li>
-</ol>
-<p>El órgano responsable de la tramitación procederá, en su caso, en procedimientos no finalizados, a autorizar a la persona o entidad sucesora el acceso a las notificaciones electrónicas ya practicadas desde la fecha del hecho causante de la sucesión y a practicar a dicha persona o entidad sucesora las notificaciones electrónicas que se produzcan en lo sucesivo. En el caso en el que la persona física sucesora no estuviera obligada a relacionarse electrónicamente con la Administración y no opte por este cauce de relación, las notificaciones que se produzcan en lo sucesivo deberán practicarse en papel, sin perjuicio de la garantía de acceso al expediente completo.</p>
-<p>La persona o entidad que suceda al interesado en un procedimiento del que conozca su existencia debe comunicar, conforme a lo expuesto en los párrafos anteriores, la sucesión a la Administración Pública a la que corresponda la tramitación de aquel, en el plazo de 15 días hábiles, desde el día siguiente al de la efectividad de la sucesión o desde la inscripción de la defunción en el Registro Civil, en el caso de fallecimiento de persona física. Si la persona o entidad sucesora efectúa la comunicación después de dicho plazo, los defectos en la práctica de notificaciones que se deriven de este incumplimiento, que hubieran acaecido con anterioridad a dicha comunicación, le serán imputables al interesado; dándose por cumplida por la Administración, a todos los efectos, la obligación de puesta a disposición de la notificación electrónica en la sede electrónica o sede electrónica asociada, a través de la Dirección Electrónica Habilitada única o ambas, según proceda, a la persona jurídica o persona física cuya sucesión el interesado no ha hecho valer.</p>
-<ol start="5">
-<li>Toda notificación cuyo emisor pertenezca al ámbito estatal a que se refiere el artículo 1.2 de este Reglamento se pondrá a disposición del interesado a través de la Dirección Electrónica Habilitada única, incluyendo el supuesto previsto en el artículo 42.1 de la Ley 39/2015, de 1 de octubre. Asimismo, los emisores de ámbito estatal podrán notificar en su sede electrónica o sede electrónica asociada de forma complementaria a la puesta a disposición en la Dirección Electrónica Habilitada única.</li>
-</ol>
-</div><div class="articulo" id="art-43-rd-203-2021" tabindex="-1"><h4>Artículo 43 RD 203/2021</h4>
-<p><em>Aviso de puesta a disposición de la notificación.</em></p>
-<ol>
-<li>De acuerdo con lo previsto en el artículo 41.6 de la Ley 39/2015, de 1 de octubre, con independencia de que la notificación se realice en papel o por medios electrónicos, las Administraciones Públicas, organismos públicos o entidades de derecho público vinculados o dependientes enviarán al interesado o, en su caso, a su representante, aviso informándole de la puesta a disposición de la notificación bien en la Dirección Electrónica Habilitada única, bien en la sede electrónica o sede electrónica asociada de la Administración, u Organismo o Entidad o, en su caso, en ambas.</li>
-</ol>
-<p>La falta de práctica de este aviso, de carácter meramente informativo, no impedirá que la notificación sea considerada plenamente válida.</p>
-<p>El aviso se remitirá al dispositivo electrónico o la dirección de correo electrónico que el interesado haya comunicado voluntariamente al efecto, o a ambos, de acuerdo con lo previsto en el artículo 41.1 de la Ley 39/2015, de 1 de octubre.</p>
-<p>El interesado se hace responsable, por la comunicación a la Administración, organismo público o entidad de derecho público vinculado o dependiente, de que dispone de acceso al dispositivo o dirección de correo electrónico designados. En caso de que dejen de estar operativos o pierda la posibilidad de acceso, el interesado está obligado a comunicar a la Administración que no se realice el aviso en tales medios. El incumplimiento de esta obligación por parte del interesado no conllevará responsabilidad alguna para la Administración por los avisos efectuados a dichos medios no operativos.</p>
-<p>El aviso regulado en este apartado sólo se practicará en caso de que el interesado o su representante hayan comunicado a la Administración un dispositivo electrónico o dirección de correo electrónico al efecto.</p>
-<ol start="2">
-<li>
-<p>Cuando el interesado sea un sujeto obligado a relacionarse por medios electrónicos y la Administración emisora de la notificación no disponga de datos de contacto electrónicos para practicar el aviso de su puesta a disposición, en los procedimientos iniciados de oficio la primera notificación que efectúe la Administración, organismo o entidad se realizará en papel en la forma determinada por el artículo 42.2 de la Ley 39/2015, de 1 de octubre, advirtiendo al interesado en esa primera notificación que las sucesivas se practicarán en forma electrónica por comparecencia en la sede electrónica o sede electrónica asociada que corresponda o, en su caso, a través de la Dirección Electrónica Habilitada única según haya dispuesto para sus notificaciones la Administración, organismo o entidad respectivo, y dándole a conocer que, de acuerdo con lo previsto en el artículo 41.1 de la Ley 39/2015, de 1 de octubre, puede identificar un dispositivo electrónico, una dirección de correo electrónico o ambos para el aviso de la puesta a disposición de las notificaciones electrónicas posteriores.</p>
-</li>
-<li>
-<p>Las Administraciones podrán crear bases de datos de contacto electrónico para la práctica de los avisos de puesta a disposición de notificaciones en su respectivo ámbito.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-44-rd-203-2021" tabindex="-1"><h4>Artículo 44 RD 203/2021</h4>
-<p><em>Notificación a través de la Dirección Electrónica Habilitada única.</em></p>
-<ol>
-<li>
-<p>La Dirección Electrónica Habilitada única es el sistema de información para la notificación electrónica cuya gestión corresponde al Ministerio de Asuntos Económicos y Transformación Digital en colaboración con el Ministerio de Política Territorial y Función Pública.</p>
-</li>
-<li>
-<p>De acuerdo con lo previsto en el artículo 7.4, la Dirección Electrónica Habilitada única se aloja en la sede electrónica del PAGe de la Administración General del Estado.</p>
-</li>
-<li>
-<p>La adhesión a la Dirección Electrónica Habilitada única se realizará en los términos previstos en el artículo 65.</p>
-</li>
-</ol>
-<p>Todas las Administraciones Públicas y sus organismos públicos y entidades de derecho público vinculados o dependientes colaborarán para establecer sistemas interoperables que permitan que las personas físicas y jurídicas puedan acceder a todas sus notificaciones a través de la Dirección Electrónica Habilitada única, tal como establece el artículo 43 de la Ley 39/2015, de 1 de octubre.</p>
-<p>Esta previsión será aplicable con independencia de cuál sea la Administración que practica la notificación y si las notificaciones se han practicado en papel o por medios electrónicos.</p>
-<ol start="4">
-<li>
-<p>Cuando una incidencia técnica imposibilite el funcionamiento ordinario de la Dirección Electrónica Habilitada única, una vez comunicada dicha incidencia a los órganos, organismos o entidades emisores que la utilicen como medio de notificación, estos podrán determinar una ampliación del plazo no vencido para comparecer y acceder a las notificaciones emitidas. En caso de que también pongan a disposición las notificaciones en su sede electrónica o sede electrónica asociada, deberán publicar también en esta tanto la incidencia técnica acontecida en la Dirección Electrónica Habilitada única como la ampliación concreta, en su caso, del plazo no vencido.</p>
-</li>
-<li>
-<p>Con carácter previo al acceso al contenido de la notificación puesta a disposición del interesado en la Dirección Electrónica Habilitada única, este será informado de que de acuerdo con lo previsto en los artículos 41 y 43 de la Ley 39/2015, de 1 de octubre, dicho acceso al contenido, el rechazo expreso de la notificación o bien la presunción de rechazo por haber transcurrido el plazo de diez días naturales desde la puesta a disposición de la notificación sin acceder al contenido de la misma, dará por efectuado el trámite de notificación y se continuará el procedimiento.</p>
-</li>
-<li>
-<p>Para dar por efectuado el trámite de notificación a efectos jurídicos, en la Dirección Electrónica Habilitada única deberá quedar constancia, con indicación de fecha y hora, del momento del acceso al contenido de la notificación, del rechazo expreso de la misma o del vencimiento del plazo previsto en el artículo 43.2 de la Ley 39/2015, de 1 de octubre.</p>
-</li>
-</ol>
-<p>El estado del trámite de notificación en la Dirección Electrónica Habilitada única se sincronizará automáticamente con la sede electrónica o sede electrónica asociada en la que, en su caso, la notificación también se hubiera puesto a disposición del interesado.</p>
-</div><div class="articulo" id="art-45-rd-203-2021" tabindex="-1"><h4>Artículo 45 RD 203/2021</h4>
-<p><em>Notificación electrónica en sede electrónica o sede electrónica asociada.</em></p>
-<ol>
-<li>
-<p>Con carácter previo al acceso al contenido de la notificación puesta a disposición del interesado en la sede electrónica o sede electrónica asociada del emisor de la misma, este será informado de que de acuerdo con lo previsto en los artículos 41 y 43 de la Ley 39/2015, de 1 de octubre, la comparecencia y acceso al contenido, el rechazo expreso de la notificación o bien la presunción de rechazo por haber transcurrido el plazo de diez días naturales desde la puesta a disposición de la notificación sin acceder al contenido de la misma dará por efectuado el trámite de notificación y se continuará el procedimiento.</p>
-</li>
-<li>
-<p>Para dar por efectuado el trámite de notificación a efectos jurídicos, en la sede electrónica o sede electrónica asociada deberá quedar constancia, con indicación de fecha y hora, del momento del acceso al contenido de la notificación, del rechazo expreso de la misma o del vencimiento del plazo previsto en el artículo 43.2 de la Ley 39/2015, de 1 de octubre.</p>
-</li>
-</ol>
-<p>El estado del trámite de notificación en la sede electrónica o sede electrónica asociada se sincronizará automáticamente con la Dirección Electrónica Habilitada única si la notificación también se hubiera puesto a disposición del interesado en aquella.</p>
-<ol start="3">
-<li>De conformidad con el artículo 43.3 de la Ley 39/2015, de 1 de octubre, se entenderá cumplida la obligación de notificar en plazo por parte de la Administración, a que se refiere el artículo 40.4 de dicha ley, con la puesta a disposición de la notificación en la sede o en la dirección electrónica habilitada única.</li>
-</ol>
-</div><h3 class="ley-grupo">LJCA: plazo del recurso contencioso-administrativo (art. 46)</h3>
-<div class="articulo" id="art-46-ljca" tabindex="-1"><h4>Artículo 46 LJCA</h4>
-<ol>
-<li>
-<p>El plazo para interponer el recurso contencioso-administrativo será de dos meses contados desde el día siguiente al de la publicación de la disposición impugnada o al de la notificación o publicación del acto que ponga fin a la vía administrativa, si fuera expreso. Si no lo fuera, el plazo será de seis meses y se contará, para el solicitante y otros posibles interesados, a partir del día siguiente a aquél en que, de acuerdo con su normativa específica, se produzca el acto presunto.</p>
-</li>
-<li>
-<p>En los supuestos previstos en el artículo 29, los dos meses se contarán a partir del día siguiente al vencimiento de los plazos señalados en dicho artículo.</p>
-</li>
-<li>
-<p>Si el recurso contencioso-administrativo se dirigiera contra una actuación en vía de hecho, el plazo para interponer el recurso será de diez días a contar desde el día siguiente a la terminación del plazo establecido en el artículo 30. Si no hubiere requerimiento, el plazo será de veinte días desde el día en que se inició la actuación administrativa en vía de hecho.</p>
-</li>
-<li>
-<p>El plazo para interponer el recurso contencioso-administrativo se contará desde el día siguiente a aquel en que se notifique la resolución expresa del recurso potestativo de reposición o en que éste deba entenderse presuntamente desestimado.</p>
-</li>
-<li>
-<p>El plazo para interponer recurso de lesividad será de dos meses a contar desde el día siguiente a la fecha de la declaración de lesividad.</p>
-</li>
-<li>
-<p>En los litigios entre Administraciones, el plazo para interponer recurso contencioso-administrativo será de dos meses, salvo que por Ley se establezca otra cosa. Cuando hubiera precedido el requerimiento regulado en los tres primeros apartados del artículo 44, el plazo se contará desde el día siguiente a aquel en que se reciba la comunicación del acuerdo expreso o se entienda presuntamente rechazado.</p>
-</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-30/index.html"><small>Tema anterior · 30</small><strong>Oficinas de registro y herramientas electrónicas</strong></a><a class="siguiente" href="../unidad-32/index.html"><small>Tema siguiente · 32</small><strong>Esquema Nacional de Seguridad (I): marco, principios y categorización</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2707,7 +2745,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2726,7 +2765,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2742,11 +2781,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');

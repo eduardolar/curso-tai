@@ -184,18 +184,11 @@ main:focus { outline: none; }
 @media (max-width: 559px) { .enlace-falladas .largo { display: none; } .enlace-falladas .corto { display: inline; } }
 .lectura { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--bc); transform-origin: 0 50%; transform: scaleX(0); }
 
-/* «Ir a…»: el índice desplegable del móvil */
-.ir, .ir[open] > summary { margin: 0; border: 0; background: none; border-radius: 8px; }
-.ir > summary::before { content: none; }
-.ir > .ir-panel { margin: 0; }
-.ir > summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 8px; font-size: .9375rem; font-weight: 500; color: var(--tinta); }
-.ir > summary::-webkit-details-marker { display: none; }
-.ir > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-.ir[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
-.ir-panel { position: fixed; left: 0; right: 0; top: var(--alto-barra, 60px); max-height: calc(100vh - var(--alto-barra, 60px)); overflow: auto; background: var(--fondo); border-bottom: 1px solid var(--linea); padding: 16px var(--lado) 32px; box-shadow: 0 20px 40px rgba(0, 0, 0, .16); }
-.ir-panel ol { list-style: none; margin: 0 auto; padding: 0; max-width: var(--medida); }
-.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; border-bottom: 1px solid var(--linea); }
-.ir-panel a[aria-current] { color: var(--bc); font-weight: 600; }
+/* Apartados del tema, plegados (móvil y tableta) */
+.ir { margin: 0 0 24px; }
+.ir-panel ol { list-style: none; margin: 0; padding: 0; }
+.ir-panel li + li { border-top: 1px solid var(--linea); }
+.ir-panel a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .ir-panel .i-num { font: 600 1rem var(--f-titulo); color: var(--bc); min-width: 1.75em; }
 @media (min-width: 1100px) {
   .barra { background: var(--superficie); }
@@ -237,16 +230,15 @@ main:focus { outline: none; }
 
 /* ---------- Índice del tema ---------- */
 .indice { margin: 0 0 16px; }
-.indice-titulo { font: 700 .875rem/1.4 var(--f-texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-suave); margin: 0 0 16px; }
 .indice ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; gap: 16px; align-items: baseline; min-height: 48px; padding: 12px 0; color: var(--tinta); text-decoration: none; line-height: 1.4; }
 .indice a:hover { color: var(--bc); }
 .indice .i-num { font: 600 1.0625rem var(--f-titulo); color: var(--bc); min-width: 1.75em; flex: none; }
 .indice a[aria-current] { color: var(--bc); font-weight: 600; }
-@media (min-width: 760px) and (max-width: 1099px) { .indice ol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; } }
+/* En móvil y tableta el índice son las tres partes de la barra y «Apartados» */
+@media (max-width: 1099.98px) { .indice { display: none; } }
 @media (min-width: 1100px) {
-  .indice-titulo { padding-left: 16px; margin-bottom: 12px; }
   .indice ol { border: 0; }
   .indice li { border: 0; }
   .indice a { min-height: 44px; padding: 8px 12px 8px 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; gap: 12px; border-radius: 0 8px 8px 0; }
@@ -257,10 +249,9 @@ main:focus { outline: none; }
 
 /* ---------- Secciones: cada apartado, Prueba, Repaso, Si te atascas, Examen final y Texto de la ley ---------- */
 .seccion { padding-top: 64px; margin-top: 16px; border-top: 1px solid var(--linea); }
-.indice + .seccion { border-top: 0; padding-top: 48px; }
-.seccion > h2 { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
-.seccion > h2:focus { outline: none; }
-.seccion > h2:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.seccion > .seccion-titulo { font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.25rem); line-height: 1.25; letter-spacing: -.005em; margin: 0 0 24px; }
+.seccion > .seccion-titulo:focus { outline: none; }
+.seccion > .seccion-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
 .h-num { display: block; font: 600 .9375rem/1 var(--f-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--bc); margin-bottom: 12px; }
 .h-num::before { content: "Apartado "; }
 .h-letra { display: none; }
@@ -268,15 +259,15 @@ main:focus { outline: none; }
 .seccion > .tabla, .seccion > figure, .seccion > .visual, .seccion > .caja-resumen { max-width: var(--ancho); }
 @media (min-width: 1100px) {
   .seccion { padding-top: 0; margin-top: 96px; border-top: 0; }
-  .seccion > h2 { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
+  .seccion > .seccion-titulo { display: flex; gap: 16px; align-items: baseline; font-weight: 700; font-size: clamp(1.75rem, 1.3rem + 1vw, 2.25rem); margin-bottom: 32px; padding-bottom: 16px; border-bottom: 3px solid var(--bt); }
   .h-num, .h-letra { display: inline-grid; place-items: center; flex: none; min-width: 2.2em; padding: 2px 8px; margin: 0; border-radius: 12px; background: var(--bc); color: var(--superficie); font: 800 .7em/1.4 var(--f-texto); letter-spacing: 0; text-transform: none; transform: translateY(-.1em); }
   .h-num::before { content: none; }
 }
 
 /* Texto de los apartados */
-.seccion h3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
-.seccion h4 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
-.seccion h2 + h3, .seccion h2 + .panel-test { margin-top: 32px; }
+.seccion .n3 { font-size: 1.375rem; line-height: 1.35; margin: 48px 0 12px; }
+.seccion .n4, .seccion .n5, .seccion .n6 { font: 700 1.0625rem/1.4 var(--f-texto); margin: 32px 0 12px; }
+.seccion > .seccion-titulo + .n3, .seccion > .seccion-titulo + .panel-test { margin-top: 32px; }
 .seccion ul, .seccion ol { margin: 0 0 24px; padding-left: 1.4em; }
 .seccion li { margin: 0 0 8px; }
 .seccion li > p { margin: 0 0 8px; }
@@ -351,12 +342,12 @@ details.respuesta > summary { color: var(--bc); }
 .ley-todo { border-width: 1.5px; }
 .ley-todo > summary { min-height: 56px; font-size: 1.0625rem; }
 .ley-todo > .ley-cuerpo { margin: 8px 24px 32px; }
-.ley-cuerpo h3.ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
-.ley-cuerpo h3.ley-grupo:first-child { margin-top: 16px; }
+.ley-cuerpo .ley-grupo { font-size: 1.25rem; margin: 40px 0 8px; padding-bottom: 8px; border-bottom: 2px solid var(--bt); }
+.ley-cuerpo .ley-grupo:first-child { margin-top: 16px; }
 .articulo { padding: 4px 16px 4px; margin: 0 -16px; border-radius: 12px; }
 .articulo:focus { outline: none; }
 .articulo:focus-visible { outline: 3px solid var(--foco); }
-.articulo h4 { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
+.articulo .art-titulo { font: 700 1.0625rem/1.4 var(--f-titulo); color: var(--bc); margin: 24px 0 8px; }
 .articulo p { font-family: var(--f-titulo); font-size: 1rem; line-height: 1.8; margin-bottom: 12px; }
 .articulo blockquote { margin: 8px 0 16px; padding-left: 16px; border-left: 3px solid var(--linea); color: var(--tinta-suave); font-size: .875rem; }
 .articulo blockquote p { font-family: var(--f-texto); font-size: inherit; }
@@ -543,11 +534,53 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
-/* Vídeos del tema */
-.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
-.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
-.videos-tema a:hover { border-color: var(--bc); }
-.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+/* Vídeos del tema: tres botones en fila, icono y nombre */
+.videos-tema { display: grid; max-width: var(--medida); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.videos-tema a { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; min-height: 96px; padding: 14px 6px 12px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta); text-align: center; text-decoration: none; font-size: .875rem; line-height: 1.3; }
+.videos-tema a:hover { border-color: var(--bc); background: var(--bt); }
+.videos-tema strong { font-weight: 600; }
+.videos-tema .v-play { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--bc); color: var(--superficie); }
+.videos-tema svg { width: 22px; height: 22px; fill: currentColor; }
+@media (min-width: 600px) {
+  .videos-tema { gap: 16px; }
+  .videos-tema a { flex-direction: row; justify-content: center; align-items: center; gap: 12px; min-height: 68px; padding: 12px; font-size: 1rem; }
+}
+/* ---------- Las tres partes del tema: Vídeos, Tema y Preguntas ---------- */
+.tema > .cabecera { padding-bottom: 24px; }
+.parte-tema { margin-top: 56px; }
+.parte-videos { margin-top: 0; }
+.parte-titulo { display: flex; align-items: center; gap: 16px; max-width: var(--ancho); margin: 0 0 20px; font-size: 1.625rem; font-weight: 700; color: var(--bc); }
+.parte-titulo::after { content: ""; flex: 1; height: 3px; border-radius: 2px; background: var(--bt); }
+.parte-titulo:focus { outline: none; }
+.parte-titulo:focus-visible { outline: 3px solid var(--foco); outline-offset: 6px; }
+.parte-tema .objetivo { font-size: 1.0625rem; margin-bottom: 20px; }
+.parte-tema > .caja-cae { margin: 0 0 32px; }
+.parte-preguntas > .parte-titulo + .seccion { margin-top: 0; padding-top: 0; border-top: 0; }
+.parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 0; padding-top: 16px; border-top: 0; }
+@media (max-width: 1099.98px) {
+  .tipo-semana .enlace-falladas { display: none; }
+  .tipo-semana .barra-in { justify-content: space-between; gap: 8px; }
+}
+.tres { display: flex; gap: 2px; }
+.tres a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 10px; border-radius: 999px; color: var(--tinta); font-size: .9375rem; font-weight: 600; text-decoration: none; }
+.tres a[aria-current] { background: var(--bt); color: var(--bc); }
+.i-partes > li > ol { list-style: none; margin: 0; padding: 0; }
+.indice .i-parte { font-weight: 700; color: var(--bc); }
+@media (max-width: 759px) {
+  .tema.pagina { padding-top: 24px; }
+  .tema > .cabecera h1 { font-size: 1.75rem; margin-bottom: 0; }
+  .parte-tema .caja-cae { padding: 16px 20px; }
+}
+@media (min-width: 1100px) {
+  .tres { display: none; }
+  .parte-tema { margin-top: 80px; }
+  .parte-videos { margin-top: 0; }
+  .tema > .cabecera h1 { margin-bottom: 8px; }
+  .parte-preguntas > .parte-titulo + .seccion { margin-top: 0; }
+  .parte-tema > .caja-cae + .seccion, .parte-tema > .antes-de-empezar + .seccion { margin-top: 48px; padding-top: 0; }
+  .indice .i-partes > li + li { margin-top: 16px; }
+  .indice .i-partes .i-parte { text-transform: uppercase; letter-spacing: .08em; color: var(--tinta); }
+}
 
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
@@ -788,7 +821,6 @@ ul.fichas { list-style: none; margin: 0; padding: 0; display: grid; grid-templat
 .caja-cae ul { margin: 0; padding-left: 1.25em; }
 .caja-cae li { margin: 0 0 12px; line-height: 1.65; }
 .caja-cae li:last-child { margin-bottom: 0; }
-.cabecera .caja-cae { margin: 0; }
 @media (min-width: 1100px) {
   .caja-cae { position: relative; padding: 24px 32px 24px 104px; background: var(--superficie); border: 1.5px solid var(--bc); box-shadow: var(--sombra); }
   .caja-cae .caja-icono { position: absolute; left: 32px; top: 24px; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--bc); color: var(--superficie); }
@@ -828,7 +860,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="barra" id="arriba">
 <div class="barra-in">
 <a class="volver" href="../index.html"><span aria-hidden="true">←</span><span class="largo">Todos los temas</span><span class="corto">Temas</span></a>
-<details class="ir"><summary>Ir a…</summary><nav class="ir-panel" aria-label="Ir a un apartado"><ol><li><a href="#por-qué-existe-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué existe y a quién se aplica</span></a></li><li><a href="#un-solo-puesto-un-solo-sueldo-público"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Un solo puesto, un solo sueldo público</span></a></li><li><a href="#segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Segundo puesto público: excepciones y techos (arts. 3 a 9)</span></a></li><li><a href="#concejales-y-diputados-autonómicos-art-5"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Concejales y diputados autonómicos (art. 5)</span></a></li><li><a href="#actividades-privadas-los-cuatro-filtros-arts-11-a-16"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Actividades privadas: los cuatro filtros (arts. 11 a 16)</span></a></li><li><a href="#el-procedimiento-y-la-opción-del-art-10"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y la opción del art. 10</span></a></li><li><a href="#lo-que-queda-fuera-el-art-19"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que queda fuera: el art. 19</span></a></li><li><a href="#si-se-incumple"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Si se incumple</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
+<nav class="tres" aria-label="Partes del tema"><a class="i-parte" href="#parte-videos">Vídeos</a><a class="i-parte" href="#parte-tema">Tema</a><a class="i-parte" href="#parte-preguntas">Preguntas</a></nav><a class="enlace-falladas" href="../repaso.html"><span class="largo">Repasar falladas</span><span class="corto">Falladas</span><span class="cuenta-falladas" hidden></span></a>
 </div>
 <span class="lectura" aria-hidden="true"></span>
 </header>
@@ -836,18 +868,22 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <header class="cabecera">
 <p class="migas" title="El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional"><span>Bloque I</span><span>Tema oficial I.4</span><span>Tema 14</span></p>
 <h1>Régimen de incompatibilidades (Ley 53/1984)</h1>
+</header>
+<nav class="indice" aria-label="Índice del tema"><ol class="i-partes"><li><a class="i-parte" href="#parte-videos">Vídeos</a></li><li><a class="i-parte" href="#parte-tema">Tema</a><ol><li><a href="#por-qué-existe-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué existe y a quién se aplica</span></a></li><li><a href="#un-solo-puesto-un-solo-sueldo-público"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Un solo puesto, un solo sueldo público</span></a></li><li><a href="#segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Segundo puesto público: excepciones y techos (arts. 3 a 9)</span></a></li><li><a href="#concejales-y-diputados-autonómicos-art-5"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Concejales y diputados autonómicos (art. 5)</span></a></li><li><a href="#actividades-privadas-los-cuatro-filtros-arts-11-a-16"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Actividades privadas: los cuatro filtros (arts. 11 a 16)</span></a></li><li><a href="#el-procedimiento-y-la-opción-del-art-10"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y la opción del art. 10</span></a></li><li><a href="#lo-que-queda-fuera-el-art-19"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que queda fuera: el art. 19</span></a></li><li><a href="#si-se-incumple"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Si se incumple</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></li><li><a class="i-parte" href="#parte-preguntas">Preguntas</a><ol><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></li></ol></nav>
+<section class="parte-tema parte-videos" aria-labelledby="parte-videos"><h2 id="parte-videos" class="parte-titulo" tabindex="-1">Vídeos</h2>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a" aria-label="Vídeo: primera vez"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Primera vez</strong></a><a href="video/index.html#b" aria-label="Vídeo: repaso"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Repaso</strong></a><a href="video/index.html#c" aria-label="Vídeo: antes del examen"><span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><strong>Antes del examen</strong></a></nav>
+</section>
+<section class="parte-tema parte-tema" aria-labelledby="parte-tema"><h2 id="parte-tema" class="parte-titulo" tabindex="-1">Tema</h2>
+<details class="ir"><summary>Apartados</summary><nav class="ir-panel" aria-label="Apartados del tema"><ol><li><a href="#por-qué-existe-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué existe y a quién se aplica</span></a></li><li><a href="#un-solo-puesto-un-solo-sueldo-público"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Un solo puesto, un solo sueldo público</span></a></li><li><a href="#segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Segundo puesto público: excepciones y techos (arts. 3 a 9)</span></a></li><li><a href="#concejales-y-diputados-autonómicos-art-5"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Concejales y diputados autonómicos (art. 5)</span></a></li><li><a href="#actividades-privadas-los-cuatro-filtros-arts-11-a-16"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Actividades privadas: los cuatro filtros (arts. 11 a 16)</span></a></li><li><a href="#el-procedimiento-y-la-opción-del-art-10"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y la opción del art. 10</span></a></li><li><a href="#lo-que-queda-fuera-el-art-19"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que queda fuera: el art. 19</span></a></li><li><a href="#si-se-incumple"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Si se incumple</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav></details>
 <p class="objetivo"><strong>Objetivo:</strong> decides si un empleado público puede tener una segunda actividad, pública o privada, qué necesita para ejercerla y con qué límites.</p>
-<div class="caja-cae caja-cae-tema"><h2 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h2><ul>
+<div class="caja-cae caja-cae-tema"><h3 class="caja-titulo" id="lo-que-cae"><span class="caja-icono" aria-hidden="true">◎</span>Lo que cae en el examen</h3><ul>
 <li>Las cifras: 30 a 50 % según el grupo, 30 % del complemento específico, 10 % del capital, 2 años, 2 meses y 75 horas.</li>
 <li>Qué está exceptuado (art. 19), qué necesita una resolución previa y qué está prohibido siempre (art. 12).</li>
 <li>Quién resuelve, dónde se inscribe y qué pasa si se incumple.</li>
 </ul>
 </div>
-</header>
-<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
-<nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#por-qué-existe-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Por qué existe y a quién se aplica</span></a></li><li><a href="#un-solo-puesto-un-solo-sueldo-público"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Un solo puesto, un solo sueldo público</span></a></li><li><a href="#segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Segundo puesto público: excepciones y techos (arts. 3 a 9)</span></a></li><li><a href="#concejales-y-diputados-autonómicos-art-5"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Concejales y diputados autonómicos (art. 5)</span></a></li><li><a href="#actividades-privadas-los-cuatro-filtros-arts-11-a-16"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Actividades privadas: los cuatro filtros (arts. 11 a 16)</span></a></li><li><a href="#el-procedimiento-y-la-opción-del-art-10"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El procedimiento y la opción del art. 10</span></a></li><li><a href="#lo-que-queda-fuera-el-art-19"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Lo que queda fuera: el art. 19</span></a></li><li><a href="#si-se-incumple"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Si se incumple</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
-<section class="seccion apartado" aria-labelledby="por-qué-existe-y-a-quién-se-aplica"><h2 id="por-qué-existe-y-a-quién-se-aplica" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Por qué existe y a quién se aplica</h2><p>La idea de fondo es «un empleado, un puesto». Cualquier segunda actividad sigue uno de estos tres caminos: el tema entero es este mapa.</p>
+<section class="seccion apartado" aria-labelledby="por-qué-existe-y-a-quién-se-aplica"><h3 id="por-qué-existe-y-a-quién-se-aplica" class="seccion-titulo" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Por qué existe y a quién se aplica</h3><p>La idea de fondo es «un empleado, un puesto». Cualquier segunda actividad sigue uno de estos tres caminos: el tema entero es este mapa.</p>
 <figure class="figura"><a class="ampliar" href="img/14-tres-caminos.png"><img class="ampliable" width="1500" height="816" src="img/14-tres-caminos.png" alt="Mapa de decisión para una segunda actividad: primero se pregunta si está en la lista del artículo 19; si lo está, queda exceptuada y no necesita autorización, siempre que cumpla la condición de su letra; si no, se pregunta si es pública o privada: un segundo puesto público, arts. 1 a 10, parte de la incompatibilidad y solo cabe en una excepción tasada con autorización previa y expresa; una actividad privada, arts. 11 a 16, pasa por prohibiciones y límites y necesita reconocimiento previo de compatibilidad; abajo, un aviso en naranja de que ser pública no la hace más fácil y una nota de que, si consigues un puesto nuevo incompatible con el tuyo, toca elegir en el plazo de toma de posesión por el art. 10"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: fundamento y ámbito
 ? ¿Qué precepto de la Constitución manda que una ley regule el sistema de incompatibilidades de los funcionarios?
@@ -894,7 +930,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 <p>Según el temario, el régimen persigue cuatro fines: Imparcialidad, Dedicación, control de las Retribuciones públicas e Igualdad de oportunidades (<strong>I-D-R-I</strong>).</p>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="un-solo-puesto-un-solo-sueldo-público"><h2 id="un-solo-puesto-un-solo-sueldo-público" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Un solo puesto, un solo sueldo público</h2><p>La regla tiene tres caras: un solo puesto, un solo sueldo público y nada de sueldo con pensión de jubilación. Contesta antes de leer.</p>
+<section class="seccion apartado" aria-labelledby="un-solo-puesto-un-solo-sueldo-público"><h3 id="un-solo-puesto-un-solo-sueldo-público" class="seccion-titulo" tabindex="-1"><span class="h-num">2<span class="sr">.</span></span>Un solo puesto, un solo sueldo público</h3><p>La regla tiene tres caras: un solo puesto, un solo sueldo público y nada de sueldo con pensión de jubilación. Contesta antes de leer.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: puesto, sueldo y pensión
 ? Un funcionario quiere cubrir por las tardes, como sustituto, la plaza de un compañero de otro organismo público. ¿Qué dice la ley?
 + Es incompatible: la sustitución también cuenta
@@ -960,7 +996,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><h2 id="segundo-puesto-público-excepciones-y-techos-arts-3-a-9" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Segundo puesto público: excepciones y techos (arts. 3 a 9)</h2><p>Un segundo puesto público solo cabe en una excepción de la lista y con autorización previa y expresa. Aunque quepa, lo que cobras por los dos tiene dos techos.</p>
+<section class="seccion apartado" aria-labelledby="segundo-puesto-público-excepciones-y-techos-arts-3-a-9"><h3 id="segundo-puesto-público-excepciones-y-techos-arts-3-a-9" class="seccion-titulo" tabindex="-1"><span class="h-num">3<span class="sr">.</span></span>Segundo puesto público: excepciones y techos (arts. 3 a 9)</h3><p>Un segundo puesto público solo cabe en una excepción de la lista y con autorización previa y expresa. Aunque quepa, lo que cobras por los dos tiene dos techos.</p>
 <figure class="figura"><a class="ampliar" href="img/14-dos-techos.png"><img loading="lazy" class="ampliable" width="1500" height="969" src="img/14-dos-techos.png" alt="Dos techos para la suma de dos sueldos públicos según el artículo 7.1: el techo 1 es la remuneración de Director General que fijan los Presupuestos Generales del Estado, igual para todos; el techo 2 es el sueldo del puesto principal en dedicación ordinaria más un porcentaje que crece según el grupo de la Ley de 1984: 30 por ciento el A, 35 el B, 40 el C, 45 el D y 50 el E; abajo, en verde, que cuanto más bajo el grupo más porcentaje, y en naranja, que el grupo B de esa tabla no es el Grupo B del TREBEP"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: segundo puesto público
 ? Un funcionario de la AGE quiere ser profesor universitario asociado. ¿Con qué dedicación puede autorizarse?
@@ -1021,7 +1057,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="concejales-y-diputados-autonómicos-art-5"><h2 id="concejales-y-diputados-autonómicos-art-5" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Concejales y diputados autonómicos (art. 5)</h2><p>Ser concejal o diputado autonómico es actividad pública, pero el art. 5 la permite casi siempre. Contesta antes de mirar la tabla: la clave está en cómo se dedica al cargo y en si cobra por él.</p>
+<section class="seccion apartado" aria-labelledby="concejales-y-diputados-autonómicos-art-5"><h3 id="concejales-y-diputados-autonómicos-art-5" class="seccion-titulo" tabindex="-1"><span class="h-num">4<span class="sr">.</span></span>Concejales y diputados autonómicos (art. 5)</h3><p>Ser concejal o diputado autonómico es actividad pública, pero el art. 5 la permite casi siempre. Contesta antes de mirar la tabla: la clave está en cómo se dedica al cargo y en si cobra por él.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Antes de leer: cargos electivos
 ? Una funcionaria de la AGE es elegida concejala con dedicación exclusiva y sueldo del ayuntamiento. ¿En qué situación queda en la AGE?
 + Servicios especiales
@@ -1089,7 +1125,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la palabra decisiva no es «concejal», sino el régimen de dedicación. Diputados y senadores de las Cortes Generales tienen su propio régimen, el de la ley electoral (disposición adicional octava).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="actividades-privadas-los-cuatro-filtros-arts-11-a-16"><h2 id="actividades-privadas-los-cuatro-filtros-arts-11-a-16" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Actividades privadas: los cuatro filtros (arts. 11 a 16)</h2><p>Antes de pensar en cuánto cobra, una actividad privada tiene que pasar cuatro filtros. Mira qué riesgo controla cada uno.</p>
+<section class="seccion apartado" aria-labelledby="actividades-privadas-los-cuatro-filtros-arts-11-a-16"><h3 id="actividades-privadas-los-cuatro-filtros-arts-11-a-16" class="seccion-titulo" tabindex="-1"><span class="h-num">5<span class="sr">.</span></span>Actividades privadas: los cuatro filtros (arts. 11 a 16)</h3><p>Antes de pensar en cuánto cobra, una actividad privada tiene que pasar cuatro filtros. Mira qué riesgo controla cada uno.</p>
 <figure class="figura"><a class="ampliar" href="img/14-cuatro-filtros.png"><img loading="lazy" class="ampliable" width="1500" height="861" src="img/14-cuatro-filtros.png" alt="Cuatro filtros para la actividad privada de un técnico que quiere asesorar a empresas por las tardes: 1, los asuntos, si tiene que ver con lo que hace su organismo o con sus expedientes, arts. 11.1 y 12.1.a; 2, la empresa, consejos de empresas relacionadas, cargos en contratistas y concesionarias y participación en su capital, art. 12.1.b, c y d; 3, el cargo, si usa su condición de empleado público como reclamo, art. 15; 4, la dedicación, horas de presencia, jornadas públicas ya autorizadas y complemento específico, arts. 12.2, 13 y 16.4; abajo, en verde, que si pasa los cuatro aún necesita el reconocimiento previo del art. 14, y en naranja, que basta con que falle uno"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: los filtros, con sus cifras
 ? Un técnico informó hace 18 meses el expediente de subvención de una empresa, que ahora le ofrece asesorarla en ese mismo asunto. ¿Qué dice la ley?
@@ -1167,7 +1203,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </details>
 </section>
-<section class="seccion apartado" aria-labelledby="el-procedimiento-y-la-opción-del-art-10"><h2 id="el-procedimiento-y-la-opción-del-art-10" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El procedimiento y la opción del art. 10</h2><p>La opción del art. 10 es la regla para quien consigue un puesto nuevo incompatible con el que ya tiene. Sigue el reloj de la toma de posesión.</p>
+<section class="seccion apartado" aria-labelledby="el-procedimiento-y-la-opción-del-art-10"><h3 id="el-procedimiento-y-la-opción-del-art-10" class="seccion-titulo" tabindex="-1"><span class="h-num">6<span class="sr">.</span></span>El procedimiento y la opción del art. 10</h3><p>La opción del art. 10 es la regla para quien consigue un puesto nuevo incompatible con el que ya tiene. Sigue el reloj de la toma de posesión.</p>
 <div class="comp comp-pasos" data-tipo="pasos"><p class="comp-sin-js">Explicación paso a paso (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: La opción del art. 10, paso a paso
 tabla opcion:
 Momento;Qué pasa
@@ -1242,7 +1278,7 @@ marcar: B6
 </table></div>
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> la opción del art. 10 no es una sanción: es la regla para quien entra en un puesto nuevo incompatible. Y quien ya tiene un segundo puesto público autorizado y quiere una privada pide el reconocimiento «con ambos» (art. 14).</p>
 </section>
-<section class="seccion apartado" aria-labelledby="lo-que-queda-fuera-el-art-19"><h2 id="lo-que-queda-fuera-el-art-19" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Lo que queda fuera: el art. 19</h2><p>Ocho actividades quedan fuera del régimen. No piden autorización, pero cada una tiene su condición.</p>
+<section class="seccion apartado" aria-labelledby="lo-que-queda-fuera-el-art-19"><h3 id="lo-que-queda-fuera-el-art-19" class="seccion-titulo" tabindex="-1"><span class="h-num">7<span class="sr">.</span></span>Lo que queda fuera: el art. 19</h3><p>Ocho actividades quedan fuera del régimen. No piden autorización, pero cada una tiene su condición.</p>
 <figure class="figura"><a class="ampliar" href="img/14-art19-exceptuadas.png"><img loading="lazy" class="ampliable" width="1500" height="806" src="img/14-art19-exceptuadas.png" alt="Las ocho actividades exceptuadas del artículo 19, en tarjetas sin sus condiciones: a, administrar tu patrimonio personal o familiar; b, cursos y conferencias en centros oficiales de formación de funcionarios o profesorado; c, tribunales de pruebas selectivas para entrar en la Administración; d, exámenes y evaluaciones del personal docente fuera de los suyos; e, cargos en juntas de mutualidades o patronatos de funcionarios; f, creación literaria, artística, científica y técnica y sus publicaciones; g, coloquios y programas en medios de comunicación; h, congresos, seminarios, conferencias o cursos profesionales; abajo, en verde, que no hace falta autorización ni reconocimiento, y en naranja, que si no se cumple la condición de la letra la actividad vuelve al régimen ordinario"><span class="sr"> (ampliar imagen)</span><span class="lupa" aria-hidden="true"></span></a></figure>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: las condiciones del art. 19
 ? Un funcionario da un curso, de forma no habitual, en un centro oficial de formación de funcionarios. ¿Hasta cuántas horas al año sigue exceptuado?
@@ -1314,7 +1350,7 @@ marcar: B6
 <p class="aviso aviso-error"><span class="aviso-etiqueta" aria-hidden="true">Cuidado</span><strong>Trampa:</strong> exceptuada no es autorizada. La exceptuada no necesita ninguna resolución; la autorizada, sí. Y el art. 19 no impone un deber general de declarar o comunicar estas actividades.</p>
 <p>Para recordar las ocho, el temario propone una frase: «El <strong>PATRIMONIO</strong> del <strong>PROFESOR</strong> que escribe <strong>LIBROS</strong>, va a <strong>TRIBUNALES</strong>, sale en la <strong>TELE</strong>, examina alumnos, está en la <strong>MUTUALIDAD</strong> y va a <strong>CONGRESOS</strong>».</p>
 </section>
-<section class="seccion apartado" aria-labelledby="si-se-incumple"><h2 id="si-se-incumple" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Si se incumple</h2><p>El examen mezcla la falta disciplinaria, la revocación de la compatibilidad y la vigilancia, y las confunde con la opción del art. 10, que no es una sanción.</p>
+<section class="seccion apartado" aria-labelledby="si-se-incumple"><h3 id="si-se-incumple" class="seccion-titulo" tabindex="-1"><span class="h-num">8<span class="sr">.</span></span>Si se incumple</h3><p>El examen mezcla la falta disciplinaria, la revocación de la compatibilidad y la vigilancia, y las confunde con la opción del art. 10, que no es una sanción.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: el incumplimiento
 ? ¿Cómo califica el TREBEP el incumplimiento de las normas de incompatibilidades que da lugar a una situación de incompatibilidad?
 + Falta muy grave
@@ -1346,8 +1382,384 @@ marcar: B6
 <p>Según el temario, la Ley 53/1984 no dice si los actos dictados por un empleado en situación de incompatibilidad son nulos o anulables: eso se mira con las reglas generales de los actos administrativos, la abstención y la recusación. Tampoco fija por sí sola un reintegro de lo cobrado ni una retención de haberes.</p>
 </details>
 </section>
-<section class="seccion seccion-prueba" aria-labelledby="prueba"><h2 id="prueba" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h2><p>Un test por apartado del temario. Cada pregunta sale de una trampa o de un dato de examen. Si fallas, lee la explicación antes de seguir: la pregunta queda guardada en «Repasar falladas».</p>
-<h3 id="1-principio-general-y-ámbito">1. Principio general y ámbito</h3>
+<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h3 id="si-te-atascas" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h3><div class="tabla"><table>
+<thead>
+<tr>
+<th scope="col">Si te pasa…</th>
+<th scope="col">Prueba esto</th>
+</tr>
+</thead>
+<tbody>
+<tr><th scope="row">No sabes por dónde empezar un caso</th>
+<td>Sigue el mapa de la Sesión 1: primero el art. 19; si no está, pública o privada; y solo al final las cifras</td>
+</tr>
+<tr><th scope="row">Mezclas los porcentajes</th>
+<td>30 a 50 % es la suma de dos sueldos públicos (art. 7.1); 30 % es el complemento específico (art. 16.4); 10 % es el capital (art. 12.1.d)</td>
+</tr>
+<tr><th scope="row">Confundes exceptuada y autorizada</th>
+<td>Exceptuada: sin resolución, si cumple la condición de su letra del art. 19. Autorizada: con resolución previa (arts. 3.1 y 14)</td>
+</tr>
+<tr><th scope="row">Dudas con un concejal o un diputado autonómico</th>
+<td>Mira la dedicación y si cobra: exclusiva con sueldo, o retribución periódica, lleva a servicios especiales (letras e y f del art. 87.1 TREBEP)</td>
+</tr>
+<tr><th scope="row">Confundes la opción con una sanción</th>
+<td>La opción del art. 10 es para quien entra en un puesto nuevo; la falta muy grave del art. 95.2.n TREBEP exige una situación de incompatibilidad</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ley-53-1984"><h3 id="texto-de-la-ley" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h3><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: los arts. 1 a 20 de la Ley 53/1984 (con los cambios del Real Decreto-ley 40/2026 en los arts. 4, 16.3 y 19.b), las disposiciones adicionales que se citan, los arts. 23 y 103 de la Constitución y, del TREBEP, los arts. 87 y 95 y las disposiciones finales tercera y cuarta. Bajo cada artículo va la nota del BOE que explica sus reformas.</p>
+<details class="ley-todo"><summary>Ver los 24 artículos</summary><div class="ley-cuerpo"><h4 class="ley-grupo">Constitución Española (arts. 23 y 103)</h4>
+<div class="articulo" id="art-23" tabindex="-1"><h5 class="art-titulo">Artículo 23</h5>
+<ol>
+<li>
+<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
+</li>
+<li>
+<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-103" tabindex="-1"><h5 class="art-titulo">Artículo 103</h5>
+<ol>
+<li>
+<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
+</li>
+<li>
+<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
+</li>
+<li>
+<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 53/1984: principios generales y ámbito (arts. 1 y 2)</h4>
+<div class="articulo" id="art-1-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 1 Ley 53/1984</h5>
+<ol>
+<li>El personal comprendido en el ámbito de aplicación de esta Ley no podrá compatibilizar sus actividades con el desempeño, por sí o mediante sustitución, de un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos previstos en la misma.</li>
+</ol>
+<p>A los solos efectos de esta Ley se considerará actividad en el sector público la desarrollada por los miembros electivos de las Asambleas Legislativas de las Comunidades Autónomas y de las Corporaciones Locales, por los altos cargos y restante personal de los órganos constitucionales y de todas las Administraciones Públicas, incluida la Administración de Justicia, y de los Entes, Organismo y Empresas de ellas dependientes, entendiéndose comprendidas las Entidades colaboradoras y las concertadas de la Seguridad Social en la prestación sanitaria.</p>
+<ol start="2">
+<li>Además, no se podrá percibir, salvo en los supuestos previstos en esta Ley, más de una remuneración con cargo a los presupuestos de las Administraciones Públicas y de los Entes, Organismos y Empresas de ellas dependientes o con cargo a los de los órganos constitucionales, o que resulte de la aplicación de arancel ni ejercer opción por percepciones correspondiente a puestos incompatibles.</li>
+</ol>
+<p>A los efectos del párrafo anterior, se entenderá por remuneración cualquier derecho de contenido económico derivado, directa o indirectamente, de una prestación o servicio personal, sea su cuantía fija o variable y su devengo periódico u ocasional.</p>
+<ol start="3">
+<li>En cualquier caso, el desempeño de un puesto de trabajo por el personal incluido en el ámbito de aplicación de esta Ley será incompatible con el ejercicio de cualquier cargo, profesión o actividad, público o privado, que pueda impedir o menoscabar el estricto cumplimiento de sus deberes o comprometer su imparcialidad o independencia.</li>
+</ol>
+</div><div class="articulo" id="art-2-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 2 Ley 53/1984</h5>
+<ol>
+<li>La presente Ley será de aplicación a:</li>
+</ol>
+<p>a) El personal civil y militar al servicio de la Administración del Estado y de sus Organismos Públicos.</p>
+<p>b) El personal al servicio de las Administraciones de las Comunidades Autónomas y de los Organismos de ellas dependientes, así como de sus Asambleas Legislativas y órganos institucionales.</p>
+<p>c) El personal al servicio de las Corporaciones Locales y de los Organismos de ellas dependientes.</p>
+<p>d) El personal al servicio de Entes y Organismos públicos exceptuados de la aplicación de la Ley de Entidades Estatales Autónomas.</p>
+<p>e) El personal que desempeñe funciones públicas y perciba sus retribuciones mediante arancel.</p>
+<p>f) El personal al servicio de la Seguridad Social, de sus Entidades Gestoras y de cualquier otra Entidad u Organismo de la misma.</p>
+<p>g) El personal al servicio de entidades, corporaciones de derecho público, fundaciones y consorcios cuyos presupuestos se doten ordinariamente en más de un 50 por cien con subvenciones u otros ingresos procedentes de las Administraciones Públicas.</p>
+<p>h) El personal que preste servicios en Empresas en que la participación del capital, directa o indirectamente, de las Administraciones Públicas sea superior al 50 por 100.</p>
+<p>i) El personal al servicio del Banco de España y de las instituciones financieras públicas.</p>
+<p>j) El restante personal al que resulte de aplicación el régimen estatutario de los funcionarios públicos.</p>
+<ol start="2">
+<li>En el ámbito delimitado en el apartado anterior se entenderá incluido todo el personal, cualquiera que sea la naturaleza jurídica de la relación de empleo.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifican las letras a) y g) por la disposición final 3.1 de la Ley 7/2007, de 12 de abril. Ref. BOE-A-2007-7788</p>
+</blockquote>
+</div><h4 class="ley-grupo">Ley 53/1984: actividades públicas (arts. 3 a 10)</h4>
+<div class="articulo" id="art-3-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 3 Ley 53/1984</h5>
+<ol>
+<li>El personal comprendido en el ámbito de aplicación de esta Ley sólo podrá desempeñar un segundo puesto de trabajo o actividad en el sector público en los supuestos previstos en la misma para las funciones docente y sanitaria, en los casos a que se refieren los artículo 5.º y 6.º y en los que, por razón de interés público, se determine por el Consejo de Ministros, mediante Real decreto, u órgano de gobierno de la Comunidad Autónoma, en el ámbito de sus respectivas competencias; en este último supuesto la actividad sólo podrá prestarse en régimen laboral, a tiempo parcial y con duración determinada, en las condiciones establecidas por la legislación laboral.</li>
+</ol>
+<p>Para el ejercicio de la segunda actividad será indispensable la previa y expresa autorización de compatibilidad, que no supondrá modificación de la jornada de trabajo y horario de los dos puestos y que se condiciona a su estricto cumplimiento en ambos.</p>
+<p>En todo caso la autorización de compatibilidad se efectuará en razón del interés público.</p>
+<ol start="2">
+<li>El desempeño de un puesto de trabajo en el sector público, delimitado en el párrafo segundo del apartado 1 del artículo primero, es incompatible con la percepción de pensión de jubilación o retiro por Derechos Pasivos o por cualquier régimen de Seguridad Social público y obligatorio.</li>
+</ol>
+<p>La percepción de las pensiones indicadas quedará en suspenso por el tiempo que dure el desempeño de dicho puesto, sin que ello afecte a sus actualizaciones.</p>
+<p>Por excepción, en el ámbito laboral, será compatible la pensión de jubilación parcial con un puesto de trabajo a tiempo parcial.</p>
+</div><div class="articulo" id="art-4-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 4 Ley 53/1984</h5>
+<ol>
+<li>
+<p>Podrá autorizarse la compatibilidad, cumplidas las restantes exigencias de esta ley, para el desempeño de un puesto de trabajo en la esfera docente como Profesor universitario asociado o profesor universitario sustituto en régimen de dedicación no superior a la de tiempo parcial.</p>
+</li>
+<li>
+<p>Al personal docente e investigador de la Universidad podrá autorizarse, cumplidas las restantes exigencias de esta ley, la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector público sanitario o de carácter exclusivamente investigador en centros de investigación del sector público, incluyendo el ejercicio de funciones de dirección científica dentro de un centro o estructura de investigación, dentro del área de especialidad de su departamento universitario, y siempre que los dos puestos vengan reglamentariamente autorizados como de prestación a tiempo parcial.</p>
+</li>
+</ol>
+<p>De igual modo, al personal investigador de los Organismos Públicos de Investigación, y de los centros y estructuras de investigación de las Comunidades Autónomas, podrá autorizarse, cumplidas las restantes exigencias de esta ley, la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector público sanitario o de carácter docente e investigador en centros de investigación y docentes, incluyendo el ejercicio de funciones de dirección científica en un centro o estructura de investigación, dentro de su área de especialidad, y siempre que los dos puestos vengan reglamentariamente autorizados como de prestación a tiempo parcial.</p>
+<p>Asimismo, a los Profesores titulares de Escuelas Universitarias de Enfermería podrá autorizarse la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector sanitario en los términos y condiciones indicados en los párrafos anteriores.</p>
+<p>Igualmente, podrá autorizarse la compatibilidad para el desempeño de un segundo puesto de trabajo o actividad a tiempo parcial en el sector público cultural, cumplidas las restantes exigencias de esta ley, salvo la prohibición establecida en el artículo 16.1, al personal funcionario y laboral de las Administraciones Locales de las enseñanzas establecidas en el artículo 45 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación y al profesorado perteneciente a los Cuerpos de Catedráticos y Catedráticas y Profesores y Profesoras de Enseñanzas Artísticas Profesionales o de Enseñanzas Artísticas Superiores que preste servicio en los centros públicos que impartan dichas enseñanzas.</p>
+<ol start="3">
+<li>
+<p>La dedicación del profesorado universitario será en todo caso compatible con la realización de los trabajos a que se refiere el artículo 60 de la Ley Orgánica 2/2023, de 22 de marzo, del Sistema Universitario.</p>
+</li>
+<li>
+<p>Asimismo, podrá autorizarse al profesorado de los Cuerpos de Catedráticos y Profesores de Enseñanza Secundaria, al de Profesores Especialistas en Sectores Singulares de Formación Profesional, al del Cuerpo a extinguir de Profesores Técnicos de Formación Profesional, así como al restante profesorado de formación profesional, sin perjuicio de lo establecido en el artículo 95 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación, la compatibilidad para el desempeño de sus funciones, a tiempo parcial y cumpliendo las restantes exigencias de esta Ley, salvo la prohibición establecida en el artículo 16.1, en los centros de titularidad pública con oferta integrada, impartiendo todas las modalidades del sistema de formación profesional de conformidad con su perfil académico y profesional, y siempre que reúnan los requisitos para impartir los módulos incluidos en los títulos, cursos de especialización, certificados profesionales, certificados de competencia y acreditaciones parciales de competencia correspondientes, así como en acciones formativas de las otras modalidades del ámbito del sistema de la formación profesional.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 26.1 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 2 y se añade el 4 por la disposición final 1.1 y 2 de la Ley 1/2024, de 7 de junio. Ref. BOE-A-2024-11613#df</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 1 de la Ley Orgánica 2/2023, de 22 de marzo. Ref. BOE-A-2023-7500#df</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Redactada conforme a la corrección de erratas publicada en BOE núm. 87, de 12 de abril de 2023. Ref. BOE-A-2023-9044</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el párrafo primero del apartado 2 por la disposición final 1.1 de la Ley 14/2011, de 1 de junio. Ref. BOE-A-2011-9617.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade el párrafo 4 al apartado 2 por la disposición adicional 12 de la Ley 13/1996, de 30 de diciembre. Ref. BOE-A-1996-29117</p>
+</blockquote>
+</div><div class="articulo" id="art-5-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 5 Ley 53/1984</h5>
+<ol>
+<li>Por excepción, el personal incluido en el ámbito de aplicación de esta Ley podrá compatibilizar sus actividades con el desempeño de los cargos electivos siguientes:</li>
+</ol>
+<p>a) Miembros de las Asambleas Legislativas de las Comunidades Autónomas, salvo que perciban retribuciones periódicas por el desempeño de la función o que por las mismas se establezca la incompatibilidad.</p>
+<p>b) Miembros de las Corporaciones locales, salvo que desempeñen en las mismas cargos retribuidos en régimen de dedicación exclusiva.</p>
+<ol start="2">
+<li>En los supuestos comprendidos en este artículo sólo podrá percibirse la retribución correspondiente a una de las dos actividades, sin perjuicio de las dietas, indemnizaciones o asistencias que correspondan por la otra. No obstante, en los supuestos de miembros de las Corporaciones locales en la situación de dedicación parcial a que hace referencia el artículo 75.2 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, se podrán percibir retribuciones por tal dedicación, siempre que la desempeñen fuera de su jornada de trabajo en la Administración, y sin superar en ningún caso los límites que con carácter general se establezcan, en su caso. La Administración en la que preste sus servicios un miembro de una Corporación local en régimen de dedicación parcial y esta última deberán comunicarse recíprocamente su jornada en cada una de ellas y las retribuciones que perciban, así como cualquier modificación que se produzca en ellas.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por el art. 39 de la Ley de 14/2000, de 29 de diciembre. Ref. BOE-A-2000-24357</p>
+</blockquote>
+</div><div class="articulo" id="art-6-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 6 Ley 53/1984</h5>
+<ol>
+<li>Sin perjuicio de lo previsto en el artículo 4. 3, excepcionalmente podrá autorizarse al personal incluido en el ámbito de esta ley la compatibilidad para el ejercicio de actividades de investigación de carácter no permanente, o de asesoramiento científico o técnico en supuestos concretos, que no correspondan a las funciones del personal adscrito a las respectivas Administraciones Públicas.</li>
+</ol>
+<p>Dicha excepción se acreditará por la asignación del encargo en concurso público, o por requerir especiales calificaciones que sólo ostenten personas afectadas por el ámbito de aplicación de esta ley.</p>
+<ol start="2">
+<li>El personal investigador al servicio de los Organismos Públicos de Investigación, de las Universidades públicas y de otras entidades de investigación dependientes de las Administraciones Públicas, podrá ser autorizado a prestar servicios en sociedades creadas o participadas por los mismos en los términos establecidos en esta ley y en la Ley 14/2011, de 1 de junio, de la Ciencia, la Tecnología y la Innovación, por el Ministerio de la Presidencia o por los órganos competentes de las Universidades públicas o de las Administraciones Públicas.»</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica por la disposición final 1.2 de la Ley 14/2011, de 1 de junio. Ref. BOE-A-2011-9617.</p>
+</blockquote>
+</div><div class="articulo" id="art-7-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 7 Ley 53/1984</h5>
+<ol>
+<li>Será requisito necesario para autorizar la compatibilidad de actividades públicas el que la cantidad total percibida por ambos puestos o actividades no supere la remuneración prevista en los Presupuestos Generales del Estado para el cargo de Director General, ni supere la correspondiente al principal, estimada en régimen de dedicación ordinaria, incrementada en:</li>
+</ol>
+<p>– Un 30 por 100, para los funcionarios del grupo A o personal de nivel equivalente.</p>
+<p>– Un 35 por 100, para los funcionarios del grupo B o personal de nivel equivalente.</p>
+<p>– Un 40 por 100, para los funcionarios del grupo C o personal de nivel equivalente.</p>
+<p>– Un 45 por 100, para los funcionarios del grupo D o personal equivalente.</p>
+<p>– Un 50 por 100, para los funcionarios del grupo E o personal equivalente.</p>
+<p>La superación de estos límites, en cómputo anual, requiere en cada caso acuerdo expreso del Gobierno, órgano competente de las Comunidades Autónomas o Pleno de las Corporaciones Locales en base a razones de especial interés para el servicio.</p>
+<ol start="2">
+<li>Los servicio prestados en el segundo puesto o actividad no se computarán a efectos de trienios ni de derechos pasivos, pudiendo suspenderse la cotización a este último efecto. Las pagas extraordinarias, así como las prestaciones de carácter familiar, sólo podrán percibirse por uno de los puestos, cualquiera que sea su naturaleza.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se deroga el apartado 3 por la disposición derogatoria única.k) del Real Decreto legislativo 1/1994, de 20 de junio. Ref. BOE-A-1994-14960</p>
+</blockquote>
+</div><div class="articulo" id="art-8-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 8 Ley 53/1984</h5>
+<ol>
+<li>El personal incluido en el ámbito de aplicación de esta Ley que en representación del sector público pertenezca a Consejos de Administración u órganos de gobierno de Entidades o Empresas públicas o privadas, sólo podrá percibir las dietas o indemnizaciones que correspondan por su asistencia a los mismos, ajustándose en su cuantía al régimen general previsto para las Administraciones Públicas. Las cantidades devengadas por cualquier otro concepto serán ingresadas directamente por la Entidad o Empresa en la Tesorería pública que corresponda.</li>
+</ol>
+<p>No se podrá pertenecer a más de dos Consejos de Administración u órganos de gobierno a que se refiere el apartado anterior, salvo que excepcionalmente se autorice para supuestos concretos mediante acuerdo del Gobierno, órgano competente de la Comunidad Autónoma o Pleno de la Corporación Local correspondiente.</p>
+</div><div class="articulo" id="art-9-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 9 Ley 53/1984</h5>
+<p>La autorización o denegación de compatibilidad para un segundo puesto o actividad del sector público corresponde al Ministerio de la Presidencia, a propuesta de la Subsecretaría del Departamento correspondiente, al órgano competente de la Comunidad Autónoma o al Pleno de la Corporación Local a que figure adscrito el puesto principal, previo informe, en su caso, de los Directores de los Organismos, Entes y Empresas públicas.</p>
+<p>Dicha autorización requiere además el previo informe favorable del órgano competente de la Comunidad Autónoma o Pleno de la Corporación Local, conforme a la adscripción del segundo puesto. Si los dos puestos correspondieran a la Administración del Estado, emitirá este informe la Subsecretaría del Departamento al que corresponda el segundo puesto.</p>
+</div><div class="articulo" id="art-10-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 10 Ley 53/1984</h5>
+<p>Quienes accedan por cualquier título a un nuevo puesto del sector público que con arreglo a esta Ley resulte incompatible con el que vinieran desempeñando habrán de optar por uno de ellos dentro del plazo de toma de posesión.</p>
+<p>A falta de opción en el plazo señalado se entenderá que optan por el nuevo puesto, pasando a la situación de excedencia voluntaria en los que vinieran desempeñando.</p>
+<p>Si se tratara de puestos susceptibles de compatibilidad, previa autorización, deberán instarla en los diez primeros días del aludido plazo de toma de posesión, entendiéndose éste prorrogado en tanto recae resolución.</p>
+</div><h4 class="ley-grupo">Ley 53/1984: actividades privadas (arts. 11 a 15)</h4>
+<div class="articulo" id="art-11-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 11 Ley 53/1984</h5>
+<ol>
+<li>De acuerdo con lo dispuesto en el artículo 1º,3, de la presente Ley, el personal comprendido en su ámbito de aplicación no podrá ejercer, por sí o mediante sustitución, actividades privadas, incluidas las de carácter profesional, sean por cuenta propia o bajo la dependencia o al servicio de Entidades o particulares que se relacionen directamente con las que desarrolle el Departamento, Organismo o Entidad donde estuviera destinado.</li>
+</ol>
+<p>Se exceptúan de dicha prohibición las actividades particulares que, en ejercicio de un derecho legalmente reconocido, realicen para sí los directamente interesados.</p>
+<ol start="2">
+<li>El Gobierno, por Real Decreto, podrá determinar, con carácter general, las funciones, puestos o colectivos del sector público, incompatibles con determinadas profesiones o actividades privadas, que puedan comprometer la imparcialidad independencia del personal de que se trate, impedir o menoscabar el estricto cumplimiento de sus deberes o perjudicar los intereses generales.</li>
+</ol>
+</div><div class="articulo" id="art-12-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 12 Ley 53/1984</h5>
+<ol>
+<li>En todo caso, el personal comprendido en el ámbito de aplicación de esta Ley no podrá ejercer las actividades siguientes:</li>
+</ol>
+<p>a) El desempeño de actividades privadas, incluidas las de carácter profesional, sea por cuenta propia o bajo la dependencia o al servicio de Entidades o particulares, en los asuntos en que esté interviniendo, haya intervenido en los dos últimos años o tenga que intervenir por razón del puesto público.</p>
+<p>Se incluyen en especial en esta incompatibilidad las actividades profesionales prestadas a personas a quienes se esté obligado a atender en el desempeño del puesto público.</p>
+<p>b) La pertenencia a Consejos de Administración u órganos rectores de Empresas o Entidades privadas, siempre que la actividad de las mismas esté directamente relacionada con las que gestione el Departamento, Organismo o Entidad en que preste sus servicios el personal afectado.</p>
+<p>c) El desempeño, por sí o por persona interpuesta, de cargos de todo orden en Empresas o Sociedades concesionarias, contratistas de obras, servicios o suministros, arrendatarias o administradoras de monopolios, o con participación o aval del sector público, cualquiera que sea la configuración jurídica de aquéllas.</p>
+<p>d) La participación superior al 10 por 100 en el capital de las Empresas o Sociedades a que se refiere el párrafo anterior.</p>
+<ol start="2">
+<li>Las actividades privadas que correspondan a puestos de trabajo que requieran la presencia efectiva del interesado durante un horario igual o superior a la mitad de la jornada semanal ordinaria de trabajo en las Administraciones Públicas sólo podrán autorizarse cuando la actividad pública sea una de las enunciadas en esta Ley como de prestación a tiempo parcial.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Véase la disposición adicional 24 de la Ley Orgánica 4/2007, de 12 de abril Ref. BOE-A-2007-7786, sobre las limitaciones establecidas en el apartado.1 b) y d).</p>
+</blockquote>
+</div><div class="articulo" id="art-13-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 13 Ley 53/1984</h5>
+<p>No podrá reconocerse compatibilidad alguna para actividades privadas a quienes se les hubiere autorizado la compatibilidad para un segundo puesto o actividad públicos, siempre que la suma de jornadas de ambos sea igual o superior a la máxima en las Administraciones Públicas.</p>
+</div><div class="articulo" id="art-14-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 14 Ley 53/1984</h5>
+<p>El ejercicio de actividades profesionales, laborales, mercantiles o industriales fuera de las Administraciones Públicas requerirá el previo reconocimiento de compatibilidad.</p>
+<p>La resolución motivada reconociendo la compatibilidad o declarando la incompatibilidad, que se dictará en el plazo de dos meses, corresponde al Ministerio de la Presidencia, a propuesta del Subsecretario del Departamento correspondiente; al órgano competente de la Comunidad Autónoma o al Pleno de la Corporación Local, previo informe, en su caso, de los Directores de los Organismos, Entes y Empresas públicas.</p>
+<p>Los reconocimientos de compatibilidad no podrán modificar la jornada de trabajo y horario del interesado y quedarán automáticamente sin efecto en caso de cambio de puesto en el sector público.</p>
+<p>Quienes se hallen autorizados para el desempeño de un segundo puesto o actividad públicos deberán instar el reconocimiento de compatibilidad con ambos.</p>
+</div><div class="articulo" id="art-15-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 15 Ley 53/1984</h5>
+<p>El personal a que se refiere esta Ley no podrá invocar o hacer uso de su condición pública para el ejercicio de actividad mercantil, industrial o profesional.</p>
+</div><h4 class="ley-grupo">Ley 53/1984: disposiciones comunes (arts. 16 a 20)</h4>
+<div class="articulo" id="art-16-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 16 Ley 53/1984</h5>
+<ol>
+<li>No podrá autorizarse o reconocerse compatibilidad al personal funcionario, al personal eventual y al personal laboral cuando las retribuciones complementarias que tengan derecho a percibir del apartado b) del artículo 24 del presente Estatuto incluyan el factor de incompatibilidad al retribuido por arancel y al personal directivo, incluido el sujeto a la relación laboral de carácter especial de alta dirección.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta que esta última actualización del apartado 1 establecida por la disposición final 3 del texto refundido de la Ley del Estatuto Básico del Empleado Público aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre. Ref. BOE-A-2015-11719#dftercera. producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo de este Estatuto, según establece su disposición final 4.</p>
+</blockquote>
+<ol start="2">
+<li>
+<p>A efectos de lo dispuesto en el presente artículo, la dedicación del profesorado universitario a tiempo completo tiene la consideración de especial dedicación.</p>
+</li>
+<li>
+<p>Se exceptúan de la prohibición enunciada en el apartado 1, las autorizaciones de compatibilidad para ejercer como Profesor universitario asociado o Profesor universitario sustituto en los términos del apartado 1 del artículo 4.º, así como para los puestos contemplados en el apartado 2 del artículo 4.º, y para realizar las actividades de investigación o asesoramiento a que se refiere el artículo 6.º de esta Ley, salvo para el personal docente universitario a tiempo completo.</p>
+</li>
+<li>
+<p>Asimismo, por excepción y sin perjuicio de las limitaciones establecidas en los artículos 1º.3, 11, 12 y 13 de la presente Ley, podrá reconocerse compatibilidad para el ejercicio de actividades privadas al personal que desempeñe puestos de trabajo que comporten la percepción de complementos específicos, o concepto equiparable, cuya cuantía no supere el 30 por 100 de su retribución básica, excluidos los conceptos que tengan su origen en la antigüedad.</p>
+</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 3 por el art. 26.2 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 3 del texto refundido de la Ley del Estatuto Básico del Empleado Público aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre. Ref. BOE-A-2015-11719#dftercera.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Esta modificación producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo del citado Estatuto, según establece su disposición final 4.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 3.2 de la Ley 7/2007, de 12 de abril. Ref. BOE-A-2007-7788</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Téngase en cuenta la disposición final 4.2 para su aplicación.</p>
+</blockquote>
+<blockquote>
+<p>Nota del BOE: Se añade el apartado 4 por el art. 34 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
+</blockquote>
+</div><div class="articulo" id="art-17-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 17 Ley 53/1984</h5>
+<ol>
+<li>
+<p>Los Delegados del Gobierno en las Comunidades Autónomas, en relación al personal de los servicios periféricos de ámbito regional, y los Gobernadores civiles respecto al de los servicios periféricos provinciales, ejercerán las facultades que esta Ley atribuye a los Subsecretarios de los Departamentos respecto del personal de la Administración Civil del Estado y de sus Organismos autónomos y de la Seguridad Social.</p>
+</li>
+<li>
+<p>Las referencias a las facultades que esta Ley atribuye a las Subsecretarías y órganos competentes de las Comunidades Autónomas se entenderán referidas al Rector de cada Universidad, en relación al personal al servicio de la misma, en el marco del respectivo Estatuto.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-18-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 18 Ley 53/1984</h5>
+<p>Todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán en los Registros de Personal correspondientes. Este requisito será indispensable, en el primer caso, para que puedan acreditarse haberes a los afectados por dicho puesto o actividad.</p>
+</div><div class="articulo" id="art-19-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 19 Ley 53/1984</h5>
+<p>Quedan exceptuadas del régimen de incompatibilidades de la presente Ley las actividades siguientes:</p>
+<p>a) Las derivadas de la Administración del patrimonio personal o familiar, sin perjuicio de lo dispuesto en el artículo 12 de la presente Ley.</p>
+<p>b) La dirección de seminarios o el dictado de cursos o conferencias en Centros oficiales destinados a la formación de funcionarios o profesorado, cuando no tenga carácter permanente o habitual ni supongan más de setenta y cinco horas al año, así como la preparación para el acceso a la función pública en los casos y forma que reglamentariamente se determine. Para el personal investigador de los Organismos Públicos de Investigación, la excepción aplica a las mismas actividades en centros no oficiales, aunque tengan carácter habitual, con el límite de 150 horas y sin necesidad de que se dedique a formación del personal funcionario o profesorado.</p>
+<p>c) La participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas.</p>
+<p>d) La participación del personal docente en exámenes, pruebas o evaluaciones distintas de las que habitualmente les correspondan, en la forma reglamentariamente establecida.</p>
+<p>e) El ejercicio del cargo de Presidente, Vocal o miembro de Juntas rectoras de Mutualidades o Patronatos de Funcionarios, siempre que no sea retribuido.</p>
+<p>f) La producción y creación literaria, artística, científica y técnica, así como las publicaciones derivadas de aquéllas, siempre que no se originen como consecuencia de una relación de empleo o de prestación de servicios.</p>
+<p>g) La participación ocasional en coloquios y programas en cualquier medio de comunicación social; y</p>
+<p>h) La colaboración y la asistencia ocasional a Congresos, seminarios, conferencias o cursos de carácter profesional.</p>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra b) por el art. 26.3 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
+</blockquote>
+</div><div class="articulo" id="art-20-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Artículo 20 Ley 53/1984</h5>
+<ol>
+<li>
+<p>El incumplimiento de lo dispuesto en los artículos anteriores será sancionado conforme al régimen disciplinario de aplicación, sin perjuicio de la ejecutividad de la incompatibilidad en que se haya incurrido.</p>
+</li>
+<li>
+<p>El ejercicio de cualquier actividad compatible no servirá de excusa al deber de residencia, a la asistencia al lugar de trabajo que requiera su puesto o cargo, ni al atraso, negligencia o descuido en el desempeño de los mismos. Las correspondientes faltas serán calificadas y sancionadas conforme a las normas que se contengan en el régimen disciplinario aplicable, quedando automáticamente revocada la autorización o reconocimiento de compatibilidad si en la resolución correspondiente se califica de falta grave o muy grave.</p>
+</li>
+<li>
+<p>Los órganos a los que competa la dirección, inspección o jefatura de los diversos servicios cuidarán bajo su responsabilidad de prevenir o corregir, en su caso, las incompatibilidades en que pueda incurrir el personal. Corresponde a la Inspección General de Servicios de la Administración Pública, además de su posible intervención directa, la coordinación e impulso de la actuación de los órganos de inspección mencionados en materia de incompatibilidades, dentro del ámbito de la Administración del Estado, sin perjuicio de una recíproca y adecuada colaboración con las inspecciones o unidades de personal correspondiente de las Comunidades Autónomas y de las Corporaciones locales.</p>
+</li>
+</ol>
+</div><h4 class="ley-grupo">Ley 53/1984: disposiciones adicionales citadas</h4>
+<div class="articulo" id="disposicion-adicional-tercera-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Disposición adicional tercera Ley 53/1984</h5>
+<p>El Consejo Superior de la Función Pública informará cada seis meses a las Cortes Generales de las autorizaciones de compatibilidades concedidas en todas las Administraciones Públicas y en los Entes, Organismos y Empresas de ellas dependientes.</p>
+<p>A estos efectos, las distintas Administraciones Públicas deberán dar traslado al mencionado Consejo Superior de las autorizaciones de compatibilidad inscritas en sus correspondientes registros.</p>
+</div><div class="articulo" id="disposicion-adicional-octava-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Disposición adicional octava Ley 53/1984</h5>
+<p>El régimen de incompatibilidades del personal incluido en el ámbito de aplicación de esta Ley que tenga la condición de Diputado o Senador de las Cortes Generales será el establecido en la futura Ley Electoral, siendo de aplicación entre tanto el régimen vigente en la actualidad.</p>
+</div><div class="articulo" id="disposicion-adicional-novena-ley-53-1984" tabindex="-1"><h5 class="art-titulo">Disposición adicional novena Ley 53/1984</h5>
+<p>La incompatibilidad a que se refiere el artículo 3.2 de esta Ley no será de aplicación a los Profesores universitarios eméritos.</p>
+</div><h4 class="ley-grupo">TREBEP: servicios especiales, faltas muy graves y disposiciones finales citadas</h4>
+<div class="articulo" id="art-87-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 87 TREBEP</h5>
+<ol>
+<li>Los funcionarios de carrera serán declarados en situación de servicios especiales:</li>
+</ol>
+<p>a) Cuando sean designados miembros del Gobierno o de los órganos de gobierno de las comunidades autónomas y ciudades de Ceuta y Melilla, miembros de las Instituciones de la Unión Europea o de las organizaciones internacionales, o sean nombrados altos cargos de las citadas Administraciones Públicas o Instituciones.</p>
+<p>b) Cuando sean autorizados para realizar una misión por periodo determinado superior a seis meses en organismos internacionales, gobiernos o entidades públicas extranjeras o en programas de cooperación internacional.</p>
+<p>c) Cuando sean nombrados para desempeñar puestos o cargos en organismos públicos o entidades, dependientes o vinculados a las Administraciones Públicas que, de conformidad con lo que establezca la respectiva Administración Pública, estén asimilados en su rango administrativo a altos cargos.</p>
+<p>d) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal de Cuentas.</p>
+<p>e) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales o miembros de las asambleas legislativas de las comunidades autónomas si perciben retribuciones periódicas por la realización de la función. Aquellos que pierdan dicha condición por disolución de las correspondientes cámaras o terminación del mandato de las mismas podrán permanecer en la situación de servicios especiales hasta su nueva constitución.</p>
+<p>f) Cuando se desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Asambleas de las ciudades de Ceuta y Melilla y en las entidades locales, cuando se desempeñen responsabilidades de órganos superiores y directivos municipales y cuando se desempeñen responsabilidades de miembros de los órganos locales para el conocimiento y la resolución de las reclamaciones económico-administrativas.</p>
+<p>g) Cuando sean designados para formar parte del Consejo General del Poder Judicial o de los consejos de justicia de las comunidades autónomas.</p>
+<p>h) Cuando sean elegidos o designados para formar parte de los Órganos Constitucionales o de los órganos estatutarios de las comunidades autónomas u otros cuya elección corresponda al Congreso de los Diputados, al Senado o a las asambleas legislativas de las comunidades autónomas.</p>
+<p>i) Cuando sean designados como personal eventual por ocupar puestos de trabajo con funciones expresamente calificadas como de confianza o asesoramiento político y no opten por permanecer en la situación de servicio activo.</p>
+<p>j) Cuando adquieran la condición de funcionarios al servicio de organizaciones internacionales.</p>
+<p>k) Cuando sean designados asesores de los grupos parlamentarios de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas.</p>
+<p>l) Cuando sean activados como reservistas voluntarios para prestar servicios en las Fuerzas Armadas.</p>
+<ol start="2">
+<li>
+<p>Quienes se encuentren en situación de servicios especiales percibirán las retribuciones del puesto o cargo que desempeñen y no las que les correspondan como funcionarios de carrera, sin perjuicio del derecho a percibir los trienios que tengan reconocidos en cada momento. El tiempo que permanezcan en tal situación se les computará a efectos de ascensos, reconocimiento de trienios, promoción interna y derechos en el régimen de Seguridad Social que les sea de aplicación. No será de aplicación a los funcionarios públicos que, habiendo ingresado al servicio de las instituciones comunitarias europeas, o al de entidades y organismos asimilados, ejerciten el derecho de transferencia establecido en el estatuto de los funcionarios de las Comunidades Europeas.</p>
+</li>
+<li>
+<p>Quienes se encuentren en situación de servicios especiales tendrán derecho, al menos, a reingresar al servicio activo en la misma localidad, en las condiciones y con las retribuciones correspondientes a la categoría, nivel o escalón de la carrera consolidados, de acuerdo con el sistema de carrera administrativa vigente en la Administración Pública a la que pertenezcan. Tendrán, asimismo, los derechos que cada Administración Pública pueda establecer en función del cargo que haya originado el pase a la mencionada situación. En este sentido, las Administraciones Públicas velarán para que no haya menoscabo en el derecho a la carrera profesional de los funcionarios públicos que hayan sido nombrados altos cargos, miembros del Poder Judicial o de otros órganos constitucionales o estatutarios o que hayan sido elegidos alcaldes, retribuidos y con dedicación exclusiva, presidentes de diputaciones o de cabildos o consejos insulares, Diputados o Senadores de las Cortes Generales y miembros de las asambleas legislativas de las comunidades autónomas. Como mínimo, estos funcionarios recibirán el mismo tratamiento en la consolidación del grado y conjunto de complementos que el que se establezca para quienes hayan sido directores generales y otros cargos superiores de la correspondiente Administración Pública.</p>
+</li>
+<li>
+<p>La declaración de esta situación procederá en todo caso, en los supuestos que se determinen en el presente Estatuto y en las leyes de Función Pública que se dicten en desarrollo del mismo.</p>
+</li>
+</ol>
+</div><div class="articulo" id="art-95-trebep" tabindex="-1"><h5 class="art-titulo">Artículo 95 TREBEP</h5>
+<ol>
+<li>
+<p>Las faltas disciplinarias pueden ser muy graves, graves y leves.</p>
+</li>
+<li>
+<p>Son faltas muy graves:</p>
+</li>
+</ol>
+<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las comunidades autónomas y ciudades de Ceuta y Melilla, en el ejercicio de la función pública.</p>
+<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, identidad sexual, características sexuales, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de sexo, origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, expresión de género, características sexuales, y el acoso moral y sexual.</p>
+<p>c) El abandono del servicio, así como no hacerse cargo voluntariamente de las tareas o funciones que tienen encomendadas.</p>
+<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
+<p>e) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
+<p>f) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
+<p>g) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
+<p>h) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
+<p>i) La desobediencia abierta a las órdenes o instrucciones de un superior, salvo que constituyan infracción manifiesta del Ordenamiento jurídico.</p>
+<p>j) La prevalencia de la condición de empleado público para obtener un beneficio indebido para sí o para otro.</p>
+<p>k) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
+<p>l) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
+<p>m) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
+<p>n) El incumplimiento de las normas sobre incompatibilidades cuando ello dé lugar a una situación de incompatibilidad.</p>
+<p>ñ) La incomparecencia injustificada en las Comisiones de Investigación de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
+<p>o) El acoso laboral.</p>
+<p>p) También serán faltas muy graves las que queden tipificadas como tales en ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral.</p>
+<ol start="3">
+<li>Las faltas graves serán establecidas por ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral, atendiendo a las siguientes circunstancias:</li>
+</ol>
+<p>a) El grado en que se haya vulnerado la legalidad.</p>
+<p>b) La gravedad de los daños causados al interés público, patrimonio o bienes de la Administración o de los ciudadanos.</p>
+<p>c) El descrédito para la imagen pública de la Administración.</p>
+<ol start="4">
+<li>Las leyes de Función Pública que se dicten en desarrollo del presente Estatuto determinarán el régimen aplicable a las faltas leves, atendiendo a las anteriores circunstancias.</li>
+</ol>
+<blockquote>
+<p>Nota del BOE: Se modifica la letra b) del apartado 2 por la disposición final 16.9 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
+</blockquote>
+</div><div class="articulo" id="disposicion-final-tercera-trebep" tabindex="-1"><h5 class="art-titulo">Disposición final tercera TREBEP</h5>
+<p>Se modifica el apartado 1 del artículo 16, que queda redactado de la siguiente forma:</p>
+<p>«No podrá autorizarse o reconocerse compatibilidad al personal funcionario, al personal eventual y al personal laboral cuando las retribuciones complementarias que tengan derecho a percibir del apartado b) del artículo 24 del presente Estatuto incluyan el factor de incompatibilidad al retribuido por arancel y al personal directivo, incluido el sujeto a la relación laboral de carácter especial de alta dirección.»</p>
+</div><div class="articulo" id="disposicion-final-cuarta-trebep" tabindex="-1"><h5 class="art-titulo">Disposición final cuarta TREBEP</h5>
+<ol>
+<li>Lo establecido en los capítulos II y III del título III, excepto el artículo 25.2, y en el capítulo III del título V producirá efectos a partir de la entrada en vigor de las leyes de Función Pública que se dicten en desarrollo de este Estatuto.</li>
+</ol>
+<p>La disposición final tercera del presente Estatuto producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo de este Estatuto. Hasta que se hagan efectivos esos supuestos la autorización o denegación de compatibilidades continuará rigiéndose por la actual normativa.</p>
+<ol start="2">
+<li>Hasta que se dicten las leyes de Función Pública y las normas reglamentarias de desarrollo se mantendrán en vigor en cada Administración Pública las normas vigentes sobre ordenación, planificación y gestión de recursos humanos en tanto no se opongan a lo establecido en este Estatuto.</li>
+</ol>
+</div></div></details></section>
+</section>
+<section class="parte-tema parte-preguntas" aria-labelledby="parte-preguntas"><h2 id="parte-preguntas" class="parte-titulo" tabindex="-1">Preguntas</h2>
+<section class="seccion seccion-prueba" aria-labelledby="prueba"><h3 id="prueba" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">P</span>Prueba</h3><h4 class="n3" id="1-principio-general-y-ámbito">1. Principio general y ámbito</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 1: principio general y ámbito
 ? El art. 1.1 considera actividad en el sector público, «a los solos efectos de esta Ley», la de…
 + los concejales y los diputados autonómicos
@@ -1397,7 +1809,7 @@ marcar: B6
 &gt; Arts. 1.1 y 3.1: no cabe un segundo puesto en el sector público, de cualquier Administración y con cualquier vínculo, salvo en los supuestos de la ley. El techo de Director General (art. 7.1) solo se mira después, si hay excepción.
 ~ Art. 1.1.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="2-actividades-públicas-y-cargos-electivos">2. Actividades públicas y cargos electivos</h3>
+<h4 class="n3" id="2-actividades-públicas-y-cargos-electivos">2. Actividades públicas y cargos electivos</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 2: actividades públicas
 ? ¿Cuál de estos casos NO es una de las excepciones del art. 3.1 para un segundo puesto público?
 + Un puesto de oficina en otro ministerio, por la tarde
@@ -1447,7 +1859,7 @@ marcar: B6
 &gt; Art. 6.1: investigación no permanente o asesoramiento científico o técnico en supuestos concretos, que no correspondan a las funciones del personal de las Administraciones. Se acredita con la asignación del encargo en concurso público o porque requiere especiales calificaciones que solo tienen personas sujetas a la ley.
 ~ Art. 6.1: cómo se acredita la excepción.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-actividades-privadas">3. Actividades privadas</h3>
+<h4 class="n3" id="3-actividades-privadas">3. Actividades privadas</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 3: actividades privadas
 ? Una inspectora abre un despacho y se anuncia en su web como «inspectora en activo». Sus clientes no tienen nada que ver con su trabajo. ¿Qué artículo incumple?
 + Art. 15
@@ -1497,7 +1909,7 @@ marcar: B6
 &gt; Art. 16.4: complemento específico o concepto equiparable que no supere el 30 por 100 de la retribución básica, excluida la antigüedad. El 30 % del grupo A es el del art. 7.1 (compatibilidad pública); el del capital es un 10 % (art. 12.1.d).
 ~ Art. 16.4.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="4-procedimiento-exceptuadas-e-incumplimiento">4. Procedimiento, exceptuadas e incumplimiento</h3>
+<h4 class="n3" id="4-procedimiento-exceptuadas-e-incumplimiento">4. Procedimiento, exceptuadas e incumplimiento</h4>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Apartado 4: procedimiento, exceptuadas e incumplimiento
 ? Un funcionario consigue un puesto nuevo incompatible con el suyo y no dice nada en el plazo de toma de posesión. ¿Qué pasa?
 + Se queda el nuevo y pasa a excedencia voluntaria en el otro
@@ -1548,7 +1960,7 @@ marcar: B6
 ~ Art. 95.2.n TREBEP.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-repaso" aria-labelledby="repaso"><h2 id="repaso" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h2><h3 id="1-sin-mirar">1. Sin mirar</h3>
+<section class="seccion seccion-repaso" aria-labelledby="repaso"><h3 id="repaso" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">R</span>Repaso</h3><h4 class="n3" id="1-sin-mirar">1. Sin mirar</h4>
 <p>Responde en voz alta o en un papel, sin volver arriba. Después, abre las respuestas.</p>
 <ol>
 <li>¿Qué artículo de la Constitución manda regular las incompatibilidades, y a quién se aplica la Ley 53/1984?</li>
@@ -1573,7 +1985,7 @@ marcar: B6
 <li>Falta muy grave si da lugar a una situación de incompatibilidad (art. 95.2.n TREBEP). La compatibilidad se revoca de forma automática si una resolución disciplinaria califica de grave o muy grave una falta de asistencia, residencia o diligencia (art. 20.2).</li>
 </ol>
 </details>
-<h3 id="2-cifras-y-artículos">2. Cifras y artículos</h3>
+<h4 class="n3" id="2-cifras-y-artículos">2. Cifras y artículos</h4>
 <p>Escribe la cifra o el número de artículo.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Cifras y artículos del tema
 ? ¿Qué porcentaje sobre el puesto principal se suma en el grupo A (art. 7.1)?
@@ -1683,7 +2095,7 @@ marcar: B6
 &gt; Art. 95.2.n TREBEP.
 ~ Busca en el art. 95.2 TREBEP la que habla de incompatibilidades.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
-<h3 id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h3>
+<h4 class="n3" id="3-preguntas-de-exámenes-oficiales">3. Preguntas de exámenes oficiales</h4>
 <p>Esta pregunta es la que puso el INAP en los exámenes TAI de acceso libre sobre este tema, con la respuesta de la plantilla definitiva y comprobada con la ley vigente. Entre paréntesis tienes de qué examen sale.</p>
 <div class="panel-test"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Preguntas reales del INAP
 ? Conforme establece el artículo 18 de la Ley 53/1984, de 26 de diciembre, de Incompatibilidades del personal al servicio de las Administraciones Públicas, todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán: (TAI 2020-22, libre)
@@ -1695,33 +2107,7 @@ marcar: B6
 ~ Mira el art. 18.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para responder, <kbd>Espacio</kbd> para la siguiente y <kbd>P</kbd> para la pista.</p></div>
 </section>
-<section class="seccion seccion-atascas" aria-labelledby="si-te-atascas"><h2 id="si-te-atascas" tabindex="-1"><span class="h-letra" aria-hidden="true">?</span>Si te atascas</h2><div class="tabla"><table>
-<thead>
-<tr>
-<th scope="col">Si te pasa…</th>
-<th scope="col">Prueba esto</th>
-</tr>
-</thead>
-<tbody>
-<tr><th scope="row">No sabes por dónde empezar un caso</th>
-<td>Sigue el mapa de la Sesión 1: primero el art. 19; si no está, pública o privada; y solo al final las cifras</td>
-</tr>
-<tr><th scope="row">Mezclas los porcentajes</th>
-<td>30 a 50 % es la suma de dos sueldos públicos (art. 7.1); 30 % es el complemento específico (art. 16.4); 10 % es el capital (art. 12.1.d)</td>
-</tr>
-<tr><th scope="row">Confundes exceptuada y autorizada</th>
-<td>Exceptuada: sin resolución, si cumple la condición de su letra del art. 19. Autorizada: con resolución previa (arts. 3.1 y 14)</td>
-</tr>
-<tr><th scope="row">Dudas con un concejal o un diputado autonómico</th>
-<td>Mira la dedicación y si cobra: exclusiva con sueldo, o retribución periódica, lleva a servicios especiales (letras e y f del art. 87.1 TREBEP)</td>
-</tr>
-<tr><th scope="row">Confundes la opción con una sanción</th>
-<td>La opción del art. 10 es para quien entra en un puesto nuevo; la falta muy grave del art. 95.2.n TREBEP exige una situación de incompatibilidad</td>
-</tr>
-</tbody>
-</table></div>
-</section>
-<section class="seccion seccion-examen" aria-labelledby="examen-final"><h2 id="examen-final" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h2><h3 id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h3>
+<section class="seccion seccion-examen" aria-labelledby="examen-final"><h3 id="examen-final" class="seccion-titulo" tabindex="-1"><span class="h-letra" aria-hidden="true">E</span>Examen final</h3><h4 class="n3" id="1-20-preguntas-tipo-tai">1. 20 preguntas tipo TAI</h4>
 <p>Contesta las 20 sin mirar nada. Puedes dejar preguntas en blanco. El test se corrige al final, como el examen.</p>
 <div class="panel-test panel-examen"><div class="comp comp-quiz" data-tipo="quiz"><p class="comp-sin-js">Preguntas para comprobar lo que sabes (necesita abrir la página en un navegador).</p><pre class="comp-fuente" hidden>titulo: Test de examen · Tema 14
 examen: si
@@ -1885,7 +2271,7 @@ examen: si
 &gt; Disposición adicional tercera: el Consejo Superior de la Función Pública «informará cada seis meses a las Cortes Generales» de las autorizaciones concedidas en todas las Administraciones. La Inspección General de Servicios coordina la inspección (art. 20.3).
 ~ Disposición adicional tercera.
 </pre></div><p class="teclas">Con teclado: <kbd>A</kbd>–<kbd>D</kbd> para marcar y <kbd>Espacio</kbd> para pasar a la siguiente.</p></div>
-<h3 id="2-tu-nota-con-penalización">2. Tu nota con penalización</h3>
+<h4 class="n3" id="2-tu-nota-con-penalización">2. Tu nota con penalización</h4>
 <p>Al pulsar «Corregir y ver mi nota» verás tu nota sobre 50. Se calcula igual que en el examen: aciertos − fallos/3; las preguntas en blanco no suman ni restan.</p>
 <p>El resultado, sobre 20, se multiplica por 2,5. Por ejemplo, 15 aciertos, 3 fallos y 2 en blanco dan 15 − 1 = 14, que son 35 sobre 50. En el examen real hay que sacar al menos 25 en cada parte.</p>
 <details class="mas"><summary>Saber más: ¿contestar o dejar en blanco?</summary>
@@ -1893,355 +2279,7 @@ examen: si
 <p>Deja en blanco solo cuando no puedas descartar ninguna.</p>
 </details>
 </section>
-<section class="seccion tarjeta-ley" id="sec-texto-de-la-ley" aria-labelledby="texto-de-la-ley" data-ley-principal="ley-53-1984"><h2 id="texto-de-la-ley" tabindex="-1"><span class="h-letra" aria-hidden="true">§</span>Texto de la ley</h2><p>Aquí tienes, copiado del BOE, el texto vigente de todo lo que cita el tema: los arts. 1 a 20 de la Ley 53/1984 (con los cambios del Real Decreto-ley 40/2026 en los arts. 4, 16.3 y 19.b), las disposiciones adicionales que se citan, los arts. 23 y 103 de la Constitución y, del TREBEP, los arts. 87 y 95 y las disposiciones finales tercera y cuarta. Bajo cada artículo va la nota del BOE que explica sus reformas.</p>
-<details class="ley-todo"><summary>Ver los 24 artículos</summary><div class="ley-cuerpo"><h3 class="ley-grupo">Constitución Española (arts. 23 y 103)</h3>
-<div class="articulo" id="art-23" tabindex="-1"><h4>Artículo 23</h4>
-<ol>
-<li>
-<p>Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio universal.</p>
-</li>
-<li>
-<p>Asimismo, tienen derecho a acceder en condiciones de igualdad a las funciones y cargos públicos, con los requisitos que señalen las leyes.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-103" tabindex="-1"><h4>Artículo 103</h4>
-<ol>
-<li>
-<p>La Administración Pública sirve con objetividad los intereses generales y actúa de acuerdo con los principios de eficacia, jerarquía, descentralización, desconcentración y coordinación, con sometimiento pleno a la ley y al Derecho.</p>
-</li>
-<li>
-<p>Los órganos de la Administración del Estado son creados, regidos y coordinados de acuerdo con la ley.</p>
-</li>
-<li>
-<p>La ley regulará el estatuto de los funcionarios públicos, el acceso a la función pública de acuerdo con los principios de mérito y capacidad, las peculiaridades del ejercicio de su derecho a sindicación, el sistema de incompatibilidades y las garantías para la imparcialidad en el ejercicio de sus funciones.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 53/1984: principios generales y ámbito (arts. 1 y 2)</h3>
-<div class="articulo" id="art-1-ley-53-1984" tabindex="-1"><h4>Artículo 1 Ley 53/1984</h4>
-<ol>
-<li>El personal comprendido en el ámbito de aplicación de esta Ley no podrá compatibilizar sus actividades con el desempeño, por sí o mediante sustitución, de un segundo puesto de trabajo, cargo o actividad en el sector público, salvo en los supuestos previstos en la misma.</li>
-</ol>
-<p>A los solos efectos de esta Ley se considerará actividad en el sector público la desarrollada por los miembros electivos de las Asambleas Legislativas de las Comunidades Autónomas y de las Corporaciones Locales, por los altos cargos y restante personal de los órganos constitucionales y de todas las Administraciones Públicas, incluida la Administración de Justicia, y de los Entes, Organismo y Empresas de ellas dependientes, entendiéndose comprendidas las Entidades colaboradoras y las concertadas de la Seguridad Social en la prestación sanitaria.</p>
-<ol start="2">
-<li>Además, no se podrá percibir, salvo en los supuestos previstos en esta Ley, más de una remuneración con cargo a los presupuestos de las Administraciones Públicas y de los Entes, Organismos y Empresas de ellas dependientes o con cargo a los de los órganos constitucionales, o que resulte de la aplicación de arancel ni ejercer opción por percepciones correspondiente a puestos incompatibles.</li>
-</ol>
-<p>A los efectos del párrafo anterior, se entenderá por remuneración cualquier derecho de contenido económico derivado, directa o indirectamente, de una prestación o servicio personal, sea su cuantía fija o variable y su devengo periódico u ocasional.</p>
-<ol start="3">
-<li>En cualquier caso, el desempeño de un puesto de trabajo por el personal incluido en el ámbito de aplicación de esta Ley será incompatible con el ejercicio de cualquier cargo, profesión o actividad, público o privado, que pueda impedir o menoscabar el estricto cumplimiento de sus deberes o comprometer su imparcialidad o independencia.</li>
-</ol>
-</div><div class="articulo" id="art-2-ley-53-1984" tabindex="-1"><h4>Artículo 2 Ley 53/1984</h4>
-<ol>
-<li>La presente Ley será de aplicación a:</li>
-</ol>
-<p>a) El personal civil y militar al servicio de la Administración del Estado y de sus Organismos Públicos.</p>
-<p>b) El personal al servicio de las Administraciones de las Comunidades Autónomas y de los Organismos de ellas dependientes, así como de sus Asambleas Legislativas y órganos institucionales.</p>
-<p>c) El personal al servicio de las Corporaciones Locales y de los Organismos de ellas dependientes.</p>
-<p>d) El personal al servicio de Entes y Organismos públicos exceptuados de la aplicación de la Ley de Entidades Estatales Autónomas.</p>
-<p>e) El personal que desempeñe funciones públicas y perciba sus retribuciones mediante arancel.</p>
-<p>f) El personal al servicio de la Seguridad Social, de sus Entidades Gestoras y de cualquier otra Entidad u Organismo de la misma.</p>
-<p>g) El personal al servicio de entidades, corporaciones de derecho público, fundaciones y consorcios cuyos presupuestos se doten ordinariamente en más de un 50 por cien con subvenciones u otros ingresos procedentes de las Administraciones Públicas.</p>
-<p>h) El personal que preste servicios en Empresas en que la participación del capital, directa o indirectamente, de las Administraciones Públicas sea superior al 50 por 100.</p>
-<p>i) El personal al servicio del Banco de España y de las instituciones financieras públicas.</p>
-<p>j) El restante personal al que resulte de aplicación el régimen estatutario de los funcionarios públicos.</p>
-<ol start="2">
-<li>En el ámbito delimitado en el apartado anterior se entenderá incluido todo el personal, cualquiera que sea la naturaleza jurídica de la relación de empleo.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifican las letras a) y g) por la disposición final 3.1 de la Ley 7/2007, de 12 de abril. Ref. BOE-A-2007-7788</p>
-</blockquote>
-</div><h3 class="ley-grupo">Ley 53/1984: actividades públicas (arts. 3 a 10)</h3>
-<div class="articulo" id="art-3-ley-53-1984" tabindex="-1"><h4>Artículo 3 Ley 53/1984</h4>
-<ol>
-<li>El personal comprendido en el ámbito de aplicación de esta Ley sólo podrá desempeñar un segundo puesto de trabajo o actividad en el sector público en los supuestos previstos en la misma para las funciones docente y sanitaria, en los casos a que se refieren los artículo 5.º y 6.º y en los que, por razón de interés público, se determine por el Consejo de Ministros, mediante Real decreto, u órgano de gobierno de la Comunidad Autónoma, en el ámbito de sus respectivas competencias; en este último supuesto la actividad sólo podrá prestarse en régimen laboral, a tiempo parcial y con duración determinada, en las condiciones establecidas por la legislación laboral.</li>
-</ol>
-<p>Para el ejercicio de la segunda actividad será indispensable la previa y expresa autorización de compatibilidad, que no supondrá modificación de la jornada de trabajo y horario de los dos puestos y que se condiciona a su estricto cumplimiento en ambos.</p>
-<p>En todo caso la autorización de compatibilidad se efectuará en razón del interés público.</p>
-<ol start="2">
-<li>El desempeño de un puesto de trabajo en el sector público, delimitado en el párrafo segundo del apartado 1 del artículo primero, es incompatible con la percepción de pensión de jubilación o retiro por Derechos Pasivos o por cualquier régimen de Seguridad Social público y obligatorio.</li>
-</ol>
-<p>La percepción de las pensiones indicadas quedará en suspenso por el tiempo que dure el desempeño de dicho puesto, sin que ello afecte a sus actualizaciones.</p>
-<p>Por excepción, en el ámbito laboral, será compatible la pensión de jubilación parcial con un puesto de trabajo a tiempo parcial.</p>
-</div><div class="articulo" id="art-4-ley-53-1984" tabindex="-1"><h4>Artículo 4 Ley 53/1984</h4>
-<ol>
-<li>
-<p>Podrá autorizarse la compatibilidad, cumplidas las restantes exigencias de esta ley, para el desempeño de un puesto de trabajo en la esfera docente como Profesor universitario asociado o profesor universitario sustituto en régimen de dedicación no superior a la de tiempo parcial.</p>
-</li>
-<li>
-<p>Al personal docente e investigador de la Universidad podrá autorizarse, cumplidas las restantes exigencias de esta ley, la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector público sanitario o de carácter exclusivamente investigador en centros de investigación del sector público, incluyendo el ejercicio de funciones de dirección científica dentro de un centro o estructura de investigación, dentro del área de especialidad de su departamento universitario, y siempre que los dos puestos vengan reglamentariamente autorizados como de prestación a tiempo parcial.</p>
-</li>
-</ol>
-<p>De igual modo, al personal investigador de los Organismos Públicos de Investigación, y de los centros y estructuras de investigación de las Comunidades Autónomas, podrá autorizarse, cumplidas las restantes exigencias de esta ley, la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector público sanitario o de carácter docente e investigador en centros de investigación y docentes, incluyendo el ejercicio de funciones de dirección científica en un centro o estructura de investigación, dentro de su área de especialidad, y siempre que los dos puestos vengan reglamentariamente autorizados como de prestación a tiempo parcial.</p>
-<p>Asimismo, a los Profesores titulares de Escuelas Universitarias de Enfermería podrá autorizarse la compatibilidad para el desempeño de un segundo puesto de trabajo en el sector sanitario en los términos y condiciones indicados en los párrafos anteriores.</p>
-<p>Igualmente, podrá autorizarse la compatibilidad para el desempeño de un segundo puesto de trabajo o actividad a tiempo parcial en el sector público cultural, cumplidas las restantes exigencias de esta ley, salvo la prohibición establecida en el artículo 16.1, al personal funcionario y laboral de las Administraciones Locales de las enseñanzas establecidas en el artículo 45 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación y al profesorado perteneciente a los Cuerpos de Catedráticos y Catedráticas y Profesores y Profesoras de Enseñanzas Artísticas Profesionales o de Enseñanzas Artísticas Superiores que preste servicio en los centros públicos que impartan dichas enseñanzas.</p>
-<ol start="3">
-<li>
-<p>La dedicación del profesorado universitario será en todo caso compatible con la realización de los trabajos a que se refiere el artículo 60 de la Ley Orgánica 2/2023, de 22 de marzo, del Sistema Universitario.</p>
-</li>
-<li>
-<p>Asimismo, podrá autorizarse al profesorado de los Cuerpos de Catedráticos y Profesores de Enseñanza Secundaria, al de Profesores Especialistas en Sectores Singulares de Formación Profesional, al del Cuerpo a extinguir de Profesores Técnicos de Formación Profesional, así como al restante profesorado de formación profesional, sin perjuicio de lo establecido en el artículo 95 de la Ley Orgánica 2/2006, de 3 de mayo, de Educación, la compatibilidad para el desempeño de sus funciones, a tiempo parcial y cumpliendo las restantes exigencias de esta Ley, salvo la prohibición establecida en el artículo 16.1, en los centros de titularidad pública con oferta integrada, impartiendo todas las modalidades del sistema de formación profesional de conformidad con su perfil académico y profesional, y siempre que reúnan los requisitos para impartir los módulos incluidos en los títulos, cursos de especialización, certificados profesionales, certificados de competencia y acreditaciones parciales de competencia correspondientes, así como en acciones formativas de las otras modalidades del ámbito del sistema de la formación profesional.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 26.1 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 2 y se añade el 4 por la disposición final 1.1 y 2 de la Ley 1/2024, de 7 de junio. Ref. BOE-A-2024-11613#df</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 1 de la Ley Orgánica 2/2023, de 22 de marzo. Ref. BOE-A-2023-7500#df</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Redactada conforme a la corrección de erratas publicada en BOE núm. 87, de 12 de abril de 2023. Ref. BOE-A-2023-9044</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el párrafo primero del apartado 2 por la disposición final 1.1 de la Ley 14/2011, de 1 de junio. Ref. BOE-A-2011-9617.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade el párrafo 4 al apartado 2 por la disposición adicional 12 de la Ley 13/1996, de 30 de diciembre. Ref. BOE-A-1996-29117</p>
-</blockquote>
-</div><div class="articulo" id="art-5-ley-53-1984" tabindex="-1"><h4>Artículo 5 Ley 53/1984</h4>
-<ol>
-<li>Por excepción, el personal incluido en el ámbito de aplicación de esta Ley podrá compatibilizar sus actividades con el desempeño de los cargos electivos siguientes:</li>
-</ol>
-<p>a) Miembros de las Asambleas Legislativas de las Comunidades Autónomas, salvo que perciban retribuciones periódicas por el desempeño de la función o que por las mismas se establezca la incompatibilidad.</p>
-<p>b) Miembros de las Corporaciones locales, salvo que desempeñen en las mismas cargos retribuidos en régimen de dedicación exclusiva.</p>
-<ol start="2">
-<li>En los supuestos comprendidos en este artículo sólo podrá percibirse la retribución correspondiente a una de las dos actividades, sin perjuicio de las dietas, indemnizaciones o asistencias que correspondan por la otra. No obstante, en los supuestos de miembros de las Corporaciones locales en la situación de dedicación parcial a que hace referencia el artículo 75.2 de la Ley 7/1985, de 2 de abril, Reguladora de las Bases del Régimen Local, se podrán percibir retribuciones por tal dedicación, siempre que la desempeñen fuera de su jornada de trabajo en la Administración, y sin superar en ningún caso los límites que con carácter general se establezcan, en su caso. La Administración en la que preste sus servicios un miembro de una Corporación local en régimen de dedicación parcial y esta última deberán comunicarse recíprocamente su jornada en cada una de ellas y las retribuciones que perciban, así como cualquier modificación que se produzca en ellas.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por el art. 39 de la Ley de 14/2000, de 29 de diciembre. Ref. BOE-A-2000-24357</p>
-</blockquote>
-</div><div class="articulo" id="art-6-ley-53-1984" tabindex="-1"><h4>Artículo 6 Ley 53/1984</h4>
-<ol>
-<li>Sin perjuicio de lo previsto en el artículo 4. 3, excepcionalmente podrá autorizarse al personal incluido en el ámbito de esta ley la compatibilidad para el ejercicio de actividades de investigación de carácter no permanente, o de asesoramiento científico o técnico en supuestos concretos, que no correspondan a las funciones del personal adscrito a las respectivas Administraciones Públicas.</li>
-</ol>
-<p>Dicha excepción se acreditará por la asignación del encargo en concurso público, o por requerir especiales calificaciones que sólo ostenten personas afectadas por el ámbito de aplicación de esta ley.</p>
-<ol start="2">
-<li>El personal investigador al servicio de los Organismos Públicos de Investigación, de las Universidades públicas y de otras entidades de investigación dependientes de las Administraciones Públicas, podrá ser autorizado a prestar servicios en sociedades creadas o participadas por los mismos en los términos establecidos en esta ley y en la Ley 14/2011, de 1 de junio, de la Ciencia, la Tecnología y la Innovación, por el Ministerio de la Presidencia o por los órganos competentes de las Universidades públicas o de las Administraciones Públicas.»</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica por la disposición final 1.2 de la Ley 14/2011, de 1 de junio. Ref. BOE-A-2011-9617.</p>
-</blockquote>
-</div><div class="articulo" id="art-7-ley-53-1984" tabindex="-1"><h4>Artículo 7 Ley 53/1984</h4>
-<ol>
-<li>Será requisito necesario para autorizar la compatibilidad de actividades públicas el que la cantidad total percibida por ambos puestos o actividades no supere la remuneración prevista en los Presupuestos Generales del Estado para el cargo de Director General, ni supere la correspondiente al principal, estimada en régimen de dedicación ordinaria, incrementada en:</li>
-</ol>
-<p>– Un 30 por 100, para los funcionarios del grupo A o personal de nivel equivalente.</p>
-<p>– Un 35 por 100, para los funcionarios del grupo B o personal de nivel equivalente.</p>
-<p>– Un 40 por 100, para los funcionarios del grupo C o personal de nivel equivalente.</p>
-<p>– Un 45 por 100, para los funcionarios del grupo D o personal equivalente.</p>
-<p>– Un 50 por 100, para los funcionarios del grupo E o personal equivalente.</p>
-<p>La superación de estos límites, en cómputo anual, requiere en cada caso acuerdo expreso del Gobierno, órgano competente de las Comunidades Autónomas o Pleno de las Corporaciones Locales en base a razones de especial interés para el servicio.</p>
-<ol start="2">
-<li>Los servicio prestados en el segundo puesto o actividad no se computarán a efectos de trienios ni de derechos pasivos, pudiendo suspenderse la cotización a este último efecto. Las pagas extraordinarias, así como las prestaciones de carácter familiar, sólo podrán percibirse por uno de los puestos, cualquiera que sea su naturaleza.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se deroga el apartado 3 por la disposición derogatoria única.k) del Real Decreto legislativo 1/1994, de 20 de junio. Ref. BOE-A-1994-14960</p>
-</blockquote>
-</div><div class="articulo" id="art-8-ley-53-1984" tabindex="-1"><h4>Artículo 8 Ley 53/1984</h4>
-<ol>
-<li>El personal incluido en el ámbito de aplicación de esta Ley que en representación del sector público pertenezca a Consejos de Administración u órganos de gobierno de Entidades o Empresas públicas o privadas, sólo podrá percibir las dietas o indemnizaciones que correspondan por su asistencia a los mismos, ajustándose en su cuantía al régimen general previsto para las Administraciones Públicas. Las cantidades devengadas por cualquier otro concepto serán ingresadas directamente por la Entidad o Empresa en la Tesorería pública que corresponda.</li>
-</ol>
-<p>No se podrá pertenecer a más de dos Consejos de Administración u órganos de gobierno a que se refiere el apartado anterior, salvo que excepcionalmente se autorice para supuestos concretos mediante acuerdo del Gobierno, órgano competente de la Comunidad Autónoma o Pleno de la Corporación Local correspondiente.</p>
-</div><div class="articulo" id="art-9-ley-53-1984" tabindex="-1"><h4>Artículo 9 Ley 53/1984</h4>
-<p>La autorización o denegación de compatibilidad para un segundo puesto o actividad del sector público corresponde al Ministerio de la Presidencia, a propuesta de la Subsecretaría del Departamento correspondiente, al órgano competente de la Comunidad Autónoma o al Pleno de la Corporación Local a que figure adscrito el puesto principal, previo informe, en su caso, de los Directores de los Organismos, Entes y Empresas públicas.</p>
-<p>Dicha autorización requiere además el previo informe favorable del órgano competente de la Comunidad Autónoma o Pleno de la Corporación Local, conforme a la adscripción del segundo puesto. Si los dos puestos correspondieran a la Administración del Estado, emitirá este informe la Subsecretaría del Departamento al que corresponda el segundo puesto.</p>
-</div><div class="articulo" id="art-10-ley-53-1984" tabindex="-1"><h4>Artículo 10 Ley 53/1984</h4>
-<p>Quienes accedan por cualquier título a un nuevo puesto del sector público que con arreglo a esta Ley resulte incompatible con el que vinieran desempeñando habrán de optar por uno de ellos dentro del plazo de toma de posesión.</p>
-<p>A falta de opción en el plazo señalado se entenderá que optan por el nuevo puesto, pasando a la situación de excedencia voluntaria en los que vinieran desempeñando.</p>
-<p>Si se tratara de puestos susceptibles de compatibilidad, previa autorización, deberán instarla en los diez primeros días del aludido plazo de toma de posesión, entendiéndose éste prorrogado en tanto recae resolución.</p>
-</div><h3 class="ley-grupo">Ley 53/1984: actividades privadas (arts. 11 a 15)</h3>
-<div class="articulo" id="art-11-ley-53-1984" tabindex="-1"><h4>Artículo 11 Ley 53/1984</h4>
-<ol>
-<li>De acuerdo con lo dispuesto en el artículo 1º,3, de la presente Ley, el personal comprendido en su ámbito de aplicación no podrá ejercer, por sí o mediante sustitución, actividades privadas, incluidas las de carácter profesional, sean por cuenta propia o bajo la dependencia o al servicio de Entidades o particulares que se relacionen directamente con las que desarrolle el Departamento, Organismo o Entidad donde estuviera destinado.</li>
-</ol>
-<p>Se exceptúan de dicha prohibición las actividades particulares que, en ejercicio de un derecho legalmente reconocido, realicen para sí los directamente interesados.</p>
-<ol start="2">
-<li>El Gobierno, por Real Decreto, podrá determinar, con carácter general, las funciones, puestos o colectivos del sector público, incompatibles con determinadas profesiones o actividades privadas, que puedan comprometer la imparcialidad independencia del personal de que se trate, impedir o menoscabar el estricto cumplimiento de sus deberes o perjudicar los intereses generales.</li>
-</ol>
-</div><div class="articulo" id="art-12-ley-53-1984" tabindex="-1"><h4>Artículo 12 Ley 53/1984</h4>
-<ol>
-<li>En todo caso, el personal comprendido en el ámbito de aplicación de esta Ley no podrá ejercer las actividades siguientes:</li>
-</ol>
-<p>a) El desempeño de actividades privadas, incluidas las de carácter profesional, sea por cuenta propia o bajo la dependencia o al servicio de Entidades o particulares, en los asuntos en que esté interviniendo, haya intervenido en los dos últimos años o tenga que intervenir por razón del puesto público.</p>
-<p>Se incluyen en especial en esta incompatibilidad las actividades profesionales prestadas a personas a quienes se esté obligado a atender en el desempeño del puesto público.</p>
-<p>b) La pertenencia a Consejos de Administración u órganos rectores de Empresas o Entidades privadas, siempre que la actividad de las mismas esté directamente relacionada con las que gestione el Departamento, Organismo o Entidad en que preste sus servicios el personal afectado.</p>
-<p>c) El desempeño, por sí o por persona interpuesta, de cargos de todo orden en Empresas o Sociedades concesionarias, contratistas de obras, servicios o suministros, arrendatarias o administradoras de monopolios, o con participación o aval del sector público, cualquiera que sea la configuración jurídica de aquéllas.</p>
-<p>d) La participación superior al 10 por 100 en el capital de las Empresas o Sociedades a que se refiere el párrafo anterior.</p>
-<ol start="2">
-<li>Las actividades privadas que correspondan a puestos de trabajo que requieran la presencia efectiva del interesado durante un horario igual o superior a la mitad de la jornada semanal ordinaria de trabajo en las Administraciones Públicas sólo podrán autorizarse cuando la actividad pública sea una de las enunciadas en esta Ley como de prestación a tiempo parcial.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Véase la disposición adicional 24 de la Ley Orgánica 4/2007, de 12 de abril Ref. BOE-A-2007-7786, sobre las limitaciones establecidas en el apartado.1 b) y d).</p>
-</blockquote>
-</div><div class="articulo" id="art-13-ley-53-1984" tabindex="-1"><h4>Artículo 13 Ley 53/1984</h4>
-<p>No podrá reconocerse compatibilidad alguna para actividades privadas a quienes se les hubiere autorizado la compatibilidad para un segundo puesto o actividad públicos, siempre que la suma de jornadas de ambos sea igual o superior a la máxima en las Administraciones Públicas.</p>
-</div><div class="articulo" id="art-14-ley-53-1984" tabindex="-1"><h4>Artículo 14 Ley 53/1984</h4>
-<p>El ejercicio de actividades profesionales, laborales, mercantiles o industriales fuera de las Administraciones Públicas requerirá el previo reconocimiento de compatibilidad.</p>
-<p>La resolución motivada reconociendo la compatibilidad o declarando la incompatibilidad, que se dictará en el plazo de dos meses, corresponde al Ministerio de la Presidencia, a propuesta del Subsecretario del Departamento correspondiente; al órgano competente de la Comunidad Autónoma o al Pleno de la Corporación Local, previo informe, en su caso, de los Directores de los Organismos, Entes y Empresas públicas.</p>
-<p>Los reconocimientos de compatibilidad no podrán modificar la jornada de trabajo y horario del interesado y quedarán automáticamente sin efecto en caso de cambio de puesto en el sector público.</p>
-<p>Quienes se hallen autorizados para el desempeño de un segundo puesto o actividad públicos deberán instar el reconocimiento de compatibilidad con ambos.</p>
-</div><div class="articulo" id="art-15-ley-53-1984" tabindex="-1"><h4>Artículo 15 Ley 53/1984</h4>
-<p>El personal a que se refiere esta Ley no podrá invocar o hacer uso de su condición pública para el ejercicio de actividad mercantil, industrial o profesional.</p>
-</div><h3 class="ley-grupo">Ley 53/1984: disposiciones comunes (arts. 16 a 20)</h3>
-<div class="articulo" id="art-16-ley-53-1984" tabindex="-1"><h4>Artículo 16 Ley 53/1984</h4>
-<ol>
-<li>No podrá autorizarse o reconocerse compatibilidad al personal funcionario, al personal eventual y al personal laboral cuando las retribuciones complementarias que tengan derecho a percibir del apartado b) del artículo 24 del presente Estatuto incluyan el factor de incompatibilidad al retribuido por arancel y al personal directivo, incluido el sujeto a la relación laboral de carácter especial de alta dirección.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta que esta última actualización del apartado 1 establecida por la disposición final 3 del texto refundido de la Ley del Estatuto Básico del Empleado Público aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre. Ref. BOE-A-2015-11719#dftercera. producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo de este Estatuto, según establece su disposición final 4.</p>
-</blockquote>
-<ol start="2">
-<li>
-<p>A efectos de lo dispuesto en el presente artículo, la dedicación del profesorado universitario a tiempo completo tiene la consideración de especial dedicación.</p>
-</li>
-<li>
-<p>Se exceptúan de la prohibición enunciada en el apartado 1, las autorizaciones de compatibilidad para ejercer como Profesor universitario asociado o Profesor universitario sustituto en los términos del apartado 1 del artículo 4.º, así como para los puestos contemplados en el apartado 2 del artículo 4.º, y para realizar las actividades de investigación o asesoramiento a que se refiere el artículo 6.º de esta Ley, salvo para el personal docente universitario a tiempo completo.</p>
-</li>
-<li>
-<p>Asimismo, por excepción y sin perjuicio de las limitaciones establecidas en los artículos 1º.3, 11, 12 y 13 de la presente Ley, podrá reconocerse compatibilidad para el ejercicio de actividades privadas al personal que desempeñe puestos de trabajo que comporten la percepción de complementos específicos, o concepto equiparable, cuya cuantía no supere el 30 por 100 de su retribución básica, excluidos los conceptos que tengan su origen en la antigüedad.</p>
-</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 3 por el art. 26.2 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 3 del texto refundido de la Ley del Estatuto Básico del Empleado Público aprobado por Real Decreto Legislativo 5/2015, de 30 de octubre. Ref. BOE-A-2015-11719#dftercera.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Esta modificación producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo del citado Estatuto, según establece su disposición final 4.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se modifica el apartado 1 por la disposición final 3.2 de la Ley 7/2007, de 12 de abril. Ref. BOE-A-2007-7788</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Téngase en cuenta la disposición final 4.2 para su aplicación.</p>
-</blockquote>
-<blockquote>
-<p>Nota del BOE: Se añade el apartado 4 por el art. 34 de la Ley 31/1991, de 30 de diciembre. Ref. BOE-A-1991-30903</p>
-</blockquote>
-</div><div class="articulo" id="art-17-ley-53-1984" tabindex="-1"><h4>Artículo 17 Ley 53/1984</h4>
-<ol>
-<li>
-<p>Los Delegados del Gobierno en las Comunidades Autónomas, en relación al personal de los servicios periféricos de ámbito regional, y los Gobernadores civiles respecto al de los servicios periféricos provinciales, ejercerán las facultades que esta Ley atribuye a los Subsecretarios de los Departamentos respecto del personal de la Administración Civil del Estado y de sus Organismos autónomos y de la Seguridad Social.</p>
-</li>
-<li>
-<p>Las referencias a las facultades que esta Ley atribuye a las Subsecretarías y órganos competentes de las Comunidades Autónomas se entenderán referidas al Rector de cada Universidad, en relación al personal al servicio de la misma, en el marco del respectivo Estatuto.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-18-ley-53-1984" tabindex="-1"><h4>Artículo 18 Ley 53/1984</h4>
-<p>Todas las resoluciones de compatibilidad para desempeñar un segundo puesto o actividad en el sector público o el ejercicio de actividades privadas se inscribirán en los Registros de Personal correspondientes. Este requisito será indispensable, en el primer caso, para que puedan acreditarse haberes a los afectados por dicho puesto o actividad.</p>
-</div><div class="articulo" id="art-19-ley-53-1984" tabindex="-1"><h4>Artículo 19 Ley 53/1984</h4>
-<p>Quedan exceptuadas del régimen de incompatibilidades de la presente Ley las actividades siguientes:</p>
-<p>a) Las derivadas de la Administración del patrimonio personal o familiar, sin perjuicio de lo dispuesto en el artículo 12 de la presente Ley.</p>
-<p>b) La dirección de seminarios o el dictado de cursos o conferencias en Centros oficiales destinados a la formación de funcionarios o profesorado, cuando no tenga carácter permanente o habitual ni supongan más de setenta y cinco horas al año, así como la preparación para el acceso a la función pública en los casos y forma que reglamentariamente se determine. Para el personal investigador de los Organismos Públicos de Investigación, la excepción aplica a las mismas actividades en centros no oficiales, aunque tengan carácter habitual, con el límite de 150 horas y sin necesidad de que se dedique a formación del personal funcionario o profesorado.</p>
-<p>c) La participación en Tribunales calificadores de pruebas selectivas para ingreso en las Administraciones Públicas.</p>
-<p>d) La participación del personal docente en exámenes, pruebas o evaluaciones distintas de las que habitualmente les correspondan, en la forma reglamentariamente establecida.</p>
-<p>e) El ejercicio del cargo de Presidente, Vocal o miembro de Juntas rectoras de Mutualidades o Patronatos de Funcionarios, siempre que no sea retribuido.</p>
-<p>f) La producción y creación literaria, artística, científica y técnica, así como las publicaciones derivadas de aquéllas, siempre que no se originen como consecuencia de una relación de empleo o de prestación de servicios.</p>
-<p>g) La participación ocasional en coloquios y programas en cualquier medio de comunicación social; y</p>
-<p>h) La colaboración y la asistencia ocasional a Congresos, seminarios, conferencias o cursos de carácter profesional.</p>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra b) por el art. 26.3 del Real Decreto-ley 40/2026, de 20 de noviembre. Ref. BOE-A-2026-24437#a2-8</p>
-</blockquote>
-</div><div class="articulo" id="art-20-ley-53-1984" tabindex="-1"><h4>Artículo 20 Ley 53/1984</h4>
-<ol>
-<li>
-<p>El incumplimiento de lo dispuesto en los artículos anteriores será sancionado conforme al régimen disciplinario de aplicación, sin perjuicio de la ejecutividad de la incompatibilidad en que se haya incurrido.</p>
-</li>
-<li>
-<p>El ejercicio de cualquier actividad compatible no servirá de excusa al deber de residencia, a la asistencia al lugar de trabajo que requiera su puesto o cargo, ni al atraso, negligencia o descuido en el desempeño de los mismos. Las correspondientes faltas serán calificadas y sancionadas conforme a las normas que se contengan en el régimen disciplinario aplicable, quedando automáticamente revocada la autorización o reconocimiento de compatibilidad si en la resolución correspondiente se califica de falta grave o muy grave.</p>
-</li>
-<li>
-<p>Los órganos a los que competa la dirección, inspección o jefatura de los diversos servicios cuidarán bajo su responsabilidad de prevenir o corregir, en su caso, las incompatibilidades en que pueda incurrir el personal. Corresponde a la Inspección General de Servicios de la Administración Pública, además de su posible intervención directa, la coordinación e impulso de la actuación de los órganos de inspección mencionados en materia de incompatibilidades, dentro del ámbito de la Administración del Estado, sin perjuicio de una recíproca y adecuada colaboración con las inspecciones o unidades de personal correspondiente de las Comunidades Autónomas y de las Corporaciones locales.</p>
-</li>
-</ol>
-</div><h3 class="ley-grupo">Ley 53/1984: disposiciones adicionales citadas</h3>
-<div class="articulo" id="disposicion-adicional-tercera-ley-53-1984" tabindex="-1"><h4>Disposición adicional tercera Ley 53/1984</h4>
-<p>El Consejo Superior de la Función Pública informará cada seis meses a las Cortes Generales de las autorizaciones de compatibilidades concedidas en todas las Administraciones Públicas y en los Entes, Organismos y Empresas de ellas dependientes.</p>
-<p>A estos efectos, las distintas Administraciones Públicas deberán dar traslado al mencionado Consejo Superior de las autorizaciones de compatibilidad inscritas en sus correspondientes registros.</p>
-</div><div class="articulo" id="disposicion-adicional-octava-ley-53-1984" tabindex="-1"><h4>Disposición adicional octava Ley 53/1984</h4>
-<p>El régimen de incompatibilidades del personal incluido en el ámbito de aplicación de esta Ley que tenga la condición de Diputado o Senador de las Cortes Generales será el establecido en la futura Ley Electoral, siendo de aplicación entre tanto el régimen vigente en la actualidad.</p>
-</div><div class="articulo" id="disposicion-adicional-novena-ley-53-1984" tabindex="-1"><h4>Disposición adicional novena Ley 53/1984</h4>
-<p>La incompatibilidad a que se refiere el artículo 3.2 de esta Ley no será de aplicación a los Profesores universitarios eméritos.</p>
-</div><h3 class="ley-grupo">TREBEP: servicios especiales, faltas muy graves y disposiciones finales citadas</h3>
-<div class="articulo" id="art-87-trebep" tabindex="-1"><h4>Artículo 87 TREBEP</h4>
-<ol>
-<li>Los funcionarios de carrera serán declarados en situación de servicios especiales:</li>
-</ol>
-<p>a) Cuando sean designados miembros del Gobierno o de los órganos de gobierno de las comunidades autónomas y ciudades de Ceuta y Melilla, miembros de las Instituciones de la Unión Europea o de las organizaciones internacionales, o sean nombrados altos cargos de las citadas Administraciones Públicas o Instituciones.</p>
-<p>b) Cuando sean autorizados para realizar una misión por periodo determinado superior a seis meses en organismos internacionales, gobiernos o entidades públicas extranjeras o en programas de cooperación internacional.</p>
-<p>c) Cuando sean nombrados para desempeñar puestos o cargos en organismos públicos o entidades, dependientes o vinculados a las Administraciones Públicas que, de conformidad con lo que establezca la respectiva Administración Pública, estén asimilados en su rango administrativo a altos cargos.</p>
-<p>d) Cuando sean adscritos a los servicios del Tribunal Constitucional o del Defensor del Pueblo o destinados al Tribunal de Cuentas en los términos previstos en el artículo 93.3 de la Ley 7/1988, de 5 de abril, de Funcionamiento del Tribunal de Cuentas.</p>
-<p>e) Cuando accedan a la condición de Diputado o Senador de las Cortes Generales o miembros de las asambleas legislativas de las comunidades autónomas si perciben retribuciones periódicas por la realización de la función. Aquellos que pierdan dicha condición por disolución de las correspondientes cámaras o terminación del mandato de las mismas podrán permanecer en la situación de servicios especiales hasta su nueva constitución.</p>
-<p>f) Cuando se desempeñen cargos electivos retribuidos y de dedicación exclusiva en las Asambleas de las ciudades de Ceuta y Melilla y en las entidades locales, cuando se desempeñen responsabilidades de órganos superiores y directivos municipales y cuando se desempeñen responsabilidades de miembros de los órganos locales para el conocimiento y la resolución de las reclamaciones económico-administrativas.</p>
-<p>g) Cuando sean designados para formar parte del Consejo General del Poder Judicial o de los consejos de justicia de las comunidades autónomas.</p>
-<p>h) Cuando sean elegidos o designados para formar parte de los Órganos Constitucionales o de los órganos estatutarios de las comunidades autónomas u otros cuya elección corresponda al Congreso de los Diputados, al Senado o a las asambleas legislativas de las comunidades autónomas.</p>
-<p>i) Cuando sean designados como personal eventual por ocupar puestos de trabajo con funciones expresamente calificadas como de confianza o asesoramiento político y no opten por permanecer en la situación de servicio activo.</p>
-<p>j) Cuando adquieran la condición de funcionarios al servicio de organizaciones internacionales.</p>
-<p>k) Cuando sean designados asesores de los grupos parlamentarios de las Cortes Generales o de las asambleas legislativas de las comunidades autónomas.</p>
-<p>l) Cuando sean activados como reservistas voluntarios para prestar servicios en las Fuerzas Armadas.</p>
-<ol start="2">
-<li>
-<p>Quienes se encuentren en situación de servicios especiales percibirán las retribuciones del puesto o cargo que desempeñen y no las que les correspondan como funcionarios de carrera, sin perjuicio del derecho a percibir los trienios que tengan reconocidos en cada momento. El tiempo que permanezcan en tal situación se les computará a efectos de ascensos, reconocimiento de trienios, promoción interna y derechos en el régimen de Seguridad Social que les sea de aplicación. No será de aplicación a los funcionarios públicos que, habiendo ingresado al servicio de las instituciones comunitarias europeas, o al de entidades y organismos asimilados, ejerciten el derecho de transferencia establecido en el estatuto de los funcionarios de las Comunidades Europeas.</p>
-</li>
-<li>
-<p>Quienes se encuentren en situación de servicios especiales tendrán derecho, al menos, a reingresar al servicio activo en la misma localidad, en las condiciones y con las retribuciones correspondientes a la categoría, nivel o escalón de la carrera consolidados, de acuerdo con el sistema de carrera administrativa vigente en la Administración Pública a la que pertenezcan. Tendrán, asimismo, los derechos que cada Administración Pública pueda establecer en función del cargo que haya originado el pase a la mencionada situación. En este sentido, las Administraciones Públicas velarán para que no haya menoscabo en el derecho a la carrera profesional de los funcionarios públicos que hayan sido nombrados altos cargos, miembros del Poder Judicial o de otros órganos constitucionales o estatutarios o que hayan sido elegidos alcaldes, retribuidos y con dedicación exclusiva, presidentes de diputaciones o de cabildos o consejos insulares, Diputados o Senadores de las Cortes Generales y miembros de las asambleas legislativas de las comunidades autónomas. Como mínimo, estos funcionarios recibirán el mismo tratamiento en la consolidación del grado y conjunto de complementos que el que se establezca para quienes hayan sido directores generales y otros cargos superiores de la correspondiente Administración Pública.</p>
-</li>
-<li>
-<p>La declaración de esta situación procederá en todo caso, en los supuestos que se determinen en el presente Estatuto y en las leyes de Función Pública que se dicten en desarrollo del mismo.</p>
-</li>
-</ol>
-</div><div class="articulo" id="art-95-trebep" tabindex="-1"><h4>Artículo 95 TREBEP</h4>
-<ol>
-<li>
-<p>Las faltas disciplinarias pueden ser muy graves, graves y leves.</p>
-</li>
-<li>
-<p>Son faltas muy graves:</p>
-</li>
-</ol>
-<p>a) El incumplimiento del deber de respeto a la Constitución y a los respectivos Estatutos de Autonomía de las comunidades autónomas y ciudades de Ceuta y Melilla, en el ejercicio de la función pública.</p>
-<p>b) Toda actuación que suponga discriminación por razón de origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, identidad sexual, características sexuales, lengua, opinión, lugar de nacimiento o vecindad, sexo o cualquier otra condición o circunstancia personal o social, así como el acoso por razón de sexo, origen racial o étnico, religión o convicciones, discapacidad, edad, orientación sexual, expresión de género, características sexuales, y el acoso moral y sexual.</p>
-<p>c) El abandono del servicio, así como no hacerse cargo voluntariamente de las tareas o funciones que tienen encomendadas.</p>
-<p>d) La adopción de acuerdos manifiestamente ilegales que causen perjuicio grave a la Administración o a los ciudadanos.</p>
-<p>e) La publicación o utilización indebida de la documentación o información a que tengan o hayan tenido acceso por razón de su cargo o función.</p>
-<p>f) La negligencia en la custodia de secretos oficiales, declarados así por Ley o clasificados como tales, que sea causa de su publicación o que provoque su difusión o conocimiento indebido.</p>
-<p>g) El notorio incumplimiento de las funciones esenciales inherentes al puesto de trabajo o funciones encomendadas.</p>
-<p>h) La violación de la imparcialidad, utilizando las facultades atribuidas para influir en procesos electorales de cualquier naturaleza y ámbito.</p>
-<p>i) La desobediencia abierta a las órdenes o instrucciones de un superior, salvo que constituyan infracción manifiesta del Ordenamiento jurídico.</p>
-<p>j) La prevalencia de la condición de empleado público para obtener un beneficio indebido para sí o para otro.</p>
-<p>k) La obstaculización al ejercicio de las libertades públicas y derechos sindicales.</p>
-<p>l) La realización de actos encaminados a coartar el libre ejercicio del derecho de huelga.</p>
-<p>m) El incumplimiento de la obligación de atender los servicios esenciales en caso de huelga.</p>
-<p>n) El incumplimiento de las normas sobre incompatibilidades cuando ello dé lugar a una situación de incompatibilidad.</p>
-<p>ñ) La incomparecencia injustificada en las Comisiones de Investigación de las Cortes Generales y de las asambleas legislativas de las comunidades autónomas.</p>
-<p>o) El acoso laboral.</p>
-<p>p) También serán faltas muy graves las que queden tipificadas como tales en ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral.</p>
-<ol start="3">
-<li>Las faltas graves serán establecidas por ley de las Cortes Generales o de la asamblea legislativa de la correspondiente comunidad autónoma o por los convenios colectivos en el caso de personal laboral, atendiendo a las siguientes circunstancias:</li>
-</ol>
-<p>a) El grado en que se haya vulnerado la legalidad.</p>
-<p>b) La gravedad de los daños causados al interés público, patrimonio o bienes de la Administración o de los ciudadanos.</p>
-<p>c) El descrédito para la imagen pública de la Administración.</p>
-<ol start="4">
-<li>Las leyes de Función Pública que se dicten en desarrollo del presente Estatuto determinarán el régimen aplicable a las faltas leves, atendiendo a las anteriores circunstancias.</li>
-</ol>
-<blockquote>
-<p>Nota del BOE: Se modifica la letra b) del apartado 2 por la disposición final 16.9 de la Ley 4/2023, de 28 de febrero. Ref. BOE-A-2023-5366#df-16</p>
-</blockquote>
-</div><div class="articulo" id="disposicion-final-tercera-trebep" tabindex="-1"><h4>Disposición final tercera TREBEP</h4>
-<p>Se modifica el apartado 1 del artículo 16, que queda redactado de la siguiente forma:</p>
-<p>«No podrá autorizarse o reconocerse compatibilidad al personal funcionario, al personal eventual y al personal laboral cuando las retribuciones complementarias que tengan derecho a percibir del apartado b) del artículo 24 del presente Estatuto incluyan el factor de incompatibilidad al retribuido por arancel y al personal directivo, incluido el sujeto a la relación laboral de carácter especial de alta dirección.»</p>
-</div><div class="articulo" id="disposicion-final-cuarta-trebep" tabindex="-1"><h4>Disposición final cuarta TREBEP</h4>
-<ol>
-<li>Lo establecido en los capítulos II y III del título III, excepto el artículo 25.2, y en el capítulo III del título V producirá efectos a partir de la entrada en vigor de las leyes de Función Pública que se dicten en desarrollo de este Estatuto.</li>
-</ol>
-<p>La disposición final tercera del presente Estatuto producirá efectos en cada Administración Pública a partir de la entrada en vigor del capítulo III del título III con la aprobación de las leyes de Función Pública de las Administraciones Públicas que se dicten en desarrollo de este Estatuto. Hasta que se hagan efectivos esos supuestos la autorización o denegación de compatibilidades continuará rigiéndose por la actual normativa.</p>
-<ol start="2">
-<li>Hasta que se dicten las leyes de Función Pública y las normas reglamentarias de desarrollo se mantendrán en vigor en cada Administración Pública las normas vigentes sobre ordenación, planificación y gestión de recursos humanos en tanto no se opongan a lo establecido en este Estatuto.</li>
-</ol>
-</div></div></details></section>
+</section>
 <nav class="semanas-vecinas" aria-label="Otros temas"><a class="anterior" href="../unidad-13/index.html"><small>Tema anterior · 13</small><strong>Situaciones administrativas de los funcionarios</strong></a><a class="siguiente" href="../unidad-15/index.html"><small>Tema siguiente · 15</small><strong>Régimen disciplinario (arts. 93–98 TREBEP)</strong></a></nav>
 </main>
 <footer class="pie">
@@ -2622,7 +2660,8 @@ window.TAI = (function () {
   }
 
   // ---------- Índice del tema: salta, enfoca el título y marca dónde estás ----------
-  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"]');
+  var enlacesIndice = $$('.indice a[href^="#"], .ir-panel a[href^="#"], .tres a[href^="#"]');
+  var partesTema = $$('main .parte-titulo');
   var ir = document.querySelector('details.ir');
   function cerrarIr(enfocar) {
     if (!ir || !ir.open) return;
@@ -2641,7 +2680,7 @@ window.TAI = (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
       e.preventDefault();
-      // El menú «Ir a…» se cierra: el foco pasa al título del apartado elegido
+      // La lista «Apartados» se cierra: el foco pasa al título del apartado elegido
       if (ir && ir.open) ir.open = false;
       irA(a.getAttribute('href').slice(1), true);
     });
@@ -2657,11 +2696,16 @@ window.TAI = (function () {
     var actual = null;
     secciones.forEach(function (s) { if (s.getBoundingClientRect().top <= arriba) actual = s; });
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) actual = secciones[secciones.length - 1];
+    // En qué parte estás: Vídeos, Tema o Preguntas. Un apartado de la parte anterior ya no cuenta
+    var parte = null;
+    partesTema.forEach(function (h) { if (h.getBoundingClientRect().top <= arriba) parte = h; });
+    if (parte && actual && !parte.parentNode.contains(actual) && innerHeight + scrollY < document.documentElement.scrollHeight - 2) actual = null;
     var id = actual ? actual.getAttribute('aria-labelledby') : '';
     enlacesIndice.forEach(function (a) {
       if (a.getAttribute('href') === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
     });
+    if (parte) enlacesIndice.forEach(function (a) { if (a.getAttribute('href') === '#' + parte.id) a.setAttribute('aria-current', 'location'); });
     // En el índice lateral, el apartado actual se ve aunque la lista sea larga
     var lateral = document.querySelector('.indice a[aria-current]');
     var caja = lateral && lateral.closest('.indice');
