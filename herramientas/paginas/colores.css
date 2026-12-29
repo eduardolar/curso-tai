@@ -1,0 +1,107 @@
+/* =====================================================================
+   Colores del Curso TAI (rediseño: escritorio como la propuesta C,
+   móvil como la propuesta B). Un color por bloque del examen:
+   I azul · II verde azulado · III violeta · IV teja.
+   Contrastes WCAG 2.x calculados (texto normal ≥ 4,5:1; bordes de
+   controles ≥ 3:1):
+   - Claro: tinta/fondo 14,72 · suave/fondo 7,34 · borde de control/blanco 3,24
+     bloque/blanco: I 6,70 · II 6,38 · III 7,78 · IV 7,01
+     bloque/su tinte: I 5,78 · II 5,51 · III 6,54 · IV 6,18
+     acierto 5,90 y fallo 6,16 sobre su fondo · aviso 6,67
+   - Oscuro: tinta/fondo 15,31 · suave/fondo 9,57 · borde de control 3,47
+     bloque/superficie: I 8,45 · II 9,41 · III 8,77 · IV 9,23
+     bloque/su tinte ≥ 7,57 · acierto 8,13 · fallo 8,06 · aviso 8,52
+   Sin elección guardada manda el sistema (prefers-color-scheme); el botón
+   del pie fija data-tema="claro" u "oscuro".
+   ===================================================================== */
+:root {
+  --fondo: #f8f6f1;
+  --superficie: #ffffff;
+  --superficie-2: #efece4;
+  --tinta: #1c2230;
+  --tinta-suave: #4a5163;
+  --linea: #dcd7cb;
+  --linea-control: #8a8f9c;
+  --foco: #1d4ed8;
+
+  --ok: #14692f;      --ok-fondo: #e3f3e7;
+  --ko: #a8211a;      --ko-fondo: #fde8e6;
+  --aviso: #7a4a00;   --aviso-fondo: #fdf1d6;
+
+  --b1: #1d4ed8; --b1t: #e8eeff;
+  --b2: #0b6b61; --b2t: #ddf3ef;
+  --b3: #6528c9; --b3t: #f0e8fd;
+  --b4: #944006; --b4t: #fcefdc;
+
+  /* Mini hoja: celdas a las que apunta una fórmula */
+  --ref-0: #dde6fb; --ref-0-borde: #1d4ed8;
+  --ref-1: #fde2d3; --ref-1-borde: #b3471a;
+  --ref-2: #d9f1e2; --ref-2-borde: #14692f;
+  --ref-3: #ebe3fb; --ref-3-borde: #6528c9;
+  --resaltada: #fff1c2; --resaltada-borde: #7a4a00;
+  --marcada: #cdeedb;
+
+  --sombra: 0 1px 2px rgba(20, 25, 40, .06), 0 8px 24px rgba(20, 25, 40, .06);
+  --velo: rgba(17, 20, 24, .9);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    --fondo: #12151b;
+    --superficie: #1a1f28;
+    --superficie-2: #232a36;
+    --tinta: #e8ebf1;
+    --tinta-suave: #b4bccb;
+    --linea: #343b48;
+    --linea-control: #6b7383;
+    --foco: #9db8ff;
+    --ok: #74d890;      --ok-fondo: #15301d;
+    --ko: #ffa199;      --ko-fondo: #3a1a19;
+    --aviso: #f4c46d;   --aviso-fondo: #3a2a14;
+    --b1: #9db8ff; --b1t: #1c2742;
+    --b2: #62d6c6; --b2t: #14332f;
+    --b3: #c9b0ff; --b3t: #2b2146;
+    --b4: #f4b665; --b4t: #3a2a14;
+    --ref-0: #1f3157; --ref-0-borde: #9db8ff;
+    --ref-1: #43291d; --ref-1-borde: #f0a072;
+    --ref-2: #19382a; --ref-2-borde: #74d890;
+    --ref-3: #312a4f; --ref-3-borde: #c9b0ff;
+    --resaltada: #3a3214; --resaltada-borde: #f4c46d;
+    --marcada: #1d3f2e;
+    --sombra: 0 1px 2px rgba(0, 0, 0, .4);
+    --velo: rgba(5, 6, 8, .92);
+    color-scheme: dark;
+  }
+}
+:root[data-tema="oscuro"] {
+  --fondo: #12151b;
+  --superficie: #1a1f28;
+  --superficie-2: #232a36;
+  --tinta: #e8ebf1;
+  --tinta-suave: #b4bccb;
+  --linea: #343b48;
+  --linea-control: #6b7383;
+  --foco: #9db8ff;
+  --ok: #74d890;      --ok-fondo: #15301d;
+  --ko: #ffa199;      --ko-fondo: #3a1a19;
+  --aviso: #f4c46d;   --aviso-fondo: #3a2a14;
+  --b1: #9db8ff; --b1t: #1c2742;
+  --b2: #62d6c6; --b2t: #14332f;
+  --b3: #c9b0ff; --b3t: #2b2146;
+  --b4: #f4b665; --b4t: #3a2a14;
+  --ref-0: #1f3157; --ref-0-borde: #9db8ff;
+  --ref-1: #43291d; --ref-1-borde: #f0a072;
+  --ref-2: #19382a; --ref-2-borde: #74d890;
+  --ref-3: #312a4f; --ref-3-borde: #c9b0ff;
+  --resaltada: #3a3214; --resaltada-borde: #f4c46d;
+  --marcada: #1d3f2e;
+  --sombra: 0 1px 2px rgba(0, 0, 0, .4);
+  --velo: rgba(5, 6, 8, .92);
+  color-scheme: dark;
+}
+
+/* Color del bloque: --bc (fuerte) y --bt (tinte). Sin bloque (portada, repaso), el azul del I. */
+:root, [data-b="1"] { --bc: var(--b1); --bt: var(--b1t); }
+[data-b="2"] { --bc: var(--b2); --bt: var(--b2t); }
+[data-b="3"] { --bc: var(--b3); --bt: var(--b3t); }
+[data-b="4"] { --bc: var(--b4); --bt: var(--b4t); }

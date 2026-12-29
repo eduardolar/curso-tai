@@ -1,0 +1,113 @@
+DIBUJOS(V => ({
+  libro: V.teatro('oficina', [
+    { id: 'lib', e: '📕', x: 295, y: 520, s: 100 }, { id: 'din', e: '💶', x: 455, y: 500, s: 90 },
+    { id: 'lola', q: 'funcionaria', x: 140, t: 'Lola' }, { id: 'ed', q: 'persona4', x: 660, t: 'Editorial' },
+    { id: 'perm', r: '¿Permiso?', x: 400, y: 90 }, { id: 'casa', r: 'Por gusto', x: 190, y: 180, c: 'verde' }, { id: 'enc', r: 'Por encargo', x: 610, y: 180 },
+    { id: 'ok', r: '✅ Art. 19.f', x: 190, y: 270, c: 'verde' }, { id: 'rec', r: 'Reconocimiento', x: 610, y: 270, c: 'azul' },
+    { id: 'b1', b: '¡Mi novela!', x: 140, y: 345 }, { id: 'b2', b: 'Te pago', x: 660, y: 345 }, { id: 'b3', b: '¿Y ahora?', x: 140, y: 345 },
+  ]),
+  ambito: V.teatro('calle', [
+    { id: 'f', q: 'funcionaria', x: 100, t: 'Funcionaria' }, { id: 'i', q: 'persona', x: 300, t: 'Interino' },
+    { id: 'o', q: 'obrera', x: 500, t: 'Laboral' }, { id: 'e', q: 'persona4', x: 700, t: 'Eventual' },
+    { id: 'ce', r: 'Art. 103.3 CE', x: 200, y: 120, c: 'azul' }, { id: 'ley', r: 'Ley 53/1984', x: 600, y: 120, c: 'verde' },
+    { id: 'din', r: 'Más del 50 %', x: 200, y: 220 }, { id: 'tod', r: 'Todos dentro', x: 600, y: 220 },
+  ]),
+  puesto: V.teatro('oficina', [
+    { id: 'mesa', o: 'mesa', x: 520, w: 200 }, { id: 'eur', e: '💶', x: 440, y: 520, s: 80 }, { id: 'eur2', e: '💶', x: 560, y: 370, s: 80 },
+    { id: 'pab', q: 'funcionario', x: 180, t: 'Pablo' }, { id: 'com', q: 'persona4', x: 690, t: 'Compañero' },
+    { id: 'r1', r: 'Un solo puesto', x: 200, y: 120, c: 'azul' }, { id: 'r2', r: 'Un solo sueldo', x: 600, y: 120, c: 'verde' },
+    { id: 'ctl', r: 'Art. 1.3', x: 200, y: 220 }, { id: 'sus', r: '❌ Ni sustituyendo', x: 600, y: 220, c: 'ko' },
+    { id: 'b1', b: '¿Me cubres?', x: 690, y: 345 }, { id: 'b2', b: '¡Gratis!', x: 180, y: 345 },
+  ]),
+  pension: V.teatro('sala', [
+    { id: 'ent', o: 'puerta', x: 690 }, { id: 'pen', e: '👛', x: 110, y: 520, s: 100 },
+    { id: 'car', q: 'persona3', cp: '#cfd3d8', x: 270, t: 'Carmen' },
+    { id: 'pens', r: 'Pensión', x: 160, y: 130 }, { id: 'par', r: 'Parcial + parcial', x: 590, y: 130, c: 'verde' },
+    { id: 'sus', r: '⏸️ En suspenso', x: 350, y: 240, c: 'ko' },
+    { id: 'b1', b: '¡Vuelvo!', x: 270, y: 345 }, { id: 'b2', b: '¿Y mi pensión?', x: 270, y: 345 },
+  ]),
+  caminos: V.red([
+    { id: 'q', x: 400, y: 80, e: '🧩', t: 'Otra actividad', w: 300 }, { id: 'a19', x: 400, y: 245, e: '❓', t: '¿Está en el 19?', w: 300 },
+    { id: 'ex', x: 135, y: 470, e: '✅', t: 'Exceptuada', w: 230, c: 'verde' }, { id: 'pu', x: 400, y: 550, e: '🏛️', t: 'Pública', w: 230, c: 'azul' },
+    { id: 'pr', x: 665, y: 470, e: '💼', t: 'Privada', w: 230, c: 'amb' },
+  ], [{ id: 'x1', a: 'q', b: 'a19', flecha: 1 }, { id: 'x2', a: 'a19', b: 'ex', t: 'Sí', flecha: 1 }, { id: 'x3', a: 'a19', b: 'pu', t: 'No', flecha: 1 }, { id: 'x4', a: 'a19', b: 'pr', t: 'No', flecha: 1 }]),
+  excep: V.tarjetas([
+    { id: 'doc', e: '🎓', t: 'Docente y sanitaria', s: 'art. 4' }, { id: 'ele', e: '🗳️', t: 'Cargo electivo', s: 'art. 5', c: 'verde' },
+    { id: 'inv', e: '🔬', t: 'Investigación', s: 'art. 6', c: 'amb' }, { id: 'int', e: '📜', t: 'Interés público', s: 'real decreto', c: 'gris' },
+  ], { titulo: 'La lista cerrada' }),
+  techos: V.escalera([
+    { id: 'ga', e: '💶', g: '30 %', t: 'Grupo A' }, { id: 'gb', e: '💶', g: '35 %', t: 'Grupo B' }, { id: 'gc', e: '💶', g: '40 %', t: 'Grupo C', c: 'verde' },
+    { id: 'gd', e: '💶', g: '45 %', t: 'Grupo D', c: 'verde' }, { id: 'ge', e: '💶', g: '50 %', t: 'Grupo E', c: 'amb' },
+  ], { titulo: 'Sobre el principal' }),
+  autor: V.teatro('sala', [
+    { id: 'doc', o: 'papel', x: 260, y: 500, z: .9 },
+    { id: 'ana', q: 'funcionaria', x: 120, t: 'Ana' }, { id: 'sub', q: 'funcionario', x: 330, t: 'Subsecretaría' },
+    { id: 'min', q: 'presidente', x: 540, t: 'Presidencia' }, { id: 'ple', q: 'diputada', x: 710, t: 'Pleno local' },
+    { id: 'ext', r: 'Una sola extra', x: 190, y: 100 }, { id: 'tri', r: '❌ Trienios', x: 610, y: 100, c: 'ko' },
+    { id: 'pre', r: 'Antes de empezar', x: 205, y: 190, c: 'azul' }, { id: 'aut', r: 'Autoriza', x: 540, y: 190, c: 'verde' },
+    { id: 'pro', r: 'Propone', x: 290, y: 270 }, { id: 'inf', r: 'Informe previo', x: 620, y: 270 },
+    { id: 'b1', b: '¡Otro puesto!', x: 120, y: 345 }, { id: 'b2', b: '¡Autorizado!', x: 540, y: 345 },
+  ]),
+  cargos: V.teatro('camara', [
+    { id: 'clk', e: '🕔', x: 480, y: 520, s: 100 },
+    { id: 'ele', q: 'persona2', x: 170, t: 'Elena' }, { id: 'dip', q: 'diputado', x: 630, t: 'Diputado' },
+    { id: 'sin', r: 'Sin dedicación ✅', x: 210, y: 110, c: 'verde' }, { id: 'exc', r: 'Exclusiva ❌', x: 620, y: 110, c: 'ko' },
+    { id: 'par', r: 'Parcial: fuera de jornada', x: 400, y: 200 }, { id: 'se', r: 'Servicios especiales', x: 400, y: 285, c: 'azul' },
+    { id: 'b1', b: '¡Concejala!', x: 170, y: 345 }, { id: 'b2', b: '¡Diputado!', x: 630, y: 345 },
+  ]),
+  filtros: V.pasos([
+    { id: 'f1', e: '🔎', t: 'Los asuntos' }, { id: 'f2', e: '🏢', t: 'La empresa', c: 'verde' }, { id: 'f3', e: '📣', t: 'El cargo como reclamo', c: 'amb' },
+    { id: 'f4', e: '⏱️', t: 'La dedicación', c: 'gris' }, { id: 'f5', e: '✅', t: 'Reconocimiento previo', c: 'verde' },
+  ], { titulo: 'Cuatro filtros' }),
+  empresa: V.teatro('oficina', [
+    { id: 'exp', o: 'papel', x: 330, y: 520 }, { id: 'mal', e: '💼', x: 455, y: 520, s: 100 },
+    { id: 'rau', q: 'persona', x: 150, t: 'Raúl' }, { id: 'emp', q: 'persona3', x: 660, t: 'Empresaria' },
+    { id: 'res', r: 'Resuelven en 2 meses', x: 400, y: 90, c: 'azul' }, { id: 'a2', r: '2 años', x: 200, y: 180, c: 'ko' }, { id: 'a10', r: 'Más del 10 %', x: 600, y: 180, c: 'ko' },
+    { id: 'rec', r: '❌ Cargo como reclamo', x: 400, y: 270 },
+    { id: 'b1', b: '¡Asesórame!', x: 660, y: 345 }, { id: 'b2', b: 'Yo lo informé', x: 150, y: 345 }, { id: 'b3', b: '¡Soy del ministerio!', x: 170, y: 345 },
+  ]),
+  cifras: V.tarjetas([
+    { id: 'c1', g: '30-50 %', t: 'Dos sueldos', s: 'art. 7.1', c: 'azul' }, { id: 'c2', g: '30 %', t: 'Complemento', s: 'art. 16.4', c: 'verde' },
+    { id: 'c3', g: '10 %', t: 'Capital', s: 'art. 12.1.d', c: 'amb' },
+  ], { titulo: 'No los mezcles', cols: 3 }),
+  nohic: V.letras([
+    { id: 'no', g: 'NO', t: 'Relación directa' }, { id: 'h', g: 'H', t: 'Horario' }, { id: 'i', g: 'I', t: 'Imparcialidad' }, { id: 'c', g: 'C', t: 'Complemento 30 %' },
+  ], { titulo: 'El truco' }),
+  opcion: V.teatro('calle', [
+    { id: 'v', o: 'puerta', x: 110 }, { id: 'n', o: 'puerta', x: 690 },
+    { id: 'dav', q: 'alumno', x: 400, t: 'David' },
+    { id: 'd10', r: '10 primeros días', x: 400, y: 90, c: 'azul' }, { id: 'r1', r: 'Puesto viejo', x: 170, y: 180 }, { id: 'r2', r: 'Puesto nuevo', x: 630, y: 180, c: 'verde' },
+    { id: 'exc', r: 'Excedencia voluntaria', x: 230, y: 275, c: 'ko' }, { id: 'pro', r: 'Plazo prorrogado', x: 600, y: 275 },
+    { id: 'b1', b: '¿Cuál elijo?', x: 400, y: 345 },
+  ]),
+  excl19: V.tarjetas([
+    { id: 'ea', e: '🏦', t: 'a Patrimonio' }, { id: 'eb', e: '🧑‍🏫', t: 'b Cursos' }, { id: 'ec', e: '📝', t: 'c Tribunales' }, { id: 'ed', e: '✔️', t: 'd Exámenes' },
+    { id: 'ee', e: '🤝', t: 'e Mutualidades', c: 'verde' }, { id: 'ef', e: '✍️', t: 'f Creación', c: 'verde' }, { id: 'eg', e: '📺', t: 'g Medios', c: 'verde' }, { id: 'eh', e: '🎤', t: 'h Congresos', c: 'verde' },
+  ], { titulo: 'Artículo 19', cols: 2 }),
+  curso: V.teatro('sala', [
+    { id: 'po', q: 'persona4', x: 130, t: 'Ponente' }, { id: 'al1', q: 'funcionaria', x: 500, t: 'Alumna' }, { id: 'al2', q: 'funcionario', x: 670, t: 'Alumno' },
+    { id: 'h', r: '75 horas al año', x: 220, y: 130 }, { id: 'hab', r: '❌ Habitual', x: 620, y: 130, c: 'ko' },
+    { id: 'h2', r: '150: investigadores', x: 400, y: 240, c: 'azul' },
+    { id: 'b1', b: '¡Empezamos!', x: 130, y: 345 },
+  ]),
+  junta: V.teatro('oficina', [
+    { id: 'voc', q: 'funcionaria', x: 240, t: 'La vocal' }, { id: 'v2', q: 'funcionario', x: 440 }, { id: 'v3', q: 'mayor', x: 620 },
+    { id: 'mesa', o: 'mesa', x: 440, w: 460 }, { id: 'din', e: '💶', x: 90, y: 470, s: 90 },
+    { id: 'mut', r: 'Mutualidad', x: 400, y: 130, c: 'azul' }, { id: 'sin', r: 'Sin sueldo', x: 400, y: 240, c: 'verde' },
+    { id: 'b1', b: 'Soy vocal', x: 240, y: 345 },
+  ]),
+  radio: V.teatro('sala', [
+    { id: 'mic', e: '🎙️', x: 435, y: 520, s: 120 },
+    { id: 'fun', q: 'persona3', x: 230, t: 'Funcionaria' }, { id: 'loc', q: 'persona', x: 570, t: 'Locutor' },
+    { id: 'oc', r: 'Ocasional ✅', x: 210, y: 140, c: 'verde' }, { id: 'fij', r: 'Cada martes ❌', x: 590, y: 140, c: 'ko' },
+    { id: 'med', r: 'Cualquier medio', x: 400, y: 250 },
+    { id: 'b1', b: '¡En directo!', x: 570, y: 345 },
+  ]),
+  falta: V.teatro('oficina', [
+    { id: 'rel', e: '⏰', x: 380, y: 470, s: 110 },
+    { id: 'el', q: 'persona', x: 150, t: 'Sergio' }, { id: 'jefa', q: 'jueza', x: 630, t: 'La jefa' },
+    { id: 'igs', r: 'Inspección de Servicios', x: 400, y: 90, c: 'azul' }, { id: 'tar', r: 'Tarde otra vez', x: 190, y: 180 }, { id: 'rev', r: 'Revocada', x: 620, y: 180, c: 'ko' },
+    { id: 'mg', r: 'Falta muy grave', x: 400, y: 270, c: 'ko' },
+    { id: 'b1', b: 'Perdón…', x: 150, y: 345 }, { id: 'b2', b: '¡Falta grave!', x: 630, y: 345 },
+  ]),
+}));

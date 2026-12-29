@@ -543,6 +543,12 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
+/* Vídeos del tema */
+.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
+.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
+.videos-tema a:hover { border-color: var(--bc); }
+.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
    componentes visuales de los apuntes (fichas, dato clave, en resumen,
@@ -838,6 +844,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </div>
 </header>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
 <nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#los-derechos-del-empleado-público-arts-14-15-y-46"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Los derechos del empleado público (arts. 14, 15 y 46)</span></a></li><li><a href="#la-negociación-colectiva-arts-3138"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">La negociación colectiva (arts. 31–38)</span></a></li><li><a href="#las-retribuciones-arts-2130"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las retribuciones (arts. 21–30)</span></a></li><li><a href="#jornada-teletrabajo-y-vacaciones-arts-47-47-bis-y-50"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Jornada, teletrabajo y vacaciones (arts. 47, 47 bis y 50)</span></a></li><li><a href="#los-permisos-del-art-48"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Los permisos del art. 48</span></a></li><li><a href="#nacimiento-cuidado-y-protección-art-49"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Nacimiento, cuidado y protección (art. 49)</span></a></li><li><a href="#deberes-y-código-de-conducta-arts-5254"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Deberes y Código de Conducta (arts. 52–54)</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
 <section class="seccion apartado" aria-labelledby="los-derechos-del-empleado-público-arts-14-15-y-46"><h2 id="los-derechos-del-empleado-público-arts-14-15-y-46" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Los derechos del empleado público (arts. 14, 15 y 46)</h2><p>El TREBEP hace dos listas. Los derechos del art. 14 los ejerce cada empleado por su cuenta; los del art. 15 también son de cada uno, pero solo se pueden ejercer en grupo. Míralas.</p>

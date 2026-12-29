@@ -543,6 +543,12 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
+/* Vídeos del tema */
+.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
+.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
+.videos-tema a:hover { border-color: var(--bc); }
+.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
    componentes visuales de los apuntes (fichas, dato clave, en resumen,
@@ -838,6 +844,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </div>
 </header>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
 <nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#cliente-y-servidor-dos-papeles"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Cliente y servidor: dos papeles</span></a></li><li><a href="#capas-lógicas-y-niveles-físicos"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Capas lógicas y niveles físicos</span></a></li><li><a href="#piezas-de-una-aplicación-multicapa"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Piezas de una aplicación multicapa</span></a></li><li><a href="#fallos-parciales-y-comunicación-asíncrona"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Fallos parciales y comunicación asíncrona</span></a></li><li><a href="#soa-y-microservicios"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">SOA y microservicios</span></a></li><li><a href="#rest-un-estilo-para-servicios-sobre-http"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">REST: un estilo para servicios sobre HTTP</span></a></li><li><a href="#soap-wsdl-uddi-y-la-familia-ws-"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">SOAP, WSDL, UDDI y la familia WS-*</span></a></li><li><a href="#json-xml-y-otras-interfaces"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">JSON, XML y otras interfaces</span></a></li><li><a href="#cómo-se-elige"><span class="i-num" aria-hidden="true">9</span><span class="i-texto">Cómo se elige</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li></ol></nav>
 <section class="seccion apartado" aria-labelledby="cliente-y-servidor-dos-papeles"><h2 id="cliente-y-servidor-dos-papeles" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Cliente y servidor: dos papeles</h2><p>Piensa en un restaurante. El comensal pide, el camarero recibe el pedido y la cocina lo prepara. El comensal no sabe cómo funciona la cocina: solo conoce la carta y cómo pedir. En informática, esa carta es el <strong>contrato</strong> o interfaz: qué operaciones hay, qué datos admiten y qué respuestas y errores devuelven.</p>

@@ -1,0 +1,108 @@
+DIBUJOS(V => ({
+  ventanilla: V.teatro('oficina', [
+    { id: 'me', o: 'mesa', x: 400, w: 190 },
+    { id: 'lola', q: 'funcionaria', x: 210, t: 'Lola' }, { id: 'ciu', q: 'mayor', x: 590, t: 'Ciudadano' },
+    { id: 'cal', e: '📅', x: 400, y: 450, s: 90 },
+    { id: 'leve', r: 'Falta leve', x: 400, y: 110 }, { id: 'f6', r: 'Falta: 6 meses', x: 210, y: 200, c: 'azul' },
+    { id: 's1', r: 'Sanción: 1 año', x: 590, y: 200, c: 'verde' },
+    { id: 'b1', b: '¡Vuelva mañana!', x: 210, y: 340 }, { id: 'b2', b: '¡Qué modales!', x: 590, y: 340 },
+  ]),
+  mapa: V.tarjetas([
+    { id: 'm93', e: '🙋', g: '93', t: 'Quién' }, { id: 'm94', e: '⚖️', g: '94', t: 'Principios' }, { id: 'm95', e: '🚫', g: '95', t: 'Faltas' },
+    { id: 'm96', e: '🔨', g: '96', t: 'Sanciones', c: 'verde' }, { id: 'm97', e: '⏳', g: '97', t: 'Prescripción', c: 'verde' }, { id: 'm98', e: '🗂️', g: '98', t: 'Trámite', c: 'verde' },
+  ], { titulo: 'Título VII', cols: 3 }),
+  induce: V.teatro('oficina', [
+    { id: 'doc', o: 'papel', x: 290, y: 470, z: 1 },
+    { id: 'jefe', q: 'persona4', x: 150, t: 'Jefe' }, { id: 'adm', q: 'funcionaria', x: 420, t: 'Administrativa' },
+    { id: 'com', q: 'persona', x: 690, t: 'Compañero' },
+    { id: 'mis', r: 'La misma', x: 150, y: 190, c: 'ko' }, { id: 'mg', r: 'Muy grave o grave', x: 590, y: 110 },
+    { id: 'dan', r: '+ daño grave', x: 590, y: 200, c: 'ko' },
+    { id: 'b1', b: 'Rómpelos', x: 150, y: 345 }, { id: 'b2', b: 'Vale…', x: 420, y: 345 }, { id: 'b3', b: 'Yo me callo', x: 690, y: 345 },
+  ]),
+  penal: V.teatro('sala', [
+    { id: 'fun', q: 'funcionario', x: 100, t: 'Expedientado' }, { id: 'ins', q: 'funcionaria', x: 300, t: 'Instructora' },
+    { id: 'fis', q: 'persona3', x: 500, t: 'Fiscal' }, { id: 'juez', q: 'juez', x: 660, t: 'Juez' },
+    { id: 'exp', o: 'papel', x: 210, y: 480, z: 1 },
+    { id: 'sus', r: 'En pausa', x: 210, y: 110 }, { id: 'hec', r: 'Hechos probados', x: 580, y: 110, c: 'azul' },
+    { id: 'tres', r: 'Disciplinaria · penal · dinero', x: 400, y: 200, w: 560, c: 'verde' },
+    { id: 'b1', b: '¿Delito?', x: 300, y: 345 }, { id: 'b2', b: 'Voy yo', x: 500, y: 345 }, { id: 'b3', b: 'Probado', x: 675, y: 345 },
+  ]),
+  licpp: V.letras([
+    { id: 'l', g: 'L', t: 'Legalidad' }, { id: 'i', g: 'I', t: 'Irretroactiva' }, { id: 'c', g: 'C', t: 'Culpa' },
+    { id: 'p1', g: 'P', t: 'Proporción' }, { id: 'p2', g: 'P', t: 'Inocencia' },
+  ], { titulo: 'Cinco filtros' }),
+  idrp: V.letras([
+    { id: 'in', g: 'I', t: 'Intención' }, { id: 'da', g: 'D', t: 'Daño' }, { id: 're', g: 'R', t: 'Reiteración' }, { id: 'pa', g: 'P', t: 'Participación' },
+  ], { titulo: 'Cuánto castigo' }),
+  faltas: V.tarjetas([
+    { id: 'lea', e: '🏛️', t: 'Lealtad', s: 'a h j ñ' }, { id: 'per', e: '🧑‍🤝‍🧑', t: 'Personas', s: 'b o' }, { id: 'ser', e: '🏢', t: 'Servicio', s: 'c g i' },
+    { id: 'inf', e: '🔐', t: 'Información', s: 'e f', c: 'verde' }, { id: 'leg', e: '✊', t: 'Legalidad', s: 'd k l m n', c: 'verde' }, { id: 'pe', e: '➕', t: 'Otras leyes', s: 'p', c: 'amb' },
+  ], { titulo: 'Muy graves', cols: 3 }),
+  matiz: V.tarjetas([
+    { id: 'ab', e: '🙅', t: 'Desobediencia', s: 'abierta' }, { id: 'pg', e: '📝', t: 'Acuerdo ilegal', s: 'perjuicio grave', c: 'amb' },
+    { id: 'in', e: '👔', t: 'Incompatible', s: 'situación real', c: 'verde' }, { id: 'se', e: '🤫', t: 'Secretos', s: 'se difunden', c: 'ko' },
+  ], { titulo: 'La letra pequeña', cols: 2 }),
+  ordenes: V.teatro('oficina', [
+    { id: 'doc', o: 'papel', x: 390, y: 470, z: 1.1 },
+    { id: 'jefe', q: 'presidente', x: 190, t: 'Jefe' }, { id: 'fun', q: 'funcionaria', x: 590, t: 'Funcionaria' },
+    { id: 'no', r: 'Orden ilegal', x: 190, y: 200, c: 'ko' }, { id: 'ok', r: 'No es falta', x: 590, y: 200, c: 'verde' },
+    { id: 'mg', r: 'Muy grave', x: 400, y: 110, c: 'ko' },
+    { id: 'b1', b: 'Firma esto', x: 190, y: 345 }, { id: 'b2', b: '¡No pienso!', x: 590, y: 345 },
+  ]),
+  huelga: V.teatro('calle', [
+    { id: 'jefe', q: 'persona4', x: 110, t: 'Jefe' }, { id: 'hue', q: 'obrera', x: 340, t: 'Huelguista' },
+    { id: 'ser', q: 'funcionario', x: 530, t: 'De guardia' }, { id: 'vec', q: 'mayor', x: 700, t: 'Vecino' },
+    { id: 'car', l: 'HUELGA', x: 340, y: 345 },
+    { id: 'l', r: 'l · coartar', x: 160, y: 110, c: 'ko' }, { id: 'm', r: 'm · esenciales', x: 600, y: 110, c: 'ko' },
+    { id: 'b1', b: '¡Ni se te ocurra!', x: 120, y: 260 }, { id: 'b2', b: 'Yo no voy', x: 530, y: 345 },
+  ]),
+  ley: V.teatro('camara', [
+    { id: 'dip', q: 'diputada', x: 130, t: 'Las Cortes' }, { id: 'sin', q: 'obrera', x: 400, t: 'Convenio' }, { id: 'min', q: 'presidente', x: 670, t: 'Reglamento' },
+    { id: 'doc', o: 'papel', x: 265, y: 480, z: 1 },
+    { id: 'gr', r: 'Graves: ley', x: 150, y: 110, c: 'verde' }, { id: 'lab', r: 'Laborales', x: 400, y: 200, c: 'azul' },
+    { id: 'no', r: '❌ No basta', x: 670, y: 200, c: 'ko' }, { id: 'vdd', r: 'V · D · D', x: 540, y: 110 },
+    { id: 'b1', b: 'Lo apruebo', x: 130, y: 345 }, { id: 'b2', b: '¿Y yo?', x: 670, y: 345 },
+  ]),
+  siete: V.tarjetas([
+    { id: 'sep', e: '🚪', t: 'Separación', c: 'ko' }, { id: 'des', e: '📦', t: 'Despido', c: 'ko' }, { id: 'sus', e: '⏸️', t: 'Suspensión', s: 'hasta 6 años', c: 'amb' },
+    { id: 'tra', e: '🚚', t: 'Traslado', c: 'amb' }, { id: 'dem', e: '📉', t: 'Demérito' }, { id: 'ape', e: '☝️', t: 'Apercibimiento' },
+    { id: 'otr', e: '📜', t: 'Otra por ley', c: 'gris' },
+  ], { titulo: 'Siete sanciones', cols: 3 }),
+  castigos: V.teatro('sala', [
+    { id: 'pu', o: 'puerta', x: 740, z: 1.1 },
+    { id: 'fun', q: 'funcionario', x: 130, t: 'Funcionario' }, { id: 'int', q: 'funcionaria', x: 330, t: 'Interina' },
+    { id: 'lab', q: 'obrera', x: 520, t: 'Laboral fija' },
+    { id: 'sep', r: 'Separación', x: 130, y: 110, c: 'ko' }, { id: 'rev', r: 'Revocación', x: 330, y: 200, c: 'ko' },
+    { id: 'des', r: 'Despido', x: 520, y: 110, c: 'ko' }, { id: 'rea', r: 'Readmisión', x: 600, y: 200, c: 'verde' },
+    { id: 'b1', b: '¡Fuera!', x: 130, y: 345 }, { id: 'b2', b: '¡He vuelto!', x: 520, y: 345 },
+  ]),
+  relojes: V.columnas([
+    { id: 'fa', t: 'La falta', l: [{ id: 'f0', t: 'desde que se comete' }, { id: 'f3', t: 'Muy grave: 3 años' }, { id: 'f2', t: 'Grave: 2 años' }, { id: 'f1', t: 'Leve: 6 meses' }] },
+    { id: 'sa', t: 'La sanción', c: 'verde', l: [{ id: 's0', t: 'desde que es firme' }, { id: 's3', t: 'Muy grave: 3 años' }, { id: 's2', t: 'Grave: 2 años' }, { id: 's1', t: 'Leve: 1 año' }] },
+  ], { titulo: 'Dos relojes' }),
+  expediente: V.teatro('oficina', [
+    { id: 'me', o: 'mesa', x: 400, w: 170 },
+    { id: 'inc', q: 'persona', x: 110, t: 'Inculpado' }, { id: 'ins', q: 'funcionaria', x: 300, t: 'Instructora' }, { id: 'res', q: 'presidente', x: 690, t: 'Resuelve' },
+    { id: 'doc', o: 'papel', x: 400, y: 535, z: 1 },
+    { id: 'ofi', r: 'Siempre de oficio', x: 210, y: 110 }, { id: 'sepa', r: 'Órganos distintos', x: 570, y: 110, c: 'verde' },
+    { id: 'aud', r: 'Te escuchan', x: 120, y: 200, c: 'azul' },
+    { id: 'b1', b: 'Tus cargos', x: 300, y: 345 }, { id: 'b2', b: 'Me defiendo', x: 120, y: 345 }, { id: 'b3', b: 'Decido yo', x: 690, y: 345 },
+  ]),
+  pasos: V.pasos([
+    { id: 'pl', e: '📄', t: 'Pliego: 1 mes' }, { id: 'co', e: '✍️', t: 'Contestar: 10 días' }, { id: 'pr', e: '🔎', t: 'Prueba: 1 mes' },
+    { id: 'vi', e: '👀', t: 'Vista: 10 días' }, { id: 'pp', e: '📌', t: 'Propuesta: 10 días' }, { id: 'al', e: '🗣️', t: 'Alegar: 10 días' },
+    { id: 're', e: '🔨', t: 'Resolución', c: 'verde' },
+  ], { titulo: 'En la Administración del Estado' }),
+  cautelar: V.teatro('campo', [
+    { id: 'casa', o: 'casa', x: 130, z: 1.3 },
+    { id: 'fun', q: 'persona', x: 340, t: 'Suspendido' }, { id: 'adm', q: 'funcionaria', x: 650, t: 'Administración' },
+    { id: 'din', e: '💶', x: 495, y: 490, s: 85 },
+    { id: 'm6', r: '6 meses', x: 180, y: 110 }, { id: 'bas', r: 'Básicas + hijos', x: 520, y: 110, c: 'azul' },
+    { id: 'abo', r: 'Se descuenta', x: 220, y: 200, c: 'verde' }, { id: 'dif', r: 'Diferencia', x: 600, y: 200, c: 'verde' },
+    { id: 'b1', b: '¿Y mi sueldo?', x: 340, y: 345 }, { id: 'b2', b: 'Vuelve ya', x: 650, y: 345 },
+  ]),
+  dos: V.columnas([
+    { id: 'pv', t: 'Provisional', c: 'amb', l: [{ id: 'p1', t: 'Cautelar' }, { id: 'p2', t: '6 meses, en general' }, { id: 'p3', t: 'Cobra algo' }] },
+    { id: 'fi', t: 'Firme', c: 'ko', l: [{ id: 'f1', t: 'Sanción' }, { id: 'f2', t: 'Hasta 6 años' }, { id: 'f3', t: 'Falta probada' }] },
+  ], { titulo: 'Dos suspensiones' }),
+}));

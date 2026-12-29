@@ -1,0 +1,117 @@
+DIBUJOS(V => ({
+  // ---------- teatro ----------
+  misterio: V.teatro('campo', [
+    { id: 'ib', q: 'persona2', x: 80, t: 'Ibiza' }, { id: 'fo', q: 'persona3', x: 240, t: 'Formentera' },
+    { id: 'sen', q: 'persona4', x: 440, t: 'Uno para las dos' }, { id: 'ur', o: 'urna', x: 690, t: 'Elecciones' },
+    { id: 'ley', r: '20 mayo 2026: en vigor', x: 400, y: 160, c: 'verde' }, { id: 'bq', b: '¿Y el mío?', x: 240, y: 345 },
+  ]),
+  cortes: V.teatro('camara', [
+    { id: 'pu', q: 'persona', x: 65, t: 'Pueblo' }, { id: 'pu2', q: 'mayor', x: 170 },
+    { id: 'con', q: 'diputada', x: 320, t: 'Congreso' }, { id: 'sen', q: 'persona4', x: 440, t: 'Senado' },
+    { id: 'gob', q: 'presidente', x: 718, t: 'Gobierno' },
+    { id: 'inv', r: '🛡️ Inviolables', x: 400, y: 150, c: 'azul' }, { id: 'ley', r: 'Leyes y cuentas', x: 400, y: 260, c: 'amb' },
+    { id: 'ojo', e: '🔍', x: 645, y: 345, s: 70 },
+  ]),
+  escanos: V.teatro('camara', [
+    { id: 'd1', q: 'diputada', x: 75, t: 'Provincia' }, { id: 'd2', q: 'diputado', x: 205 },
+    { id: 'ceu', q: 'persona', x: 370, txt: '1', t: 'Ceuta' }, { id: 'mel', q: 'persona3', x: 500, txt: '1', t: 'Melilla' },
+    { id: 'ur', o: 'urna', x: 725, z: .85 },
+    { id: 'hor', r: '300–400', x: 200, y: 150, c: 'azul' }, { id: 'lor', r: 'Ley: 350', x: 590, y: 150, c: 'amb' },
+    { id: 'man', r: '4 años', x: 120, y: 275, c: 'amb' }, { id: 'vot', r: '30–60 días', x: 390, y: 275, c: 'verde' }, { id: 'nue', r: '25 días', x: 670, y: 275, c: 'verde' },
+  ]),
+  senado: V.teatro('campo', [
+    { id: 'p4', q: 'persona', x: 75, txt: '4', t: 'Provincia' }, { id: 'm3', q: 'persona2', x: 230, txt: '3', t: 'Isla mayor' },
+    { id: 'i1', q: 'persona3', x: 375, txt: '1', t: 'Menor' }, { id: 'cm', q: 'persona4', x: 535, txt: '2', t: 'Ceuta/Melilla' },
+    { id: 'aut', q: 'funcionaria', x: 715, t: 'CC. AA.' }, { id: 'mas', r: '1 + 1 por millón', x: 575, y: 260, c: 'verde' },
+  ], { titulo: 'El Senado' }),
+  actas: V.teatro('sala', [
+    { id: 'puc', o: 'puerta', x: 235 }, { id: 'pus', o: 'puerta', x: 565 },
+    { id: 'rc', r: 'Congreso', x: 235, y: 315, w: 170, c: 'azul' }, { id: 'rs', r: 'Senado', x: 565, y: 315, w: 170, c: 'verde' },
+    { id: 'min', q: 'presidente', x: 65, t: 'Ministro' }, { id: 'dos', q: 'diputado', x: 400 },
+    { id: 'par', q: 'mayor', x: 725, t: 'Partido' },
+    { id: 'bd', b: '¿Ambas?', x: 400, y: 345, w: 150 }, { id: 'bf', b: '¡Fuera!', x: 720, y: 345, w: 140 },
+    { id: 'esc', r: 'El escaño es tuyo', x: 400, y: 160, c: 'amb' },
+  ]),
+  escudos: V.teatro('calle', [
+    { id: 'vec', q: 'persona', x: 65, t: 'Vecino' }, { id: 'dip', q: 'diputada', x: 200, t: 'Senadora' },
+    { id: 'juez', q: 'juez', x: 700, t: 'Supremo' }, { id: 'pol', q: 'policia', x: 500, t: 'Policía' },
+    { id: 'bol', e: '👜', x: 265, y: 500, s: 70 }, { id: 'ins', b: '¡Caradura!', x: 195, y: 345 },
+    { id: 'ini', r: 'IN · IN · AFO', x: 400, y: 150, c: 'azul' }, { id: 'sup', r: 'Suplicatorio', x: 500, y: 260, c: 'amb' },
+  ]),
+  hemiciclo: V.teatro('camara', [
+    { id: 'pre', q: 'mayor', x: 75, t: 'Preside' },
+    { id: 'd1', q: 'diputada', x: 235 }, { id: 'd2', q: 'diputado', x: 345 }, { id: 'd3', q: 'persona3', x: 455 },
+    { id: 'ciu', q: 'persona2', x: 720, t: 'Vecina' }, { id: 'sob', o: 'sobre', x: 635, y: 500, z: 1.1 },
+    { id: 'quo', r: '176 mínimo', x: 340, y: 150, c: 'amb' }, { id: 'com', r: 'Comisión', x: 670, y: 150, c: 'azul' },
+    { id: 'may', r: 'Gana: presentes', x: 340, y: 250, c: 'verde' }, { id: 'nv', b: '¡Vota por mí!', x: 490, y: 345 },
+  ]),
+  diput: V.teatro('noche', [
+    { id: 'con', o: 'congreso', x: 150, z: .75 },
+    { id: 'dp', q: 'diputada', x: 395, t: 'Diputación' }, { id: 'gob', q: 'presidente', x: 710, t: 'Gobierno' },
+    { id: 'nu1', q: 'persona', x: 115, t: 'Nuevas Cortes' }, { id: 'nu2', q: 'persona3', x: 230 },
+    { id: 'dl', o: 'papel', x: 625, y: 540, z: 1.2 }, { id: 'est', e: '🚨', x: 555, y: 370, s: 80 },
+    { id: 'n21', r: '21 mínimo', x: 400, y: 150, c: 'amb' }, { id: 'has', r: 'Hasta las nuevas Cortes', x: 400, y: 260, c: 'verde' },
+  ]),
+  quienva: V.teatro('oficina', [
+    { id: 'cor', q: 'diputada', x: 90, t: 'Cortes' }, { id: 'gob', q: 'presidente', x: 705, t: 'Gobierno' },
+    { id: 'enc', o: 'papel', x: 195, y: 560, z: 1.2 }, { id: 'dl', o: 'papel', x: 590, y: 560, z: 1.2 },
+    { id: 'del', r: 'Delegan', x: 140, y: 160, c: 'verde' }, { id: 'esc', r: 'Gobierno escribe', x: 590, y: 160, c: 'verde' },
+    { id: 'urg', e: '🚨', x: 705, y: 345, s: 80 },
+    { id: 'd30', r: '30 días', x: 135, y: 290, c: 'amb' }, { id: 'nod', r: '🚫 Con límites', x: 430, y: 290, c: 'ko' },
+  ]),
+  firmas: V.teatro('calle', [
+    { id: 'pu', o: 'puerta', x: 680, z: 1.25, t: 'Congreso' },
+    { id: 'c1', q: 'persona', x: 70 }, { id: 'c2', q: 'persona2', x: 180 }, { id: 'c3', q: 'mayor', x: 290 },
+    { id: 'sob', o: 'sobre', x: 385, y: 520, z: 1.3 },
+    { id: 'fir', r: '500.000 firmas', x: 200, y: 170, c: 'azul' }, { id: 'no', r: 'Materia excluida', x: 590, y: 170, c: 'ko' },
+    { id: 'imp', b: '¡Menos impuestos!', x: 180, y: 345, w: 310 },
+  ]),
+  viaje: V.teatro('calle', [
+    { id: 'con', o: 'congreso', x: 140, z: .7, t: 'Congreso' }, { id: 'sen', o: 'edificio', x: 420, z: .85, t: 'Senado' },
+    { id: 'rey', q: 'rey', x: 720, t: 'Rey' },
+    { id: 'ley', o: 'papel', x: 140, y: 440, z: 1.2 },
+    { id: 'abs', r: 'Mayorías', x: 140, y: 170, c: 'amb' }, { id: 'n2', r: '2 meses', x: 420, y: 170, c: 'amb' },
+    { id: 've', b: '¡Veto!', x: 420, y: 300 }, { id: 'r15', r: '15 días', x: 690, y: 170, c: 'verde' }, { id: 'boe', r: 'BOE', x: 690, y: 275, c: 'verde' },
+  ]),
+  consulta: V.teatro('sala', [
+    { id: 'pres', q: 'presidente', x: 80, t: 'Presidente' }, { id: 'cong', q: 'diputada', x: 275, t: 'Congreso' },
+    { id: 'rey', q: 'rey', x: 470, t: 'Rey' }, { id: 'ur', o: 'urna', x: 690, t: 'Consulta' },
+    { id: 'pap', o: 'papel', x: 160, y: 560, z: 1.1 }, { id: 'ok', b: '¿Preguntamos?', x: 150, y: 345, w: 260 },
+  ]),
+  // ---------- esquemas ----------
+  quien: V.caja({ id: 'tit', t: 'No pueden presentarse' }, [
+    { id: 'tc', e: '⚖️', t: 'Tribunal Constitucional', c: 'ko' },
+    { id: 'alt', e: '💼', t: 'Altos cargos', c: 'ko' },
+    { id: 'def', e: '🙋', t: 'Defensor del Pueblo', c: 'ko' },
+    { id: 'jue', e: '👩‍⚖️', t: 'Jueces y fiscales', c: 'ko' },
+    { id: 'mil', e: '👮', t: 'Militares y policías', c: 'ko' },
+    { id: 'jun', e: '🗳️', t: 'Juntas Electorales', c: 'ko' },
+  ], { cols: 3 }),
+  funciona: V.tarjetas([
+    { id: 'reg', e: '📘', t: 'Reglamento propio' },
+    { id: 'ses', e: '📅', t: 'Sep–dic y feb–jun' },
+    { id: 'ext', e: '☀️', t: 'Extraordinarias', c: 'amb' },
+  ], { cols: 3, titulo: 'Cada Cámara' }),
+  disolver: V.arbol({ id: 'dis', t: 'Disolución anticipada' }, [
+    { id: 'inv99', t: 'Investidura fallida' },
+    { id: 'r168', t: 'Reforma del 168', c: 'verde' },
+    { id: 'pres', t: 'Decide el Presidente', c: 'amb', l: [{ id: 'f1', t: 'Sin censura en trámite' }, { id: 'f2', t: 'Un año entre dos' }, { id: 'f3', t: 'Ni alarma ni sitio' }] },
+  ]),
+  normas: V.columnas([
+    { id: 'org', t: 'Orgánica', l: [{ id: 'mat', t: 'Materias delicadas' }, { id: 'abs', t: 'Absoluta del Congreso' }] },
+    { id: 'gob', t: 'Del Gobierno', c: 'amb', l: [{ id: 'dleg', t: 'Decreto legislativo' }, { id: 'dley', t: 'Decreto-ley' }] },
+  ], { titulo: 'Rango de ley' }),
+  iniciativa: V.red([
+    { id: 'con', x: 400, y: 320, w: 220, e: '🏛️', t: 'Congreso' },
+    { id: 'gob', x: 400, y: 80, w: 280, e: '💼', t: 'Gobierno', c: 'amb' },
+    { id: 'cam', x: 115, y: 320, w: 214, h: 150, e: '👥', t: 'Congreso y Senado', c: 'verde' },
+    { id: 'asa', x: 685, y: 320, w: 214, h: 150, e: '🗺️', t: 'Asambleas autonómicas', c: 'verde' },
+    { id: 'ilp', x: 400, y: 560, w: 320, e: '✍️', t: '500.000 firmas', c: 'gris' },
+  ], [{ id: 'e1', a: 'gob', b: 'con', flecha: true }, { id: 'e2', a: 'cam', b: 'con', flecha: true }, { id: 'e3', a: 'asa', b: 'con', flecha: true }, { id: 'e4', a: 'ilp', b: 'con', flecha: true }]),
+  tratados: V.tarjetas([
+    { id: 't93', e: '🌍', t: 'Ceder competencias', s: 'ley orgánica' },
+    { id: 't94', e: '✋', t: 'Art. 94.1', s: 'permiso antes', c: 'amb' },
+    { id: 't942', e: '📨', t: 'El resto', s: 'informar', c: 'verde' },
+    { id: 't95', e: '⚠️', t: 'Si chocan', s: 'reformar la Constitución', c: 'ko' },
+  ], { titulo: 'Tratados' }),
+}));

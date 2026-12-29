@@ -1,0 +1,107 @@
+DIBUJOS(V => ({
+  nerea: V.teatro('sala', [
+    { id: 'reg', o: 'edificio', x: 725, z: .9, t: 'Registro' },
+    { id: 'mad', q: 'persona3', x: 80, t: 'Madre' }, { id: 'ner', q: 'persona2', x: 240, z: .85, t: 'Nerea, 15' },
+    { id: 'pad', q: 'persona4', x: 420, t: 'Padre' }, { id: 'def', q: 'funcionario', x: 590, t: 'Defensor' },
+    { id: 'quien', r: '¿Quién decide?', x: 250, y: 150 }, { id: 'juez', r: 'Defensor judicial', x: 560, y: 240, c: 'verde' },
+    { id: 'b1', b: '¡Sí!', x: 80, y: 345 }, { id: 'b2', b: '¡No!', x: 420, y: 345 }, { id: 'b3', b: 'Lo pido yo', x: 240, y: 385 },
+  ]),
+  map: V.capas([
+    { id: 't0', n: 'Pre', t: 'Objeto y definiciones', s: '1 a 3' }, { id: 't1', n: 'I', t: 'Poderes públicos', s: '4 a 42', c: 'verde' },
+    { id: 't2', n: 'II', t: 'Personas trans', s: '43 a 61', c: 'amb' }, { id: 't3', n: 'III', t: 'Protección', s: '62 a 75', c: 'verde' },
+    { id: 't4', n: 'IV', t: 'Sanciones', s: '76 a 82', c: 'ko' },
+  ], { titulo: 'Ley 4/2023' }),
+  turista: V.teatro('calle', [
+    { id: 'res', o: 'edificio', x: 712, t: 'Restaurante' },
+    { id: 'tur', q: 'persona', x: 90, t: 'Turista' }, { id: 'par', q: 'persona4', x: 265, t: 'Su pareja' }, { id: 'enc', q: 'funcionario', x: 525, t: 'Encargado' },
+    { id: 'art', r: 'Art. 2', x: 140, y: 100, c: 'azul' }, { id: 'nac', r: 'Cualquier nacionalidad', x: 550, y: 100, c: 'verde' },
+    { id: 'pri', r: 'Público y privado', x: 400, y: 190 }, { id: 'vig', r: 'En vigor: 2 marzo', x: 400, y: 280, c: 'claro' },
+    { id: 'b1', b: '¡Fuera!', x: 540, y: 355 }, { id: 'b2', b: '¿Puede?', x: 90, y: 355 },
+  ]),
+  causas: V.tarjetas([
+    { id: 'o', e: '❤️', t: 'Orientación', s: 'hacia quién' }, { id: 'i', e: '🪞', t: 'Identidad', s: 'cómo se vive', c: 'verde' },
+    { id: 'e', e: '👕', t: 'Expresión', s: 'cómo se muestra', c: 'amb' }, { id: 'c', e: '🧬', t: 'Características', s: 'cómo es el cuerpo', c: 'gris' },
+  ], { titulo: 'Cuatro causas' }),
+  insti: V.teatro('campo', [
+    { id: 'leo', q: 'alumno', x: 120, t: 'Leo' }, { id: 'co1', q: 'persona', x: 500, t: 'Compañero' }, { id: 'co2', q: 'persona2', x: 692, t: 'Compañera' },
+    { id: 'exp', r: 'Expresión de género', x: 400, y: 100, c: 'amb' }, { id: 'aco', r: 'Acoso discriminatorio', x: 400, y: 190, c: 'ko' },
+    { id: 'ind', r: 'Indirecta', x: 620, y: 280, c: 'azul' }, { id: 'nor', r: 'Norma neutra', x: 180, y: 280, c: 'claro' },
+    { id: 'b1', b: 'Vaya pintas', x: 500, y: 355 }, { id: 'b2', b: '¡Ya basta!', x: 120, y: 355 },
+  ]),
+  bar: V.teatro('noche', [
+    { id: 'pue', o: 'puerta', x: 700 },
+    { id: 'ami', q: 'persona4', x: 80, t: 'Amigo gay' }, { id: 'hom', q: 'persona', x: 250, t: 'Hombre' }, { id: 'por', q: 'policia', ropa: '#333a4d', x: 560, t: 'Portero' },
+    { id: 'err', r: 'Por error', x: 220, y: 150, c: 'amb' }, { id: 'aso', r: 'Por asociación', x: 560, y: 150, c: 'verde' },
+    { id: 'b1', b: 'Tú no pasas', x: 560, y: 355 }, { id: 'b2', b: '¡No soy gay!', x: 250, y: 355 },
+  ]),
+  piso: V.teatro('calle', [
+    { id: 'cas', o: 'casa', x: 710 },
+    { id: 'mam', q: 'persona3', x: 90, t: 'Madre' }, { id: 'hij', q: 'persona2', x: 250, t: 'Hija trans' }, { id: 'pro', q: 'mayor', x: 530, t: 'Propietario' },
+    { id: 'aso', r: 'Por asociación', x: 400, y: 100, c: 'verde' }, { id: 'mul', r: 'Múltiple: 2 o más', x: 560, y: 280, c: 'azul' },
+    { id: 'dir', r: 'Directa: trato peor', x: 240, y: 190, c: 'amb' }, { id: 'b1', b: 'No alquilo', x: 530, y: 355 }, { id: 'b2', b: '¿A mí?', x: 90, y: 355 },
+  ]),
+  edades: V.escalera([
+    { id: 'n', e: '🏷️', g: '-12', t: 'solo el nombre', c: 'gris' }, { id: 'j', e: '⚖️', g: '12-14', t: 'con el juez', c: 'amb' },
+    { id: 'a', e: '🤝', g: '14-16', t: 'con asistencia', c: 'azul' }, { id: 's', e: '🙋', g: '16+', t: 'por sí misma', c: 'verde' },
+  ], { titulo: 'La escala' }),
+  hugo: V.teatro('sala', [
+    { id: 'hu', q: 'alumno', x: 90, z: .8, t: 'Hugo, 13' }, { id: 'ma', q: 'persona2', cp: '#d9a441', x: 250, t: 'Su madre' },
+    { id: 'pa', q: 'persona', x: 390, t: 'Su padre' }, { id: 'jz', q: 'juez', x: 670, t: 'Juez' },
+    { id: 'aut', r: 'Autorización judicial', x: 560, y: 150, c: 'verde' }, { id: 'nom', r: 'Con 10: el nombre', x: 210, y: 240, c: 'claro' },
+    { id: 'b1', b: '¡Apoyamos!', x: 240, y: 355 }, { id: 'b2', b: 'Lo autorizo', x: 670, y: 355 },
+  ]),
+  tramite: V.pasos([
+    { id: 'p1', t: 'Primera comparecencia', s: 'y se elige el nombre' }, { id: 'p2', t: 'Ratificación', s: 'cita: máximo 3 meses', c: 'amb' },
+    { id: 'p3', t: 'Resolución', s: 'máximo 1 mes', c: 'amb' }, { id: 'p4', t: 'Inscripción', s: 'desde aquí hay efectos', c: 'verde' },
+    { id: 'p5', e: '↩️', t: 'Volver atrás', s: 'pasados 6 meses', c: 'gris' },
+  ], { titulo: 'En el Registro' }),
+  ventanilla: V.teatro('oficina', [
+    { id: 'sol', q: 'persona2', x: 110, t: 'Solicitante' }, { id: 'fun', q: 'funcionaria', x: 650, t: 'Registro' },
+    { id: 'doc', o: 'papel', x: 330, y: 500, z: 1.3 },
+    { id: 'med', r: '❌ Informe médico', x: 210, y: 100, c: 'ko' }, { id: 'dni', r: 'Mismo número', x: 600, y: 100, c: 'verde' },
+    { id: 'alz', r: 'Alzada', x: 210, y: 190, c: 'azul' }, { id: 'ed', r: '16 años: sola', x: 600, y: 190 },
+    { id: 'ext', r: 'Art. 50.2', x: 400, y: 280, c: 'claro' },
+    { id: 'b1', b: 'Vengo yo', x: 110, y: 355 }, { id: 'b2', b: 'Adelante', x: 650, y: 355 },
+  ]),
+  empresa: V.teatro('oficina', [
+    { id: 'jef', q: 'persona3', x: 110, t: 'Empresa' }, { id: 'rep', q: 'obrera', x: 690, t: 'Representantes' },
+    { id: 'mes', o: 'mesa', x: 400, w: 220 }, { id: 'doc', o: 'papel', x: 400, y: 480 },
+    { id: 'n50', r: 'Más de 50', x: 190, y: 100, c: 'azul' }, { id: 'no', r: '50 justas: no', x: 600, y: 100, c: 'ko' },
+    { id: 'neg', r: 'Se negocia', x: 190, y: 190, c: 'verde' }, { id: 'pro', r: 'Protocolo de acoso', x: 590, y: 190, c: 'amb' },
+    { id: 'est', r: 'Estrategia: 4 años', x: 400, y: 280, c: 'claro' },
+    { id: 'b1', b: 'Yo decido', x: 110, y: 355 }, { id: 'b2', b: '¡Se pacta!', x: 690, y: 355 },
+  ]),
+  clinica: V.teatro('sala', [
+    { id: 'adu', q: 'persona', x: 110, t: 'Adulto' }, { id: 'doc', o: 'papel', x: 290, y: 500, z: 1.3 },
+    { id: 'pro', q: 'persona4', x: 610, t: 'El programa' },
+    { id: 'no', r: '⛔ Prohibido', x: 400, y: 100, c: 'ko' }, { id: 'aun', r: 'Aunque consienta', x: 220, y: 190 },
+    { id: 'mg', r: 'Muy grave', x: 610, y: 190, c: 'ko' }, { id: 'b1', b: 'Yo firmo', x: 110, y: 355 }, { id: 'b2', b: '¡Te cambio!', x: 610, y: 355 },
+  ]),
+  salud: V.columnas([
+    { id: 'm', t: 'Menos de 12', c: 'ko', l: [{ id: 'm1', t: 'Genitales: no' }, { id: 'm2', t: 'Salvo por salud' }] },
+    { id: 'd', t: 'De 12 a 16', c: 'amb', l: [{ id: 'd1', t: 'Si lo pide' }, { id: 'd2', t: 'Y puede consentir' }] },
+    { id: 'n', t: 'Al nacer', c: 'azul', l: [{ id: 'n1', t: 'Sexo en blanco' }, { id: 'n2', t: 'Máximo 1 año' }] },
+  ], { titulo: 'Intersexualidad' }),
+  juicio: V.teatro('sala', [
+    { id: 'tra', q: 'persona2', x: 110, t: 'Trabajadora' }, { id: 'jz', q: 'juez', x: 400, t: 'Juez' }, { id: 'emp', q: 'persona4', x: 690, t: 'Empresa' },
+    { id: 'msg', e: '📱', x: 225, y: 500, s: 90 },
+    { id: 'ind', r: 'Indicios', x: 180, y: 190, c: 'amb' }, { id: 'jus', r: 'Justifica', x: 620, y: 190, c: 'verde' },
+    { id: 'aso', r: 'Con autorización', x: 400, y: 100, c: 'azul' },
+    { id: 'b1', b: '¡Mire esto!', x: 110, y: 355 }, { id: 'b2', b: '¡Pruébelo ella!', x: 690, y: 355 },
+  ]),
+  organos: V.columnas([
+    { id: 'co', t: 'Consejo', c: 'azul', l: [{ id: 'c1', t: 'Ley 4/2023' }, { id: 'c2', t: 'Participa' }, { id: 'c3', t: 'No multa' }] },
+    { id: 'au', t: 'Autoridad', c: 'verde', l: [{ id: 'a1', t: 'Ley 15/2022' }, { id: 'a2', t: 'Asiste y media' }, { id: 'a3', t: 'Investiga' }] },
+  ], { titulo: 'Dos órganos' }),
+  hotel: V.teatro('calle', [
+    { id: 'hot', o: 'edificio', x: 700, t: 'Hotel' },
+    { id: 'm1', q: 'persona2', x: 80, t: 'Ella' }, { id: 'm2', q: 'persona3', x: 265, t: 'Su pareja' }, { id: 'rec', q: 'persona4', x: 540, t: 'Recepción' },
+    { id: 'mg', r: 'Muy grave', x: 220, y: 150, c: 'ko' }, { id: 'mul', r: '10.001 a 150.000 €', x: 540, y: 240 },
+    { id: 'b1', b: 'No hay sitio', x: 540, y: 355 }, { id: 'b2', b: '¿Por qué?', x: 220, y: 355 },
+  ]),
+  multas: V.tabla(['', 'Multa €', 'Prescribe', 'La sanción'], [
+    { id: 'l', c: ['Leve', '200 a 2.000', '9 meses', '6 meses'], col: 'verde' },
+    { id: 'g', c: ['Grave', '2.001 a 10.000', '2 años', '1 año'], col: 'amb' },
+    { id: 'mg', c: ['Muy grave', '10.001 a 150.000', '3 años', '2 años'], col: 'ko' },
+  ], { titulo: 'Qué cuesta y prescribe' }),
+}));

@@ -543,6 +543,12 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
+/* Vídeos del tema */
+.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
+.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
+.videos-tema a:hover { border-color: var(--bc); }
+.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
    componentes visuales de los apuntes (fichas, dato clave, en resumen,
@@ -838,6 +844,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </div>
 </header>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
 <nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#los-12-magistrados-de-dónde-salen"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Los 12 magistrados: de dónde salen</span></a></li><li><a href="#nueve-años-por-tercios-y-un-presidente-de-tres"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Nueve años, por tercios, y un Presidente de tres</span></a></li><li><a href="#pleno-salas-y-secciones"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Pleno, Salas y Secciones</span></a></li><li><a href="#recurso-frente-a-cuestión-de-inconstitucionalidad"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Recurso frente a cuestión de inconstitucionalidad</span></a></li><li><a href="#el-amparo"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">El amparo</span></a></li><li><a href="#conflictos-art-1612-y-tratados"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">Conflictos, art. 161.2 y tratados</span></a></li><li><a href="#qué-procedimiento-eliges-tres-casos"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Qué procedimiento eliges: tres casos</span></a></li><li><a href="#las-sentencias-y-la-autocuestión"><span class="i-num" aria-hidden="true">8</span><span class="i-texto">Las sentencias y la autocuestión</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
 <section class="seccion apartado" aria-labelledby="los-12-magistrados-de-dónde-salen"><h2 id="los-12-magistrados-de-dónde-salen" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Los 12 magistrados: de dónde salen</h2><p>El Tribunal Constitucional está en el Título IX de la Constitución (arts. 159 a 165), no en el VI, que es el del Poder Judicial. Lo desarrolla la LOTC: la Ley Orgánica 2/1979, de 3 de octubre. Mira primero quién elige a sus miembros.</p>

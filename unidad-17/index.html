@@ -543,6 +543,12 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
+/* Vídeos del tema */
+.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
+.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
+.videos-tema a:hover { border-color: var(--bc); }
+.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
    componentes visuales de los apuntes (fichas, dato clave, en resumen,
@@ -838,6 +844,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </div>
 </header>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 
 <nav class="indice" aria-label="Índice del tema"><p class="indice-titulo">En este tema</p><ol><li><a href="#qué-es-el-buen-gobierno-y-a-quién-se-aplica"><span class="i-num" aria-hidden="true">1</span><span class="i-texto">Qué es el buen gobierno y a quién se aplica</span></a></li><li><a href="#los-principios-de-buen-gobierno-art-26-ley-192013"><span class="i-num" aria-hidden="true">2</span><span class="i-texto">Los principios de buen gobierno (art. 26 Ley 19/2013)</span></a></li><li><a href="#las-infracciones-tres-bloques"><span class="i-num" aria-hidden="true">3</span><span class="i-texto">Las infracciones: tres bloques</span></a></li><li><a href="#sanciones-y-prescripción-arts-30-y-32"><span class="i-num" aria-hidden="true">4</span><span class="i-texto">Sanciones y prescripción (arts. 30 y 32)</span></a></li><li><a href="#quién-incoa-quién-instruye-y-quién-sanciona-art-31"><span class="i-num" aria-hidden="true">5</span><span class="i-texto">Quién incoa, quién instruye y quién sanciona (art. 31)</span></a></li><li><a href="#el-consejo-de-transparencia-y-buen-gobierno-arts-33-a-40"><span class="i-num" aria-hidden="true">6</span><span class="i-texto">El Consejo de Transparencia y Buen Gobierno (arts. 33 a 40)</span></a></li><li><a href="#gobierno-abierto"><span class="i-num" aria-hidden="true">7</span><span class="i-texto">Gobierno abierto</span></a></li><li><a href="#prueba"><span class="i-num" aria-hidden="true">P</span><span class="i-texto">Prueba</span></a></li><li><a href="#repaso"><span class="i-num" aria-hidden="true">R</span><span class="i-texto">Repaso</span></a></li><li><a href="#si-te-atascas"><span class="i-num" aria-hidden="true">?</span><span class="i-texto">Si te atascas</span></a></li><li><a href="#examen-final"><span class="i-num" aria-hidden="true">E</span><span class="i-texto">Examen final</span></a></li><li><a href="#texto-de-la-ley"><span class="i-num" aria-hidden="true">§</span><span class="i-texto">Texto de la ley</span></a></li></ol></nav>
 <section class="seccion apartado" aria-labelledby="qué-es-el-buen-gobierno-y-a-quién-se-aplica"><h2 id="qué-es-el-buen-gobierno-y-a-quién-se-aplica" tabindex="-1"><span class="h-num">1<span class="sr">.</span></span>Qué es el buen gobierno y a quién se aplica</h2><p>La transparencia permite conocer lo que hace la Administración. El buen gobierno va más allá: impone conductas a quienes la dirigen y castiga a quien las incumple. Por eso solo se aplica a los cargos de arriba.</p>

@@ -1,0 +1,101 @@
+DIBUJOS(V => ({
+  regalo: V.teatro('oficina', [
+    { id: 'emp', q: 'persona4', x: 90, t: 'Empresa' }, { id: 'marta', q: 'funcionaria', x: 340, t: 'Marta' }, { id: 'paco', q: 'funcionario', x: 650, t: 'Paco' },
+    { id: 'pluma', e: '🖊️', x: 170, y: 480, s: 70 }, { id: 'exp', o: 'papel', x: 540, y: 500, z: .9 },
+    { id: 'dg', r: 'Directora General', x: 230, y: 110, c: 'azul' }, { id: 'mill', r: '💶 Millones', x: 620, y: 110 },
+    { id: 'eur', r: '15 €', x: 140, y: 200 }, { id: 'quien', r: '¿A quién alcanza?', x: 450, y: 200, c: 'verde' },
+    { id: 'b1', b: '¡Felices fiestas!', x: 100, y: 345 }, { id: 'b2', b: '¿Y yo?', x: 650, y: 345 },
+  ]),
+  puerta: V.teatro('calle', [
+    { id: 'pu', o: 'puerta', x: 505, z: .95 },
+    { id: 'mn', q: 'diputada', x: 75, t: 'Ministra' }, { id: 'dg', q: 'funcionaria', x: 215, t: 'Marta' },
+    { id: 'co', q: 'persona3', x: 362, t: 'Concejala' }, { id: 'sub', q: 'persona', x: 690, t: 'Subdirector' },
+    { id: 'den', r: 'Título II', x: 215, y: 100, c: 'verde' }, { id: 'fue', r: 'Fuera', x: 670, y: 100, c: 'ko' },
+    { id: 'ley', r: 'Ley 3/2015', x: 215, y: 195, c: 'azul' }, { id: 'ele', r: 'Sigue electa', x: 500, y: 195 },
+    { id: 'b1', b: '¿Yo entro?', x: 690, y: 345 }, { id: 'b2', b: '¡Sí!', x: 362, y: 345 },
+  ]),
+  ppios: V.columnas([
+    { id: 'gen', t: 'Generales: 7', c: 'azul', l: [{ id: 'g1', t: 'Transparencia' }, { id: 'g2', t: 'Dedicación' }, { id: 'g3', t: 'Imparcialidad' }, { id: 'g4', t: 'Igualdad' }, { id: 'g5', t: 'Diligencia' }, { id: 'g6', t: 'Conducta digna' }, { id: 'g7', t: 'Responsabilidad' }] },
+    { id: 'act', t: 'Actuación: 9', c: 'verde', l: [{ id: 'a1', t: 'Plena dedicación' }, { id: 'a2', t: 'Reserva' }, { id: 'a3', t: 'Avisar irregularidad' }, { id: 'a4', t: 'Poder para su fin' }, { id: 'a5', t: 'Abstenerse' }, { id: 'a6', t: 'Regalos: cortesía' }, { id: 'a7', t: 'Transparencia' }, { id: 'a8', t: 'Cuidar recursos' }, { id: 'a9', t: 'Sin ventajas' }] },
+  ], { titulo: 'Artículo 26' }),
+  despacho: V.teatro('oficina', [
+    { id: 'ac', q: 'funcionaria', x: 130, t: 'Alto cargo' }, { id: 'her', q: 'persona', x: 420, t: 'Hermano' }, { id: 'sub', q: 'persona4', x: 670, t: 'Subordinado' },
+    { id: 'doc', o: 'papel', x: 275, y: 500, z: .9 }, { id: 'abs', r: '✋ Me abstengo', x: 190, y: 100, c: 'verde' },
+    { id: 'avi', r: '📢 Lo comunico', x: 580, y: 100, c: 'azul' }, { id: 'sec', r: '🤫 Reserva', x: 190, y: 195 },
+    { id: 'abu', r: 'Abuso', x: 580, y: 195, c: 'ko' },
+    { id: 'b1', b: 'Ayúdame, anda', x: 420, y: 345 }, { id: 'b2', b: '¡Inútil!', x: 130, y: 345 }, { id: 'b3', b: 'Troceo y listo', x: 660, y: 345 },
+  ]),
+  bloques: V.tarjetas([
+    { id: 'i27', e: '🤝', g: '27', t: 'Conflicto de intereses', c: 'gris' }, { id: 'i28', e: '💶', g: '28', t: 'Dinero público', c: 'amb' }, { id: 'i29', e: '🧑‍💼', g: '29', t: 'Disciplinarias', c: 'azul' },
+  ], { titulo: 'Tres bloques', cols: 3 }),
+  grados: V.columnas([
+    { id: 'mg', t: 'Muy grave', c: 'ko', l: [{ id: 'm1', t: 'Perjuicio grave' }, { id: 'm2', t: 'Publicar datos' }, { id: 'm3', t: 'Acoso laboral' }, { id: 'm4', t: '2 graves + 1' }] },
+    { id: 'gr', t: 'Grave', c: 'amb', l: [{ id: 'r1', t: 'Abuso' }, { id: 'r2', t: 'No abstenerse' }, { id: 'r3', t: 'Sin sigilo' }, { id: 'r4', t: '2 leves + 1' }] },
+    { id: 'le', t: 'Leve', c: 'verde', l: [{ id: 'l1', t: 'Incorrección' }, { id: 'l2', t: 'Descuido' }, { id: 'l3', t: 'Principios' }] },
+  ], { titulo: 'Artículo 29' }),
+  pago: V.teatro('oficina', [
+    { id: 'dg', q: 'persona', x: 130, t: 'Director' }, { id: 'caja', e: '💰', x: 330, y: 560, s: 110, t: 'Caja' },
+    { id: 'hac', q: 'diputado', x: 660, t: 'Hacienda' },
+    { id: 'sin', r: '❌ Sin crédito', x: 190, y: 100, c: 'ko' }, { id: 'mg', r: 'Muy grave', x: 600, y: 100, c: 'ko' },
+    { id: 'cul', r: 'Si hay culpa', x: 190, y: 195, c: 'azul' }, { id: 'dev', r: 'Devuelve e indemniza', x: 570, y: 195, c: 'verde' },
+    { id: 'b1', b: '¡Paga ya!', x: 130, y: 345 }, { id: 'b2', b: 'A devolver', x: 660, y: 345 },
+  ]),
+  escalera: V.escalera([
+    { id: 'lv', e: '☝️', g: 'Leve', t: 'Amonestación', c: 'verde' },
+    { id: 'gv', g: 'Grave', t: 'Publicar o sin indemnización', c: 'amb' },
+    { id: 'mv', g: 'Muy grave', t: 'Las dos, destitución y veto', c: 'ko' },
+  ], { titulo: 'Artículo 30' }),
+  prescr: V.barras([
+    { id: 'p5', v: 1, g: '5 años', t: 'Muy graves', c: 'ko' }, { id: 'p3', v: .6, g: '3 años', t: 'Graves', c: 'amb' }, { id: 'p1', v: .2, g: '1 año', t: 'Leves', c: 'verde' },
+  ], { titulo: 'Prescripción' }),
+  delito: V.teatro('sala', [
+    { id: 'ac', q: 'persona', x: 110, t: 'Alto cargo' }, { id: 'ins', q: 'informatica', x: 350, t: 'Expediente' }, { id: 'fis', q: 'jueza', x: 670, t: 'Fiscal General' },
+    { id: 'doc', o: 'papel', x: 460, y: 500, z: .9 },
+    { id: 'del', r: '¿Delito?', x: 130, y: 100, c: 'ko' }, { id: 'stop', r: '⏸️ En pausa', x: 390, y: 195 },
+    { id: 'juez', r: 'Decide el juez', x: 640, y: 100, c: 'azul' },
+    { id: 'b1', b: 'Huele mal', x: 350, y: 345 }, { id: 'b2', b: 'Lo miro', x: 670, y: 345 },
+  ]),
+  incoa: V.teatro('sala', [
+    { id: 'ciu', q: 'persona2', x: 80, t: 'Vecina' }, { id: 'cm', q: 'presidente', x: 250, t: 'Consejo Min.' },
+    { id: 'mh', q: 'diputado', x: 450, t: 'Hacienda' }, { id: 'oci', q: 'informatica', x: 640, t: 'Oficina' },
+    { id: 'doc', o: 'papel', x: 160, y: 500, z: .9 },
+    { id: 'ofi', r: 'De oficio', x: 140, y: 100, c: 'verde' }, { id: 'inc', r: 'Incoa', x: 350, y: 195, c: 'azul' },
+    { id: 'ins', r: 'Instruye', x: 640, y: 195 }, { id: 'san', r: 'Sanciona', x: 385, y: 100, c: 'ko' },
+    { id: 'b1', b: '¡Denuncio!', x: 80, y: 345 }, { id: 'b2', b: 'Investigo', x: 640, y: 345 },
+  ]),
+  expte: V.tabla(['', 'Gobierno o S. de Estado', 'Otro de la AGE'], [
+    { id: 'f1', c: ['Incoa', 'Consejo de Ministros', 'Ministro de Hacienda'] },
+    { id: 'f2', c: ['Instruye', 'Oficina de Conflictos', 'Oficina de Conflictos'] },
+    { id: 'f3', c: ['Sanciona', 'Consejo de Ministros', 'Ministro de Hacienda'] },
+  ], { titulo: 'Artículo 31' }),
+  reclama: V.teatro('oficina', [
+    { id: 'pu', o: 'puerta', x: 100, z: .9, t: 'Ministerio' }, { id: 'per', q: 'persona3', x: 280, t: 'Periodista' },
+    { id: 'pre', q: 'persona4', x: 640, t: 'Presidente' },
+    { id: 'doc', o: 'papel', x: 385, y: 500, z: .9 },
+    { id: 'no', r: '❌ Sin acceso', x: 160, y: 195, c: 'ko' }, { id: 'ctbg', r: 'Consejo de Transparencia', x: 530, y: 100, c: 'azul' },
+    { id: 'ads', r: 'Art. 33: Hacienda', x: 560, y: 195 },
+    { id: 'b1', b: '¡Reclamo!', x: 280, y: 345 }, { id: 'b2', b: 'La estudio', x: 640, y: 345 },
+  ]),
+  comision: V.tarjetas([
+    { id: 'c1', e: '🧑‍⚖️', t: 'Presidente', c: 'verde' }, { id: 'c2', e: '🏛️', t: 'Diputado' }, { id: 'c3', e: '🗺️', t: 'Senador' }, { id: 'c4', e: '🧮', t: 'Tribunal de Cuentas' },
+    { id: 'c5', e: '🤲', t: 'Defensor del Pueblo' }, { id: 'c6', e: '🔐', t: 'Protección de Datos' }, { id: 'c7', e: '🗂️', t: 'Secretaría de Estado' }, { id: 'c8', e: '📊', t: 'AIReF' },
+  ], { titulo: 'La Comisión: 8', cols: 2 }),
+  presi: V.teatro('camara', [
+    { id: 'gob', q: 'presidente', x: 100, t: 'Gobierno' }, { id: 'pre', q: 'persona4', x: 360, t: 'Candidato' },
+    { id: 'd1', q: 'diputada', x: 570, t: 'Comisión' }, { id: 'd2', q: 'diputado', x: 710 },
+    { id: 'may', r: 'Mayoría absoluta', x: 610, y: 100, c: 'azul' }, { id: 'mes', r: 'Un mes natural', x: 610, y: 195 },
+    { id: 'cin', r: '5 años', x: 170, y: 100, c: 'verde' }, { id: 'nor', r: 'No renovable', x: 200, y: 195, c: 'ko' },
+    { id: 'b1', b: 'Refrendado', x: 570, y: 345 }, { id: 'b2', b: '¡Fuera!', x: 100, y: 345 },
+  ]),
+  gob: V.teatro('calle', [
+    { id: 'alc', q: 'diputada', x: 90, t: 'Alcaldesa' }, { id: 'vec', q: 'persona2', x: 270, t: 'Vecina' }, { id: 'tec', q: 'persona', x: 440, t: 'Técnico' },
+    { id: 'bus', e: '🚌', x: 660, y: 590, s: 160 },
+    { id: 'tra', r: '1 Transparencia', x: 190, y: 100, c: 'azul' }, { id: 'par', r: '2 Participación', x: 590, y: 100, c: 'verde' },
+    { id: 'col', r: '3 Colaboración', x: 190, y: 195 }, { id: 'ren', r: '4 Rendir cuentas', x: 590, y: 195, c: 'azul' },
+    { id: 'b1', b: '¡No llega!', x: 270, y: 345 }, { id: 'b2', b: 'Elijo esta', x: 90, y: 345 },
+  ]),
+  planes: V.linea([
+    { id: 'ogp', f: '2011', t: 'Alianza (OGP)', c: 'verde' }, { id: 'i1', f: '2012-14', t: 'I: Ley 19/2013' }, { id: 'i2', f: '2014-16', t: 'II: Portal y Consejo' },
+    { id: 'i3', f: '2017-19', t: 'III: Foro' }, { id: 'i4', f: '2020-24', t: 'IV: Integridad' }, { id: 'i5', f: '2025-29', t: 'V: en marcha', c: 'amb' },
+  ], { titulo: 'Planes de España' }),
+}));

@@ -543,6 +543,12 @@ html.con-visor { overflow: hidden; }
 .volver .corto { display: none; }
 @media (max-width: 559px) { .volver .largo { display: none; } .volver .corto { display: inline; } .volver { padding: 0 14px 0 12px; } }
 
+/* Vídeos del tema */
+.videos-tema { display: grid; max-width: 740px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 0 0 40px; }
+.videos-tema a { display: block; padding: 16px 20px; border: 1.5px solid var(--linea-control); border-radius: 16px; background: var(--superficie); color: var(--tinta-suave); text-decoration: none; font-size: 1rem; }
+.videos-tema a:hover { border-color: var(--bc); }
+.videos-tema strong { display: block; color: var(--bc); font-size: 1.125rem; }
+
 /* =====================================================================
    Componentes: test (quiz y examen), mini hoja, paso a paso y los
    componentes visuales de los apuntes (fichas, dato clave, en resumen,
@@ -838,6 +844,7 @@ table.compara thead th:not(:first-child) { text-align: center; }
 </ul>
 </div>
 </header>
+<nav class="videos-tema" aria-label="Vídeos del tema"><a href="video/index.html#a"><strong><span aria-hidden="true">▶ </span>Vídeo: primera vez</strong><span>La explicación, con dibujos y preguntas</span></a><a href="video/index.html#b"><strong><span aria-hidden="true">▶ </span>Vídeo: repaso</strong><span>Una conversación</span></a><a href="video/index.html#c"><strong><span aria-hidden="true">▶ </span>Vídeo: antes del examen</strong><span>Solo retos</span></a></nav>
 <div class="antes-de-empezar"><p class="caja-titulo">Antes de empezar</p><ol>
 <li>Cuando el tema dice «art. N» sin más, habla del TREBEP.</li>
 </ol>
